@@ -258,7 +258,7 @@ export function editProvider(p) {
       h("label", {}, h("span", {}, "Price of caching ", h("span", { class: "sub" }, "$ per million tokens written")), f.priceWrite)),
     h("p", { class: "subtle" }, "The service bills the start of a prompt it saw moments ago at a fraction of the input price (Anthropic: a tenth or less, and 1.25× to write it; OpenAI: half or less, and 1.25× to write it from GPT-5.6 on). " +
       "Bots' instructions and tools are cached; a bot can also cache the conversation (its Model settings). Nothing new is sent: the service keeps what it was sent anyway for a few minutes, for this API key only. " +
-      "Encrypted chats are never cached. OpenAI caches on its own either way; Off only stops Lounge from grouping a bot's requests. Leave the prices empty to estimate them from Price in."));
+      "Encrypted chats are never cached. OpenAI caches on its own either way; Off only stops Lounge from marking what to cache (GPT-5.6 and later) and grouping a conversation's requests. Leave the prices empty to estimate them from Price in."));
   const keyRow = h("label", {}, "API key", f.key);
   const status = h("div", { class: "subtle probe", role: "status" });
   const applyPreset = (fill) => {

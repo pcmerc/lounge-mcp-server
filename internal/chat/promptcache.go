@@ -3,7 +3,8 @@ package chat
 // Prompt caching for cloud models. Anthropic and OpenAI bill the start of a
 // prompt that matches a recent request (same API key, a few minutes) at a
 // fraction of the input price, so a bot's prompt is laid out with what
-// stays the same first:
+// stays the same first, and the ends of those parts are marked (Anthropic's
+// cache_control; OpenAI's prompt_cache_breakpoint from GPT-5.6 on):
 //
 //	tools, the bot's instructions        ← cached (sysFixed)
 //	the summary of earlier messages      ← changes when the window moves

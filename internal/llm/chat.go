@@ -246,8 +246,15 @@ func (o *OpenAI) Chat(ctx context.Context, req ChatRequest) (ChatResponse, error
 	return withImageFallback(ctx, key, req, func(ctx context.Context, req ChatRequest) (ChatResponse, error) {
 		return withToolFallback(ctx, key, req, func(ctx context.Context, req ChatRequest) (ChatResponse, error) {
 			resp, err := o.chat(ctx, req)
-			if sendsCacheKey(o.BaseURL, key, req.Cache) && cacheKeyRefused(err) {
-				noCacheKey.Store(key, true) // an older model or server: ask again without it
+			for range 2 { // an older model or server: ask again without what it refused
+				switch {
+				case sendsCacheMarks(o.BaseURL, key, req.Cache) && cacheMarksRefused(err):
+					noCacheMarks.Store(key, true)
+				case sendsCacheKey(o.BaseURL, key, req.Cache) && cacheKeyRefused(err):
+					noCacheKey.Store(key, true)
+				default:
+					return resp, err
+				}
 				resp, err = o.chat(ctx, req)
 			}
 			return resp, err
@@ -283,11 +290,20 @@ func (o *OpenAI) chat(ctx context.Context, req ChatRequest) (ChatResponse, error
 		ToolCallID string `json:"tool_call_id,omitempty"`
 	}
 
-	msgs := make([]msg, 0, len(req.Messages))
-	for _, m := range joinSystem(req.Messages) {
+	model := orStr(req.Model, o.Model)
+	keyAt := "openai|" + o.BaseURL + "|" + model
+	joined := joinSystem(req.Messages)
+	var breaks map[int]bool
+	if sendsCacheMarks(o.BaseURL, keyAt, req.Cache) {
+		breaks = cacheBreaks(joined) // cache.go
+	}
+	marked := false
+	msgs := make([]msg, 0, len(joined))
+	for i, m := range joined {
 		om := msg{Role: string(m.Role), Content: m.Content, ToolCallID: m.ToolCallID}
+		var parts []map[string]any
 		if len(m.Images) > 0 {
-			parts := []map[string]any{}
+			parts = []map[string]any{}
 			if m.Content != "" {
 				parts = append(parts, map[string]any{"type": "text", "text": m.Content})
 			}
@@ -296,6 +312,9 @@ func (o *OpenAI) chat(ctx context.Context, req ChatRequest) (ChatResponse, error
 					"url": "data:" + img.MIME + ";base64," + base64.StdEncoding.EncodeToString(img.Data)}})
 			}
 			om.Content = parts
+		}
+		if p := openAIParts(m, breaks[i], parts); p != nil {
+			om.Content, marked = p, true
 		}
 		for _, tc := range m.ToolCalls {
 			om.ToolCalls = append(om.ToolCalls, call{ID: tc.ID, Type: "function",
@@ -306,8 +325,10 @@ func (o *OpenAI) chat(ctx context.Context, req ChatRequest) (ChatResponse, error
 		}
 		msgs = append(msgs, om)
 	}
-	model := orStr(req.Model, o.Model)
 	body := map[string]any{"model": model, "messages": msgs}
+	if marked {
+		body["prompt_cache_options"] = map[string]any{"mode": "explicit"} // write the cache at the marks only
+	}
 	if tools := openAIStyleTools(req.Tools); tools != nil {
 		body["tools"] = tools
 	}
@@ -322,7 +343,6 @@ func (o *OpenAI) chat(ctx context.Context, req ChatRequest) (ChatResponse, error
 			body[k] = v
 		}
 	}
-	keyAt := "openai|" + o.BaseURL + "|" + model
 	if sendsCacheKey(o.BaseURL, keyAt, req.Cache) {
 		body["prompt_cache_key"] = req.Cache.Key
 	}

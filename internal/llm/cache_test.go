@@ -3,6 +3,9 @@ package llm
 import (
 	"context"
 	"encoding/json"
+	"io"
+	"net/http"
+	"net/http/httptest"
 	"strings"
 	"testing"
 )
@@ -156,4 +159,89 @@ func asJSON(t *testing.T, v any) string {
 		t.Fatal(err)
 	}
 	return string(b)
+}
+
+// OpenAI's own API gets explicit cache marks (GPT-5.6 and later): the
+// system prompt's fixed part and the marked messages, in explicit mode.
+// A model that refuses them is asked again without, and remembered.
+func TestOpenAICacheMarks(t *testing.T) {
+	old := openAIHost
+	openAIHost = "127.0.0.1"
+	t.Cleanup(func() { openAIHost = old })
+	var bodies []map[string]any
+	refuse := 1
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		var m map[string]any
+		_ = json.NewDecoder(r.Body).Decode(&m)
+		bodies = append(bodies, m)
+		if _, marked := m["prompt_cache_options"]; marked && strings.Contains(m["model"].(string), "old") && refuse > 0 {
+			refuse--
+			w.WriteHeader(http.StatusBadRequest)
+			_, _ = io.WriteString(w, `{"error":{"message":"Unsupported parameter: 'prompt_cache_options' is not supported with this model.","type":"invalid_request_error"}}`)
+			return
+		}
+		_, _ = io.WriteString(w, `{"choices":[{"message":{"content":"ok"},"finish_reason":"stop"}],"usage":{"prompt_tokens":3000,"completion_tokens":1,"prompt_tokens_details":{"cached_tokens":2048,"cache_write_tokens":512}}}`)
+	}))
+	t.Cleanup(srv.Close)
+	req := func(model string) ChatRequest {
+		return ChatRequest{Model: model, Cache: &CacheOptions{Key: "lounge-k"}, Messages: []ChatMessage{
+			{Role: RoleSystem, Content: "fixed part" + "\n\nrecall", CachePrefix: len("fixed part")},
+			{Role: RoleUser, Content: "hi"},
+			{Role: RoleAssistant, Content: "hello", CacheBreak: true},
+			{Role: RoleUser, Content: "background"},
+		}}
+	}
+	o := &OpenAI{BaseURL: srv.URL}
+	resp, err := o.Chat(context.Background(), req("gpt-5.6"))
+	if err != nil || resp.CacheWriteTokens != 512 || resp.CacheReadTokens != 2048 {
+		t.Fatalf("%+v %v", resp, err)
+	}
+	b := bodies[0]
+	if opts, _ := b["prompt_cache_options"].(map[string]any); opts["mode"] != "explicit" || b["prompt_cache_key"] != "lounge-k" {
+		t.Fatalf("options: %s", asJSON(t, b))
+	}
+	msgs := b["messages"].([]any)
+	sys := msgs[0].(map[string]any)["content"].([]any)
+	if len(sys) != 2 || sys[0].(map[string]any)["text"] != "fixed part" || sys[0].(map[string]any)["prompt_cache_breakpoint"] == nil || sys[1].(map[string]any)["prompt_cache_breakpoint"] != nil {
+		t.Fatalf("system parts: %v", sys)
+	}
+	if _, isString := msgs[1].(map[string]any)["content"].(string); !isString {
+		t.Errorf("an unmarked message became parts: %v", msgs[1])
+	}
+	asst := msgs[2].(map[string]any)["content"].([]any)
+	if asst[0].(map[string]any)["prompt_cache_breakpoint"] == nil || strings.Count(asJSON(t, b), "prompt_cache_breakpoint") != 2 {
+		t.Fatalf("marks: %s", asJSON(t, b))
+	}
+
+	// An older model refuses them: asked again without, and not asked with them again.
+	bodies = nil
+	if _, err := o.Chat(context.Background(), req("gpt-old")); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := o.Chat(context.Background(), req("gpt-old")); err != nil {
+		t.Fatal(err)
+	}
+	if len(bodies) != 3 { // refused, again without, then without at once
+		t.Fatalf("requests: %d", len(bodies))
+	}
+	for _, b := range bodies[1:] {
+		if _, marked := b["prompt_cache_options"]; marked || strings.Contains(asJSON(t, b), "prompt_cache_breakpoint") {
+			t.Fatalf("marks sent again: %s", asJSON(t, b))
+		}
+		if b["prompt_cache_key"] != "lounge-k" {
+			t.Errorf("the key went with the marks: %s", asJSON(t, b))
+		}
+		if b["messages"].([]any)[0].(map[string]any)["content"] != "fixed part\n\nrecall" {
+			t.Errorf("system: %v", b["messages"])
+		}
+	}
+	// Compatible servers never get them.
+	openAIHost = "api.openai.com"
+	bodies = nil
+	if _, err := o.Chat(context.Background(), req("gpt-5.6")); err != nil {
+		t.Fatal(err)
+	}
+	if strings.Contains(asJSON(t, bodies[0]), "prompt_cache") {
+		t.Errorf("sent to a compatible server: %s", asJSON(t, bodies[0]))
+	}
 }

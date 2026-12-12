@@ -785,14 +785,18 @@ charges a tenth or less to read it (and 1.25× the input price to write it, or
 2× for an hour's cache); OpenAI half or less to read it, and from GPT-5.6 on
 1.25× to write it. Every reply sends the bot's
 tools and instructions again, so the Lounge lays its prompts out with what
-stays the same first and, for Anthropic, marks where that part ends. It's on
+stays the same first and marks where that part ends (Anthropic, and OpenAI
+from GPT-5.6 on, where the marks also stop OpenAI writing, and charging for,
+the end of every prompt, which changes with every reply; older OpenAI models
+refuse the marks, and are asked again without them). It's on
 for both by default; under **Limits** in a provider's editor:
 
 - **Prompt caching**: *On: kept 5 minutes* (the default), *On: kept 1 hour*
   (Anthropic only: worth it for bots used less often than every few minutes,
-  since writing it costs more), or *Off*. OpenAI caches on its own either way;
-  *Off* only stops the Lounge sending a cache key, which keeps each bot's
-  requests together on OpenAI's side.
+  since writing it costs more), or *Off*. OpenAI caches on its own either way
+  (for at least 30 minutes from GPT-5.6 on); *Off* stops the Lounge sending
+  its marks and a cache key, which keeps each conversation's requests together
+  on OpenAI's side.
 - **Price of cached input** and **Price of caching**: dollars per million
   tokens read from and written to the cache, for the estimate. Empty means
   the usual share of **Price in**; check the provider's price list, which
