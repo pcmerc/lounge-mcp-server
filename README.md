@@ -131,6 +131,58 @@ build context includes `.git`). Without a checkout, set the version yourself:
 `docker compose build --build-arg LOUNGE_VERSION=0.70.0`, or
 `go build -ldflags "-X main.versionOverride=0.70.0" ./cmd/mcp-server`.
 
+## Downloads
+
+Every release on the [Releases page](https://github.com/pcmerc/lounge-mcp-server/releases) has the program for
+Linux, macOS and Windows, on Intel/AMD (`amd64`) and ARM (`arm64`, e.g. Apple
+Silicon): `lounge-<version>-<system>-<cpu>.tar.gz` (`.zip` for Windows). Each
+holds `mcp-server` (`mcp-server.exe`), this README and `licenses/`. No Go or
+Docker needed.
+
+Check a download against `SHA256SUMS`, or that GitHub built it from this
+repository (with the [GitHub CLI](https://cli.github.com)):
+
+```bash
+sha256sum -c SHA256SUMS --ignore-missing
+```
+
+```bash
+gh attestation verify lounge-0.70.0-linux-amd64.tar.gz -R pcmerc/lounge-mcp-server
+```
+
+The programs aren't signed, so the first start asks:
+
+- **macOS** blocks a downloaded program that isn't signed. Allow it under
+  *System Settings → Privacy & Security → Open Anyway*, or remove the
+  download mark: `xattr -d com.apple.quarantine mcp-server`.
+- **Windows** SmartScreen warns: *More info → Run anyway*.
+
+Run it from a folder of its own: keys, the data folder and certificates are
+made next to it on the first start. With the Lounge's own HTTPS certificate,
+as the Docker setup has by default:
+
+```bash
+./mcp-server -mode http -addr :8443 -tls-auto -preview-addr :8444 -data-dir data
+```
+
+Then open the setup link it prints (`…/#setup=…`) and create the first
+account, which is the admin; see [HTTPS](#https) for having your devices
+trust its certificate. All flags
+are under [Flags](#flags). Upgrade by replacing the program and starting it
+again.
+
+The Docker image includes a few programs the download leaves to you. Without
+them, the rest works and these turn themselves off:
+
+| Feature | Needs |
+|---|---|
+| Reading PDFs and scanned pages | Poppler (`pdftotext`, `pdftoppm`): `brew install poppler`, `apt install poppler-utils`, or on Windows a Poppler build on `PATH` |
+| iPhone (HEIC) photos | `heif-convert` (libheif) or ImageMagick |
+| Code sessions | A Docker engine (see [Lounge Code](#lounge-code-code-sessions)) |
+
+The tests run on Linux, macOS and Windows; day-to-day use has been on Linux
+and Docker.
+
 ## Running with Docker Compose
 
 `docker-compose.yml` runs the Lounge, its MySQL database and, depending on

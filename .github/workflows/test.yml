@@ -78,6 +78,27 @@ jobs:
         with:
           version: v2.16.0
 
+  # The release also ships programs for macOS and Windows: their tests run
+  # there too. (No race detector: it needs cgo there.)
+  other-systems:
+    name: go test (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-go@v7
+        with:
+          go-version: '1.27.x'
+          check-latest: true
+
+      - name: Test
+        run: go test ./...
+
   docker:
     name: Docker image
     runs-on: ubuntu-latest
