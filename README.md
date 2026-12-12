@@ -113,7 +113,8 @@ instead of `-secret-key-file`. See [Security](#security) for what to keep safe.
 Every merge to `main` is a release: the [release workflow](.github/workflows/release.yml)
 tags it `vX.Y.Z` and publishes a GitHub release listing the pull requests in
 it. That's the next patch version, unless the pull request has the label
-`release:minor` or `release:major`.
+`release:minor` or `release:major`. It also publishes the release's
+container image (see [Published images](#running-with-docker-compose)).
 
 The server takes its version from those tags when it's built, so nothing is
 edited by hand. `mcp-server -version` prints it, and the admin dashboard and
@@ -146,6 +147,13 @@ docker compose logs lounge | grep setup=   # the one-time link to make the first
 
 Compose refuses to start without the two passwords. `.env` is in
 `.gitignore` and `.dockerignore`.
+
+**Published images.** Every release is also an image for amd64 and arm64 at
+`ghcr.io/pcmerc/lounge-mcp-server`, tagged with its version (`0.69.2`), its
+minor version (`0.69`, which follows fixes) and `latest`. To run one instead
+of building, set `LOUNGE_IMAGE=ghcr.io/pcmerc/lounge-mcp-server:0.69` in
+`.env`, then `docker compose pull && docker compose up -d` (no `--build`,
+which would build this folder under that name).
 
 **Pick how people reach it** with `COMPOSE_PROFILES` in `.env`:
 
