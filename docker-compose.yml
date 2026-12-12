@@ -139,7 +139,7 @@ services:
   # In the Lounge: Admin → Code sessions → Docker address tcp://docker:2376,
   # TLS folder /docker-certs.
   docker:
-    image: docker:27-dind
+    image: docker:28-dind
     profiles: [code]
     restart: unless-stopped
     privileged: true
