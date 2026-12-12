@@ -1,8 +1,7 @@
 # lounge-mcp-server
 
-A dependency-free Go MCP server built from the architecture in Davin Hills'
-[*Building an MCP Server from Scratch*](https://dshills.medium.com/building-an-mcp-server-from-scratch-432f700b5e68):
-a handler map for dispatch, prompt templates, pluggable tools (sync and async),
+A dependency-free Go MCP server, a handler map for dispatch,
+prompt templates, pluggable tools (sync and async),
 session memory with embeddings, and switchable LLM backends — served over
 stdio or HTTP. On top of that it adds a [chatbot backend](#chatbot-backend)
 (multiple bots, e.g. Llama via Ollama, chatting with multiple people, with tool
