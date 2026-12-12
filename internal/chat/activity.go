@@ -10,6 +10,7 @@ import (
 	"context"
 	"sort"
 	"strings"
+	"sync"
 	"time"
 
 	"mcpserver/internal/ids"
@@ -45,7 +46,7 @@ func (s *Service) addActivity(ctx context.Context, user, key string, a Activity)
 	if key == "" {
 		key = a.ID
 	}
-	a.At = time.Now().UTC()
+	a.At = activityTime()
 	_ = s.recPut(context.WithoutCancel(ctx), recAct, user+"/"+key, jsonString(a))
 	if fn := s.onActivity; fn != nil {
 		go fn(user, a)
@@ -60,6 +61,25 @@ func (s *Service) addActivity(ctx context.Context, user, key string, a Activity)
 			}
 		}
 	}
+}
+
+var actClock struct {
+	sync.Mutex
+	last time.Time
+}
+
+// activityTime is now, but always after the last one given out: on a
+// coarse clock (Windows can be) two activities would otherwise share a
+// time, and newest-first and "unread since" couldn't tell them apart.
+func activityTime() time.Time {
+	actClock.Lock()
+	defer actClock.Unlock()
+	t := time.Now().UTC()
+	if !t.After(actClock.last) {
+		t = actClock.last.Add(time.Nanosecond)
+	}
+	actClock.last = t
+	return t
 }
 
 func activityList(m map[string]string) []Activity {

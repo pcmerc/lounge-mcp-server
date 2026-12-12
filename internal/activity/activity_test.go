@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"runtime"
 	"testing"
 )
 
@@ -13,6 +14,7 @@ func TestRotateAndRead(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	t.Cleanup(func() { l.Close() })
 	l.MaxBytes, l.Keep = 2000, 2
 	for i := 0; i < 100; i++ {
 		if err := l.Add(Entry{Who: fmt.Sprintf("u%d", i%3), Action: "sign-in", OK: i%10 != 0}); err != nil {
@@ -35,7 +37,7 @@ func TestRotateAndRead(t *testing.T) {
 			t.Fatalf("filter: %+v", e)
 		}
 	}
-	if st, _ := os.Stat(path); st.Mode().Perm() != 0o600 {
+	if st, _ := os.Stat(path); runtime.GOOS != "windows" && st.Mode().Perm() != 0o600 { // Windows: no Unix modes
 		t.Errorf("mode %v", st.Mode())
 	}
 }

@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"os"
 	"path/filepath"
+	"runtime"
 	"testing"
 	"time"
 
@@ -75,7 +76,7 @@ func TestBackupAndRestore(t *testing.T) {
 	if m.Counts["messages"] != 3 || m.MediaFiles != 1 || !m.HasMemory || m.HasSecretKey || m.KeyID == "" {
 		t.Fatalf("manifest: %+v", m)
 	}
-	if st, _ := os.Stat(archive); st.Mode().Perm() != 0o600 {
+	if st, _ := os.Stat(archive); runtime.GOOS != "windows" && st.Mode().Perm() != 0o600 { // Windows: no Unix modes
 		t.Errorf("backup readable by others: %v", st.Mode())
 	}
 

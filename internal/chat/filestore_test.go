@@ -24,6 +24,7 @@ func fileService(t *testing.T, dir string) (*Service, *FileStore) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	t.Cleanup(func() { fs.Close() }) // before the folder goes: Windows can't delete open files
 	reg := tools.NewRegistry()
 	mem, _ := memory.NewInMemory(nil, "")
 	svc := NewService(fs, map[string]llm.Model{"echo": llm.Echo{}}, reg, mem, nil)
