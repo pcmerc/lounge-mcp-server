@@ -176,7 +176,7 @@ func (g *Gateway) adminDashboard(ctx context.Context, _ *chat.User, _ json.RawMe
 			in += l.InputTokens
 			out += l.OutputTokens
 			if p, ok := prices[backendOf[name]]; ok {
-				cost += (float64(l.InputTokens)*p.PriceIn + float64(l.OutputTokens)*p.PriceOut) / 1e6
+				cost += p.Cost(l.UsageRow)
 			}
 		}
 		return

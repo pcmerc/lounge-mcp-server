@@ -282,10 +282,15 @@ func (s *Service) Imagine(ctx context.Context, p ImageParams) (Message, error) {
 	req := imagegen.Request{Prompt: p.Prompt, NegativePrompt: p.NegativePrompt, Shape: shape, Options: p.Options}
 
 	work := func(ctx context.Context) (Message, error) {
-		defer s.busy.release(key)
+		var once sync.Once
+		release := func() { once.Do(func() { s.busy.release(key) }) }
+		defer release()
 		s.activity(conv.ID, KindUser, author.ID, author.Label(), activityPainting, true)
 		defer s.activity(conv.ID, KindUser, author.ID, author.Label(), activityPainting, false)
 		ref, err := s.render(ctx, conv.ID, cfg, req)
+		// Painted: the next one may start before this one is posted, so
+		// someone who sees the picture and asks again isn't told to wait.
+		release()
 		if err != nil {
 			return Message{}, err
 		}

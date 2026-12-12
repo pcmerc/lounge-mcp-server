@@ -143,8 +143,8 @@ func scenario(t *testing.T, ctx context.Context, svc *Service, fs *FileStore) {
 	must(svc.Store().PutRecord(ctx, "pin", "c1/m2", `{"id":"m2"}`))
 	must(svc.Store().DeleteRecord(ctx, "pin", "c1/m2"))
 	must(svc.Store().SaveToken(ctx, Token{Hash: "abc", Kind: "reset", UserID: "bo", ExpiresAt: time.Now().Add(time.Hour)}))
-	must(svc.Store().AddUsage(ctx, "user:ann", "2026-11", 10, 20))
-	must(svc.Store().AddUsage(ctx, "user:ann", "2026-11", 1, 2))
+	must(svc.Store().AddUsage(ctx, "user:ann", "2026-11", TokenCount{In: 10, Out: 20}))
+	must(svc.Store().AddUsage(ctx, "user:ann", "2026-11", TokenCount{In: 1, Out: 2}))
 	conv, err := svc.CreateConversation(ctx, NewConversation{Kind: ConvRoom, Title: "general", Users: []Participant{{ID: "ann"}, {ID: "bo"}}, Bots: []string{"echo-bot"}})
 	must(err)
 	for _, text := range []string{"hello", "how are you", "bye"} {

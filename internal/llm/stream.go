@@ -290,10 +290,7 @@ func (o *OpenAI) stream(ctx context.Context, body map[string]any, model string, 
 			} `json:"delta"`
 			FinishReason *string `json:"finish_reason"`
 		} `json:"choices"`
-		Usage *struct {
-			PromptTokens     int `json:"prompt_tokens"`
-			CompletionTokens int `json:"completion_tokens"`
-		} `json:"usage"`
+		Usage *openAIUsage `json:"usage"`
 		Error *struct {
 			Message string `json:"message"`
 		} `json:"error"`
@@ -327,6 +324,8 @@ func (o *OpenAI) stream(ctx context.Context, body map[string]any, model string, 
 		}
 		if c.Usage != nil {
 			resp.InputTokens, resp.OutputTokens = c.Usage.PromptTokens, c.Usage.CompletionTokens
+			resp.CacheReadTokens = c.Usage.PromptTokensDetails.CachedTokens
+			resp.CacheWriteTokens = c.Usage.PromptTokensDetails.CacheWriteTokens
 		}
 		for _, ch := range c.Choices {
 			if ch.Delta.Content != nil {
@@ -386,10 +385,8 @@ func (a *Anthropic) stream(ctx context.Context, body map[string]any, model strin
 		Type    string `json:"type"`
 		Index   int    `json:"index"`
 		Message struct {
-			Model string `json:"model"`
-			Usage struct {
-				InputTokens int `json:"input_tokens"`
-			} `json:"usage"`
+			Model string         `json:"model"`
+			Usage anthropicUsage `json:"usage"`
 		} `json:"message"`
 		ContentBlock struct {
 			Type string `json:"type"`
@@ -431,7 +428,7 @@ func (a *Anthropic) stream(ctx context.Context, body map[string]any, model strin
 		switch e.Type {
 		case "message_start":
 			resp.Model = orStr(e.Message.Model, resp.Model)
-			resp.InputTokens = e.Message.Usage.InputTokens
+			e.Message.Usage.into(&resp)
 		case "content_block_start":
 			if e.ContentBlock.Type == "tool_use" {
 				tools[e.Index] = &tool{id: e.ContentBlock.ID, name: e.ContentBlock.Name}

@@ -775,6 +775,7 @@ func (s *Service) runTurn(ctx context.Context, conv *Conversation, b Bot) (Messa
 		s.typing(conv.ID, b, true) // back to "thinking" after looking at photos
 	}
 	ctx = withUsageWho(ctx, "bot:"+b.Name) // token usage counts toward this bot
+	ctx = withCacheScope(ctx, conv.ID)     // promptcache.go
 	web := &webTurn{}                      // what this reply looks up on the web
 	ctx = context.WithValue(ctx, webTurnKey{}, web)
 	files := &filesTurn{} // what this reply writes
@@ -800,17 +801,17 @@ func (s *Service) runTurn(ctx context.Context, conv *Conversation, b Bot) (Messa
 	switch {
 	case webOK && b.webMode() != WebOff && (use.Research || b.webMode() == WebResearch):
 		if found := s.research(ctx, conv, &b, cm, history, use.Research); found != "" {
-			msgs[0].Content += found
+			msgs[sysBackground].Content += found
 		}
 	default:
 		if found := s.autoWebSearch(ctx, conv, b, cm, history); found != "" {
-			msgs[0].Content += found
+			msgs[sysBackground].Content += found
 		}
 	}
 	skillText := ""
 	if use.Skill != nil {
 		skillText = skillPrompt(use)
-		msgs[0].Content += skillText
+		msgs[sysTurn].Content += skillText
 	}
 	defs, toolset := s.botTools(b, conv.ID)
 	if untrusted(ctx) || isAutoTurn(ctx) { // admin-only tools need an admin's turn
@@ -829,23 +830,24 @@ func (s *Service) runTurn(ctx context.Context, conv *Conversation, b Bot) (Messa
 	codeTurn := s.newCodeTurn(b, conv, history) // this reply's checkpoint and mode (code_modes.go)
 	defs = s.codeTools(b, conv, codeTurn, toolset, defs)
 	if codeTurn != nil {
-		msgs[0].Content += s.codeTurnInstructions(codeTurn)
+		msgs[sysTurn].Content += s.codeTurnInstructions(codeTurn)
 		if conv.Kind == ConvConsole {
 			msgs[0].Content += consoleWorkspaceRule
 		}
 	}
 	turnSkills := newTurnSkills(use, s.botSkills(b))
 	defs = s.skillTools(b, conv, turnSkills, codeTurn, lastUserText(history, b), toolset, defs) // skill_file, run_skill_script, load_skill (skillscripts.go)
-	msgs[0].Content += s.skillScriptNote(turnSkills, codeTurn)
+	msgs[sysTurn].Content += s.skillScriptNote(turnSkills, codeTurn)
 	defs = s.mcpBotTools(ctx, b, toolset, defs)
 	defs = s.memoryTools(conv, b, toolset, defs)                      // suggest_memory (usermemory.go); fenced below like the rest
 	defs, docNote := s.docTools(ctx, conv, b, history, toolset, defs) // doc_list, doc_read, doc_table… (doctools.go)
-	msgs[0].Content += docNote
+	msgs[sysBackground].Content += docNote
 	defs, appNote := s.appTools(b, conv, toolset, defs) // connected apps; fences the others (connectors.go)
 	msgs[0].Content += appNote
 	abilities := s.abilitiesNote(ctx, b, defs, webOK, s.botSkills(b))
 	msgs[0].Content += abilities
 	leak := newSetupLeak(s.setupParts(ctx, conv, b, abilities)...) // leak.go
+	msgs, promptCache := s.cacheLayout(conv, b, msgs)              // promptcache.go
 	if conv.Kind == ConvConsole {
 		leak = nil // the person wrote (or can read) the instructions, and "System:" lines are fine in code and logs
 	}
@@ -877,6 +879,9 @@ func (s *Service) runTurn(ctx context.Context, conv *Conversation, b Bot) (Messa
 		callMsgs := msgs
 		if retryNote != "" { // last time it only repeated its setup, or wrote as someone else
 			callMsgs = append(msgs[:len(msgs):len(msgs)], llm.ChatMessage{Role: llm.RoleUser, Content: retryNote})
+		}
+		if promptCache && round > 0 {
+			callMsgs = cacheNewest(callMsgs) // the next tool round starts with all of this one
 		}
 		req := llm.ChatRequest{Model: b.Model, Messages: callMsgs, Temperature: b.Temperature, MaxTokens: maxTokens, Extra: s.techniqueExtra(b), OnText: dr.onText(), Speakers: speakers}
 		if !final {
@@ -1043,7 +1048,7 @@ func (s *Service) runTurn(ctx context.Context, conv *Conversation, b Bot) (Messa
 			if cd := codeTurn.data(); cd != nil {
 				data["code"] = cd // files changed (undo), plan (Go ahead)
 			}
-			if turnHadSources(web, msgs[0].Content) { // sourcecheck.go
+			if turnHadSources(web, systemText(msgs)) { // sourcecheck.go
 				var ev strings.Builder
 				for _, m := range msgs {
 					ev.WriteString(m.Content)
@@ -1192,12 +1197,15 @@ func (s *Service) buildContext(ctx context.Context, conv *Conversation, b Bot, h
 		fmt.Fprintf(&sys, "\n\nThis is a group conversation. You are %s. Other participants: %s. %s",
 			b.Label(), strings.Join(others, ", "), groupRule)
 	}
+	// What changes from reply to reply goes in parts of its own, after what
+	// doesn't, so providers can cache the start of the prompt (promptcache.go).
+	var summary, turn, background strings.Builder
 	if sum := s.summaryContext(conv, b); sum != "" { // summaries.go
-		sys.WriteString("\n\n" + sum)
+		summary.WriteString(sum)
 	}
 	if recall := s.recall(ctx, conv, b, history); recall != "" {
-		sys.WriteString("\n\n")
-		sys.WriteString(recall)
+		background.WriteString("\n\n")
+		background.WriteString(recall)
 	}
 	if b.imageMode() == ImageInline && s.picturesOn() {
 		sys.WriteString("\n\n" + fmt.Sprintf(inlineInstructions, b.imageMax()))
@@ -1219,27 +1227,32 @@ func (s *Service) buildContext(ctx context.Context, conv *Conversation, b Bot, h
 		sys.WriteString(" People may share photos. You get each one as [shared a photo: description]; treat the description as what you see, and react to it naturally without mentioning that it's a description.")
 	}
 
-	if f := s.filesContext(ctx, conv, b, history); f != "" {
-		sys.WriteString("\n\n" + f)
-	}
 	if c := s.codeContext(conv, b); c != "" {
 		sys.WriteString("\n\n" + c)
 	}
 	if l := s.lessonsContext(b); l != "" {
 		sys.WriteString("\n\n" + l)
 	}
+	if f := s.filesContext(ctx, conv, b, history); f != "" {
+		background.WriteString("\n\n" + f)
+	}
 	if r := s.reactionsContext(ctx, b, history); r != "" {
-		sys.WriteString("\n\n" + r)
+		background.WriteString("\n\n" + r)
 	}
 	if d := s.documentsContext(ctx, conv, b, history); d != "" {
-		sys.WriteString("\n\n" + d)
+		background.WriteString("\n\n" + d)
 	}
 
 	if t, ok := autoTurnFrom(ctx); ok {
-		sys.WriteString(t.instruction())
+		turn.WriteString(t.instruction())
 	}
 
-	msgs := []llm.ChatMessage{{Role: llm.RoleSystem, Content: sys.String()}}
+	msgs := []llm.ChatMessage{
+		sysFixed:      {Role: llm.RoleSystem, Content: sys.String()},
+		sysSummary:    {Role: llm.RoleSystem, Content: summary.String()},
+		sysTurn:       {Role: llm.RoleSystem, Content: turn.String()},
+		sysBackground: {Role: llm.RoleSystem, Content: background.String()},
+	}
 	for i, m := range history {
 		if m.AuthorKind == KindBot && m.AuthorID == b.Name {
 			// Its own words only: a "[project …]" note in its own turns gets
@@ -1272,6 +1285,9 @@ func (s *Service) buildContext(ctx context.Context, conv *Conversation, b Bot, h
 			content = labelOf(m) + ": " + content
 		}
 		msgs = append(msgs, llm.ChatMessage{Role: llm.RoleUser, Content: content, Images: photoImages[i]})
+	}
+	if len(msgs) > historyStart {
+		msgs[len(msgs)-1].CacheBreak = true // the end of the history; used when the background goes after it
 	}
 	if t, ok := scheduledFrom(ctx); ok {
 		msgs = append(msgs, llm.ChatMessage{Role: llm.RoleUser, Content: t.task()})
@@ -1460,12 +1476,19 @@ func shrinkPrompt(msgs []llm.ChatMessage, skillText string) ([]llm.ChatMessage, 
 		}
 	}
 	var what []string
-	out := []llm.ChatMessage{msgs[0]}
-	if skillText != "" && strings.Contains(out[0].Content, skillText) {
-		out[0].Content = strings.Replace(out[0].Content, skillText, "", 1)
-		what = append(what, "without its skill")
+	lead := 0 // the system messages: kept
+	for lead < len(msgs) && msgs[lead].Role == llm.RoleSystem {
+		lead++
 	}
-	rest := msgs[1:]
+	out := append([]llm.ChatMessage(nil), msgs[:lead]...)
+	for i := range out {
+		if skillText != "" && strings.Contains(out[i].Content, skillText) {
+			out[i].Content = strings.Replace(out[i].Content, skillText, "", 1)
+			what = append(what, "without its skill")
+			break
+		}
+	}
+	rest := msgs[lead:]
 	if len(rest) > keep {
 		rest = rest[len(rest)-keep:]
 		for len(rest) > 1 && rest[0].Role == llm.RoleAssistant { // start with a person's message

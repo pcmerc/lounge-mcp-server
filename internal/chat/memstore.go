@@ -492,14 +492,16 @@ func (s *MemStore) DeleteUser(_ context.Context, id string) error {
 	return nil
 }
 
-func (s *MemStore) AddUsage(_ context.Context, scope, period string, in, out int) error {
+func (s *MemStore) AddUsage(_ context.Context, scope, period string, t TokenCount) error {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	k := scope + "|" + period
 	r := s.usage[k]
 	r.Scope, r.Period = scope, period
-	r.InputTokens += int64(in)
-	r.OutputTokens += int64(out)
+	r.InputTokens += int64(t.In)
+	r.OutputTokens += int64(t.Out)
+	r.CacheReadTokens += int64(t.CacheRead)
+	r.CacheWriteTokens += int64(t.CacheWrite)
 	r.Calls++
 	s.usage[k] = r
 	return nil

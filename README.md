@@ -779,6 +779,58 @@ and an estimated cost if you enter the provider's prices (dollars per million
 tokens). The estimate is only as good as those prices: check the provider's
 bill for the real figure.
 
+**Prompt caching.** Anthropic and OpenAI bill the start of a prompt that
+matches one they saw moments ago at a fraction of the input price: Anthropic
+charges a tenth or less to read it (and 1.25× the input price to write it, or
+2× for an hour's cache); OpenAI half or less to read it, and from GPT-5.6 on
+1.25× to write it. Every reply sends the bot's
+tools and instructions again, so the Lounge lays its prompts out with what
+stays the same first and marks where that part ends (Anthropic, and OpenAI
+from GPT-5.6 on, where the marks also stop OpenAI writing, and charging for,
+the end of every prompt, which changes with every reply; older OpenAI models
+refuse the marks, and are asked again without them). It's on
+for both by default; under **Limits** in a provider's editor:
+
+- **Prompt caching**: *On: kept 5 minutes* (the default), *On: kept 1 hour*
+  (Anthropic only: worth it for bots used less often than every few minutes,
+  since writing it costs more), or *Off*. OpenAI caches on its own either way
+  (for at least 30 minutes from GPT-5.6 on); *Off* stops the Lounge sending
+  its marks and a cache key, which keeps each conversation's requests together
+  on OpenAI's side.
+- **Price of cached input** and **Price of caching**: dollars per million
+  tokens read from and written to the cache, for the estimate. Empty means
+  the usual share of **Price in**; check the provider's price list, which
+  differs by model.
+
+Each bot chooses what may be cached, under **Prompt caching** in its Model
+settings:
+
+- *Instructions and tools* (the default): the background for each reply
+  (recalled messages, web results, files, documents) goes with the
+  instructions, as before, so the conversation is cached only between one
+  reply's tool calls.
+- *Instructions, tools and the conversation*: the background goes after the
+  conversation instead, as a note in the newest message, so the conversation
+  is cached from one reply to the next too. That saves the most in long
+  chats, but the model may weigh the background a little differently, so try
+  it per bot. It's still marked as material, not instructions, and
+  instructions for one reply (a skill, plan mode) stay with the others.
+- *Nothing*: no cache marks at all.
+
+The Model providers screen shows how much of each provider's input this month
+came from its cache, and the usage counts keep cached tokens apart. Limits
+count every input token, cached ones included.
+
+Nothing new is sent anywhere: a provider keeps the start of a prompt it was
+sent anyway, for five minutes (or an hour), for requests with the same API
+key only. The cache key sent to OpenAI is a salted hash that names no bot or
+person and differs for every bot and conversation, so one conversation can't
+probe whether another's prompt is cached; it goes only to `api.openai.com`,
+not to compatible servers.
+End-to-end encrypted chats are never cached (bots can't join them anyway).
+Local models aren't affected; their system message is sent as one message,
+as before.
+
 **Time limit.** Each provider has a time limit for one request, 5 minutes
 unless you change it (10–3,600 seconds, under **Limits** in its editor). Raise
 it for slow local models or very long prompts; lower it so a service that

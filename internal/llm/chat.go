@@ -47,6 +47,13 @@ type ChatMessage struct {
 	ToolCalls  []ToolCall // assistant messages that requested tools
 	ToolCallID string     // tool messages: which call this answers
 	ToolName   string     // tool messages: which tool produced it
+	// CacheBreak marks the end of a part of the prompt that stays the same
+	// from one request to the next, for providers that cache (cache.go).
+	CacheBreak bool
+	// CachePrefix (system messages): the first CachePrefix bytes of Content
+	// stay the same from one request to the next and the rest doesn't;
+	// providers that cache mark where that part ends.
+	CachePrefix int
 }
 
 type ChatRequest struct {
@@ -64,6 +71,9 @@ type ChatRequest struct {
 	// Speakers: the other participants' names in a group conversation. The
 	// reply ends where the model starts a line as one of them ("Sam: …").
 	Speakers []string
+	// Cache, if set, asks the provider to cache the start of the prompt,
+	// up to the messages marked CacheBreak (cache.go).
+	Cache *CacheOptions
 }
 
 type ChatResponse struct {
@@ -77,7 +87,12 @@ type ChatResponse struct {
 	// were left out.
 	ImagesDropped bool
 	// Tokens the provider counted, for usage limits (0 when it doesn't say).
+	// InputTokens is all of the prompt, cached parts included.
 	InputTokens, OutputTokens int
+	// CacheReadTokens: the part of InputTokens read from the provider's
+	// cache (billed at a fraction of the input price); CacheWriteTokens: the
+	// part written to it (billed at a little more).
+	CacheReadTokens, CacheWriteTokens int
 	// Thinking is the model's reasoning, when the provider returns it apart
 	// from the answer (never shown; it helps explain an empty answer).
 	Thinking string
@@ -163,7 +178,7 @@ func (o *Ollama) chat(ctx context.Context, req ChatRequest) (ChatResponse, error
 	}
 
 	msgs := make([]msg, 0, len(req.Messages))
-	for _, m := range req.Messages {
+	for _, m := range joinSystem(req.Messages) {
 		om := msg{Role: string(m.Role), Content: m.Content, ToolName: m.ToolName}
 		for _, img := range m.Images {
 			om.Images = append(om.Images, base64.StdEncoding.EncodeToString(img.Data))
@@ -229,8 +244,33 @@ func (o *Ollama) chat(ctx context.Context, req ChatRequest) (ChatResponse, error
 func (o *OpenAI) Chat(ctx context.Context, req ChatRequest) (ChatResponse, error) {
 	key := "openai|" + o.BaseURL + "|" + orStr(req.Model, o.Model)
 	return withImageFallback(ctx, key, req, func(ctx context.Context, req ChatRequest) (ChatResponse, error) {
-		return withToolFallback(ctx, key, req, o.chat)
+		return withToolFallback(ctx, key, req, func(ctx context.Context, req ChatRequest) (ChatResponse, error) {
+			resp, err := o.chat(ctx, req)
+			for range 2 { // an older model or server: ask again without what it refused
+				switch {
+				case sendsCacheMarks(o.BaseURL, key, req.Cache) && cacheMarksRefused(err):
+					noCacheMarks.Store(key, true)
+				case sendsCacheKey(o.BaseURL, key, req.Cache) && cacheKeyRefused(err):
+					noCacheKey.Store(key, true)
+				default:
+					return resp, err
+				}
+				resp, err = o.chat(ctx, req)
+			}
+			return resp, err
+		})
 	})
+}
+
+// openAIUsage is the token count in a Chat Completions answer;
+// prompt_tokens includes the cached ones.
+type openAIUsage struct {
+	PromptTokens        int `json:"prompt_tokens"`
+	CompletionTokens    int `json:"completion_tokens"`
+	PromptTokensDetails struct {
+		CachedTokens     int `json:"cached_tokens"`
+		CacheWriteTokens int `json:"cache_write_tokens"` // GPT-5.6 and later
+	} `json:"prompt_tokens_details"`
 }
 
 func (o *OpenAI) chat(ctx context.Context, req ChatRequest) (ChatResponse, error) {
@@ -250,11 +290,20 @@ func (o *OpenAI) chat(ctx context.Context, req ChatRequest) (ChatResponse, error
 		ToolCallID string `json:"tool_call_id,omitempty"`
 	}
 
-	msgs := make([]msg, 0, len(req.Messages))
-	for _, m := range req.Messages {
+	model := orStr(req.Model, o.Model)
+	keyAt := "openai|" + o.BaseURL + "|" + model
+	joined := joinSystem(req.Messages)
+	var breaks map[int]bool
+	if sendsCacheMarks(o.BaseURL, keyAt, req.Cache) {
+		breaks = cacheBreaks(joined) // cache.go
+	}
+	marked := false
+	msgs := make([]msg, 0, len(joined))
+	for i, m := range joined {
 		om := msg{Role: string(m.Role), Content: m.Content, ToolCallID: m.ToolCallID}
+		var parts []map[string]any
 		if len(m.Images) > 0 {
-			parts := []map[string]any{}
+			parts = []map[string]any{}
 			if m.Content != "" {
 				parts = append(parts, map[string]any{"type": "text", "text": m.Content})
 			}
@@ -263,6 +312,9 @@ func (o *OpenAI) chat(ctx context.Context, req ChatRequest) (ChatResponse, error
 					"url": "data:" + img.MIME + ";base64," + base64.StdEncoding.EncodeToString(img.Data)}})
 			}
 			om.Content = parts
+		}
+		if p := openAIParts(m, breaks[i], parts); p != nil {
+			om.Content, marked = p, true
 		}
 		for _, tc := range m.ToolCalls {
 			om.ToolCalls = append(om.ToolCalls, call{ID: tc.ID, Type: "function",
@@ -273,8 +325,10 @@ func (o *OpenAI) chat(ctx context.Context, req ChatRequest) (ChatResponse, error
 		}
 		msgs = append(msgs, om)
 	}
-	model := orStr(req.Model, o.Model)
 	body := map[string]any{"model": model, "messages": msgs}
+	if marked {
+		body["prompt_cache_options"] = map[string]any{"mode": "explicit"} // write the cache at the marks only
+	}
 	if tools := openAIStyleTools(req.Tools); tools != nil {
 		body["tools"] = tools
 	}
@@ -289,6 +343,9 @@ func (o *OpenAI) chat(ctx context.Context, req ChatRequest) (ChatResponse, error
 			body[k] = v
 		}
 	}
+	if sendsCacheKey(o.BaseURL, keyAt, req.Cache) {
+		body["prompt_cache_key"] = req.Cache.Key
+	}
 
 	var out struct {
 		Model   string `json:"model"`
@@ -301,10 +358,7 @@ func (o *OpenAI) chat(ctx context.Context, req ChatRequest) (ChatResponse, error
 			} `json:"message"`
 			FinishReason string `json:"finish_reason"`
 		} `json:"choices"`
-		Usage struct {
-			PromptTokens     int `json:"prompt_tokens"`
-			CompletionTokens int `json:"completion_tokens"`
-		} `json:"usage"`
+		Usage openAIUsage `json:"usage"`
 	}
 	headers := map[string]string{"Authorization": "Bearer " + o.APIKey}
 	resp0, ok, plain, err := tryStream("openai|"+o.BaseURL+"|"+model, req, func() (ChatResponse, error) {
@@ -322,6 +376,7 @@ func (o *OpenAI) chat(ctx context.Context, req ChatRequest) (ChatResponse, error
 	}
 	m := out.Choices[0].Message
 	resp := ChatResponse{Model: orStr(out.Model, model), InputTokens: out.Usage.PromptTokens, OutputTokens: out.Usage.CompletionTokens,
+		CacheReadTokens: out.Usage.PromptTokensDetails.CachedTokens, CacheWriteTokens: out.Usage.PromptTokensDetails.CacheWriteTokens,
 		Thinking: orStr(m.ReasoningContent, m.Reasoning), StopReason: out.Choices[0].FinishReason}
 	if m.Content != nil {
 		resp.Content, resp.RanOn = cutAtTurnEnd(*m.Content)              // turnend.go
@@ -351,8 +406,13 @@ func (a *Anthropic) Chat(ctx context.Context, req ChatRequest) (ChatResponse, er
 		Content []block `json:"content"`
 	}
 
-	var system []string
+	var system []block
 	var msgs []msg
+	breaks := map[int]bool{}
+	if req.Cache != nil {
+		breaks = cacheBreaks(req.Messages)
+	}
+	cacheTag := anthropicCache(req.Cache)
 	push := func(role string, blocks ...block) {
 		if len(blocks) == 0 {
 			return
@@ -364,10 +424,25 @@ func (a *Anthropic) Chat(ctx context.Context, req ChatRequest) (ChatResponse, er
 		}
 		msgs = append(msgs, msg{Role: role, Content: blocks})
 	}
-	for _, m := range req.Messages {
+	for i, m := range req.Messages {
+		nMsgs, nBlocks := len(msgs), 0
+		if nMsgs > 0 {
+			nBlocks = len(msgs[nMsgs-1].Content)
+		}
 		switch m.Role {
 		case RoleSystem:
-			system = append(system, m.Content)
+			text := m.Content
+			if p := m.CachePrefix; breaks[i] && p > 0 && p < len(text) {
+				system = append(system, block{"type": "text", "text": text[:p], "cache_control": cacheTag})
+				text = text[p:]
+			}
+			if text != "" {
+				system = append(system, block{"type": "text", "text": text})
+				if breaks[i] && m.CacheBreak {
+					system[len(system)-1]["cache_control"] = cacheTag
+				}
+			}
+			continue
 		case RoleUser:
 			var blocks []block
 			for _, img := range m.Images {
@@ -390,6 +465,13 @@ func (a *Anthropic) Chat(ctx context.Context, req ChatRequest) (ChatResponse, er
 		case RoleTool:
 			push("user", block{"type": "tool_result", "tool_use_id": m.ToolCallID, "content": m.Content})
 		}
+		// The cache mark goes on this message's last block, if it added one.
+		if breaks[i] && len(msgs) > 0 {
+			last := &msgs[len(msgs)-1]
+			if len(msgs) > nMsgs || len(last.Content) > nBlocks {
+				last.Content[len(last.Content)-1]["cache_control"] = cacheTag
+			}
+		}
 	}
 	if len(msgs) == 0 || msgs[0].Role != "user" {
 		msgs = append([]msg{{Role: "user", Content: []block{{"type": "text", "text": "(conversation start)"}}}}, msgs...)
@@ -401,8 +483,16 @@ func (a *Anthropic) Chat(ctx context.Context, req ChatRequest) (ChatResponse, er
 		"max_tokens": orInt(req.MaxTokens, orInt(a.MaxTokens, 1024)),
 		"messages":   msgs,
 	}
-	if len(system) > 0 {
-		body["system"] = strings.Join(system, "\n\n")
+	switch {
+	case len(system) == 0:
+	case req.Cache != nil:
+		body["system"] = system // blocks, so a cache mark can end the fixed part
+	default:
+		var parts []string
+		for _, b := range system {
+			parts = append(parts, b["text"].(string))
+		}
+		body["system"] = strings.Join(parts, "\n\n")
 	}
 	if req.Temperature != nil {
 		body["temperature"] = *req.Temperature
@@ -424,11 +514,8 @@ func (a *Anthropic) Chat(ctx context.Context, req ChatRequest) (ChatResponse, er
 			Name  string          `json:"name"`
 			Input json.RawMessage `json:"input"`
 		} `json:"content"`
-		StopReason string `json:"stop_reason"`
-		Usage      struct {
-			InputTokens  int `json:"input_tokens"`
-			OutputTokens int `json:"output_tokens"`
-		} `json:"usage"`
+		StopReason string         `json:"stop_reason"`
+		Usage      anthropicUsage `json:"usage"`
 	}
 	headers := map[string]string{"x-api-key": a.APIKey, "anthropic-version": "2023-06-01"}
 	resp0, ok, plain, err := tryStream("anthropic|"+a.BaseURL+"|"+model, req, func() (ChatResponse, error) {
@@ -441,7 +528,8 @@ func (a *Anthropic) Chat(ctx context.Context, req ChatRequest) (ChatResponse, er
 	if err := postJSONOr(ctx, a.Client, url, headers, body, &out, plain); err != nil {
 		return ChatResponse{}, fmt.Errorf("anthropic: %w", err)
 	}
-	resp := ChatResponse{Model: orStr(out.Model, model), InputTokens: out.Usage.InputTokens, OutputTokens: out.Usage.OutputTokens, StopReason: out.StopReason}
+	resp := ChatResponse{Model: orStr(out.Model, model), OutputTokens: out.Usage.OutputTokens, StopReason: out.StopReason}
+	out.Usage.into(&resp)
 	var sb strings.Builder
 	for _, c := range out.Content {
 		switch c.Type {
@@ -453,6 +541,20 @@ func (a *Anthropic) Chat(ctx context.Context, req ChatRequest) (ChatResponse, er
 	}
 	resp.Content = sb.String()
 	return resp, nil
+}
+
+// anthropicUsage: input_tokens leaves out the cached parts, which are
+// counted apart (and still billed, at their own prices).
+type anthropicUsage struct {
+	InputTokens              int `json:"input_tokens"`
+	OutputTokens             int `json:"output_tokens"`
+	CacheCreationInputTokens int `json:"cache_creation_input_tokens"`
+	CacheReadInputTokens     int `json:"cache_read_input_tokens"`
+}
+
+func (u anthropicUsage) into(r *ChatResponse) {
+	r.InputTokens = u.InputTokens + u.CacheCreationInputTokens + u.CacheReadInputTokens
+	r.CacheReadTokens, r.CacheWriteTokens = u.CacheReadInputTokens, u.CacheCreationInputTokens
 }
 
 // ---------------------------------------------------------------- helpers

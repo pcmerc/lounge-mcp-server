@@ -55,6 +55,15 @@ type Provider struct {
 	// Prices in dollars per million tokens, only for the usage estimate.
 	PriceIn  float64 `json:"price_in,omitempty"`
 	PriceOut float64 `json:"price_out,omitempty"`
+	// Prompt caching (promptcache.go): "" on (five minutes), "long" (an
+	// hour, Anthropic), "off". OpenAI caches on its own either way; "off"
+	// only stops sending the cache key.
+	Cache string `json:"cache,omitempty"`
+	// The prices of cached input, per million tokens; 0 = the usual share
+	// of PriceIn (reads 10%, or 50% for OpenAI; writes 125%, or 200% for
+	// an hour's Anthropic cache; OpenAI reports writes from GPT-5.6 on).
+	PriceCacheRead  float64 `json:"price_cache_read,omitempty"`
+	PriceCacheWrite float64 `json:"price_cache_write,omitempty"`
 	// TimeoutSec is how long one request may take, in seconds (0 = the
 	// default, 5 minutes). Slow local models on big prompts may need more;
 	// a lower limit fails fast when a service hangs.
@@ -123,8 +132,13 @@ func (p *Provider) normalize() error {
 	if len(p.Label) > 60 || len(p.DefaultModel) > 200 {
 		return inputErr("label or model name too long")
 	}
-	if p.DailyTokens < 0 || p.MonthlyTokens < 0 || p.PriceIn < 0 || p.PriceOut < 0 {
+	if p.DailyTokens < 0 || p.MonthlyTokens < 0 || p.PriceIn < 0 || p.PriceOut < 0 || p.PriceCacheRead < 0 || p.PriceCacheWrite < 0 {
 		return inputErr("limits and prices can't be negative")
+	}
+	switch p.Cache {
+	case ProviderCacheOn, ProviderCacheLong, ProviderCacheOff:
+	default:
+		return inputErr("prompt caching must be on, long or off")
 	}
 	if p.MaxConcurrent < 0 || p.MaxConcurrent > 64 {
 		return inputErr("requests at once must be between 1 and 64 (or empty for no limit)")
@@ -474,6 +488,26 @@ func (s *Service) reloadModel(ctx context.Context, cm llm.ChatModel, backend, mo
 	return true
 }
 
+// Cost estimates what a usage row cost, in dollars: cached input at its own
+// prices (promptcache.go).
+func (p Provider) Cost(r UsageRow) float64 {
+	read, write := p.PriceCacheRead, p.PriceCacheWrite
+	if read == 0 {
+		read = p.PriceIn * 0.1
+		if p.Kind == llm.KindOpenAI {
+			read = p.PriceIn * 0.5 // older models; newer ones charge less
+		}
+	}
+	if write == 0 {
+		write = p.PriceIn * 1.25 // OpenAI too, from GPT-5.6 on (earlier models report no writes)
+		if p.Kind == llm.KindAnthropic && p.Cache == ProviderCacheLong {
+			write = p.PriceIn * 2
+		}
+	}
+	plain := max(r.InputTokens-r.CacheReadTokens-r.CacheWriteTokens, 0)
+	return (float64(plain)*p.PriceIn + float64(r.CacheReadTokens)*read + float64(r.CacheWriteTokens)*write + float64(r.OutputTokens)*p.PriceOut) / 1e6
+}
+
 func periods(t time.Time) (day, month string) {
 	t = t.UTC()
 	return t.Format("2006-01-02"), t.Format("2006-01")
@@ -499,6 +533,10 @@ func (m *meter) Chat(ctx context.Context, req llm.ChatRequest) (resp llm.ChatRes
 			}
 		}
 	}
+	if req.Cache == nil {
+		who, _ := ctx.Value(usageWhoKey{}).(string)
+		req.Cache = cacheOptions(ctx, m.limits, who, req) // promptcache.go
+	}
 	resp, err = m.call(ctx, req)
 	if err != nil && m.limits != nil && ctx.Err() == nil && isTimeout(err) {
 		// The provider's own time limit, not someone pressing stop. People
@@ -516,7 +554,8 @@ func (m *meter) Chat(ctx context.Context, req llm.ChatRequest) (resp llm.ChatRes
 		}
 		for _, sc := range scopes {
 			for _, per := range []string{day, month} {
-				if err := m.svc.store.AddUsage(rec, sc, per, resp.InputTokens, resp.OutputTokens); err != nil {
+				if err := m.svc.store.AddUsage(rec, sc, per, TokenCount{In: resp.InputTokens, Out: resp.OutputTokens,
+					CacheRead: resp.CacheReadTokens, CacheWrite: resp.CacheWriteTokens}); err != nil {
 					m.svc.log.Printf("chat: recording usage: %v", err)
 				}
 			}
@@ -718,7 +757,7 @@ func (s *Service) Usage(ctx context.Context) (UsageReport, error) {
 		for _, r := range rows {
 			l := UsageLine{UsageRow: r}
 			if p, ok := prices[r.Scope]; ok {
-				l.Cost = (float64(r.InputTokens)*p.PriceIn + float64(r.OutputTokens)*p.PriceOut) / 1e6
+				l.Cost = p.Cost(r)
 			}
 			lines = append(lines, l)
 		}

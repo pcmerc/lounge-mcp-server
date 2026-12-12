@@ -27,5 +27,5 @@ func (g *Gateway) chargeUpload(ctx context.Context, me *chat.User, n int64) (rec
 	if used.InputTokens+n > dailyUploadBytes {
 		return nil, fmt.Errorf("that's more than you can upload in a day (%d MB); try again tomorrow", dailyUploadBytes>>20)
 	}
-	return func() { _ = g.chat.Store().AddUsage(context.Background(), scope, day, int(n), 0) }, nil
+	return func() { _ = g.chat.Store().AddUsage(context.Background(), scope, day, chat.TokenCount{In: int(n)}) }, nil
 }
