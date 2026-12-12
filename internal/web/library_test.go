@@ -18,9 +18,13 @@ func TestLibraryReportAndPages(t *testing.T) {
 	scan, _ := os.ReadFile("../docs/testdata/scanned.pdf")
 	var body bytes.Buffer
 	mw := multipart.NewWriter(&body)
-	mw.WriteField("bot", "helper")
+	if err := mw.WriteField("bot", "helper"); err != nil {
+		t.Fatalf("mw.WriteField: %v", err)
+	}
 	fw, _ := mw.CreateFormFile("files", "scan.pdf")
-	fw.Write(scan)
+	if _, err := fw.Write(scan); err != nil {
+		t.Fatalf("fw.Write: %v", err)
+	}
 	mw.Close()
 	req, _ := http.NewRequest("POST", ann.ts.URL+"/ui/library/upload", &body)
 	req.Header.Set("Content-Type", mw.FormDataContentType())

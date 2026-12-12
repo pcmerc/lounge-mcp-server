@@ -42,11 +42,15 @@ func TestSpendingLock(t *testing.T) {
 	key, _ := svc.spendKey("ann")
 	var month []spend.Txn
 	raw, _ := svc.recGet(recSpend, "ann/m/2026-03")
-	svc.recPut(ctx, recSpend, "ann/m/2026-04", raw)
+	if err := svc.recPut(ctx, recSpend, "ann/m/2026-04", raw); err != nil {
+		t.Fatalf("svc.recPut: %v", err)
+	}
 	if _, err := svc.spendGet("ann", key, "m/2026-04", &month); err == nil {
 		t.Fatal("a record opened in another place")
 	}
-	svc.recDel(ctx, recSpend, "ann/m/2026-04")
+	if err := svc.recDel(ctx, recSpend, "ann/m/2026-04"); err != nil {
+		t.Fatalf("svc.recDel: %v", err)
+	}
 	svc.LockSpending("ann")
 	if _, _, err := svc.SpendData("ann"); err != ErrSpendLocked {
 		t.Fatalf("read while locked: %v", err)
@@ -114,19 +118,27 @@ func TestSpendingImports(t *testing.T) {
 	svc, _ := filesService(t, model)
 	ctx := t.Context()
 	ann := User{ID: "ann"}
-	svc.SaveBot(ctx, Bot{Name: "ledger", Backend: "fake", Owner: "ann"})
+	if _, err := svc.SaveBot(ctx, Bot{Name: "ledger", Backend: "fake", Owner: "ann"}); err != nil {
+		t.Fatalf("svc.SaveBot: %v", err)
+	}
 	if _, err := svc.ReadSpendFile(ctx, ann, "a.csv", []byte("x"), SpendImportOptions{}); err != ErrSpendLocked {
 		t.Fatalf("read before set-up: %v", err)
 	}
-	svc.SetUpSpending(ctx, "ann", "correct horse battery")
+	if err := svc.SetUpSpending(ctx, "ann", "correct horse battery"); err != nil {
+		t.Fatalf("svc.SetUpSpending: %v", err)
+	}
 	csv := "Date,Description,Amount\n03/01/2026,SAFEWAY #1,-50.00\n03/02/2026,NETFLIX.COM,-15.49\n03/03/2026,CORNER CAFE,-4.50\n03/28/2026,PAYROLL,2000.00\n"
 	p, err := svc.ReadSpendFile(ctx, ann, "bank.csv", []byte(csv), SpendImportOptions{Account: "Checking"})
 	if err != nil || p.Kind != "table" || p.Total != 4 || p.Txns[0].Account != "Checking" {
 		t.Fatalf("%+v %v", p, err)
 	}
 	// Settings: a rule and a budget; a cloud bot is refused.
-	svc.SaveProvider(ctx, Provider{Name: "cloudy", Kind: llm.KindOpenAI, BaseURL: "http://127.0.0.1:1", APIKey: "k", DefaultModel: "m", Cloud: true})
-	svc.SaveBot(ctx, Bot{Name: "sky", Backend: "cloudy"})
+	if _, err := svc.SaveProvider(ctx, Provider{Name: "cloudy", Kind: llm.KindOpenAI, BaseURL: "http://127.0.0.1:1", APIKey: "k", DefaultModel: "m", Cloud: true}); err != nil {
+		t.Fatalf("svc.SaveProvider: %v", err)
+	}
+	if _, err := svc.SaveBot(ctx, Bot{Name: "sky", Backend: "cloudy"}); err != nil {
+		t.Fatalf("svc.SaveBot: %v", err)
+	}
 	set, _, _ := svc.SpendData("ann")
 	set.Rules = []spend.Rule{{Match: "safeway", Category: "Groceries"}, {Match: "payroll", Category: "Income", Sign: "in"}}
 	set.Budgets = map[string]int64{"Groceries": 40000}
@@ -180,7 +192,9 @@ func TestSpendingImports(t *testing.T) {
 	if err != nil || len(b.Budgets) != 2 || b.Budgets["Groceries"] != 45000 {
 		t.Fatalf("%+v %v", b, err)
 	}
-	svc.AddSpendFile(ctx, ann, b.ID)
+	if _, err := svc.AddSpendFile(ctx, ann, b.ID); err != nil {
+		t.Fatalf("svc.AddSpendFile: %v", err)
+	}
 	rep, err := svc.GetSpendReport("ann", time.Date(2026, 3, 31, 0, 0, 0, 0, time.UTC))
 	if err != nil || len(rep.Months) != 1 || rep.Months[0].ByCategory["Groceries"] != 5000 || rep.Months[0].Income != 200000 || rep.Budgets["Dining"] != 15000 || len(rep.Forecast) != 3 {
 		t.Fatalf("%+v %v", rep, err)
@@ -193,7 +207,9 @@ func TestSpendingImports(t *testing.T) {
 	// Locking drops files waiting to be added.
 	p3, _ := svc.ReadSpendFile(ctx, ann, "bank.csv", []byte(csv), SpendImportOptions{})
 	svc.LockSpending("ann")
-	svc.UnlockSpending("ann", "correct horse battery")
+	if err := svc.UnlockSpending("ann", "correct horse battery"); err != nil {
+		t.Fatalf("svc.UnlockSpending: %v", err)
+	}
 	if _, err := svc.AddSpendFile(ctx, ann, p3.ID); err == nil {
 		t.Fatal("a waiting file outlived the lock")
 	}

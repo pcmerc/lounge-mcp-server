@@ -21,7 +21,9 @@ func pngOf(t *testing.T) []byte {
 	img := image.NewRGBA(image.Rect(0, 0, 32, 24))
 	img.Set(3, 3, color.RGBA{255, 0, 0, 255})
 	var b bytes.Buffer
-	png.Encode(&b, img)
+	if err := png.Encode(&b, img); err != nil {
+		t.Fatalf("png.Encode: %v", err)
+	}
 	return b.Bytes()
 }
 
@@ -36,17 +38,27 @@ func TestPictures(t *testing.T) {
 		return llm.ChatResponse{Content: "ok"}
 	}}
 	svc, _ := filesService(t, model)
-	svc.SetSecretKey([]byte(strings.Repeat("k", 32)))
+	if err := svc.SetSecretKey([]byte(strings.Repeat("k", 32))); err != nil {
+		t.Fatalf("svc.SetSecretKey: %v", err)
+	}
 	ctx := t.Context()
-	svc.CreateUser(ctx, User{ID: "ann", DisplayName: "Ann"})
-	svc.SaveProvider(ctx, Provider{Name: "cloudy", Kind: llm.KindOpenAI, BaseURL: "http://127.0.0.1:1", APIKey: "k", DefaultModel: "m", Cloud: true})
+	if _, err := svc.CreateUser(ctx, User{ID: "ann", DisplayName: "Ann"}); err != nil {
+		t.Fatalf("svc.CreateUser: %v", err)
+	}
+	if _, err := svc.SaveProvider(ctx, Provider{Name: "cloudy", Kind: llm.KindOpenAI, BaseURL: "http://127.0.0.1:1", APIKey: "k", DefaultModel: "m", Cloud: true}); err != nil {
+		t.Fatalf("svc.SaveProvider: %v", err)
+	}
 	local := Bot{Name: "kai", Backend: "fake", Vision: VisionDirect}
 	cloud := Bot{Name: "sky", Backend: "cloudy", Vision: VisionDirect}
-	svc.SaveBot(ctx, local)
+	if _, err := svc.SaveBot(ctx, local); err != nil {
+		t.Fatalf("svc.SaveBot: %v", err)
+	}
 
 	// Kinds: BMP (scanner) comes in as PNG; HEIC is off by default.
 	var bm bytes.Buffer
-	bmp.Encode(&bm, image.NewRGBA(image.Rect(0, 0, 10, 10)))
+	if err := bmp.Encode(&bm, image.NewRGBA(image.Rect(0, 0, 10, 10))); err != nil {
+		t.Fatalf("bmp.Encode: %v", err)
+	}
 	ref, err := svc.AddMyDoc(ctx, "ann", "scan.bmp", bm.Bytes(), false)
 	if err != nil || !ref.Image || ref.Kind != "png" || ref.Name != "scan.png" {
 		t.Fatalf("bmp: %+v %v", ref, err)
@@ -61,14 +73,18 @@ func TestPictures(t *testing.T) {
 			types[i].On = false
 		}
 	}
-	svc.SaveIngestTypes(ctx, types)
+	if err := svc.SaveIngestTypes(ctx, types); err != nil {
+		t.Fatalf("svc.SaveIngestTypes: %v", err)
+	}
 	if err := svc.CheckPicture("a.png", pngOf(t)); err == nil {
 		t.Fatal("photos off, but a PNG passed")
 	}
 	for i := range types {
 		types[i].On = types[i].Key != "heic"
 	}
-	svc.SaveIngestTypes(ctx, types)
+	if err := svc.SaveIngestTypes(ctx, types); err != nil {
+		t.Fatalf("svc.SaveIngestTypes: %v", err)
+	}
 
 	// A picture shared in Ann's chat with kai, not marked for cloud.
 	direct, _ := svc.OpenDirect(ctx, Participant{Kind: KindUser, ID: "ann"}, Participant{Kind: KindBot, ID: "kai"})
@@ -80,7 +96,9 @@ func TestPictures(t *testing.T) {
 	if err := svc.NoteConvImage(ctx, direct.ID, pic, "ann", false); err != nil {
 		t.Fatal(err)
 	}
-	svc.media.SavePictureText(direct.ID, up.ID, "CAFE BLUE TOTAL 12.40")
+	if err := svc.media.SavePictureText(direct.ID, up.ID, "CAFE BLUE TOTAL 12.40"); err != nil {
+		t.Fatalf("svc.media.SavePictureText: %v", err)
+	}
 	hist := []Message{{ConversationID: direct.ID, AuthorKind: KindUser, AuthorID: "ann", Data: map[string]any{"images": []ImageRef{pic}}}}
 
 	// The local bot gets the picture and its text; the cloud bot neither.
@@ -105,7 +123,9 @@ func TestPictures(t *testing.T) {
 	if _, imgs = svc.visionContext(ctx, &direct, cloud, nil, hist); len(imgs[0]) != 1 {
 		t.Fatal("marked, but the cloud bot didn't get it")
 	}
-	svc.SetConvImageCloud(ctx, &User{ID: "ann"}, direct.ID, up.ID, false)
+	if err := svc.SetConvImageCloud(ctx, &User{ID: "ann"}, direct.ID, up.ID, false); err != nil {
+		t.Fatalf("svc.SetConvImageCloud: %v", err)
+	}
 
 	// The tools: the picture is listed (even when it's not recent) and image_view looks at it.
 	set := map[string]tools.Tool{}
@@ -150,15 +170,23 @@ func TestPictureText(t *testing.T) {
 	var calls atomic.Int32
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		calls.Add(1)
-		json.NewEncoder(w).Encode(map[string]any{"choices": []any{map[string]any{"message": map[string]any{"role": "assistant", "content": "A whiteboard with a plan."}}}})
+		if err := json.NewEncoder(w).Encode(map[string]any{"choices": []any{map[string]any{"message": map[string]any{"role": "assistant", "content": "A whiteboard with a plan."}}}}); err != nil {
+			t.Errorf("json.NewEncoder(w).Encode: %v", err)
+		}
 	}))
 	defer srv.Close()
 	svc, _ := filesService(t, &scripted{})
-	svc.SetSecretKey([]byte(strings.Repeat("k", 32)))
+	if err := svc.SetSecretKey([]byte(strings.Repeat("k", 32))); err != nil {
+		t.Fatalf("svc.SetSecretKey: %v", err)
+	}
 	ctx := t.Context()
 	dl, _, hits, _ := fakeReaders(t)
-	svc.SaveProvider(ctx, Provider{Name: "cloudy", Kind: llm.KindOpenAI, BaseURL: srv.URL, APIKey: "k", DefaultModel: "vl", Cloud: true})
-	svc.SetFeatures(ctx, map[string]bool{FeatureDocReaderCloud: true})
+	if _, err := svc.SaveProvider(ctx, Provider{Name: "cloudy", Kind: llm.KindOpenAI, BaseURL: srv.URL, APIKey: "k", DefaultModel: "vl", Cloud: true}); err != nil {
+		t.Fatalf("svc.SaveProvider: %v", err)
+	}
+	if _, err := svc.SetFeatures(ctx, map[string]bool{FeatureDocReaderCloud: true}); err != nil {
+		t.Fatalf("svc.SetFeatures: %v", err)
+	}
 	if err := svc.SaveDocReaders(ctx, []DocReader{{Name: "docling", Kind: "docling", URL: dl.URL}, {Name: "eyes", Kind: "vision", Backend: "cloudy", Model: "vl"}}); err != nil {
 		t.Fatal(err)
 	}
@@ -190,14 +218,20 @@ func TestDescribeOnAnotherBackend(t *testing.T) {
 		var req struct {
 			Model string `json:"model"`
 		}
-		json.NewDecoder(r.Body).Decode(&req)
+		if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+			t.Errorf("json.NewDecoder(r.Body).Decode: %v", err)
+		}
 		gotModel.Store(req.Model)
-		json.NewEncoder(w).Encode(map[string]any{"choices": []any{map[string]any{"message": map[string]any{"role": "assistant", "content": "A cat on a red sofa."}}}})
+		if err := json.NewEncoder(w).Encode(map[string]any{"choices": []any{map[string]any{"message": map[string]any{"role": "assistant", "content": "A cat on a red sofa."}}}}); err != nil {
+			t.Errorf("json.NewEncoder(w).Encode: %v", err)
+		}
 	}))
 	defer srv.Close()
 	svc, _ := filesService(t, &scripted{})
 	ctx := t.Context()
-	svc.SaveProvider(ctx, Provider{Name: "cloudy", Kind: llm.KindOpenAI, BaseURL: srv.URL, APIKey: "k", DefaultModel: "m", Cloud: true})
+	if _, err := svc.SaveProvider(ctx, Provider{Name: "cloudy", Kind: llm.KindOpenAI, BaseURL: srv.URL, APIKey: "k", DefaultModel: "m", Cloud: true}); err != nil {
+		t.Fatalf("svc.SaveProvider: %v", err)
+	}
 	if _, err := svc.SaveBot(ctx, Bot{Name: "rp", Backend: "fake", Vision: VisionDescribe, VisionModel: "eyes", VisionBackend: "nowhere"}); err == nil {
 		t.Fatal("an unknown vision backend was saved")
 	}
@@ -214,19 +248,25 @@ func TestDescribeOnAnotherBackend(t *testing.T) {
 	conv, _ := svc.OpenDirect(ctx, Participant{Kind: KindUser, ID: "ann"}, Participant{Kind: KindBot, ID: "rp"})
 	up, _ := svc.media.SaveUpload(conv.ID, pngOf(t))
 	pic := ImageRef{ID: up.ID, Source: SourceUpload, Format: up.Ext, Width: up.Width, Height: up.Height}
-	svc.NoteConvImage(ctx, conv.ID, pic, "ann", false)
+	if err := svc.NoteConvImage(ctx, conv.ID, pic, "ann", false); err != nil {
+		t.Fatalf("svc.NoteConvImage: %v", err)
+	}
 	hist := []Message{{ConversationID: conv.ID, AuthorKind: KindUser, AuthorID: "ann", Data: map[string]any{"images": []ImageRef{pic}}}}
 	desc, _ := svc.visionContext(ctx, &conv, b, nil, hist)
 	if calls.Load() != 0 || strings.Contains(desc[up.ID], "cat") {
 		t.Fatal("a local-only photo went to the cloud describer")
 	}
-	svc.SetConvImageCloud(ctx, &User{ID: "ann"}, conv.ID, up.ID, true)
+	if err := svc.SetConvImageCloud(ctx, &User{ID: "ann"}, conv.ID, up.ID, true); err != nil {
+		t.Fatalf("svc.SetConvImageCloud: %v", err)
+	}
 	desc, _ = svc.visionContext(ctx, &conv, b, nil, hist)
 	if calls.Load() != 1 || !strings.Contains(desc[up.ID], "cat on a red sofa") || gotModel.Load() != "eyes-vl" {
 		t.Fatalf("marked: %d calls, %v, model %v", calls.Load(), desc, gotModel.Load())
 	}
 	// image_view uses the describer too, under the same rule.
-	svc.SetConvImageCloud(ctx, &User{ID: "ann"}, conv.ID, up.ID, false)
+	if err := svc.SetConvImageCloud(ctx, &User{ID: "ann"}, conv.ID, up.ID, false); err != nil {
+		t.Fatalf("svc.SetConvImageCloud: %v", err)
+	}
 	set := map[string]tools.Tool{}
 	svc.docTools(ctx, &conv, b, hist, set, nil)
 	out, _ := runDocTool(t, set, "image_view", `{"image":"`+up.ID+`","question":"what animal?"}`)

@@ -18,7 +18,9 @@ func fakeEmbeddings(t *testing.T, calls *atomic.Int64) string {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		calls.Add(1)
 		var req struct{ Input []string }
-		json.NewDecoder(r.Body).Decode(&req)
+		if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+			t.Errorf("json.NewDecoder(r.Body).Decode: %v", err)
+		}
 		out := make([][]float32, len(req.Input))
 		for i, s := range req.Input {
 			v := make([]float32, 16)
@@ -32,7 +34,9 @@ func fakeEmbeddings(t *testing.T, calls *atomic.Int64) string {
 			}
 			out[i] = v
 		}
-		json.NewEncoder(w).Encode(map[string]any{"embeddings": out})
+		if err := json.NewEncoder(w).Encode(map[string]any{"embeddings": out}); err != nil {
+			t.Errorf("json.NewEncoder(w).Encode: %v", err)
+		}
 	}))
 	t.Cleanup(srv.Close)
 	return srv.URL
@@ -56,7 +60,9 @@ func TestSearchByMeaning(t *testing.T) {
 	conv, _ := svc.CreateConversation(ctx, NewConversation{Kind: ConvRoom, Title: "t", Users: []Participant{{ID: "ann"}}})
 	no := false
 	for _, s := range []string{"I bought a new automobile yesterday", "the puppy chewed my shoes", "lunch at noon?", "meeting notes are in the drive"} {
-		svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: s, Reply: &no})
+		if _, err := svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: s, Reply: &no}); err != nil {
+			t.Fatalf("svc.Send: %v", err)
+		}
 	}
 	// Without a model: words only, and "car" matches nothing.
 	hits, _ := svc.SearchMessages(ctx, SearchQuery{Query: "car", ConversationID: conv.ID})
@@ -78,20 +84,26 @@ func TestSearchByMeaning(t *testing.T) {
 	}
 	// Vectors are kept: searching again embeds only the question.
 	before := calls.Load()
-	svc.SearchMessages(ctx, SearchQuery{Query: "vehicle", ConversationID: conv.ID})
+	if _, err := svc.SearchMessages(ctx, SearchQuery{Query: "vehicle", ConversationID: conv.ID}); err != nil {
+		t.Fatalf("svc.SearchMessages: %v", err)
+	}
 	if calls.Load()-before != 1 {
 		t.Fatalf("%d embedding calls for a repeat search", calls.Load()-before)
 	}
 
 	// A bot's library: the passage that means the same thing.
-	svc.SaveBot(ctx, Bot{Name: "kai", Backend: "fake"})
+	if _, err := svc.SaveBot(ctx, Bot{Name: "kai", Backend: "fake"}); err != nil {
+		t.Fatalf("svc.SaveBot: %v", err)
+	}
 	long := strings.Repeat("General remarks about the company picnic and parking. ", 80) +
 		"Every sedan in the fleet gets new tires each spring. " + strings.Repeat("More about the office plants. ", 60)
 	if _, err := svc.AddLibraryDocument(ctx, "kai", "fleet.txt", "ann", []byte(long)); err != nil {
 		t.Fatal(err)
 	}
 	conv2, _ := svc.CreateConversation(ctx, NewConversation{Users: []Participant{{ID: "ann"}}, Bots: []string{"kai"}})
-	svc.Send(ctx, SendParams{ConversationID: conv2.ID, User: Participant{ID: "ann"}, Content: "When does my car get tyres?"})
+	if _, err := svc.Send(ctx, SendParams{ConversationID: conv2.ID, User: Participant{ID: "ann"}, Content: "When does my car get tyres?"}); err != nil {
+		t.Fatalf("svc.Send: %v", err)
+	}
 	if sys := model.last().Messages[0].Content; !strings.Contains(sys, "Every sedan in the fleet") {
 		t.Fatalf("the bot didn't get the passage: %s", sys)
 	}
@@ -102,17 +114,25 @@ func TestSearchByMeaning(t *testing.T) {
 	if _, ok := svc.recGet(recEmbed, key); !ok {
 		t.Fatal("no vector kept")
 	}
-	svc.DeleteMessage(ctx, m.ConversationID, m.ID)
+	if _, err := svc.DeleteMessage(ctx, m.ConversationID, m.ID); err != nil {
+		t.Fatalf("svc.DeleteMessage: %v", err)
+	}
 	if _, ok := svc.recGet(recEmbed, key); ok {
 		t.Fatal("the vector outlived its message")
 	}
-	svc.SaveSemanticSettings(ctx, SemanticConfig{Provider: "local", Model: "other"}, false)
+	if _, err := svc.SaveSemanticSettings(ctx, SemanticConfig{Provider: "local", Model: "other"}, false); err != nil {
+		t.Fatalf("svc.SaveSemanticSettings: %v", err)
+	}
 	time.Sleep(50 * time.Millisecond) // background embeddings finish
-	svc.SaveSemanticSettings(ctx, SemanticConfig{Provider: "local", Model: "third"}, false)
+	if _, err := svc.SaveSemanticSettings(ctx, SemanticConfig{Provider: "local", Model: "third"}, false); err != nil {
+		t.Fatalf("svc.SaveSemanticSettings: %v", err)
+	}
 	if n := len(svc.recEntries(recEmbed, "")); n != 0 {
 		t.Fatalf("%d vectors from the old model kept", n)
 	}
-	svc.SaveSemanticSettings(ctx, SemanticConfig{}, true)
+	if _, err := svc.SaveSemanticSettings(ctx, SemanticConfig{}, true); err != nil {
+		t.Fatalf("svc.SaveSemanticSettings: %v", err)
+	}
 	if svc.SemanticOn() {
 		t.Fatal("still on")
 	}

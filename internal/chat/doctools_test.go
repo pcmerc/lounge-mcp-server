@@ -36,14 +36,24 @@ func docNames(l []availDoc) []string {
 
 func TestDocumentTools(t *testing.T) {
 	svc, _ := filesService(t, &scripted{})
-	svc.SetSecretKey([]byte(strings.Repeat("k", 32)))
+	if err := svc.SetSecretKey([]byte(strings.Repeat("k", 32))); err != nil {
+		t.Fatalf("svc.SetSecretKey: %v", err)
+	}
 	ctx := t.Context()
 	for _, u := range []string{"ann", "bo", "cy"} {
-		svc.CreateUser(ctx, User{ID: u, DisplayName: u})
+		if _, err := svc.CreateUser(ctx, User{ID: u, DisplayName: u}); err != nil {
+			t.Fatalf("svc.CreateUser: %v", err)
+		}
 	}
-	svc.SaveProvider(ctx, Provider{Name: "cloudy", Kind: llm.KindOpenAI, BaseURL: "http://127.0.0.1:1", APIKey: "k", DefaultModel: "m", Cloud: true})
-	svc.SaveBot(ctx, Bot{Name: "kai", Backend: "fake"})
-	svc.SaveBot(ctx, Bot{Name: "sky", Backend: "cloudy"})
+	if _, err := svc.SaveProvider(ctx, Provider{Name: "cloudy", Kind: llm.KindOpenAI, BaseURL: "http://127.0.0.1:1", APIKey: "k", DefaultModel: "m", Cloud: true}); err != nil {
+		t.Fatalf("svc.SaveProvider: %v", err)
+	}
+	if _, err := svc.SaveBot(ctx, Bot{Name: "kai", Backend: "fake"}); err != nil {
+		t.Fatalf("svc.SaveBot: %v", err)
+	}
+	if _, err := svc.SaveBot(ctx, Bot{Name: "sky", Backend: "cloudy"}); err != nil {
+		t.Fatalf("svc.SaveBot: %v", err)
+	}
 
 	// Kinds admins allow.
 	types := svc.IngestTypes()
@@ -73,7 +83,9 @@ func TestDocumentTools(t *testing.T) {
 	for i := range types {
 		types[i].On, types[i].MaxMB = true, 20
 	}
-	svc.SaveIngestTypes(ctx, types)
+	if err := svc.SaveIngestTypes(ctx, types); err != nil {
+		t.Fatalf("svc.SaveIngestTypes: %v", err)
+	}
 
 	// Ann's own documents, one OK for cloud models.
 	if _, err := svc.AddMyDoc(ctx, "ann", "notes.md", []byte("# Notes\nThe launch is on March 3.\n"), false); err != nil {
@@ -118,21 +130,27 @@ func TestDocumentTools(t *testing.T) {
 		t.Fatalf("cloud: %v hidden %d", docNames(got), hidden)
 	}
 	// With marks turned off by an admin: nothing.
-	svc.SetFeatures(ctx, map[string]bool{FeatureDocCloud: false})
+	if _, err := svc.SetFeatures(ctx, map[string]bool{FeatureDocCloud: false}); err != nil {
+		t.Fatalf("svc.SetFeatures: %v", err)
+	}
 	if got, _ = svc.availableDocs(ctx, &direct, Bot{Name: "sky", Backend: "cloudy"}, nil); len(got) != 0 {
 		t.Fatalf("marks off: %v", docNames(got))
 	}
 	if err := svc.SetMyDocCloud(ctx, "ann", "x", true); err == nil {
 		t.Fatal("marked a missing document")
 	}
-	svc.SetFeatures(ctx, map[string]bool{FeatureDocCloud: true})
+	if _, err := svc.SetFeatures(ctx, map[string]bool{FeatureDocCloud: true}); err != nil {
+		t.Fatalf("svc.SetFeatures: %v", err)
+	}
 
 	// Documents shared in a room are local-only until the sharer marks them.
 	ref, err := svc.SaveDocument(ctx, room.ID, "minutes.txt", []byte("Minutes: we chose the blue logo."), true)
 	if err != nil {
 		t.Fatal(err)
 	}
-	svc.NoteConvDoc(ctx, room.ID, ref, "cy", false)
+	if err := svc.NoteConvDoc(ctx, room.ID, ref, "cy", false); err != nil {
+		t.Fatalf("svc.NoteConvDoc: %v", err)
+	}
 	if got, hidden = svc.availableDocs(ctx, &room, Bot{Name: "sky", Backend: "cloudy"}, nil); len(got) != 0 || hidden != 1 {
 		t.Fatalf("shared, unmarked: %v %d", docNames(got), hidden)
 	}
@@ -147,7 +165,9 @@ func TestDocumentTools(t *testing.T) {
 	}
 	// The prompt's excerpts follow the same rule.
 	hist := []Message{{ConversationID: room.ID, AuthorKind: KindUser, AuthorID: "cy", Data: map[string]any{"docs": []DocRef{ref}}}}
-	svc.SetConvDocCloud(ctx, &User{ID: "cy"}, room.ID, ref.ID, false)
+	if err := svc.SetConvDocCloud(ctx, &User{ID: "cy"}, room.ID, ref.ID, false); err != nil {
+		t.Fatalf("svc.SetConvDocCloud: %v", err)
+	}
 	if c := svc.documentsContext(ctx, &room, Bot{Name: "sky", Backend: "cloudy"}, hist); strings.Contains(c, "blue logo") {
 		t.Fatal("a cloud bot got an unmarked document in its prompt")
 	}
@@ -238,8 +258,12 @@ func TestDocumentToolsInAReply(t *testing.T) {
 	}}
 	svc, _ := filesService(t, model)
 	ctx := t.Context()
-	svc.CreateUser(ctx, User{ID: "ann", DisplayName: "Ann"})
-	svc.SaveBot(ctx, Bot{Name: "kai", Backend: "fake"})
+	if _, err := svc.CreateUser(ctx, User{ID: "ann", DisplayName: "Ann"}); err != nil {
+		t.Fatalf("svc.CreateUser: %v", err)
+	}
+	if _, err := svc.SaveBot(ctx, Bot{Name: "kai", Backend: "fake"}); err != nil {
+		t.Fatalf("svc.SaveBot: %v", err)
+	}
 	if _, err := svc.AddMyDoc(ctx, "ann", "budget.csv", []byte("Item,Team,Cost\nLaptops,IT,\"2,400\"\nDesks,Ops,900\nMonitors,IT,600\n"), false); err != nil {
 		t.Fatal(err)
 	}
@@ -261,16 +285,24 @@ func TestDocumentToWorkspace(t *testing.T) {
 	svc, ctx := newService(t, &scripted{})
 	m, _ := media.New(t.TempDir())
 	svc.EnableImages(m)
-	svc.SetFeatures(ctx, map[string]bool{FeatureCode: true})
+	if _, err := svc.SetFeatures(ctx, map[string]bool{FeatureCode: true}); err != nil {
+		t.Fatalf("svc.SetFeatures: %v", err)
+	}
 	if _, err := svc.SaveCodeConfig(ctx, CodeConfig{Endpoint: ep, Image: image, Who: "everyone", MemoryMB: 256, CPUs: 1, CommandSec: 20}); err != nil {
 		t.Fatal(err)
 	}
-	svc.SaveBot(ctx, Bot{Name: "dev", Backend: "fake", Code: true})
+	if _, err := svc.SaveBot(ctx, Bot{Name: "dev", Backend: "fake", Code: true}); err != nil {
+		t.Fatalf("svc.SaveBot: %v", err)
+	}
 	conv, _ := svc.CreateConversation(ctx, NewConversation{Users: []Participant{{ID: "u1", Name: "Ann"}}, Bots: []string{"dev"}})
 	if _, err := svc.StartCode(ctx, StartCodeParams{UserID: "u1", UserName: "Ann", ConversationID: conv.ID}); err != nil {
 		t.Fatal(err)
 	}
-	t.Cleanup(func() { svc.DeleteCode(context.Background(), conv.ID) })
+	t.Cleanup(func() {
+		if err := svc.DeleteCode(context.Background(), conv.ID); err != nil {
+			t.Errorf("svc.DeleteCode: %v", err)
+		}
+	})
 	deadline := time.Now().Add(90 * time.Second)
 	for {
 		cs, _ := svc.CodeSessionOf(conv.ID)
@@ -287,7 +319,9 @@ func TestDocumentToWorkspace(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	svc.NoteConvDoc(ctx, conv.ID, ref, "u1", false)
+	if err := svc.NoteConvDoc(ctx, conv.ID, ref, "u1", false); err != nil {
+		t.Fatalf("svc.NoteConvDoc: %v", err)
+	}
 	set := map[string]tools.Tool{}
 	svc.docTools(ctx, &conv, Bot{Name: "dev", Backend: "fake", Code: true}, nil, set, nil)
 	out, err := runDocTool(t, set, "doc_to_workspace", `{"doc":"`+ref.ID+`"}`)

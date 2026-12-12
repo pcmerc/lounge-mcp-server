@@ -14,15 +14,21 @@ func TestOllamaModelWithoutTools(t *testing.T) {
 	var withTools, without atomic.Int32
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		var body map[string]any
-		json.NewDecoder(r.Body).Decode(&body)
+		if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+			t.Errorf("json.NewDecoder(r.Body).Decode: %v", err)
+		}
 		if _, ok := body["tools"]; ok {
 			withTools.Add(1)
 			w.WriteHeader(http.StatusBadRequest)
-			w.Write([]byte(`{"error":"registry.ollama.ai/library/mlewd:latest does not support tools"}`))
+			if _, err := w.Write([]byte(`{"error":"registry.ollama.ai/library/mlewd:latest does not support tools"}`)); err != nil {
+				t.Errorf("w.Write: %v", err)
+			}
 			return
 		}
 		without.Add(1)
-		w.Write([]byte(`{"model":"mlewd","message":{"role":"assistant","content":"Hi there!"}}`))
+		if _, err := w.Write([]byte(`{"model":"mlewd","message":{"role":"assistant","content":"Hi there!"}}`)); err != nil {
+			t.Errorf("w.Write: %v", err)
+		}
 	}))
 	defer srv.Close()
 

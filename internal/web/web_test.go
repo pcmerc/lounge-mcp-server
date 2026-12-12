@@ -96,7 +96,9 @@ func (c *client) post(path string, v any) (int, []byte) {
 	}
 	defer resp.Body.Close()
 	var buf bytes.Buffer
-	buf.ReadFrom(resp.Body)
+	if _, err := buf.ReadFrom(resp.Body); err != nil {
+		c.t.Fatal(err)
+	}
 	return resp.StatusCode, buf.Bytes()
 }
 
@@ -327,7 +329,9 @@ func TestEventStream(t *testing.T) {
 		}
 		if strings.HasPrefix(line, "data: ") {
 			var m map[string]any
-			json.Unmarshal([]byte(strings.TrimPrefix(line, "data: ")), &m)
+			if err := json.Unmarshal([]byte(strings.TrimPrefix(line, "data: ")), &m); err != nil {
+				t.Fatalf("json.Unmarshal: %v", err)
+			}
 			switch event {
 			case "message":
 				seen[m["content"].(string)] = true
@@ -414,6 +418,20 @@ func TestDeleteDirect(t *testing.T) {
 	}
 }
 
+// parseJSON decodes a JSON object reply, failing the test if there is a
+// reply that isn't one.
+func (c *client) parseJSON(body []byte) map[string]any {
+	c.t.Helper()
+	var out map[string]any
+	if len(bytes.TrimSpace(body)) == 0 {
+		return out
+	}
+	if err := json.Unmarshal(body, &out); err != nil {
+		c.t.Fatalf("reply is not a JSON object: %v: %.200s", err, body)
+	}
+	return out
+}
+
 func (c *client) get(path string) (int, []byte) {
 	c.t.Helper()
 	resp, err := c.c.Get(c.ts.URL + path)
@@ -422,7 +440,9 @@ func (c *client) get(path string) (int, []byte) {
 	}
 	defer resp.Body.Close()
 	var buf bytes.Buffer
-	buf.ReadFrom(resp.Body)
+	if _, err := buf.ReadFrom(resp.Body); err != nil {
+		c.t.Fatal(err)
+	}
 	return resp.StatusCode, buf.Bytes()
 }
 

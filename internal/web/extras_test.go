@@ -60,7 +60,9 @@ func TestExportPinsPolls(t *testing.T) {
 	for _, f := range zr.File {
 		rc, _ := f.Open()
 		var b bytes.Buffer
-		b.ReadFrom(rc)
+		if _, err := b.ReadFrom(rc); err != nil {
+			t.Fatalf("b.ReadFrom: %v", err)
+		}
 		rc.Close()
 		names[f.Name] = b.String()
 	}

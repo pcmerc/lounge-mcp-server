@@ -138,7 +138,9 @@ func TestBotWritesFilesWithBlocks(t *testing.T) {
 	}}
 	svc, _ := filesService(t, model)
 	ctx := t.Context()
-	svc.SaveBot(ctx, Bot{Name: "py", Backend: "fake", Files: FilesBlocks})
+	if _, err := svc.SaveBot(ctx, Bot{Name: "py", Backend: "fake", Files: FilesBlocks}); err != nil {
+		t.Fatalf("svc.SaveBot: %v", err)
+	}
 	room, err := svc.CreateConversation(ctx, NewConversation{Kind: ConvRoom, Title: "Script Lab", CreatedBy: "ann", Users: []Participant{{Kind: KindUser, ID: "ann"}}, Bots: []string{"py"}})
 	if err != nil {
 		t.Fatal(err)
@@ -171,7 +173,9 @@ func TestBotWritesFilesWithBlocks(t *testing.T) {
 func TestUploadFilesToProject(t *testing.T) {
 	svc, _ := filesService(t, &scripted{reply: func(llm.ChatRequest, int) llm.ChatResponse { return llm.ChatResponse{Content: "ok"} }})
 	ctx := t.Context()
-	svc.SaveBot(ctx, Bot{Name: "dev", Backend: "fake", Files: FilesTool})
+	if _, err := svc.SaveBot(ctx, Bot{Name: "dev", Backend: "fake", Files: FilesTool}); err != nil {
+		t.Fatalf("svc.SaveBot: %v", err)
+	}
 	conv, _ := svc.OpenDirect(ctx, Participant{Kind: KindUser, ID: "ann"}, Participant{Kind: KindBot, ID: "dev"})
 	png := []byte("\x89PNG\r\n\x1a\n\x00\x00binary")
 	res, err := svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Project: "site",
@@ -212,7 +216,9 @@ func TestFilesStayOutOfSmallTalk(t *testing.T) {
 	}}
 	svc, _ := filesService(t, model)
 	ctx := t.Context()
-	svc.SaveBot(ctx, Bot{Name: "dev", Backend: "fake", Files: FilesTool})
+	if _, err := svc.SaveBot(ctx, Bot{Name: "dev", Backend: "fake", Files: FilesTool}); err != nil {
+		t.Fatalf("svc.SaveBot: %v", err)
+	}
 	conv, _ := svc.OpenDirect(ctx, Participant{Kind: KindUser, ID: "ann"}, Participant{Kind: KindBot, ID: "dev"})
 	send := func(text string) {
 		if _, err := svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: text}); err != nil {

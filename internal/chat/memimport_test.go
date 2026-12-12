@@ -29,7 +29,9 @@ func makeZip(t *testing.T, entries []zipEntry) []byte {
 		if err != nil {
 			t.Fatal(err)
 		}
-		w.Write([]byte(e.body))
+		if _, err := w.Write([]byte(e.body)); err != nil {
+			t.Fatalf("w.Write: %v", err)
+		}
 	}
 	if err := zw.Close(); err != nil {
 		t.Fatal(err)
@@ -191,13 +193,17 @@ func TestPreviewRefusesBadFiles(t *testing.T) {
 	payload := bytes.Repeat([]byte("- boom\n"), (maxImportEntry/7)+1000)
 	var comp bytes.Buffer
 	fw, _ := flate.NewWriter(&comp, flate.BestCompression)
-	fw.Write(payload)
+	if _, err := fw.Write(payload); err != nil {
+		t.Fatalf("fw.Write: %v", err)
+	}
 	fw.Close()
 	var buf bytes.Buffer
 	zw := zip.NewWriter(&buf)
 	w, _ := zw.CreateRaw(&zip.FileHeader{Name: "areas/bomb.md", Method: zip.Deflate, CRC32: crc32.ChecksumIEEE(payload),
 		CompressedSize64: uint64(comp.Len()), UncompressedSize64: 10})
-	w.Write(comp.Bytes())
+	if _, err := w.Write(comp.Bytes()); err != nil {
+		t.Fatalf("w.Write: %v", err)
+	}
 	zw.Close()
 	p, err := svc.PreviewMemoryImport("ann", "bomb.zip", buf.Bytes())
 	if err == nil && len(p.Notes) > 0 {

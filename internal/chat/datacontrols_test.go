@@ -12,13 +12,19 @@ import (
 func TestRetentionAndHolds(t *testing.T) {
 	svc, ctx := newService(t, counting(false))
 	for _, u := range []string{"ann", "bo"} {
-		svc.CreateUser(ctx, User{ID: u, DisplayName: u})
+		if _, err := svc.CreateUser(ctx, User{ID: u, DisplayName: u}); err != nil {
+			t.Fatalf("svc.CreateUser: %v", err)
+		}
 	}
 	no := false
 	held, _ := svc.CreateConversation(ctx, NewConversation{Kind: ConvRoom, Title: "Deal", CreatedBy: "ann", Users: []Participant{{ID: "ann"}, {ID: "bo"}}})
 	free, _ := svc.CreateConversation(ctx, NewConversation{Kind: ConvRoom, Title: "Chit-chat", CreatedBy: "ann", Users: []Participant{{ID: "ann"}}})
-	svc.Send(ctx, SendParams{ConversationID: held.ID, User: Participant{ID: "ann"}, Content: "old terms", Reply: &no})
-	svc.Send(ctx, SendParams{ConversationID: free.ID, User: Participant{ID: "ann"}, Content: "old gossip", Reply: &no})
+	if _, err := svc.Send(ctx, SendParams{ConversationID: held.ID, User: Participant{ID: "ann"}, Content: "old terms", Reply: &no}); err != nil {
+		t.Fatalf("svc.Send: %v", err)
+	}
+	if _, err := svc.Send(ctx, SendParams{ConversationID: free.ID, User: Participant{ID: "ann"}, Content: "old gossip", Reply: &no}); err != nil {
+		t.Fatalf("svc.Send: %v", err)
+	}
 	backdate(t, svc, held.ID, 100*24*time.Hour)
 	backdate(t, svc, free.ID, 100*24*time.Hour)
 
@@ -97,11 +103,15 @@ func TestRetentionAndHolds(t *testing.T) {
 		t.Fatalf("export: %v %s", names, archive)
 	}
 	// Released (both): the archive goes, and deleting works again.
-	svc.ReleaseHold(ctx, ph.ID)
+	if _, err := svc.ReleaseHold(ctx, ph.ID); err != nil {
+		t.Fatalf("svc.ReleaseHold: %v", err)
+	}
 	if svc.HoldArchiveCount()[held.ID] != 2 {
 		t.Fatal("releasing one hold dropped what the other keeps")
 	}
-	svc.ReleaseHold(ctx, convHold.ID)
+	if _, err := svc.ReleaseHold(ctx, convHold.ID); err != nil {
+		t.Fatalf("svc.ReleaseHold: %v", err)
+	}
 	if n := svc.HoldArchiveCount()[held.ID]; n != 0 {
 		t.Fatalf("archive left after release: %d", n)
 	}

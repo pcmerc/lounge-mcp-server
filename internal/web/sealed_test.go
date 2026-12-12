@@ -61,7 +61,9 @@ func TestSealedFiles(t *testing.T) {
 		t.Fatalf("%d %s", code, out)
 	}
 	var up struct{ ID string }
-	json.Unmarshal(out, &up)
+	if err := json.Unmarshal(out, &up); err != nil {
+		t.Fatalf("json.Unmarshal: %v", err)
+	}
 	if code, _ := bo.raw("GET", "/ui/e2e-file/"+dm+"/"+up.ID, nil); code != 404 {
 		t.Fatal("an unsent upload could be downloaded")
 	}

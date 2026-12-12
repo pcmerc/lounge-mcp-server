@@ -24,7 +24,9 @@ func TestSkillToolsOffered(t *testing.T) {
 	if err != nil || !strings.Contains(out.Output, "2  b") {
 		t.Fatalf("%q %v", out.Output, err)
 	}
-	svc.SetFeatures(ctx, map[string]bool{FeatureSkillScripts: true})
+	if _, err := svc.SetFeatures(ctx, map[string]bool{FeatureSkillScripts: true}); err != nil {
+		t.Fatalf("svc.SetFeatures: %v", err)
+	}
 	set = map[string]tools.Tool{}
 	if defs = svc.skillTools(Bot{Name: "b"}, &Conversation{ID: "c"}, newTurnSkills(skillUse{Skill: sk}, nil), nil, "", set, nil); len(defs) != 2 {
 		t.Fatalf("%+v", defs)
@@ -52,11 +54,15 @@ func TestSkillScriptThrowaway(t *testing.T) {
 		t.Skip("set LOUNGE_TEST_DOCKER and LOUNGE_TEST_IMAGE to test against Docker")
 	}
 	svc, ctx := newService(t, counting(false))
-	svc.SetFeatures(ctx, map[string]bool{FeatureSkillScripts: true})
+	if _, err := svc.SetFeatures(ctx, map[string]bool{FeatureSkillScripts: true}); err != nil {
+		t.Fatalf("svc.SetFeatures: %v", err)
+	}
 	if _, err := svc.SaveCodeConfig(ctx, CodeConfig{Endpoint: ep, Image: image, Who: "everyone", MemoryMB: 256, CPUs: 1, CommandSec: 20}); err != nil {
 		t.Fatal(err)
 	}
-	svc.SaveSkillScriptConfig(ctx, SkillScriptConfig{TimeoutSec: 5})
+	if err := svc.SaveSkillScriptConfig(ctx, SkillScriptConfig{TimeoutSec: 5}); err != nil {
+		t.Fatalf("svc.SaveSkillScriptConfig: %v", err)
+	}
 	probe := `import os, socket, sys, json
 print("uid", os.getuid())
 print("args", json.dumps(sys.argv[1:]))
@@ -102,7 +108,9 @@ func TestSkillScriptInSession(t *testing.T) {
 	svc, ctx := newService(t, counting(false))
 	m, _ := media.New(t.TempDir())
 	svc.EnableImages(m)
-	svc.SetFeatures(ctx, map[string]bool{FeatureCode: true, FeatureSkillScripts: true})
+	if _, err := svc.SetFeatures(ctx, map[string]bool{FeatureCode: true, FeatureSkillScripts: true}); err != nil {
+		t.Fatalf("svc.SetFeatures: %v", err)
+	}
 	if _, err := svc.SaveCodeConfig(ctx, CodeConfig{Endpoint: ep, Image: image, Who: "everyone", MemoryMB: 256, CPUs: 1, CommandSec: 20}); err != nil {
 		t.Fatal(err)
 	}
@@ -112,12 +120,20 @@ func TestSkillScriptInSession(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	t.Cleanup(func() { svc.DeleteCode(context.Background(), conv.ID) })
+	t.Cleanup(func() {
+		if err := svc.DeleteCode(context.Background(), conv.ID); err != nil {
+			t.Errorf("svc.DeleteCode: %v", err)
+		}
+	})
 	for deadline := time.Now().Add(90 * time.Second); cs.Status == "starting" && time.Now().Before(deadline); time.Sleep(200 * time.Millisecond) {
 		cs, _ = svc.CodeSessionOf(conv.ID)
 	}
-	svc.SetCodeMode(ctx, conv.ID, CodeAuto, "Ann")
-	svc.CodeRun(ctx, conv.ID, "Ann", false, "echo 'in the workspace' > data.txt", 0)
+	if _, err := svc.SetCodeMode(ctx, conv.ID, CodeAuto, "Ann"); err != nil {
+		t.Fatalf("svc.SetCodeMode: %v", err)
+	}
+	if _, err := svc.CodeRun(ctx, conv.ID, "Ann", false, "echo 'in the workspace' > data.txt", 0); err != nil {
+		t.Fatalf("svc.CodeRun: %v", err)
+	}
 	turn := svc.newCodeTurn(b, &conv, nil)
 	if turn == nil {
 		t.Fatal("no code turn")

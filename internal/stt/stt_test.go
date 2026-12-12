@@ -30,17 +30,23 @@ func TestBothServerKinds(t *testing.T) {
 		t.Fatalf("openai request: %+v", r)
 	}
 	// A person's language wins; "auto" lets the server detect it.
-	New(c).Transcribe(context.Background(), wav, "de")
+	if _, err := New(c).Transcribe(context.Background(), wav, "de"); err != nil {
+		t.Fatalf("New(c).Transcribe: %v", err)
+	}
 	if srv.Last().Language != "de" {
 		t.Fatal("language override ignored")
 	}
-	New(c).Transcribe(context.Background(), wav, "auto")
+	if _, err := New(c).Transcribe(context.Background(), wav, "auto"); err != nil {
+		t.Fatalf("New(c).Transcribe: %v", err)
+	}
 	if srv.Last().Language != "" {
 		t.Fatal("auto should send no language")
 	}
 
 	w := Config{Name: "wcpp", Kind: KindWhisperCpp, URL: srv.URL + "/inference"}
-	w.Validate()
+	if err := w.Validate(); err != nil {
+		t.Fatalf("w.Validate: %v", err)
+	}
 	if text, err := New(w).Transcribe(context.Background(), wav, ""); err != nil || text == "" || srv.Last().Path != "/inference" {
 		t.Fatalf("whisper.cpp: %q %v %+v", text, err, srv.Last())
 	}
@@ -50,7 +56,9 @@ func TestAPIKeyAndErrors(t *testing.T) {
 	srv := sttfake.New(t)
 	srv.APIKey = "sk-test"
 	c := Config{Name: "cloud", URL: srv.URL}
-	c.Validate()
+	if err := c.Validate(); err != nil {
+		t.Fatalf("c.Validate: %v", err)
+	}
 	if _, err := New(c).Transcribe(context.Background(), TestWAV(time.Second), ""); err == nil || !strings.Contains(err.Error(), "API key") {
 		t.Fatalf("missing key: %v", err)
 	}
@@ -102,12 +110,16 @@ func TestNVIDIAAndVosk(t *testing.T) {
 	if r := srv.Last(); r.Language != "en-US" || r.Model != "" {
 		t.Fatalf("nim request: %+v", r)
 	}
-	New(n).Transcribe(context.Background(), wav, "de")
+	if _, err := New(n).Transcribe(context.Background(), wav, "de"); err != nil {
+		t.Fatalf("New(n).Transcribe: %v", err)
+	}
 	if srv.Last().Language != "de-DE" {
 		t.Fatalf("nim language: %+v", srv.Last())
 	}
 	n.Model = "canary-1b-v2"
-	New(n).Transcribe(context.Background(), wav, "")
+	if _, err := New(n).Transcribe(context.Background(), wav, ""); err != nil {
+		t.Fatalf("New(n).Transcribe: %v", err)
+	}
 	if r := srv.Last(); r.Model != "canary-1b-v2" || r.Language != "" {
 		t.Fatalf("nim with a model: %+v", r)
 	}
@@ -131,7 +143,9 @@ func TestNVIDIAAndVosk(t *testing.T) {
 	plain := httptest.NewServer(http.NotFoundHandler())
 	defer plain.Close()
 	nv := Config{Name: "nv", Kind: KindVosk, URL: plain.URL, TimeoutSec: 5}
-	nv.Validate()
+	if err := nv.Validate(); err != nil {
+		t.Fatalf("nv.Validate: %v", err)
+	}
 	if _, err := New(nv).Transcribe(context.Background(), wav, ""); err == nil || !strings.Contains(err.Error(), "WebSocket") {
 		t.Fatalf("plain HTTP server: %v", err)
 	}

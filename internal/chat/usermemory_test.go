@@ -21,9 +21,13 @@ func TestUserMemory(t *testing.T) {
 	}}
 	svc, ctx := newService(t, model)
 	for _, u := range []string{"ann", "bo"} {
-		svc.CreateUser(ctx, User{ID: u, DisplayName: u})
+		if _, err := svc.CreateUser(ctx, User{ID: u, DisplayName: u}); err != nil {
+			t.Fatalf("svc.CreateUser: %v", err)
+		}
 	}
-	svc.SaveBot(ctx, Bot{Name: "kai", Backend: "fake", Tools: []string{"word_count"}})
+	if _, err := svc.SaveBot(ctx, Bot{Name: "kai", Backend: "fake", Tools: []string{"word_count"}}); err != nil {
+		t.Fatalf("svc.SaveBot: %v", err)
+	}
 	if _, err := svc.SaveMemoryItem(ctx, "ann", "", "Writes Go at work.", ""); err != nil {
 		t.Fatal(err)
 	}
@@ -76,11 +80,15 @@ func TestUserMemory(t *testing.T) {
 		t.Fatal("memory in a room with someone else")
 	}
 	// Paused, or a cloud bot without permission: nothing.
-	svc.SaveMemorySettings(ctx, "ann", false, true)
+	if _, err := svc.SaveMemorySettings(ctx, "ann", false, true); err != nil {
+		t.Fatalf("svc.SaveMemorySettings: %v", err)
+	}
 	if svc.userMemoryContext(&direct, Bot{Name: "kai", Backend: "fake"}) != "" {
 		t.Fatal("paused memory used")
 	}
-	svc.SaveMemorySettings(ctx, "ann", false, false)
+	if _, err := svc.SaveMemorySettings(ctx, "ann", false, false); err != nil {
+		t.Fatalf("svc.SaveMemorySettings: %v", err)
+	}
 	svc.SetFeatureDefault(FeatureUserMemory, false)
 	if svc.userMemoryContext(&direct, Bot{Name: "kai", Backend: "fake"}) != "" {
 		t.Fatal("memory used with the feature off")

@@ -27,10 +27,14 @@ func TestSpendingWeb(t *testing.T) {
 		var b bytes.Buffer
 		mw := multipart.NewWriter(&b)
 		for k, v := range fields {
-			mw.WriteField(k, v)
+			if err := mw.WriteField(k, v); err != nil {
+				t.Errorf("mw.WriteField: %v", err)
+			}
 		}
 		fw, _ := mw.CreateFormFile("file", name)
-		fw.Write([]byte(body))
+		if _, err := fw.Write([]byte(body)); err != nil {
+			t.Errorf("fw.Write: %v", err)
+		}
 		mw.Close()
 		req, _ := http.NewRequest("POST", c.ts.URL+"/ui/spend/read", &b)
 		req.Header.Set("Content-Type", mw.FormDataContentType())
@@ -41,7 +45,9 @@ func TestSpendingWeb(t *testing.T) {
 		}
 		defer resp.Body.Close()
 		var out map[string]any
-		json.NewDecoder(resp.Body).Decode(&out)
+		if err := json.NewDecoder(resp.Body).Decode(&out); err != nil {
+			t.Errorf("json.NewDecoder(resp.Body).Decode: %v", err)
+		}
 		return resp.StatusCode, out
 	}
 	code, out := read(ann, "bank.csv", "Date,Description,Amount\n03/01/2026,SAFEWAY,-50.00\n03/02/2026,NETFLIX,-15.49\n", map[string]string{"account": "Checking"})

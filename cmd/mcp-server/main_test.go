@@ -46,7 +46,9 @@ func TestCheckKeyFile(t *testing.T) {
 		t.Skip()
 	}
 	path := filepath.Join(t.TempDir(), "k")
-	os.WriteFile(path, []byte("x"), 0o644)
+	if err := os.WriteFile(path, []byte("x"), 0o644); err != nil {
+		t.Fatalf("os.WriteFile: %v", err)
+	}
 	var buf bytes.Buffer
 	checkKeyFile(log.New(&buf, "", 0), path)
 	fi, _ := os.Stat(path)

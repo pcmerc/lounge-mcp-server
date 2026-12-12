@@ -118,7 +118,9 @@ func TestAgentManagement(t *testing.T) {
 		t.Fatal(err)
 	}
 	a.CreatedAt = time.Now().Add(-2 * time.Hour)
-	svc.recPut(ctx, recAgent, "hermes", jsonString(a))
+	if err := svc.recPut(ctx, recAgent, "hermes", jsonString(a)); err != nil {
+		t.Fatalf("svc.recPut: %v", err)
+	}
 	svc.WatchAgents(ctx)
 	if k := got(); k[len(k)-1] != AlertSilent {
 		t.Fatalf("alerts %v", k)

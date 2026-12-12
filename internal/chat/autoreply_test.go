@@ -73,7 +73,9 @@ func TestBotsJoinInAndPause(t *testing.T) {
 	}}
 	svc, ctx := newService(t, model)
 	for _, b := range []string{"ada", "bea"} {
-		svc.SaveBot(ctx, Bot{Name: b, Backend: "fake"})
+		if _, err := svc.SaveBot(ctx, Bot{Name: b, Backend: "fake"}); err != nil {
+			t.Fatalf("svc.SaveBot: %v", err)
+		}
 	}
 	conv, _ := svc.CreateConversation(ctx, NewConversation{Kind: ConvRoom, Title: "r", Users: []Participant{{ID: "ann", Name: "Ann"}}, Bots: []string{"ada", "bea"}})
 	for _, b := range []string{"ada", "bea"} {
@@ -82,7 +84,9 @@ func TestBotsJoinInAndPause(t *testing.T) {
 		}
 	}
 	// No @mention, two bots: each answers (an open turn); with auto replies they keep talking, then pause.
-	svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "what does everyone think?"})
+	if _, err := svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "what does everyone think?"}); err != nil {
+		t.Fatalf("svc.Send: %v", err)
+	}
 	msgs := waitMessages(t, svc, conv.ID, func(m []Message) bool {
 		return count(m, func(x Message) bool { return x.Data["event"] == "auto_paused" }) == 1
 	})
@@ -98,7 +102,9 @@ func TestBotsJoinInAndPause(t *testing.T) {
 		}
 	}
 	// A person writing resumes them.
-	svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "go on"})
+	if _, err := svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "go on"}); err != nil {
+		t.Fatalf("svc.Send: %v", err)
+	}
 	waitMessages(t, svc, conv.ID, func(m []Message) bool {
 		return count(m, func(x Message) bool { return x.AuthorKind == KindBot && autoReplied(x) }) > bots
 	})
@@ -107,11 +113,19 @@ func TestBotsJoinInAndPause(t *testing.T) {
 func TestBotMayPass(t *testing.T) {
 	model := &scripted{reply: func(llm.ChatRequest, int) llm.ChatResponse { return llm.ChatResponse{Content: "PASS."} }}
 	svc, ctx := newService(t, model)
-	svc.SaveBot(ctx, Bot{Name: "ada", Backend: "fake"})
-	svc.SaveBot(ctx, Bot{Name: "bea", Backend: "fake"})
+	if _, err := svc.SaveBot(ctx, Bot{Name: "ada", Backend: "fake"}); err != nil {
+		t.Fatalf("svc.SaveBot: %v", err)
+	}
+	if _, err := svc.SaveBot(ctx, Bot{Name: "bea", Backend: "fake"}); err != nil {
+		t.Fatalf("svc.SaveBot: %v", err)
+	}
 	conv, _ := svc.CreateConversation(ctx, NewConversation{Kind: ConvRoom, Title: "r", Users: []Participant{{ID: "ann", Name: "Ann"}}, Bots: []string{"ada", "bea"}})
-	svc.SetAutoReply(ctx, AutoReply{ConversationID: conv.ID, Kind: KindBot, ID: "ada", Enabled: true, Often: AutoAlways, DelayMax: 0})
-	svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "anyone?"})
+	if _, err := svc.SetAutoReply(ctx, AutoReply{ConversationID: conv.ID, Kind: KindBot, ID: "ada", Enabled: true, Often: AutoAlways, DelayMax: 0}); err != nil {
+		t.Fatalf("svc.SetAutoReply: %v", err)
+	}
+	if _, err := svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "anyone?"}); err != nil {
+		t.Fatalf("svc.Send: %v", err)
+	}
 	deadline := time.Now().Add(time.Second)
 	for time.Now().Before(deadline) {
 		model.mu.Lock()
@@ -141,7 +155,9 @@ func TestStandInWritesAsPerson(t *testing.T) {
 		return llm.ChatResponse{Content: "Want to go sailing tomorrow?"}
 	}}
 	svc, ctx := newService(t, model)
-	svc.SaveBot(ctx, Bot{Name: "tim", Backend: "fake"})
+	if _, err := svc.SaveBot(ctx, Bot{Name: "tim", Backend: "fake"}); err != nil {
+		t.Fatalf("svc.SaveBot: %v", err)
+	}
 	if _, err := svc.CreateUser(ctx, User{ID: "ann", DisplayName: "Ann", Profile: Profile{Persona: "Ann loves sailing."}}); err != nil {
 		t.Fatal(err)
 	}
@@ -178,9 +194,13 @@ func TestSpeakUpAfterQuiet(t *testing.T) {
 	}}
 	svc, ctx := newService(t, model)
 	svc.QuietUnit = 60 * time.Millisecond // a "minute"
-	svc.SaveBot(ctx, Bot{Name: "ada", Backend: "fake"})
+	if _, err := svc.SaveBot(ctx, Bot{Name: "ada", Backend: "fake"}); err != nil {
+		t.Fatalf("svc.SaveBot: %v", err)
+	}
 	conv, _ := svc.CreateConversation(ctx, NewConversation{Kind: ConvRoom, Title: "r", Users: []Participant{{ID: "ann", Name: "Ann"}}, Bots: []string{"ada"}})
-	svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "hi", Reply: new(bool)})
+	if _, err := svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "hi", Reply: new(bool)}); err != nil {
+		t.Fatalf("svc.Send: %v", err)
+	}
 	if _, err := svc.SetAutoReply(ctx, AutoReply{ConversationID: conv.ID, Kind: KindBot, ID: "ada", Enabled: true, Often: AutoAddressed, QuietMinutes: 2}); err != nil {
 		t.Fatal(err)
 	}
@@ -195,5 +215,7 @@ func TestSpeakUpAfterQuiet(t *testing.T) {
 		t.Fatalf("%d messages", len(msgs))
 	}
 	// Turning it off stops the timer.
-	svc.SetAutoReply(ctx, AutoReply{ConversationID: conv.ID, Kind: KindBot, ID: "ada", Enabled: false})
+	if _, err := svc.SetAutoReply(ctx, AutoReply{ConversationID: conv.ID, Kind: KindBot, ID: "ada", Enabled: false}); err != nil {
+		t.Fatalf("svc.SetAutoReply: %v", err)
+	}
 }

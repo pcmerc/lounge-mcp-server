@@ -77,17 +77,25 @@ func codeSessionForTest(t *testing.T, model *scripted) (*Service, context.Contex
 	svc, ctx := newService(t, model)
 	m, _ := media.New(t.TempDir())
 	svc.EnableImages(m)
-	svc.SetFeatures(ctx, map[string]bool{FeatureCode: true})
+	if _, err := svc.SetFeatures(ctx, map[string]bool{FeatureCode: true}); err != nil {
+		t.Fatalf("svc.SetFeatures: %v", err)
+	}
 	if _, err := svc.SaveCodeConfig(ctx, CodeConfig{Endpoint: ep, Image: image, Who: "everyone", MemoryMB: 256, CPUs: 1, CommandSec: 20}); err != nil {
 		t.Fatal(err)
 	}
-	svc.SaveBot(ctx, Bot{Name: "dev", DisplayName: "Dev", Backend: "fake", Code: true})
+	if _, err := svc.SaveBot(ctx, Bot{Name: "dev", DisplayName: "Dev", Backend: "fake", Code: true}); err != nil {
+		t.Fatalf("svc.SaveBot: %v", err)
+	}
 	conv, _ := svc.CreateConversation(ctx, NewConversation{Users: []Participant{{ID: "u1", Name: "Ann"}}, Bots: []string{"dev"}})
 	cs, err := svc.StartCode(ctx, StartCodeParams{UserID: "u1", UserName: "Ann", ConversationID: conv.ID, Source: CodeSource{Kind: "empty"}})
 	if err != nil {
 		t.Fatal(err)
 	}
-	t.Cleanup(func() { svc.DeleteCode(context.Background(), conv.ID) })
+	t.Cleanup(func() {
+		if err := svc.DeleteCode(context.Background(), conv.ID); err != nil {
+			t.Errorf("svc.DeleteCode: %v", err)
+		}
+	})
 	for deadline := time.Now().Add(60 * time.Second); cs.Status == "starting" && time.Now().Before(deadline); {
 		time.Sleep(200 * time.Millisecond)
 		cs, _ = svc.CodeSessionOf(conv.ID)
@@ -104,7 +112,9 @@ func TestCodeChangesAndUndo(t *testing.T) {
 	if cs.Mode != CodeEdits {
 		t.Fatalf("new sessions should accept edits, got %q", cs.Mode)
 	}
-	svc.CodeRun(ctx, conv.ID, "Ann", false, "printf 'alpha\\nbeta\\ngamma\\n' > a.txt && printf '#!/bin/sh\\necho old\\n' > run.sh && chmod 755 run.sh", 0)
+	if _, err := svc.CodeRun(ctx, conv.ID, "Ann", false, "printf 'alpha\\nbeta\\ngamma\\n' > a.txt && printf '#!/bin/sh\\necho old\\n' > run.sh && chmod 755 run.sh", 0); err != nil {
+		t.Fatalf("svc.CodeRun: %v", err)
+	}
 	turn := &codeTurn{id: "cp1", bot: Bot{Name: "dev", DisplayName: "Dev"}, conv: conv.ID, changed: map[string]bool{}}
 	who := codeActor{by: "Dev", byBot: true, cp: turn.id, turn: turn}
 	str := func(s string) *string { return &s }
@@ -118,7 +128,9 @@ func TestCodeChangesAndUndo(t *testing.T) {
 		t.Fatalf("partly applied: %q", data)
 	}
 	// Ambiguous edits are refused.
-	svc.CodeRun(ctx, conv.ID, "Ann", false, "printf 'x\\nx\\n' > dup.txt", 0)
+	if _, err := svc.CodeRun(ctx, conv.ID, "Ann", false, "printf 'x\\nx\\n' > dup.txt", 0); err != nil {
+		t.Fatalf("svc.CodeRun: %v", err)
+	}
 	if _, err := svc.applyCodeChanges(ctx, conv.ID, who, []codeOp{{Kind: "edit", Path: "dup.txt", Old: "x", New: "y"}}); err == nil || !strings.Contains(err.Error(), "2 times") {
 		t.Fatalf("ambiguous: %v", err)
 	}
@@ -146,7 +158,9 @@ func TestCodeChangesAndUndo(t *testing.T) {
 		t.Fatalf("diff: %s", d)
 	}
 	// Changed again since: undo stops and says so, unless forced.
-	svc.CodeRun(ctx, conv.ID, "Ann", false, "echo more >> a.txt", 0)
+	if _, err := svc.CodeRun(ctx, conv.ID, "Ann", false, "echo more >> a.txt", 0); err != nil {
+		t.Fatalf("svc.CodeRun: %v", err)
+	}
 	u, err := svc.UndoCode(ctx, conv.ID, "cp1", "", "Ann", false)
 	if err != nil || len(u.Conflicts) != 1 || u.Conflicts[0] != "a.txt" || len(u.Restored) != 0 {
 		t.Fatalf("conflict: %+v %v", u, err)
@@ -183,13 +197,17 @@ func TestCodeChangesAndUndo(t *testing.T) {
 		t.Fatalf("redo: %q", data)
 	}
 	// Links can't lead a change outside the workspace.
-	svc.CodeRun(ctx, conv.ID, "Ann", false, "ln -s /etc escape", 0)
+	if _, err := svc.CodeRun(ctx, conv.ID, "Ann", false, "ln -s /etc escape", 0); err != nil {
+		t.Fatalf("svc.CodeRun: %v", err)
+	}
 	if _, err := svc.applyCodeChanges(ctx, conv.ID, who, []codeOp{{Kind: "write", Path: "escape/x", Content: str("x")}}); err == nil || !strings.Contains(err.Error(), "outside") {
 		t.Fatalf("through a link: %v", err)
 	}
 	// Deleting the session deletes the snapshots.
 	dir := svc.blobDir(cs.ID)
-	svc.DeleteCode(ctx, conv.ID)
+	if err := svc.DeleteCode(ctx, conv.ID); err != nil {
+		t.Fatalf("svc.DeleteCode: %v", err)
+	}
 	if _, err := os.Stat(dir); !os.IsNotExist(err) {
 		t.Fatal("snapshots left behind")
 	}
@@ -241,7 +259,9 @@ func TestCodeModes(t *testing.T) {
 				if a[0].Kind != "command" || !strings.Contains(a[0].Command, "echo tests pass") {
 					panic("wrong approval")
 				}
-				svc.DecideCode(ctx, conv.ID, a[0].ID, "Ann", true, false, "")
+				if err := svc.DecideCode(ctx, conv.ID, a[0].ID, "Ann", true, false, ""); err != nil {
+					t.Errorf("svc.DecideCode: %v", err)
+				}
 				return
 			}
 			time.Sleep(50 * time.Millisecond)
@@ -254,7 +274,9 @@ func TestCodeModes(t *testing.T) {
 	go func() {
 		for i := 0; i < 100; i++ {
 			if a := svc.CodeApprovals(conv.ID); len(a) == 1 {
-				svc.DecideCode(ctx, conv.ID, a[0].ID, "Ann", false, false, "not now")
+				if err := svc.DecideCode(ctx, conv.ID, a[0].ID, "Ann", false, false, "not now"); err != nil {
+					t.Errorf("svc.DecideCode: %v", err)
+				}
 				return
 			}
 			time.Sleep(50 * time.Millisecond)
@@ -267,7 +289,9 @@ func TestCodeModes(t *testing.T) {
 	go func() {
 		for i := 0; i < 100; i++ {
 			if a := svc.CodeApprovals(conv.ID); len(a) == 1 {
-				svc.DecideCode(ctx, conv.ID, a[0].ID, "Ann", true, true, "")
+				if err := svc.DecideCode(ctx, conv.ID, a[0].ID, "Ann", true, true, ""); err != nil {
+					t.Errorf("svc.DecideCode: %v", err)
+				}
 				return
 			}
 			time.Sleep(50 * time.Millisecond)
@@ -281,8 +305,12 @@ func TestCodeModes(t *testing.T) {
 		t.Fatalf("should run without asking: %s", r)
 	}
 	// Plan mode refuses commands that change things.
-	svc.SetCodeMode(ctx, conv.ID, CodePlan, "Ann")
-	svc.SetCodeMode(ctx, conv.ID, CodePlan, "Ann")
+	if _, err := svc.SetCodeMode(ctx, conv.ID, CodePlan, "Ann"); err != nil {
+		t.Fatalf("svc.SetCodeMode: %v", err)
+	}
+	if _, err := svc.SetCodeMode(ctx, conv.ID, CodePlan, "Ann"); err != nil {
+		t.Fatalf("svc.SetCodeMode: %v", err)
+	}
 	if r := send("test it"); !strings.Contains(r, "plan mode") {
 		t.Fatalf("plan: %s", r)
 	}

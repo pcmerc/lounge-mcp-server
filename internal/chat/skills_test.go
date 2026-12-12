@@ -47,7 +47,9 @@ func TestSkillsSharing(t *testing.T) {
 	if sk.Status != SkillPrivate || sk.ReviewNote != "too vague" {
 		t.Fatalf("%+v", sk)
 	}
-	svc.ShareSkill(ctx, sk.ID, "bo", false, true)
+	if _, err := svc.ShareSkill(ctx, sk.ID, "bo", false, true); err != nil {
+		t.Fatalf("svc.ShareSkill: %v", err)
+	}
 	sk, _ = svc.ReviewSkill(ctx, sk.ID, "ann", true, "")
 	if sk.Status != SkillShared || !SkillUsableBy(sk, Bot{Owner: "cy"}) || !SkillUsableBy(sk, Bot{}) {
 		t.Fatalf("%+v", sk)
@@ -76,13 +78,21 @@ func TestSkillZip(t *testing.T) {
 	var buf bytes.Buffer
 	zw := zip.NewWriter(&buf)
 	w, _ := zw.Create("demand-letter/SKILL.md")
-	w.Write([]byte("---\nname: Demand Letter\ndescription: >\n  Drafting a demand letter\n  for unpaid rent\n---\n\n# Demand letters\n\nUse the template.\n"))
+	if _, err := w.Write([]byte("---\nname: Demand Letter\ndescription: >\n  Drafting a demand letter\n  for unpaid rent\n---\n\n# Demand letters\n\nUse the template.\n")); err != nil {
+		t.Fatalf("w.Write: %v", err)
+	}
 	w, _ = zw.Create("demand-letter/template.md")
-	w.Write([]byte("Dear {{tenant}},"))
+	if _, err := w.Write([]byte("Dear {{tenant}},")); err != nil {
+		t.Fatalf("w.Write: %v", err)
+	}
 	w, _ = zw.Create("demand-letter/logo.png")
-	w.Write([]byte{0x89, 'P', 'N', 'G'})
+	if _, err := w.Write([]byte{0x89, 'P', 'N', 'G'}); err != nil {
+		t.Fatalf("w.Write: %v", err)
+	}
 	w, _ = zw.Create("demand-letter/../evil.md")
-	w.Write([]byte("x"))
+	if _, err := w.Write([]byte("x")); err != nil {
+		t.Fatalf("w.Write: %v", err)
+	}
 	zw.Close()
 	sk, skipped, err := ParseSkillZip(buf.Bytes())
 	if err != nil {
@@ -116,9 +126,15 @@ func TestSkillInReplies(t *testing.T) {
 	lease, _ := svc.SaveSkill(ctx, "ann", true, Skill{Name: "lease-review", Description: "Reviewing a commercial lease", Instructions: "LEASE CHECKLIST: term, rent, renewal.",
 		Files: []SkillFile{{Name: "red-flags.md", Text: "Watch for personal guarantees."}}})
 	memo, _ := svc.SaveSkill(ctx, "ann", true, Skill{Name: "memo", Description: "Writing a client memo", Instructions: "MEMO FORMAT: summary first."})
-	svc.ShareSkill(ctx, lease.ID, "ann", true, true)
-	svc.ShareSkill(ctx, memo.ID, "ann", true, true)
-	svc.SaveBot(ctx, Bot{Name: "saul", Backend: "fake", Skills: []string{lease.ID, memo.ID}})
+	if _, err := svc.ShareSkill(ctx, lease.ID, "ann", true, true); err != nil {
+		t.Fatalf("svc.ShareSkill: %v", err)
+	}
+	if _, err := svc.ShareSkill(ctx, memo.ID, "ann", true, true); err != nil {
+		t.Fatalf("svc.ShareSkill: %v", err)
+	}
+	if _, err := svc.SaveBot(ctx, Bot{Name: "saul", Backend: "fake", Skills: []string{lease.ID, memo.ID}}); err != nil {
+		t.Fatalf("svc.SaveBot: %v", err)
+	}
 	conv, _ := svc.OpenDirect(ctx, Participant{Kind: KindUser, ID: "ann"}, Participant{Kind: KindBot, ID: "saul"})
 
 	// Asked for by name.

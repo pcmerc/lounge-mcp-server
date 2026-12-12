@@ -47,7 +47,9 @@ func TestSignInsSurviveARestart(t *testing.T) {
 		var out struct {
 			User *struct{ ID string } `json:"user"`
 		}
-		json.NewDecoder(resp.Body).Decode(&out)
+		if err := json.NewDecoder(resp.Body).Decode(&out); err != nil {
+			t.Errorf("json.NewDecoder(resp.Body).Decode: %v", err)
+		}
 		if out.User == nil {
 			return ""
 		}

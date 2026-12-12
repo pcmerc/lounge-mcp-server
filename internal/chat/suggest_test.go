@@ -19,10 +19,16 @@ func TestDraftReply(t *testing.T) {
 		return llm.ChatResponse{Content: "Want to go sailing tomorrow?"}
 	}}
 	svc, ctx := newService(t, model)
-	svc.SaveBot(ctx, Bot{Name: "tim", Backend: "fake", Model: "tim-model"})
-	svc.CreateUser(ctx, User{ID: "ann", DisplayName: "Ann", Profile: Profile{Persona: "Ann loves sailing."}})
+	if _, err := svc.SaveBot(ctx, Bot{Name: "tim", Backend: "fake", Model: "tim-model"}); err != nil {
+		t.Fatalf("svc.SaveBot: %v", err)
+	}
+	if _, err := svc.CreateUser(ctx, User{ID: "ann", DisplayName: "Ann", Profile: Profile{Persona: "Ann loves sailing."}}); err != nil {
+		t.Fatalf("svc.CreateUser: %v", err)
+	}
 	conv, _ := svc.OpenDirect(ctx, Participant{Kind: KindUser, ID: "ann"}, Participant{Kind: KindBot, ID: "tim"})
-	svc.BotTurn(ctx, conv.ID, "tim")
+	if _, err := svc.BotTurn(ctx, conv.ID, "tim"); err != nil {
+		t.Fatalf("svc.BotTurn: %v", err)
+	}
 
 	d, err := svc.DraftReply(ctx, DraftParams{ConversationID: conv.ID, UserID: "ann", Prompt: "say yes but ask for Saturday"})
 	if err != nil {
@@ -48,8 +54,12 @@ func TestDraftReply(t *testing.T) {
 		}
 	}
 	// The model chosen for auto replies wins, with its instructions.
-	svc.SetAutoReply(ctx, AutoReply{ConversationID: conv.ID, Kind: KindUser, ID: "ann", Enabled: false, Backend: "fake", Model: "ann-model", Instructions: "no emoji"})
-	svc.DraftReply(ctx, DraftParams{ConversationID: conv.ID, UserID: "ann"})
+	if _, err := svc.SetAutoReply(ctx, AutoReply{ConversationID: conv.ID, Kind: KindUser, ID: "ann", Enabled: false, Backend: "fake", Model: "ann-model", Instructions: "no emoji"}); err != nil {
+		t.Fatalf("svc.SetAutoReply: %v", err)
+	}
+	if _, err := svc.DraftReply(ctx, DraftParams{ConversationID: conv.ID, UserID: "ann"}); err != nil {
+		t.Fatalf("svc.DraftReply: %v", err)
+	}
 	if req := model.last(); req.Model != "ann-model" || !strings.Contains(req.Messages[0].Content, "no emoji") {
 		t.Fatalf("auto-reply model not used: %s", req.Model)
 	}

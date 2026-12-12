@@ -17,7 +17,9 @@ import (
 func TestResetPassword(t *testing.T) {
 	ctx := context.Background()
 	svc := chat.NewService(chat.NewMemStore(memory.HashEmbedder{}), nil, nil, nil, log.New(io.Discard, "", 0))
-	svc.SetSecretKey([]byte(strings.Repeat("k", 40)))
+	if err := svc.SetSecretKey([]byte(strings.Repeat("k", 40))); err != nil {
+		t.Fatalf("svc.SetSecretKey: %v", err)
+	}
 	old, _ := web.HashPassword("forgotten-one")
 	if _, err := svc.CreateUser(ctx, chat.User{ID: "ann", DisplayName: "Ann", PasswordHash: old}); err != nil {
 		t.Fatal(err)

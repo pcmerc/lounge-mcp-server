@@ -61,10 +61,14 @@ func TestBotLibrary(t *testing.T) {
 	upload := func(c *client, bot string, files map[string][]byte) (int, string) {
 		var body bytes.Buffer
 		mw := multipart.NewWriter(&body)
-		mw.WriteField("bot", bot)
+		if err := mw.WriteField("bot", bot); err != nil {
+			t.Errorf("mw.WriteField: %v", err)
+		}
 		for name, data := range files {
 			fw, _ := mw.CreateFormFile("files", name)
-			fw.Write(data)
+			if _, err := fw.Write(data); err != nil {
+				t.Errorf("fw.Write: %v", err)
+			}
 		}
 		mw.Close()
 		req, _ := http.NewRequest("POST", c.ts.URL+"/ui/library/upload", &body)
@@ -76,7 +80,9 @@ func TestBotLibrary(t *testing.T) {
 		}
 		defer resp.Body.Close()
 		var buf bytes.Buffer
-		buf.ReadFrom(resp.Body)
+		if _, err := buf.ReadFrom(resp.Body); err != nil {
+			t.Errorf("buf.ReadFrom: %v", err)
+		}
 		return resp.StatusCode, buf.String()
 	}
 	if code, out := upload(ann, "helper", map[string][]byte{"faq.md": []byte("# FAQ\nReturns: 30 days."), "pic.png": testPNG(t, 4, 4)}); code != 200 ||
@@ -109,10 +115,14 @@ func TestBotLibrary(t *testing.T) {
 	ann.must("saveBot", map[string]any{"is_new": true, "bot": map[string]any{"name": "helper", "backend": "echo"}})
 	tika := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Path == "/version" {
-			w.Write([]byte("Apache Tika 3"))
+			if _, err := w.Write([]byte("Apache Tika 3")); err != nil {
+				t.Errorf("w.Write: %v", err)
+			}
 			return
 		}
-		w.Write([]byte("Minutes: the budget was approved."))
+		if _, err := w.Write([]byte("Minutes: the budget was approved.")); err != nil {
+			t.Errorf("w.Write: %v", err)
+		}
 	}))
 	defer tika.Close()
 	reader := map[string]any{"readers": []any{map[string]any{"name": "tika", "kind": "tika", "url": tika.URL}}}

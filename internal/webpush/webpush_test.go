@@ -105,7 +105,9 @@ func TestSend(t *testing.T) {
 	parts := strings.Split(tok, ".")
 	var claims map[string]any
 	cb, _ := decode(parts[1])
-	json.Unmarshal(cb, &claims)
+	if err := json.Unmarshal(cb, &claims); err != nil {
+		t.Fatalf("json.Unmarshal: %v", err)
+	}
 	if claims["aud"] != srv.URL || claims["sub"] != "mailto:ops@example.com" || claims["exp"].(float64) < float64(time.Now().Unix()) {
 		t.Errorf("claims %v", claims)
 	}

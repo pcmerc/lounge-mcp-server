@@ -23,9 +23,7 @@ func (r *rig) fresh(t *testing.T) *client {
 func postJSON(c *client, path string, v any) (int, map[string]any) {
 	c.t.Helper()
 	status, body := c.post(path, v)
-	var out map[string]any
-	json.Unmarshal(body, &out)
-	return status, out
+	return status, c.parseJSON(body)
 }
 
 func signedIn(c *client) bool {
@@ -144,7 +142,9 @@ func TestTwoStepSignIn(t *testing.T) {
 
 	// A reset link sets the password but doesn't skip the second step.
 	raw := "reset-token-for-bo-0123456789abcdef0123"
-	r.svc.Store().SaveToken(context.Background(), chat.Token{Hash: hashToken(raw), Kind: tokenReset, UserID: "bo", ExpiresAt: time.Now().Add(time.Hour)})
+	if err := r.svc.Store().SaveToken(context.Background(), chat.Token{Hash: hashToken(raw), Kind: tokenReset, UserID: "bo", ExpiresAt: time.Now().Add(time.Hour)}); err != nil {
+		t.Fatalf("r.svc.Store().SaveToken: %v", err)
+	}
 	b7 := r.fresh(t)
 	if status, res := postJSON(b7, "/ui/auth/reset", map[string]string{"token": raw, "password": "brand new pass"}); status != 200 || res["sign_in"] != true || signedIn(b7) {
 		t.Fatalf("reset with two-step on: %d %v signedIn=%v", status, res, signedIn(b7))
@@ -181,7 +181,9 @@ func TestTwoStepByEmail(t *testing.T) {
 	if _, e := cy.rpc("mfaBeginEmail", nil); e == nil {
 		t.Fatal("email codes without a confirmed address")
 	}
-	r.svc.Store().SetUserEmail(context.Background(), "cy", "cy@example.com", true)
+	if err := r.svc.Store().SetUserEmail(context.Background(), "cy", "cy@example.com", true); err != nil {
+		t.Fatalf("r.svc.Store().SetUserEmail: %v", err)
+	}
 	cy.must("mfaBeginEmail", nil)
 	m, _ := waitMail(t, smtp, 1)
 	code := codeRe.FindStringSubmatch(m.Body)[1]

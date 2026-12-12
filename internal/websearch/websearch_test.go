@@ -35,30 +35,38 @@ func TestProviders(t *testing.T) {
 				w.WriteHeader(403)
 				return
 			}
-			json.NewEncoder(w).Encode(map[string]any{"results": []any{
+			if err := json.NewEncoder(w).Encode(map[string]any{"results": []any{
 				map[string]any{"title": "Go <b>1.25</b> released", "url": "https://go.dev/blog/go1.25", "content": "Today the Go team…", "publishedDate": "2025-08-12T00:00:00"},
 				map[string]any{"title": "dup", "url": "https://go.dev/blog/go1.25"},
 				map[string]any{"title": "bad", "url": "javascript:alert(1)"},
-			}})
+			}}); err != nil {
+				t.Errorf("json.NewEncoder(w).Encode: %v", err)
+			}
 		case r.URL.Path == "/brave":
 			if r.Header.Get("X-Subscription-Token") != "bk" {
 				w.WriteHeader(401)
 				return
 			}
-			json.NewEncoder(w).Encode(map[string]any{"web": map[string]any{"results": []any{map[string]any{"title": "B", "url": "https://b.example", "description": "brave hit"}}}})
+			if err := json.NewEncoder(w).Encode(map[string]any{"web": map[string]any{"results": []any{map[string]any{"title": "B", "url": "https://b.example", "description": "brave hit"}}}}); err != nil {
+				t.Errorf("json.NewEncoder(w).Encode: %v", err)
+			}
 		case r.URL.Path == "/tavily":
 			if r.Header.Get("Authorization") != "Bearer tk" {
 				w.WriteHeader(401)
 				return
 			}
-			json.NewEncoder(w).Encode(map[string]any{"results": []any{map[string]any{"title": "T", "url": "https://t.example", "content": "tavily hit"}}})
+			if err := json.NewEncoder(w).Encode(map[string]any{"results": []any{map[string]any{"title": "T", "url": "https://t.example", "content": "tavily hit"}}}); err != nil {
+				t.Errorf("json.NewEncoder(w).Encode: %v", err)
+			}
 		}
 	}))
 	defer srv.Close()
 	ctx := context.Background()
 
 	c := Config{Provider: ProviderSearXNG, URL: srv.URL}
-	c.Validate()
+	if err := c.Validate(); err != nil {
+		t.Fatalf("c.Validate: %v", err)
+	}
 	res, err := New(c).Search(ctx, "go release")
 	if err != nil {
 		t.Fatal(err)
@@ -72,7 +80,9 @@ func TestProviders(t *testing.T) {
 	}
 
 	b := Config{Provider: ProviderBrave, APIKey: "bk"}
-	b.Validate()
+	if err := b.Validate(); err != nil {
+		t.Fatalf("b.Validate: %v", err)
+	}
 	bc := New(b)
 	bc.BraveURL = srv.URL + "/brave"
 	if res, err := bc.Search(ctx, "x"); err != nil || res[0].Snippet != "brave hit" {
@@ -86,7 +96,9 @@ func TestProviders(t *testing.T) {
 	}
 
 	tv := Config{Provider: ProviderTavily, APIKey: "tk"}
-	tv.Validate()
+	if err := tv.Validate(); err != nil {
+		t.Fatalf("tv.Validate: %v", err)
+	}
 	tc := New(tv)
 	tc.TavilyURL = srv.URL + "/tavily"
 	if res, err := tc.Search(ctx, "x"); err != nil || res[0].URL != "https://t.example" {
@@ -99,13 +111,17 @@ func TestReadPage(t *testing.T) {
 		switch r.URL.Path {
 		case "/article":
 			w.Header().Set("Content-Type", "text/html; charset=utf-8")
-			w.Write([]byte(`<html><head><title>Tide &amp; Time</title><script>var x = "<p>nope</p>";</script></head>
-<body><nav>Home | About</nav><main><h1>Tides</h1><p>The tide turns <b>twice</b> a day.</p>` + strings.Repeat("<p>More about tides.</p>", 40) + `</main><footer>(c) 2026</footer></body></html>`))
+			if _, err := w.Write([]byte(`<html><head><title>Tide &amp; Time</title><script>var x = "<p>nope</p>";</script></head>
+<body><nav>Home | About</nav><main><h1>Tides</h1><p>The tide turns <b>twice</b> a day.</p>` + strings.Repeat("<p>More about tides.</p>", 40) + `</main><footer>(c) 2026</footer></body></html>`)); err != nil {
+				t.Errorf("w.Write: %v", err)
+			}
 		case "/hop":
 			http.Redirect(w, r, "http://127.0.0.1:1/secret", http.StatusFound)
 		case "/pdf":
 			w.Header().Set("Content-Type", "application/pdf")
-			w.Write([]byte("%PDF"))
+			if _, err := w.Write([]byte("%PDF")); err != nil {
+				t.Errorf("w.Write: %v", err)
+			}
 		}
 	}))
 	defer srv.Close()
@@ -144,13 +160,17 @@ func TestCheckLink(t *testing.T) {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case "/here":
-			w.Write([]byte("hello"))
+			if _, err := w.Write([]byte("hello")); err != nil {
+				t.Errorf("w.Write: %v", err)
+			}
 		case "/nohead":
 			if r.Method == http.MethodHead {
 				w.WriteHeader(http.StatusMethodNotAllowed)
 				return
 			}
-			w.Write([]byte("hello"))
+			if _, err := w.Write([]byte("hello")); err != nil {
+				t.Errorf("w.Write: %v", err)
+			}
 		case "/private":
 			w.WriteHeader(http.StatusForbidden)
 		default:

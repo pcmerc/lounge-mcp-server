@@ -39,7 +39,9 @@ func TestReplyCitationsChecked(t *testing.T) {
 	websearch.AllowPrivate = true
 	t.Cleanup(func() { websearch.AllowPrivate = false })
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		json.NewEncoder(w).Encode(map[string]any{"results": []any{map[string]any{"title": "Weather today", "url": "https://w.example/x", "content": "Sunny, 72F in Seattle."}}})
+		if err := json.NewEncoder(w).Encode(map[string]any{"results": []any{map[string]any{"title": "Weather today", "url": "https://w.example/x", "content": "Sunny, 72F in Seattle."}}}); err != nil {
+			t.Errorf("json.NewEncoder(w).Encode: %v", err)
+		}
 	}))
 	t.Cleanup(srv.Close)
 	model := &scripted{reply: func(req llm.ChatRequest, _ int) llm.ChatResponse {
@@ -49,8 +51,12 @@ func TestReplyCitationsChecked(t *testing.T) {
 		return llm.ChatResponse{Content: "Sunny and 72F [1], with rain tonight [3]."}
 	}}
 	svc, ctx := newService(t, model)
-	svc.SaveWebSearchConfig(ctx, websearch.Config{Provider: websearch.ProviderSearXNG, URL: srv.URL}, false)
-	svc.SaveBot(ctx, Bot{Name: "w", Backend: "fake", WebSearch: WebAuto, WebOnly: true})
+	if _, err := svc.SaveWebSearchConfig(ctx, websearch.Config{Provider: websearch.ProviderSearXNG, URL: srv.URL}, false); err != nil {
+		t.Fatalf("svc.SaveWebSearchConfig: %v", err)
+	}
+	if _, err := svc.SaveBot(ctx, Bot{Name: "w", Backend: "fake", WebSearch: WebAuto, WebOnly: true}); err != nil {
+		t.Fatalf("svc.SaveBot: %v", err)
+	}
 	conv, _ := svc.OpenDirect(ctx, Participant{Kind: KindUser, ID: "ann"}, Participant{Kind: KindBot, ID: "w"})
 	res, err := svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "What's the weather in Seattle today?"})
 	if err != nil || len(res.Replies) != 1 {
@@ -65,7 +71,9 @@ func TestReplyCitationsChecked(t *testing.T) {
 		t.Fatalf("web-only rules missing: %s", sys)
 	}
 	// No search configured result: a reply with no sources isn't checked.
-	svc.SaveBot(ctx, Bot{Name: "w", Backend: "fake"})
+	if _, err := svc.SaveBot(ctx, Bot{Name: "w", Backend: "fake"}); err != nil {
+		t.Fatalf("svc.SaveBot: %v", err)
+	}
 	res, _ = svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "tell me a story"})
 	if res.Replies[0].Data["source_check"] != nil {
 		t.Fatal("checked a reply that had no sources")
@@ -82,7 +90,9 @@ func TestDoubleCheck(t *testing.T) {
 			return
 		}
 		q := r.URL.Query().Get("q")
-		json.NewEncoder(w).Encode(map[string]any{"results": []any{map[string]any{"title": "About: " + q, "url": srv.URL + "/page/" + fmt.Sprint(len(q)), "content": "The tower was completed in 1889."}}})
+		if err := json.NewEncoder(w).Encode(map[string]any{"results": []any{map[string]any{"title": "About: " + q, "url": srv.URL + "/page/" + fmt.Sprint(len(q)), "content": "The tower was completed in 1889."}}}); err != nil {
+			t.Errorf("json.NewEncoder(w).Encode: %v", err)
+		}
 	}))
 	t.Cleanup(srv.Close)
 	model := &scripted{reply: func(req llm.ChatRequest, _ int) llm.ChatResponse {
@@ -95,14 +105,18 @@ func TestDoubleCheck(t *testing.T) {
 		return llm.ChatResponse{Content: "The Eiffel Tower was finished in 1889 and stands 500 metres tall. Eiffel kept a secret apartment at the top."}
 	}}
 	svc, ctx := newService(t, model)
-	svc.SaveBot(ctx, Bot{Name: "guide", Backend: "fake"})
+	if _, err := svc.SaveBot(ctx, Bot{Name: "guide", Backend: "fake"}); err != nil {
+		t.Fatalf("svc.SaveBot: %v", err)
+	}
 	conv, _ := svc.OpenDirect(ctx, Participant{Kind: KindUser, ID: "ann"}, Participant{Kind: KindBot, ID: "guide"})
 	res, _ := svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "tell me about the Eiffel Tower"})
 	msg := res.Replies[0]
 	if err := svc.CheckFacts(ctx, conv.ID, msg.ID, "ann"); err == nil || !strings.Contains(err.Error(), "web search") {
 		t.Fatalf("no web search: %v", err)
 	}
-	svc.SaveWebSearchConfig(ctx, websearch.Config{Provider: websearch.ProviderSearXNG, URL: srv.URL, Pages: true}, false)
+	if _, err := svc.SaveWebSearchConfig(ctx, websearch.Config{Provider: websearch.ProviderSearXNG, URL: srv.URL, Pages: true}, false); err != nil {
+		t.Fatalf("svc.SaveWebSearchConfig: %v", err)
+	}
 	if err := svc.CheckFacts(ctx, conv.ID, msg.ID, "ann"); err != nil {
 		t.Fatal(err)
 	}
@@ -110,7 +124,9 @@ func TestDoubleCheck(t *testing.T) {
 	for i := 0; i < 100; i++ {
 		m, _ := svc.store.GetMessage(ctx, conv.ID, msg.ID)
 		b, _ := json.Marshal(m.Data["check"])
-		json.Unmarshal(b, &fc)
+		if err := json.Unmarshal(b, &fc); err != nil {
+			t.Fatalf("json.Unmarshal: %v", err)
+		}
 		if fc.Status != "running" {
 			break
 		}

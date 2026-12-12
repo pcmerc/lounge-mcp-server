@@ -19,7 +19,11 @@ func fakeApp(t *testing.T) *httptest.Server {
 		if r.Method != "GET" && r.URL.Path != "/search/query" {
 			t.Errorf("a %s request: the connectors only read", r.Method)
 		}
-		j := func(v any) { json.NewEncoder(w).Encode(v) }
+		j := func(v any) {
+			if err := json.NewEncoder(w).Encode(v); err != nil {
+				t.Errorf("json.NewEncoder(w).Encode: %v", err)
+			}
+		}
 		switch {
 		case r.URL.Path == "/search/issues":
 			j(map[string]any{"items": []any{map[string]any{"number": 7, "title": "Login breaks", "html_url": "https://github.com/acme/web/issues/7", "repository_url": "https://" + r.Host + "/repos/acme/web"}}})
@@ -30,14 +34,18 @@ func fakeApp(t *testing.T) *httptest.Server {
 		case r.URL.Path == "/repos/acme/web/issues/7/comments":
 			j([]any{map[string]any{"user": map[string]any{"login": "cy"}, "body": "Seen it too."}})
 		case r.URL.Path == "/repos/acme/web/contents/docs/setup.md":
-			w.Write([]byte("# Setup\nRun make."))
+			if _, err := w.Write([]byte("# Setup\nRun make.")); err != nil {
+				t.Errorf("w.Write: %v", err)
+			}
 		case r.URL.Path == "/drive/v3/files/abcdefgh12" && r.URL.Query().Get("fields") != "":
 			j(map[string]any{"id": "abcdefgh12", "name": "Plan", "mimeType": "application/vnd.google-apps.document", "webViewLink": "https://docs.google.com/x"})
 		case r.URL.Path == "/drive/v3/files/abcdefgh12/export":
 			if r.URL.Query().Get("mimeType") != "text/plain" {
 				t.Errorf("export as %s", r.URL.Query().Get("mimeType"))
 			}
-			w.Write([]byte("The plan: ship it."))
+			if _, err := w.Write([]byte("The plan: ship it.")); err != nil {
+				t.Errorf("w.Write: %v", err)
+			}
 		default:
 			t.Logf("unexpected %s", r.URL)
 			w.WriteHeader(404)

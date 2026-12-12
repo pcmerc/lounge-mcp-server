@@ -19,16 +19,22 @@ func (c *client) addFiles(fields map[string]string, files map[string][]byte) (in
 	var buf bytes.Buffer
 	mw := multipart.NewWriter(&buf)
 	for k, v := range fields {
-		mw.WriteField(k, v)
+		if err := mw.WriteField(k, v); err != nil {
+			c.t.Fatal(err)
+		}
 	}
 	var paths []string
 	for name, data := range files {
 		fw, _ := mw.CreateFormFile("files", name)
-		fw.Write(data)
+		if _, err := fw.Write(data); err != nil {
+			c.t.Fatal(err)
+		}
 		paths = append(paths, name)
 	}
 	pj, _ := json.Marshal(paths)
-	mw.WriteField("paths", string(pj))
+	if err := mw.WriteField("paths", string(pj)); err != nil {
+		c.t.Fatal(err)
+	}
 	mw.Close()
 	req, _ := http.NewRequest("POST", c.ts.URL+"/ui/projects/upload", &buf)
 	req.Header.Set("Content-Type", mw.FormDataContentType())
@@ -38,9 +44,11 @@ func (c *client) addFiles(fields map[string]string, files map[string][]byte) (in
 		c.t.Fatal(err)
 	}
 	defer resp.Body.Close()
-	var out map[string]any
-	json.NewDecoder(resp.Body).Decode(&out)
-	return resp.StatusCode, out
+	var reply bytes.Buffer
+	if _, err := reply.ReadFrom(resp.Body); err != nil {
+		c.t.Fatal(err)
+	}
+	return resp.StatusCode, c.parseJSON(reply.Bytes())
 }
 
 func (c *client) fetch(path string) (*http.Response, []byte) {
@@ -62,7 +70,9 @@ func zipOf(t *testing.T, files map[string]string) []byte {
 		if err != nil {
 			t.Fatal(err)
 		}
-		io.WriteString(w, body)
+		if _, err := io.WriteString(w, body); err != nil {
+			t.Fatalf("io.WriteString: %v", err)
+		}
 	}
 	zw.Close()
 	return buf.Bytes()

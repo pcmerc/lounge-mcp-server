@@ -135,7 +135,9 @@ func TestPublishing(t *testing.T) {
 	if code, _ := open(bo.c); code != http.StatusFound {
 		t.Fatalf("users link while public is off: %d", code)
 	}
-	r.svc.SetFeatures(context.Background(), map[string]bool{chat.FeaturePublicLinks: true})
+	if _, err := r.svc.SetFeatures(context.Background(), map[string]bool{chat.FeaturePublicLinks: true}); err != nil {
+		t.Fatalf("r.svc.SetFeatures: %v", err)
+	}
 
 	// Taken down: gone for everyone. Unknown ids look the same.
 	ann.must("unpublish", map[string]any{"id": id})

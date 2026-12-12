@@ -100,7 +100,9 @@ func TestRefuses(t *testing.T) {
 	w, _ := zw.Create("word/document.xml")
 	chunk := bytes.Repeat([]byte("A"), 1<<20)
 	for i := 0; i < 70; i++ {
-		w.Write(chunk)
+		if _, err := w.Write(chunk); err != nil {
+			t.Fatalf("w.Write: %v", err)
+		}
 	}
 	zw.Close()
 	if _, err := Extract(ctx, "bomb.docx", buf.Bytes()); err == nil {

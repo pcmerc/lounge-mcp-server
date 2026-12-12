@@ -2,7 +2,6 @@ package web
 
 import (
 	"bytes"
-	"encoding/json"
 	"mime/multipart"
 	"net/http"
 	"strings"
@@ -15,10 +14,14 @@ func (c *client) uploadDocs(path string, cloud bool, files map[string]string) (i
 	mw := multipart.NewWriter(&body)
 	for name, data := range files {
 		fw, _ := mw.CreateFormFile("files", name)
-		fw.Write([]byte(data))
+		if _, err := fw.Write([]byte(data)); err != nil {
+			c.t.Fatal(err)
+		}
 	}
 	if cloud {
-		mw.WriteField("cloud", "1")
+		if err := mw.WriteField("cloud", "1"); err != nil {
+			c.t.Fatal(err)
+		}
 	}
 	mw.Close()
 	req, _ := http.NewRequest("POST", c.ts.URL+path, &body)
@@ -29,9 +32,11 @@ func (c *client) uploadDocs(path string, cloud bool, files map[string]string) (i
 		c.t.Fatal(err)
 	}
 	defer resp.Body.Close()
-	var out map[string]any
-	json.NewDecoder(resp.Body).Decode(&out)
-	return resp.StatusCode, out
+	var buf bytes.Buffer
+	if _, err := buf.ReadFrom(resp.Body); err != nil {
+		c.t.Fatal(err)
+	}
+	return resp.StatusCode, c.parseJSON(buf.Bytes())
 }
 
 func TestMyDocumentsAndCollections(t *testing.T) {
