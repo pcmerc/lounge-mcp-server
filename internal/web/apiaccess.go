@@ -298,7 +298,7 @@ func (g *Gateway) apiAuth(w http.ResponseWriter, r *http.Request) (*apiCaller, b
 		return fail(http.StatusForbidden, "API tokens only work over HTTPS.")
 	}
 	ip := g.clientIP(r)
-	if g.authIPs.blocked(ip) {
+	if g.authIPs.blocked(g.limitKey(r)) {
 		w.Header().Set("Retry-After", "300")
 		return fail(http.StatusTooManyRequests, "Too many failed attempts from your network. Try again in a few minutes.")
 	}
@@ -308,7 +308,7 @@ func (g *Gateway) apiAuth(w http.ResponseWriter, r *http.Request) (*apiCaller, b
 	}
 	t, err := g.chat.CheckAPIToken(r.Context(), raw, ip)
 	if err != nil {
-		g.authIPs.fail(ip)
+		g.authIPs.fail(g.limitKey(r))
 		g.chat.NoteAPIRefused("bad_auth") // the dashboard
 		return fail(http.StatusUnauthorized, "Invalid or expired API token. Make one under Your profile → API access.")
 	}

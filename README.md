@@ -1702,8 +1702,8 @@ in with it and pick your own under **Your profile → Change password**.
 - `-turn-off-two-step` also turns off two-step sign-in, if you can't get a
   code. Run it from the server's folder (or give `-secret-key-file`) so it can
   tell you whether two-step sign-in is on.
-- If sign-in still says there were too many attempts, wait 15 minutes or
-  restart the server.
+- If sign-in still says there were too many attempts, sign in from a browser
+  you've used before, wait 15 minutes, or restart the server.
 
 Anyone who can run this already holds the database password, so it asks for
 nothing else. Keep the DSN as private as the database.
@@ -4176,7 +4176,10 @@ first can't take it over.
 - Sign-in limits: 10 wrong passwords per account *and* address in 15 minutes
   (so nobody can lock you out from elsewhere), 100 per account from anywhere,
   60 sign-in requests per address in 10 minutes, 10 new accounts per address
-  an hour.
+  an hour. An IPv6 address counts as its whole /64 network. A browser that
+  has signed in to an account before (a year-long cookie) isn't held back by
+  that account's 100: its wrong passwords count against a limit of its own,
+  so others' guesses can't lock you out of your own devices.
 - Optional two-step sign-in with an authenticator app or emailed codes,
   with recovery codes (see Two-step sign-in).
 - Passkeys (WebAuthn) for signing in without a password (see Passkeys).

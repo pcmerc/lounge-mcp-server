@@ -92,7 +92,7 @@ func (g *Gateway) requestIsHTTPS(r *http.Request) bool {
 // authLimit caps sign-in, sign-up, reset and invitation requests per address.
 func (g *Gateway) authLimit(h http.HandlerFunc) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
-		ip := g.clientIP(r)
+		ip := g.limitKey(r)
 		if g.authIPs.blocked(ip) {
 			w.Header().Set("Retry-After", fmt.Sprint(int((5 * time.Minute).Seconds())))
 			writeJSON(w, http.StatusTooManyRequests, map[string]string{"error": "Too many attempts from your network. Try again in a few minutes."})
