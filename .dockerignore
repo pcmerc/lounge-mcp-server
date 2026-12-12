@@ -18,8 +18,7 @@ backups/
 activity.jsonl*
 memory.json
 
-# Not needed to build.
-.git/
+# Not needed to build. (.git is: go build takes the version from its tags.)
 .gitignore
 .dockerignore
 docker-compose*.yml

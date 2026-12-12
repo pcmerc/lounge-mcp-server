@@ -45,7 +45,9 @@ import (
 	"mcpserver/internal/web"
 )
 
-const version = "0.69.1"
+// version is the Lounge's version, as stampVersion works it out from the
+// build (see version.go).
+var version = stampVersion()
 
 type options struct {
 	mode, addr, promptsDir, toolsFile, botsFile string
@@ -143,7 +145,12 @@ func main() {
 	flag.BoolVar(&o.testCopy, "test-copy", false, "run as a test copy (e.g. of a restored backup): no emails, push notifications, scheduled posts, auto-delete or automatic backups, so it can't reach real people")
 	flag.BoolVar(&o.mcpStdio, "mcp-stdio", false, "let admins add MCP servers that are programs this server starts (they run with this server's rights)")
 	flag.StringVar(&o.activityLog, "activity-log", "", "the admins' activity log: sign-ins and changes (default: activity.jsonl in -data-dir; \"off\" for none)")
+	showVersion := flag.Bool("version", false, "print the version and exit")
 	flag.Parse()
+	if *showVersion {
+		fmt.Println(version)
+		return
+	}
 	flag.Visit(func(f *flag.Flag) {
 		if f.Name == "data-dir" {
 			o.dataDirSet = true

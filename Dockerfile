@@ -2,12 +2,21 @@
 # README's "Running with Docker Compose".
 #   docker compose build
 FROM golang:1.24-alpine AS build
+# git: the version comes from the checkout's tags (.git is in the build
+# context for this, and stays in this stage).
+RUN apk add --no-cache git
 WORKDIR /src
 COPY go.mod go.sum ./
 RUN go mod download
 COPY . .
-# Static, no cgo: the MySQL driver and everything else are pure Go.
-RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/mcp-server ./cmd/mcp-server
+# Without a git checkout (a source download), give the version:
+#   docker compose build --build-arg LOUNGE_VERSION=0.70.0
+ARG LOUNGE_VERSION=
+# git describe rather than go build's own stamping, which would call the
+# build "dirty" for the files .dockerignore leaves out. Static, no cgo: the
+# MySQL driver and everything else are pure Go.
+RUN v="${LOUNGE_VERSION:-$(git describe --tags --match 'v[0-9]*.[0-9]*.[0-9]*' 2>/dev/null || true)}" \
+ && CGO_ENABLED=0 go build -buildvcs=false -trimpath -ldflags="-s -w -X main.versionOverride=$v" -o /out/mcp-server ./cmd/mcp-server
 
 FROM alpine:3.21
 # Optional: iPhone (HEIC) photos, converted to JPEG when they arrive
