@@ -24,16 +24,22 @@ func fakeOpenAI(t *testing.T, key string, calls *atomic.Int32) *httptest.Server 
 		}
 		switch r.URL.Path {
 		case "/v1/models":
-			json.NewEncoder(w).Encode(map[string]any{"data": []any{map[string]any{"id": "fast-1"}, map[string]any{"id": "big-2"}}})
+			if err := json.NewEncoder(w).Encode(map[string]any{"data": []any{map[string]any{"id": "fast-1"}, map[string]any{"id": "big-2"}}}); err != nil {
+				t.Errorf("json.NewEncoder(w).Encode: %v", err)
+			}
 		case "/v1/chat/completions":
 			calls.Add(1)
 			var req struct {
 				Model string `json:"model"`
 			}
-			json.NewDecoder(r.Body).Decode(&req)
-			json.NewEncoder(w).Encode(map[string]any{"model": req.Model,
+			if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+				t.Errorf("json.NewDecoder(r.Body).Decode: %v", err)
+			}
+			if err := json.NewEncoder(w).Encode(map[string]any{"model": req.Model,
 				"choices": []any{map[string]any{"message": map[string]any{"content": "hi from " + req.Model}}},
-				"usage":   map[string]any{"prompt_tokens": 600, "completion_tokens": 100}})
+				"usage":   map[string]any{"prompt_tokens": 600, "completion_tokens": 100}}); err != nil {
+				t.Errorf("json.NewEncoder(w).Encode: %v", err)
+			}
 		}
 	}))
 	t.Cleanup(srv.Close)
@@ -90,7 +96,9 @@ func TestProviders(t *testing.T) {
 	if err != nil || res.Replies[0].Content != "hi from fast-1" {
 		t.Fatalf("reply %+v %v", res.Replies, err)
 	}
-	svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "again"}) // 1400 tokens now
+	if _, err := svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "again"}); err != nil {
+		t.Fatalf("svc.Send: %v", err)
+	} // 1400 tokens now
 	rep, _ := svc.Usage(ctx)
 	var prov, bot UsageLine
 	for _, l := range rep.Today {
@@ -107,7 +115,9 @@ func TestProviders(t *testing.T) {
 	if want := (1200*3.0 + 200*15.0) / 1e6; prov.Cost != want {
 		t.Fatalf("cost %v, want %v", prov.Cost, want)
 	}
-	svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "third"}) // goes over 1500
+	if _, err := svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "third"}); err != nil {
+		t.Fatalf("svc.Send: %v", err)
+	} // goes over 1500
 	_, err = svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "fourth"})
 	if !errors.Is(err, ErrOverLimit) || !strings.Contains(err.Error(), "daily limit of 1,500 tokens") {
 		t.Fatalf("limit: %v", err)
@@ -120,7 +130,9 @@ func TestProviders(t *testing.T) {
 	if err := svc.DeleteProvider(ctx, "router"); err == nil || !strings.Contains(err.Error(), "ivy") {
 		t.Fatalf("delete: %v", err)
 	}
-	svc.SaveBot(ctx, Bot{Name: "ivy", Backend: "fake"})
+	if _, err := svc.SaveBot(ctx, Bot{Name: "ivy", Backend: "fake"}); err != nil {
+		t.Fatalf("svc.SaveBot: %v", err)
+	}
 	if err := svc.DeleteProvider(ctx, "router"); err != nil {
 		t.Fatal(err)
 	}
@@ -190,7 +202,9 @@ func TestProviderTimeout(t *testing.T) {
 	}
 	// Changing the limit makes a new client.
 	p.TimeoutSec = 60
-	svc.SaveProvider(ctx, p)
+	if _, err := svc.SaveProvider(ctx, p); err != nil {
+		t.Fatalf("svc.SaveProvider: %v", err)
+	}
 	cm, _ = svc.chatModel("slow")
 	if got := cm.(*meter).inner.(*llm.OpenAI).Client.Timeout; got != time.Minute {
 		t.Fatalf("client timeout after edit = %v", got)
@@ -220,7 +234,9 @@ func busyServer(t *testing.T, refuse int32, hold time.Duration, inflight, peak, 
 		if n <= refuse {
 			w.Header().Set("Retry-After", "0")
 			w.WriteHeader(http.StatusTooManyRequests)
-			w.Write([]byte(`{"error":{"message":"rate limited"}}`))
+			if _, err := w.Write([]byte(`{"error":{"message":"rate limited"}}`)); err != nil {
+				t.Errorf("w.Write: %v", err)
+			}
 			return
 		}
 		cur := inflight.Add(1)
@@ -232,7 +248,9 @@ func busyServer(t *testing.T, refuse int32, hold time.Duration, inflight, peak, 
 			}
 		}
 		time.Sleep(hold)
-		json.NewEncoder(w).Encode(map[string]any{"choices": []any{map[string]any{"message": map[string]any{"content": "ok"}}}})
+		if err := json.NewEncoder(w).Encode(map[string]any{"choices": []any{map[string]any{"message": map[string]any{"content": "ok"}}}}); err != nil {
+			t.Errorf("json.NewEncoder(w).Encode: %v", err)
+		}
 	}))
 	t.Cleanup(srv.Close)
 	return srv
@@ -294,13 +312,17 @@ func TestProviderQueue(t *testing.T) {
 	<-sl.ch
 	// No limit: everything at once.
 	peak.Store(0)
-	svc.SaveProvider(ctx, Provider{Name: "q", Kind: llm.KindOpenAI, BaseURL: srv.URL})
+	if _, err := svc.SaveProvider(ctx, Provider{Name: "q", Kind: llm.KindOpenAI, BaseURL: srv.URL}); err != nil {
+		t.Fatalf("svc.SaveProvider: %v", err)
+	}
 	cm, _ = svc.chatModel("q")
 	for range 4 {
 		go func() { _, err := cm.Chat(ctx, llm.ChatRequest{Model: "m"}); errs <- err }()
 	}
 	for range 4 {
-		<-errs
+		if err := <-errs; err != nil {
+			t.Fatal(err)
+		}
 	}
 	if peak.Load() < 3 {
 		t.Fatalf("without a limit only %d ran at once", peak.Load())
@@ -314,7 +336,9 @@ func TestProviderBusyRetry(t *testing.T) {
 	var inflight, peak, calls atomic.Int32
 	srv := busyServer(t, 2, 0, &inflight, &peak, &calls)
 	svc, ctx := newService(t, &scripted{})
-	svc.SaveProvider(ctx, Provider{Name: "r", Kind: llm.KindOpenAI, Label: "Router", BaseURL: srv.URL})
+	if _, err := svc.SaveProvider(ctx, Provider{Name: "r", Kind: llm.KindOpenAI, Label: "Router", BaseURL: srv.URL}); err != nil {
+		t.Fatalf("svc.SaveProvider: %v", err)
+	}
 	cm, _ := svc.chatModel("r")
 	resp, err := cm.Chat(ctx, llm.ChatRequest{Model: "m"})
 	if err != nil || resp.Content != "ok" || calls.Load() != 3 {
@@ -323,7 +347,9 @@ func TestProviderBusyRetry(t *testing.T) {
 	// Always busy: gives up after 4 tries with a plain sentence.
 	var c2 atomic.Int32
 	srv2 := busyServer(t, 1000, 0, &inflight, &peak, &c2)
-	svc.SaveProvider(ctx, Provider{Name: "r", Kind: llm.KindOpenAI, Label: "Router", BaseURL: srv2.URL})
+	if _, err := svc.SaveProvider(ctx, Provider{Name: "r", Kind: llm.KindOpenAI, Label: "Router", BaseURL: srv2.URL}); err != nil {
+		t.Fatalf("svc.SaveProvider: %v", err)
+	}
 	cm, _ = svc.chatModel("r")
 	_, err = cm.Chat(ctx, llm.ChatRequest{Model: "m"})
 	var he *llm.HTTPError
@@ -334,7 +360,9 @@ func TestProviderBusyRetry(t *testing.T) {
 	var c3 atomic.Int32
 	srv3 := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { c3.Add(1); w.WriteHeader(400) }))
 	defer srv3.Close()
-	svc.SaveProvider(ctx, Provider{Name: "r", Kind: llm.KindOpenAI, BaseURL: srv3.URL})
+	if _, err := svc.SaveProvider(ctx, Provider{Name: "r", Kind: llm.KindOpenAI, BaseURL: srv3.URL}); err != nil {
+		t.Fatalf("svc.SaveProvider: %v", err)
+	}
 	cm, _ = svc.chatModel("r")
 	if _, err := cm.Chat(ctx, llm.ChatRequest{Model: "m"}); err == nil || c3.Load() != 1 {
 		t.Fatalf("bad request retried: %d calls", c3.Load())

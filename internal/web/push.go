@@ -193,7 +193,7 @@ func (g *Gateway) handleServiceWorker(w http.ResponseWriter, r *http.Request) {
 	h.Set("Content-Type", "text/javascript; charset=utf-8")
 	h.Set("Cache-Control", "no-cache")
 	h.Set("X-Content-Type-Options", "nosniff")
-	w.Write(b)
+	_, _ = w.Write(b)
 }
 
 func (g *Gateway) handleManifest(w http.ResponseWriter, r *http.Request) {
@@ -204,7 +204,7 @@ func (g *Gateway) handleManifest(w http.ResponseWriter, r *http.Request) {
 	}
 	w.Header().Set("Content-Type", "application/manifest+json")
 	w.Header().Set("Cache-Control", "no-cache")
-	w.Write(b)
+	_, _ = w.Write(b)
 }
 
 // prunePushSubs drops notifications for devices that are signed out (by

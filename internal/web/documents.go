@@ -87,7 +87,7 @@ func (g *Gateway) handleLibraryUpload(w http.ResponseWriter, r *http.Request, me
 		fail(http.StatusBadRequest, "The upload didn't arrive in one piece (files can be up to 20 MB).")
 		return
 	}
-	defer r.MultipartForm.RemoveAll()
+	defer func() { _ = r.MultipartForm.RemoveAll() }()
 	b, err := g.chat.Store().GetBot(r.Context(), r.FormValue("bot"))
 	if err != nil {
 		fail(http.StatusNotFound, "That bot doesn't exist.")

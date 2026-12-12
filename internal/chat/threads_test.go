@@ -9,11 +9,15 @@ import (
 func TestThreads(t *testing.T) {
 	model := counting(false)
 	svc, ctx := newService(t, model)
-	svc.SaveBot(ctx, Bot{Name: "kai", Backend: "fake"})
+	if _, err := svc.SaveBot(ctx, Bot{Name: "kai", Backend: "fake"}); err != nil {
+		t.Fatalf("svc.SaveBot: %v", err)
+	}
 	conv, _ := svc.CreateConversation(ctx, NewConversation{Kind: ConvRoom, Title: "t", Users: []Participant{{ID: "ann"}, {ID: "bo"}}, Bots: []string{"kai"}})
 	no := false
 	root, _ := svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "plans for friday?", Reply: &no})
-	svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "bo"}, Content: "main timeline chatter", Reply: &no})
+	if _, err := svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "bo"}, Content: "main timeline chatter", Reply: &no}); err != nil {
+		t.Fatalf("svc.Send: %v", err)
+	}
 
 	// A reply in the thread, and the bot's answer goes there too.
 	res, err := svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "bo"}, Content: "@kai pizza or tacos?", Thread: root.Message.ID})
@@ -46,7 +50,9 @@ func TestThreads(t *testing.T) {
 		t.Fatal(err, len(replies))
 	}
 	// A bot answering in the main timeline doesn't read the thread.
-	svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "@kai hello"})
+	if _, err := svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "@kai hello"}); err != nil {
+		t.Fatalf("svc.Send: %v", err)
+	}
 	all = ""
 	for _, m := range model.last().Messages {
 		all += m.Content + "\n"
@@ -60,7 +66,9 @@ func TestThreads(t *testing.T) {
 	if _, err := svc.Regenerate(ctx, conv.ID, res.Replies[0].ID); err == nil {
 		t.Fatal("regenerated a reply that isn't the thread's latest")
 	}
-	svc.DeleteMessage(ctx, conv.ID, r2.Message.ID)
+	if _, err := svc.DeleteMessage(ctx, conv.ID, r2.Message.ID); err != nil {
+		t.Fatalf("svc.DeleteMessage: %v", err)
+	}
 	if _, err := svc.Regenerate(ctx, conv.ID, res.Replies[0].ID); err != nil {
 		t.Fatal(err)
 	}
@@ -83,8 +91,12 @@ func TestMutesAndReads(t *testing.T) {
 	if err := svc.SetMute(ctx, "ann", "c1", true, time.Hour); err != nil {
 		t.Fatal(err)
 	}
-	svc.SetMute(ctx, "ann", "c2", true, 0)
-	svc.SetMute(ctx, "ann", "c3", true, time.Nanosecond)
+	if err := svc.SetMute(ctx, "ann", "c2", true, 0); err != nil {
+		t.Fatalf("svc.SetMute: %v", err)
+	}
+	if err := svc.SetMute(ctx, "ann", "c3", true, time.Nanosecond); err != nil {
+		t.Fatalf("svc.SetMute: %v", err)
+	}
 	time.Sleep(time.Millisecond)
 	if !svc.Muted("ann", "c1") || !svc.Muted("ann", "c2") || svc.Muted("ann", "c3") || svc.Muted("bo", "c1") {
 		t.Fatal("muted wrong")
@@ -92,7 +104,9 @@ func TestMutesAndReads(t *testing.T) {
 	if m := svc.Mutes("ann"); len(m) != 2 || m["c2"] != "" {
 		t.Fatalf("%v", m)
 	}
-	svc.SetMute(ctx, "ann", "c2", false, 0)
+	if err := svc.SetMute(ctx, "ann", "c2", false, 0); err != nil {
+		t.Fatalf("svc.SetMute: %v", err)
+	}
 	if svc.Muted("ann", "c2") {
 		t.Fatal("still muted")
 	}
@@ -102,21 +116,33 @@ func TestMutesAndReads(t *testing.T) {
 
 	events, cancel := svc.Subscribe("c1")
 	defer cancel()
-	svc.MarkRead(ctx, "c1", "ann", 5)
-	svc.MarkRead(ctx, "c1", "ann", 3) // never backwards
-	svc.MarkRead(ctx, "c1", "bo", 4)
+	if err := svc.MarkRead(ctx, "c1", "ann", 5); err != nil {
+		t.Fatalf("svc.MarkRead: %v", err)
+	}
+	if err := svc.MarkRead(ctx, "c1", "ann", 3); err != nil {
+		t.Fatalf("svc.MarkRead: %v", err)
+	} // never backwards
+	if err := svc.MarkRead(ctx, "c1", "bo", 4); err != nil {
+		t.Fatalf("svc.MarkRead: %v", err)
+	}
 	if r := svc.Reads("c1"); r["ann"].Seq != 5 || r["bo"].Seq != 4 {
 		t.Fatalf("%v", r)
 	}
 	if e := <-events; e.Type != ReadMoved || e.User != "ann" || e.Seq != 5 {
 		t.Fatalf("%+v", e)
 	}
-	svc.SetPrivate(ctx, "bo", true)
-	svc.MarkRead(ctx, "c1", "bo", 9)
+	if err := svc.SetPrivate(ctx, "bo", true); err != nil {
+		t.Fatalf("svc.SetPrivate: %v", err)
+	}
+	if err := svc.MarkRead(ctx, "c1", "bo", 9); err != nil {
+		t.Fatalf("svc.MarkRead: %v", err)
+	}
 	if r := svc.Reads("c1"); len(r) != 1 || !svc.Private("bo") {
 		t.Fatalf("private reads shown: %v", r)
 	}
-	svc.SetPrivate(ctx, "bo", false)
+	if err := svc.SetPrivate(ctx, "bo", false); err != nil {
+		t.Fatalf("svc.SetPrivate: %v", err)
+	}
 	if r := svc.Reads("c1"); len(r) != 1 {
 		t.Fatalf("forgotten reads came back: %v", r)
 	}

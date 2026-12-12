@@ -134,7 +134,7 @@ func Encrypt(payload []byte, uaPublic, authSecret []byte, asPriv *ecdh.PrivateKe
 	sealed := gcm.Seal(nil, nonce, append(append([]byte(nil), payload...), 2), nil) // 2: the last (only) record
 	var out bytes.Buffer
 	out.Write(salt)
-	binary.Write(&out, binary.BigEndian, uint32(rs))
+	_ = binary.Write(&out, binary.BigEndian, uint32(rs))
 	out.WriteByte(byte(len(asPublic)))
 	out.Write(asPublic)
 	out.Write(sealed)

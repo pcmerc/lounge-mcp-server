@@ -65,9 +65,3 @@ func (s *streamCount) remove(user string, ls *liveStream) {
 		s.open[user] = list
 	}
 }
-
-func (s *streamCount) count(user string) int {
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	return len(s.open[user])
-}

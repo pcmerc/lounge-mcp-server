@@ -14,7 +14,9 @@ import (
 func TestManagingAgents(t *testing.T) {
 	r := newRig(t)
 	ann, bo, cy := r.signup(t, "ann"), r.signup(t, "bo"), r.signup(t, "cy")
-	r.svc.SetFeatures(context.Background(), map[string]bool{chat.FeatureAPI: true})
+	if _, err := r.svc.SetFeatures(context.Background(), map[string]bool{chat.FeatureAPI: true}); err != nil {
+		t.Fatalf("r.svc.SetFeatures: %v", err)
+	}
 	ann.must("adminCreateAgent", map[string]any{"id": "hermes", "display_name": "Hermes", "owner": "bo"})
 
 	// bo owns it: sees it, makes its token; cy doesn't.

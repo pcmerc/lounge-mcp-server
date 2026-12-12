@@ -89,8 +89,12 @@ func badServerCase(t *testing.T, i int, reply []byte) {
 				return
 			}
 			buf := make([]byte, 4096)
-			c.Read(buf)
-			c.Write(reply)
+			if _, err := c.Read(buf); err != nil {
+				t.Errorf("c.Read: %v", err)
+			}
+			if _, err := c.Write(reply); err != nil {
+				t.Errorf("c.Write: %v", err)
+			}
 			c.Close()
 		}
 	}()

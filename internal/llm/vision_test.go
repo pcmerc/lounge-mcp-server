@@ -16,14 +16,20 @@ func capture(t *testing.T, reply string, status int) (*httptest.Server, *[]map[s
 	var bodies []map[string]any
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		var b map[string]any
-		json.NewDecoder(r.Body).Decode(&b)
+		if err := json.NewDecoder(r.Body).Decode(&b); err != nil {
+			t.Errorf("json.NewDecoder(r.Body).Decode: %v", err)
+		}
 		bodies = append(bodies, b)
 		if status != 200 && strings.Contains(mustJSON(b), "images") {
 			w.WriteHeader(status)
-			w.Write([]byte(`{"error":"this model is missing data required for image input"}`))
+			if _, err := w.Write([]byte(`{"error":"this model is missing data required for image input"}`)); err != nil {
+				t.Errorf("w.Write: %v", err)
+			}
 			return
 		}
-		w.Write([]byte(reply))
+		if _, err := w.Write([]byte(reply)); err != nil {
+			t.Errorf("w.Write: %v", err)
+		}
 	}))
 	t.Cleanup(srv.Close)
 	return srv, &bodies

@@ -219,7 +219,7 @@ func CheckLink(ctx context.Context, raw string, timeout time.Duration) string {
 		if err != nil {
 			return 0, err
 		}
-		io.Copy(io.Discard, io.LimitReader(resp.Body, 4096))
+		_, _ = io.Copy(io.Discard, io.LimitReader(resp.Body, 4096)) // so the connection can be reused
 		resp.Body.Close()
 		return resp.StatusCode, nil
 	}

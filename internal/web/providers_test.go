@@ -16,7 +16,9 @@ func TestProviderAdmin(t *testing.T) {
 			w.WriteHeader(401)
 			return
 		}
-		json.NewEncoder(w).Encode(map[string]any{"data": []any{map[string]any{"id": "model-a"}}})
+		if err := json.NewEncoder(w).Encode(map[string]any{"data": []any{map[string]any{"id": "model-a"}}}); err != nil {
+			t.Errorf("json.NewEncoder(w).Encode: %v", err)
+		}
 	}))
 	defer srv.Close()
 	prov := map[string]any{"name": "router", "kind": "openai", "base_url": srv.URL, "api_key": "sk-live", "label": "OpenRouter", "cloud": true, "daily_tokens": 100000}

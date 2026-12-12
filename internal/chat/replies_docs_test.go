@@ -9,8 +9,12 @@ import (
 func TestReplies(t *testing.T) {
 	model := counting(false)
 	svc, ctx := newService(t, model)
-	svc.SaveBot(ctx, Bot{Name: "kai", Backend: "fake"})
-	svc.SaveBot(ctx, Bot{Name: "lee", Backend: "fake"})
+	if _, err := svc.SaveBot(ctx, Bot{Name: "kai", Backend: "fake"}); err != nil {
+		t.Fatalf("svc.SaveBot: %v", err)
+	}
+	if _, err := svc.SaveBot(ctx, Bot{Name: "lee", Backend: "fake"}); err != nil {
+		t.Fatalf("svc.SaveBot: %v", err)
+	}
 	conv, _ := svc.CreateConversation(ctx, NewConversation{Kind: ConvRoom, Title: "r", Users: []Participant{{ID: "ann"}}, Bots: []string{"kai", "lee"}})
 	r, err := svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "@lee tell me a fact about owls"})
 	if err != nil || len(r.Replies) != 1 || r.Replies[0].AuthorID != "lee" {
@@ -45,7 +49,9 @@ func TestDocuments(t *testing.T) {
 	model := counting(false)
 	svc, m := filesService(t, model)
 	ctx := t.Context()
-	svc.SaveBot(ctx, Bot{Name: "kai", Backend: "fake"})
+	if _, err := svc.SaveBot(ctx, Bot{Name: "kai", Backend: "fake"}); err != nil {
+		t.Fatalf("svc.SaveBot: %v", err)
+	}
 	conv, _ := svc.CreateConversation(ctx, NewConversation{Users: []Participant{{ID: "ann"}}, Bots: []string{"kai"}})
 
 	pdf, _ := os.ReadFile("../docs/testdata/simple.pdf")
@@ -84,7 +90,9 @@ func TestDocuments(t *testing.T) {
 	if _, err := svc.AddLibraryDocument(ctx, "nobody", "x.txt", "ann", []byte("x")); err == nil {
 		t.Fatal("library for a missing bot")
 	}
-	svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "When do warranty claims have to be filed?"})
+	if _, err := svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "When do warranty claims have to be filed?"}); err != nil {
+		t.Fatalf("svc.Send: %v", err)
+	}
 	sys := model.last().Messages[0].Content
 	if !strings.Contains(sys, "From your reference library (handbook.txt)") || !strings.Contains(sys, "within ninety days of purchase") ||
 		strings.Count(sys, "office plants") > 25 {

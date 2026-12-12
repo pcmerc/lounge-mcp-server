@@ -12,7 +12,9 @@ import (
 func TestPolls(t *testing.T) {
 	model := counting(false)
 	svc, ctx := newService(t, model)
-	svc.SaveBot(ctx, Bot{Name: "kai", Backend: "fake", Tools: []string{pollToolName}})
+	if _, err := svc.SaveBot(ctx, Bot{Name: "kai", Backend: "fake", Tools: []string{pollToolName}}); err != nil {
+		t.Fatalf("svc.SaveBot: %v", err)
+	}
 	conv, _ := svc.CreateConversation(ctx, NewConversation{Kind: ConvRoom, Title: "t", Users: []Participant{{ID: "ann"}, {ID: "bo"}}, Bots: []string{"kai"}})
 	if _, err := svc.CreatePoll(ctx, conv.ID, Participant{Kind: KindUser, ID: "ann"}, "Lunch?", []string{"Pizza"}, false); err == nil {
 		t.Fatal("one answer accepted")
@@ -31,8 +33,12 @@ func TestPolls(t *testing.T) {
 	if _, err := svc.Vote(ctx, conv.ID, m.ID, "ann", []string{"o1", "o2"}); err == nil {
 		t.Fatal("two answers on a one-answer poll")
 	}
-	svc.Vote(ctx, conv.ID, m.ID, "ann", []string{"o1"})
-	svc.Vote(ctx, conv.ID, m.ID, "bo", []string{"o1"})
+	if _, err := svc.Vote(ctx, conv.ID, m.ID, "ann", []string{"o1"}); err != nil {
+		t.Fatalf("svc.Vote: %v", err)
+	}
+	if _, err := svc.Vote(ctx, conv.ID, m.ID, "bo", []string{"o1"}); err != nil {
+		t.Fatalf("svc.Vote: %v", err)
+	}
 	p, _ = svc.Vote(ctx, conv.ID, m.ID, "bo", []string{"o2"}) // changes his mind
 	if len(p.Options[0].Votes) != 1 || len(p.Options[1].Votes) != 1 {
 		t.Fatalf("%+v", p)
@@ -40,12 +46,16 @@ func TestPolls(t *testing.T) {
 	if _, err := svc.Vote(ctx, conv.ID, m.ID, "cy", []string{"o1"}); err == nil {
 		t.Fatal("outsider voted")
 	}
-	svc.ClosePoll(ctx, conv.ID, m.ID, true)
+	if _, err := svc.ClosePoll(ctx, conv.ID, m.ID, true); err != nil {
+		t.Fatalf("svc.ClosePoll: %v", err)
+	}
 	if _, err := svc.Vote(ctx, conv.ID, m.ID, "ann", []string{"o2"}); err == nil {
 		t.Fatal("voted on a closed poll")
 	}
 	// The bot sees the results, and has the poll tool.
-	svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "@kai who won?"})
+	if _, err := svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "@kai who won?"}); err != nil {
+		t.Fatalf("svc.Send: %v", err)
+	}
 	req := model.last()
 	all := ""
 	for _, msg := range req.Messages {
@@ -75,7 +85,9 @@ func TestPinsAndSaved(t *testing.T) {
 	if err != nil || len(pins) != 1 || pins[0].Excerpt != "the wifi password is on the fridge" || pins[0].By != "ann" {
 		t.Fatalf("%+v %v", pins, err)
 	}
-	svc.SetPinned(ctx, conv.ID, r.Message.ID, "ann", true) // twice is once
+	if _, err := svc.SetPinned(ctx, conv.ID, r.Message.ID, "ann", true); err != nil {
+		t.Fatalf("svc.SetPinned: %v", err)
+	} // twice is once
 	if len(svc.Pins(conv.ID)) != 1 {
 		t.Fatal("pinned twice")
 	}

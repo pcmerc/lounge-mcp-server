@@ -26,7 +26,9 @@ func fakeAPI(t *testing.T, path string, responses ...string) (*httptest.Server, 
 		}
 		bodies = append(bodies, m)
 		w.Header().Set("Content-Type", "application/json")
-		io.WriteString(w, responses[min(n, len(responses)-1)])
+		if _, err := io.WriteString(w, responses[min(n, len(responses)-1)]); err != nil {
+			t.Errorf("io.WriteString: %v", err)
+		}
 		n++
 	}))
 	t.Cleanup(srv.Close)

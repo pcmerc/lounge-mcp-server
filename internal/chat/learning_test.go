@@ -42,13 +42,19 @@ func TestLearningFromRoomsAndRatings(t *testing.T) {
 		return llm.ChatResponse{Content: "Sure."}
 	}}
 	svc, ctx := newService(t, model)
-	svc.SaveBot(ctx, Bot{Name: "chef", Backend: "fake", Learning: true})
+	if _, err := svc.SaveBot(ctx, Bot{Name: "chef", Backend: "fake", Learning: true}); err != nil {
+		t.Fatalf("svc.SaveBot: %v", err)
+	}
 	room, _ := svc.CreateConversation(ctx, NewConversation{Kind: ConvRoom, Title: "Kitchen", CreatedBy: "ann",
 		Users: []Participant{{ID: "ann", Name: "Ann"}}, Bots: []string{"chef"}})
 	dm, _ := svc.OpenDirect(ctx, Participant{Kind: KindUser, ID: "bo"}, Participant{Kind: KindBot, ID: "chef"})
 	for i := 0; i < learnEvery; i++ {
-		svc.Send(ctx, SendParams{ConversationID: room.ID, User: Participant{ID: "ann", Name: "Ann"}, Content: "how do I make risotto, Ann here?"})
-		svc.Send(ctx, SendParams{ConversationID: dm.ID, User: Participant{ID: "bo", Name: "Bo"}, Content: "secret family recipe"})
+		if _, err := svc.Send(ctx, SendParams{ConversationID: room.ID, User: Participant{ID: "ann", Name: "Ann"}, Content: "how do I make risotto, Ann here?"}); err != nil {
+			t.Fatalf("svc.Send: %v", err)
+		}
+		if _, err := svc.Send(ctx, SendParams{ConversationID: dm.ID, User: Participant{ID: "bo", Name: "Bo"}, Content: "secret family recipe"}); err != nil {
+			t.Fatalf("svc.Send: %v", err)
+		}
 	}
 	waitUntil(t, "a reflection", func() bool { return svc.PendingLessons("chef") == 2 })
 	mu.Lock()
@@ -68,7 +74,9 @@ func TestLearningFromRoomsAndRatings(t *testing.T) {
 	if _, err := svc.SaveLesson(ctx, "chef", Lesson{ID: l.Lessons[0].ID, Text: "Keep replies under 100 words."}); err != nil {
 		t.Fatal(err)
 	}
-	svc.Send(ctx, SendParams{ConversationID: room.ID, User: Participant{ID: "ann"}, Content: "and paella?"})
+	if _, err := svc.Send(ctx, SendParams{ConversationID: room.ID, User: Participant{ID: "ann"}, Content: "and paella?"}); err != nil {
+		t.Fatalf("svc.Send: %v", err)
+	}
 	if sys := model.reqs[len(model.reqs)-1].Messages[0].Content; !strings.Contains(sys, "Lessons from your past conversations") || !strings.Contains(sys, "under 100 words") || strings.Contains(sys, "Ask one question") {
 		t.Fatalf("prompt: %s", sys)
 	}
@@ -114,11 +122,15 @@ func TestOptillmTechnique(t *testing.T) {
 	ts := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		b, _ := io.ReadAll(r.Body)
 		var m map[string]any
-		json.Unmarshal(b, &m)
+		if err := json.Unmarshal(b, &m); err != nil {
+			t.Errorf("json.Unmarshal: %v", err)
+		}
 		mu.Lock()
 		bodies = append(bodies, m)
 		mu.Unlock()
-		w.Write([]byte(`{"model":"llama3.2","choices":[{"message":{"content":"Hi."}}]}`))
+		if _, err := w.Write([]byte(`{"model":"llama3.2","choices":[{"message":{"content":"Hi."}}]}`)); err != nil {
+			t.Errorf("w.Write: %v", err)
+		}
 	}))
 	defer ts.Close()
 	svc, ctx := newService(t, &scripted{})
@@ -131,8 +143,12 @@ func TestOptillmTechnique(t *testing.T) {
 	if _, err := svc.SaveBot(ctx, Bot{Name: "bad", Backend: "opt", Technique: "spl; rm -rf"}); err == nil {
 		t.Fatal("bad technique accepted")
 	}
-	svc.SaveBot(ctx, Bot{Name: "thinker", Backend: "opt", Model: "llama3.2", Technique: "SPL&memory", TechniqueLearning: true})
-	svc.SaveBot(ctx, Bot{Name: "plainbot", Backend: "plain", Technique: "re2"})
+	if _, err := svc.SaveBot(ctx, Bot{Name: "thinker", Backend: "opt", Model: "llama3.2", Technique: "SPL&memory", TechniqueLearning: true}); err != nil {
+		t.Fatalf("svc.SaveBot: %v", err)
+	}
+	if _, err := svc.SaveBot(ctx, Bot{Name: "plainbot", Backend: "plain", Technique: "re2"}); err != nil {
+		t.Fatalf("svc.SaveBot: %v", err)
+	}
 	for _, name := range []string{"thinker", "plainbot"} {
 		c, _ := svc.OpenDirect(ctx, Participant{Kind: KindUser, ID: "ann"}, Participant{Kind: KindBot, ID: name})
 		if _, err := svc.Send(ctx, SendParams{ConversationID: c.ID, User: Participant{ID: "ann"}, Content: "hi"}); err != nil {

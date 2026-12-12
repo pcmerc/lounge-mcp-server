@@ -44,7 +44,7 @@ func (c SkillScriptConfig) withDefaults() SkillScriptConfig {
 
 func (s *Service) SkillScriptConfig() SkillScriptConfig {
 	var c SkillScriptConfig
-	json.Unmarshal([]byte(s.settingValues()[skillScriptsKey]), &c)
+	_ = json.Unmarshal([]byte(s.settingValues()[skillScriptsKey]), &c)
 	return c.withDefaults()
 }
 
@@ -579,7 +579,11 @@ func (s *Service) runScriptThrowaway(ctx context.Context, sk Skill, r scriptRun)
 	if err != nil {
 		return tools.Result{}, fmt.Errorf("couldn't make the container: %v", err)
 	}
-	defer cl.Remove(bg, id)
+	defer func() {
+		if err := cl.Remove(bg, id); err != nil {
+			s.log.Printf("skills: removing container %s: %v", id, err)
+		}
+	}()
 	uid, gid := ccfg.uidGid()
 	if err := cl.WriteFiles(ctx, id, "/", skillFiles(sk, "skill"), 0, 0); err != nil {
 		return tools.Result{}, err

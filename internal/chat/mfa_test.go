@@ -102,7 +102,9 @@ func TestMFASetupAndUse(t *testing.T) {
 		t.Fatalf("everything off should clear recovery codes: %+v", st)
 	}
 	// Who has it, for the admin list; and deleting the account clears it.
-	svc.EnableEmailMFA(ctx, "ann")
+	if _, err := svc.EnableEmailMFA(ctx, "ann"); err != nil {
+		t.Fatalf("svc.EnableEmailMFA: %v", err)
+	}
 	if who, _ := svc.MFAUsers(ctx); !who["ann"] {
 		t.Fatal("MFAUsers misses ann")
 	}
@@ -119,7 +121,9 @@ func TestSetupExpires(t *testing.T) {
 	secret, _ := svc.BeginTOTP(ctx, "bo")
 	st, _ := svc.MFA(ctx, "bo")
 	st.PendingUntil = time.Now().Add(-time.Second)
-	svc.SaveMFA(ctx, "bo", st)
+	if err := svc.SaveMFA(ctx, "bo", st); err != nil {
+		t.Fatalf("svc.SaveMFA: %v", err)
+	}
 	if _, err := svc.ConfirmTOTP(ctx, "bo", TOTPCode(secret, time.Now())); err == nil {
 		t.Fatal("expired setup confirmed")
 	}

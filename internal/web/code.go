@@ -339,7 +339,7 @@ func (g *Gateway) handleCodeDownload(w http.ResponseWriter, r *http.Request, me 
 	w.Header().Set("Content-Disposition", fmt.Sprintf(`attachment; filename="workspace-%s.tar"`, cs.ID))
 	w.Header().Set("X-Content-Type-Options", "nosniff")
 	w.Header().Set("Cache-Control", "no-store")
-	io.Copy(w, rc)
+	_, _ = io.Copy(w, rc)
 }
 
 // ---------------------------------------------------------------- the live session page
@@ -365,7 +365,7 @@ func (g *Gateway) serveCodePage(w http.ResponseWriter, r *http.Request, convID, 
 	notFound := func(msg string) {
 		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
 		w.WriteHeader(http.StatusNotFound)
-		io.WriteString(w, msg)
+		_, _ = io.WriteString(w, msg)
 	}
 	ctx := r.Context()
 	pubID, _ := codeMark(msgID)
@@ -404,7 +404,7 @@ func (g *Gateway) serveCodePage(w http.ResponseWriter, r *http.Request, convID, 
 			out["next"] = strings.Replace(prefix, tok, next, 1)
 		}
 		w.Header().Set("Content-Type", "application/json")
-		json.NewEncoder(w).Encode(out)
+		_ = json.NewEncoder(w).Encode(out)
 	case "_lounge/session", "":
 		evs, last := g.chat.CodeEvents(cs, 0, 500)
 		blob, _ := json.Marshal(map[string]any{"session": g.pageView(ctx, cs), "events": evs, "last": last, "diff": g.chat.CodeDiff(cs)})

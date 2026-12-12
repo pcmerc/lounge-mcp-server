@@ -26,10 +26,12 @@ func TestResearch(t *testing.T) {
 			return
 		}
 		n := searches.Add(1)
-		json.NewEncoder(w).Encode(map[string]any{"results": []any{
+		if err := json.NewEncoder(w).Encode(map[string]any{"results": []any{
 			map[string]any{"title": fmt.Sprintf("Result %d-a", n), "url": fmt.Sprintf("%s/page/%da", srv.URL, n), "content": "snippet a"},
 			map[string]any{"title": fmt.Sprintf("Result %d-b", n), "url": fmt.Sprintf("%s/page/%db", srv.URL, n), "content": "snippet b"},
-		}})
+		}}); err != nil {
+			t.Errorf("json.NewEncoder(w).Encode: %v", err)
+		}
 	}))
 	t.Cleanup(srv.Close)
 	model := &scripted{reply: func(req llm.ChatRequest, _ int) llm.ChatResponse {
@@ -42,8 +44,12 @@ func TestResearch(t *testing.T) {
 		return llm.ChatResponse{Content: "30 days [1]."}
 	}}
 	svc, ctx := newService(t, model)
-	svc.SaveWebSearchConfig(ctx, websearch.Config{Provider: websearch.ProviderSearXNG, URL: srv.URL, Pages: true}, false)
-	svc.SaveBot(ctx, Bot{Name: "saul", Backend: "fake", WebSearch: WebAuto})
+	if _, err := svc.SaveWebSearchConfig(ctx, websearch.Config{Provider: websearch.ProviderSearXNG, URL: srv.URL, Pages: true}, false); err != nil {
+		t.Fatalf("svc.SaveWebSearchConfig: %v", err)
+	}
+	if _, err := svc.SaveBot(ctx, Bot{Name: "saul", Backend: "fake", WebSearch: WebAuto}); err != nil {
+		t.Fatalf("svc.SaveBot: %v", err)
+	}
 	conv, _ := svc.OpenDirect(ctx, Participant{Kind: KindUser, ID: "ann"}, Participant{Kind: KindBot, ID: "saul"})
 
 	res, err := svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "research: how much notice to end a month-to-month commercial lease in California"})
@@ -69,16 +75,26 @@ func TestResearch(t *testing.T) {
 		t.Fatalf("abilities missing: %s", sys)
 	}
 	// Without pages allowed: summaries only.
-	svc.SaveWebSearchConfig(ctx, websearch.Config{Provider: websearch.ProviderSearXNG, URL: srv.URL}, false)
+	if _, err := svc.SaveWebSearchConfig(ctx, websearch.Config{Provider: websearch.ProviderSearXNG, URL: srv.URL}, false); err != nil {
+		t.Fatalf("svc.SaveWebSearchConfig: %v", err)
+	}
 	before := pages.Load()
-	svc.SaveBot(ctx, Bot{Name: "saul", Backend: "fake", WebSearch: WebResearch})
-	svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "What is the notice period for commercial leases?"})
+	if _, err := svc.SaveBot(ctx, Bot{Name: "saul", Backend: "fake", WebSearch: WebResearch}); err != nil {
+		t.Fatalf("svc.SaveBot: %v", err)
+	}
+	if _, err := svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "What is the notice period for commercial leases?"}); err != nil {
+		t.Fatalf("svc.Send: %v", err)
+	}
 	if pages.Load() != before {
 		t.Fatal("read pages although the admin didn't allow it")
 	}
 	// Web search off for the bot: it says so instead of guessing.
-	svc.SaveBot(ctx, Bot{Name: "saul", Backend: "fake"})
-	svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "Can you search the web?"})
+	if _, err := svc.SaveBot(ctx, Bot{Name: "saul", Backend: "fake"}); err != nil {
+		t.Fatalf("svc.SaveBot: %v", err)
+	}
+	if _, err := svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "Can you search the web?"}); err != nil {
+		t.Fatalf("svc.Send: %v", err)
+	}
 	if sys := model.last().Messages[0].Content; !strings.Contains(sys, "You can't search the web in this chat") {
 		t.Fatalf("%s", sys)
 	}

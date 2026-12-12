@@ -161,7 +161,7 @@ func serveArtifactLib(w http.ResponseWriter, r *http.Request, version, name stri
 	if err != nil || strings.Contains(name, "/") || version != artifactLibVersion {
 		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
 		w.WriteHeader(http.StatusNotFound)
-		io.WriteString(w, "No such library.")
+		_, _ = io.WriteString(w, "No such library.")
 		return
 	}
 	if strings.HasSuffix(name, ".txt") {
@@ -172,7 +172,7 @@ func serveArtifactLib(w http.ResponseWriter, r *http.Request, version, name stri
 	w.Header().Set("Cache-Control", "public, max-age=31536000, immutable")
 	w.Header().Set("Content-Length", strconv.Itoa(len(data)))
 	if r.Method != http.MethodHead {
-		w.Write(data)
+		_, _ = w.Write(data)
 	}
 }
 

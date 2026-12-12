@@ -205,12 +205,6 @@ type libEntry struct {
 
 var libCache = &libraryCache{m: map[string]libEntry{}}
 
-func (c *libraryCache) drop(bot string) {
-	c.mu.Lock()
-	delete(c.m, bot)
-	c.mu.Unlock()
-}
-
 func (s *Service) libraryPassages(bot string, list []DocRef) []docs.Passage {
 	ids := make([]string, len(list))
 	for i, d := range list {

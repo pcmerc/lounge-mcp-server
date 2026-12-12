@@ -17,7 +17,9 @@ func TestDraftBot(t *testing.T) {
 "avatar":"👨🏽‍🍳 extra","color":"#C0392B","appearance":"A stout man in a white apron.","system_prompt":"Keep replies short."}` + "\n```"}
 	}}
 	svc, ctx := newService(t, model)
-	svc.SaveBot(ctx, Bot{Name: "chef-marco", Backend: "echo"}) // the handle is taken
+	if _, err := svc.SaveBot(ctx, Bot{Name: "chef-marco", Backend: "echo"}); err != nil {
+		t.Fatalf("svc.SaveBot: %v", err)
+	} // the handle is taken
 
 	if _, err := svc.DraftBot(ctx, BotDraftParams{Description: "  ", Backend: "fake"}); err == nil {
 		t.Fatal("empty description accepted")

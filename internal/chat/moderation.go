@@ -125,10 +125,10 @@ func (s *Service) SetKeepDays(ctx context.Context, convID, by string, days int) 
 
 // KeepLabel: "1 day", "90 days", "1 year".
 func KeepLabel(days int) string {
-	switch {
-	case days == 365:
+	switch days {
+	case 365:
 		return "1 year"
-	case days == 1:
+	case 1:
 		return "1 day"
 	}
 	return fmt.Sprintf("%d days", days)

@@ -64,7 +64,9 @@ func TestRules(t *testing.T) {
 // when a proxy carries the request, and can reach a proxy on this machine.
 func TestGuard(t *testing.T) {
 	proxy := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		io.WriteString(w, "via proxy: "+r.URL.String()) // (a forward proxy gets the full address)
+		if _, err := io.WriteString(w, "via proxy: "+r.URL.String()); err != nil {
+			t.Errorf("io.WriteString: %v", err)
+		} // (a forward proxy gets the full address)
 	}))
 	defer proxy.Close()
 	fakeDNS(t, map[string]string{"public.example.com": "93.184.216.34", "sneaky.example.com": "10.0.0.5"})

@@ -20,7 +20,9 @@ func TestConsole(t *testing.T) {
 		return llm.ChatResponse{Content: "Ann: here's the fix\n```go\nfmt.Println(1)\n```", Model: req.Model}
 	}}
 	svc, ctx := newService(t, model)
-	svc.CreateUser(ctx, User{ID: "ann", DisplayName: "Ann"})
+	if _, err := svc.CreateUser(ctx, User{ID: "ann", DisplayName: "Ann"}); err != nil {
+		t.Fatalf("svc.CreateUser: %v", err)
+	}
 	ann := Participant{ID: "ann", Name: "Ann"}
 
 	if svc.CanUseConsole("ann", false) || svc.CanUseConsole("ann", true) {
@@ -35,7 +37,9 @@ func TestConsole(t *testing.T) {
 	if got := svc.ConsoleConfig().Models; len(got) != 2 {
 		t.Fatalf("duplicates kept: %+v", got)
 	}
-	svc.SetFeatures(ctx, map[string]bool{FeatureConsole: true})
+	if _, err := svc.SetFeatures(ctx, map[string]bool{FeatureConsole: true}); err != nil {
+		t.Fatalf("svc.SetFeatures: %v", err)
+	}
 	if !svc.CanUseConsole("ann", false) {
 		t.Fatal("everyone can't use it")
 	}
@@ -106,11 +110,15 @@ func TestConsole(t *testing.T) {
 	}
 
 	// Taken off the list: the chat stays, but the model doesn't answer.
-	svc.SaveConsoleConfig(ctx, ConsoleConfig{Who: "everyone", Models: []ConsoleModel{{Backend: "fake", Model: "m1"}}})
+	if _, err := svc.SaveConsoleConfig(ctx, ConsoleConfig{Who: "everyone", Models: []ConsoleModel{{Backend: "fake", Model: "m1"}}}); err != nil {
+		t.Fatalf("svc.SaveConsoleConfig: %v", err)
+	}
 	if _, err := svc.Send(ctx, SendParams{ConversationID: conv.ID, User: ann, Content: "still there?"}); err == nil || !strings.Contains(err.Error(), "isn't offered") {
 		t.Fatalf("removed model answered: %v", err)
 	}
-	svc.SaveConsoleConfig(ctx, ConsoleConfig{Who: "admins", Models: []ConsoleModel{{Backend: "fake", Model: "m2"}}})
+	if _, err := svc.SaveConsoleConfig(ctx, ConsoleConfig{Who: "admins", Models: []ConsoleModel{{Backend: "fake", Model: "m2"}}}); err != nil {
+		t.Fatalf("svc.SaveConsoleConfig: %v", err)
+	}
 	if _, err := svc.Send(ctx, SendParams{ConversationID: conv.ID, User: ann, Content: "and now?"}); err == nil {
 		t.Fatal("answered someone who may not use the console any more")
 	}
@@ -140,10 +148,16 @@ func TestConsoleWritesFiles(t *testing.T) {
 	}}
 	svc, _ := filesService(t, model)
 	ctx := t.Context()
-	svc.CreateUser(ctx, User{ID: "ann"})
+	if _, err := svc.CreateUser(ctx, User{ID: "ann"}); err != nil {
+		t.Fatalf("svc.CreateUser: %v", err)
+	}
 	ann := Participant{ID: "ann", Name: "Ann"}
-	svc.SaveConsoleConfig(ctx, ConsoleConfig{Who: "everyone", Models: []ConsoleModel{{Backend: "fake", Model: "m1"}}})
-	svc.SetFeatures(ctx, map[string]bool{FeatureConsole: true})
+	if _, err := svc.SaveConsoleConfig(ctx, ConsoleConfig{Who: "everyone", Models: []ConsoleModel{{Backend: "fake", Model: "m1"}}}); err != nil {
+		t.Fatalf("svc.SaveConsoleConfig: %v", err)
+	}
+	if _, err := svc.SetFeatures(ctx, map[string]bool{FeatureConsole: true}); err != nil {
+		t.Fatalf("svc.SetFeatures: %v", err)
+	}
 	conv, _, err := svc.NewConsoleChat(ctx, ann, "fake", "m1")
 	if err != nil {
 		t.Fatal(err)
@@ -162,7 +176,9 @@ func TestConsoleWritesFiles(t *testing.T) {
 	}
 	// Turned off for the chat: the code stays in the reply.
 	no := false
-	svc.UpdateConsoleChat(ctx, conv.ID, ConsoleUpdate{Files: &no})
+	if _, err := svc.UpdateConsoleChat(ctx, conv.ID, ConsoleUpdate{Files: &no}); err != nil {
+		t.Fatalf("svc.UpdateConsoleChat: %v", err)
+	}
 	res, _ = svc.Send(ctx, SendParams{ConversationID: conv.ID, User: ann, Content: "again"})
 	if _, ok := ProjectOf(res.Replies[0]); ok || !strings.Contains(res.Replies[0].Content, "print(") {
 		t.Fatalf("files written anyway: %q", res.Replies[0].Content)
@@ -178,9 +194,15 @@ func TestConsoleFiles(t *testing.T) {
 	}}
 	svc, _ := filesService(t, model)
 	ctx := t.Context()
-	svc.CreateUser(ctx, User{ID: "ann"})
-	svc.SaveConsoleConfig(ctx, ConsoleConfig{Who: "everyone", Models: []ConsoleModel{{Backend: "fake", Model: "m1"}}})
-	svc.SetFeatures(ctx, map[string]bool{FeatureConsole: true, FeatureFiles: true})
+	if _, err := svc.CreateUser(ctx, User{ID: "ann"}); err != nil {
+		t.Fatalf("svc.CreateUser: %v", err)
+	}
+	if _, err := svc.SaveConsoleConfig(ctx, ConsoleConfig{Who: "everyone", Models: []ConsoleModel{{Backend: "fake", Model: "m1"}}}); err != nil {
+		t.Fatalf("svc.SaveConsoleConfig: %v", err)
+	}
+	if _, err := svc.SetFeatures(ctx, map[string]bool{FeatureConsole: true, FeatureFiles: true}); err != nil {
+		t.Fatalf("svc.SetFeatures: %v", err)
+	}
 	conv, _, err := svc.NewConsoleChat(ctx, Participant{ID: "ann"}, "fake", "m1")
 	if err != nil {
 		t.Fatal(err)
@@ -242,10 +264,16 @@ func TestConsoleWorkspace(t *testing.T) {
 	}}
 	svc, _ := filesService(t, model)
 	ctx := t.Context()
-	svc.CreateUser(ctx, User{ID: "ann"})
+	if _, err := svc.CreateUser(ctx, User{ID: "ann"}); err != nil {
+		t.Fatalf("svc.CreateUser: %v", err)
+	}
 	ann := Participant{ID: "ann", Name: "Ann"}
-	svc.SetFeatures(ctx, map[string]bool{FeatureConsole: true, FeatureCode: true})
-	svc.SaveConsoleConfig(ctx, ConsoleConfig{Who: "everyone", Models: []ConsoleModel{{Backend: "fake", Model: "m1"}}})
+	if _, err := svc.SetFeatures(ctx, map[string]bool{FeatureConsole: true, FeatureCode: true}); err != nil {
+		t.Fatalf("svc.SetFeatures: %v", err)
+	}
+	if _, err := svc.SaveConsoleConfig(ctx, ConsoleConfig{Who: "everyone", Models: []ConsoleModel{{Backend: "fake", Model: "m1"}}}); err != nil {
+		t.Fatalf("svc.SaveConsoleConfig: %v", err)
+	}
 	if _, err := svc.SaveCodeConfig(ctx, CodeConfig{Endpoint: ep, Image: image, Who: "everyone", MemoryMB: 256, CPUs: 1, CommandSec: 20}); err != nil {
 		t.Fatal(err)
 	}
@@ -254,7 +282,11 @@ func TestConsoleWorkspace(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	t.Cleanup(func() { svc.DeleteCode(context.Background(), conv.ID) })
+	t.Cleanup(func() {
+		if err := svc.DeleteCode(context.Background(), conv.ID); err != nil {
+			t.Errorf("svc.DeleteCode: %v", err)
+		}
+	})
 	for deadline := time.Now().Add(60 * time.Second); cs.Status == "starting" && time.Now().Before(deadline); {
 		time.Sleep(200 * time.Millisecond)
 		cs, _ = svc.CodeSessionOf(conv.ID)
@@ -323,7 +355,9 @@ func TestConsoleWorkspace(t *testing.T) {
 		t.Fatalf("again: %+v", rr)
 	}
 	// Deleted by hand; the model puts them back when asked.
-	svc.CodeRun(ctx, conv.ID, "Ann", false, "rm hello.py", 0)
+	if _, err := svc.CodeRun(ctx, conv.ID, "Ann", false, "rm hello.py", 0); err != nil {
+		t.Fatalf("svc.CodeRun: %v", err)
+	}
 	if _, err := svc.Send(ctx, SendParams{ConversationID: conv.ID, User: ann, Content: "please put the files back"}); err != nil {
 		t.Fatal(err)
 	}
@@ -362,10 +396,18 @@ func TestNameConsoleBlocks(t *testing.T) {
 func TestConsoleSkillsAndTools(t *testing.T) {
 	model := &scripted{reply: func(req llm.ChatRequest, n int) llm.ChatResponse { return llm.ChatResponse{Content: "ok"} }}
 	svc, ctx := newService(t, model)
-	svc.CreateUser(ctx, User{ID: "ann"})
-	svc.CreateUser(ctx, User{ID: "bob"})
-	svc.SaveConsoleConfig(ctx, ConsoleConfig{Who: "everyone", Models: []ConsoleModel{{Backend: "fake", Model: "m1"}}})
-	svc.SetFeatures(ctx, map[string]bool{FeatureConsole: true})
+	if _, err := svc.CreateUser(ctx, User{ID: "ann"}); err != nil {
+		t.Fatalf("svc.CreateUser: %v", err)
+	}
+	if _, err := svc.CreateUser(ctx, User{ID: "bob"}); err != nil {
+		t.Fatalf("svc.CreateUser: %v", err)
+	}
+	if _, err := svc.SaveConsoleConfig(ctx, ConsoleConfig{Who: "everyone", Models: []ConsoleModel{{Backend: "fake", Model: "m1"}}}); err != nil {
+		t.Fatalf("svc.SaveConsoleConfig: %v", err)
+	}
+	if _, err := svc.SetFeatures(ctx, map[string]bool{FeatureConsole: true}); err != nil {
+		t.Fatalf("svc.SetFeatures: %v", err)
+	}
 	mine, _ := svc.SaveSkill(ctx, "ann", false, Skill{Name: "haiku", Description: "Answer in haiku", Instructions: "HAIKU RULES"})
 	bobs, _ := svc.SaveSkill(ctx, "bob", false, Skill{Name: "bobs", Description: "Bob's", Instructions: "x"})
 	conv, _, _ := svc.NewConsoleChat(ctx, Participant{ID: "ann"}, "fake", "m1")

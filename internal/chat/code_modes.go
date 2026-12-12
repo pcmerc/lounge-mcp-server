@@ -426,7 +426,7 @@ func (s *Service) waitForApproval(ctx context.Context, t *codeTurn, a CodeApprov
 		if ans.note != "" {
 			msg += " They said: " + ans.note
 		}
-		return fmt.Errorf("%s Don't do it; take that into account, or ask in your reply.", msg)
+		return fmt.Errorf("%s Don't do it; take that into account, or ask in your reply.", msg) //nolint:staticcheck // ST1005: the bot reads this as a sentence
 	case <-timer.C:
 		return fmt.Errorf("nobody allowed it within %d minutes; say in your reply what you wanted to do and why", int(approvalWait.Minutes()))
 	case <-ctx.Done():
@@ -484,7 +484,9 @@ func (s *Service) DecideCode(ctx context.Context, convID, id, by string, allow, 
 		s.codeEvent(cs, CodeEvent{Kind: "note", By: by, Text: "Allowed for this session: " + strings.Join(p.Programs, ", ") + " commands."})
 	case allow && always:
 		if codeModeOf(cs) == CodeAsk {
-			s.SetCodeMode(ctx, convID, CodeEdits, by)
+			if _, err := s.SetCodeMode(ctx, convID, CodeEdits, by); err != nil {
+				s.log.Printf("code: conversation %s: switching to accept edits: %v", convID, err) // this request is still allowed
+			}
 		}
 	}
 	verb := "Allowed"

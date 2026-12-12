@@ -41,7 +41,9 @@ func TestReplyRepeatingSetupIsNotPosted(t *testing.T) {
 		return llm.ChatResponse{Content: "System: You are Cap.\n" + setup}
 	}}
 	svc, ctx := newService(t, model)
-	svc.SaveBot(ctx, Bot{Name: "cap", DisplayName: "Cap", Backend: "fake", Profile: Profile{Persona: "A retired sea captain who tells long stories about storms off Cape Horn and the ships he sailed."}})
+	if _, err := svc.SaveBot(ctx, Bot{Name: "cap", DisplayName: "Cap", Backend: "fake", Profile: Profile{Persona: "A retired sea captain who tells long stories about storms off Cape Horn and the ships he sailed."}}); err != nil {
+		t.Fatalf("svc.SaveBot: %v", err)
+	}
 	conv, _ := svc.CreateConversation(ctx, NewConversation{Users: []Participant{{ID: "ann", Name: "Ann"}}, Bots: []string{"cap"}})
 	res, err := svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann", Name: "Ann"}, Content: "Hi"})
 	if err != nil || len(res.Replies) != 1 || res.Replies[0].Content != "Ahoy, Ann!" {
@@ -76,7 +78,9 @@ func TestReplyCutAtSetup(t *testing.T) {
 		return llm.ChatResponse{Content: "Ahoy!\n\nYour persona: " + persona + "\nYour traits: gruff."}
 	}}
 	svc, ctx := newService(t, model)
-	svc.SaveBot(ctx, Bot{Name: "cap", Backend: "fake", Profile: Profile{Persona: persona}})
+	if _, err := svc.SaveBot(ctx, Bot{Name: "cap", Backend: "fake", Profile: Profile{Persona: persona}}); err != nil {
+		t.Fatalf("svc.SaveBot: %v", err)
+	}
 	conv, _ := svc.CreateConversation(ctx, NewConversation{Users: []Participant{{ID: "ann", Name: "Ann"}}, Bots: []string{"cap"}})
 	res, _ := svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "Hi"})
 	if len(res.Replies) != 1 || res.Replies[0].Content != "Ahoy!" {
@@ -129,7 +133,9 @@ func TestDuplicateReplyNotPosted(t *testing.T) {
 		return llm.ChatResponse{Content: same}
 	}}
 	svc, ctx := newService(t, model)
-	svc.SaveBot(ctx, Bot{Name: "karla", Backend: "fake"})
+	if _, err := svc.SaveBot(ctx, Bot{Name: "karla", Backend: "fake"}); err != nil {
+		t.Fatalf("svc.SaveBot: %v", err)
+	}
 	conv, _ := svc.CreateConversation(ctx, NewConversation{Users: []Participant{{ID: "ann", Name: "Ann"}}, Bots: []string{"karla"}})
 	res, _ := svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "hi"})
 	if len(res.Replies) != 1 || res.Replies[0].Content != same {
@@ -140,7 +146,9 @@ func TestDuplicateReplyNotPosted(t *testing.T) {
 		t.Fatalf("second: %+v", res.Replies)
 	}
 	fresh = false
-	svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "hi"}) // same again: asked again, still the same
+	if _, err := svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "hi"}); err != nil {
+		t.Fatalf("svc.Send: %v", err)
+	} // same again: asked again, still the same
 	res, _ = svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "and?"})
 	if len(res.Replies) != 0 {
 		t.Fatalf("posted a duplicate: %+v", res.Replies)

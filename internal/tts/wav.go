@@ -77,12 +77,12 @@ func JoinWAV(parts [][]byte, gap time.Duration) ([]byte, error) {
 	}
 	var out bytes.Buffer
 	out.WriteString("RIFF")
-	binary.Write(&out, binary.LittleEndian, uint32(4+8+len(fmtChunk)+8+data.Len()))
+	_ = binary.Write(&out, binary.LittleEndian, uint32(4+8+len(fmtChunk)+8+data.Len()))
 	out.WriteString("WAVEfmt ")
-	binary.Write(&out, binary.LittleEndian, uint32(len(fmtChunk)))
+	_ = binary.Write(&out, binary.LittleEndian, uint32(len(fmtChunk)))
 	out.Write(fmtChunk)
 	out.WriteString("data")
-	binary.Write(&out, binary.LittleEndian, uint32(data.Len()))
+	_ = binary.Write(&out, binary.LittleEndian, uint32(data.Len()))
 	out.Write(data.Bytes())
 	return out.Bytes(), nil
 }

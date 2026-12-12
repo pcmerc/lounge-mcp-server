@@ -1,0 +1,33 @@
+# golangci-lint settings (https://golangci-lint.run), run by CI in
+# .github/workflows/test.yml. To run it here: golangci-lint run ./...
+version: "2"
+
+linters:
+  # errcheck, govet, ineffassign, staticcheck and unused.
+  default: standard
+  settings:
+    staticcheck:
+      checks:
+        # staticcheck's own defaults ...
+        - all
+        - -ST1000
+        - -ST1003
+        - -ST1016
+        - -ST1020
+        - -ST1021
+        - -ST1022
+        # ... and two suggestions this code doesn't take:
+        # QF1001 (De Morgan's law) would turn conditions such as
+        # !(m.AuthorKind == KindBot && m.AuthorID == b.Name), "not this
+        # bot's own", into a harder to read string of != and ||.
+        - -QF1001
+        # QF1008 (leave out an embedded field) would make
+        # f.MemStore.Dump() read f.Dump(): the code says which layer it
+        # means, and wouldn't change meaning if the outer type got its own.
+        - -QF1008
+  exclusions:
+    presets:
+      - std-error-handling       # unchecked Close, os.Remove, fmt.Fprint and the like
+      - common-false-positives
+    paths:
+      - internal/third_party     # copied upstream code, kept as it came

@@ -4,11 +4,17 @@ import "testing"
 
 func TestStats(t *testing.T) {
 	svc, ctx := newService(t, counting(false))
-	svc.SaveBot(ctx, Bot{Name: "kai", Backend: "fake"})
+	if _, err := svc.SaveBot(ctx, Bot{Name: "kai", Backend: "fake"}); err != nil {
+		t.Fatalf("svc.SaveBot: %v", err)
+	}
 	conv, _ := svc.CreateConversation(ctx, NewConversation{Kind: ConvRoom, Title: "t", Users: []Participant{{ID: "ann"}, {ID: "bo"}}, Bots: []string{"kai"}})
 	no := false
-	svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "hi", Reply: &no})
-	svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "@kai hello"})
+	if _, err := svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "hi", Reply: &no}); err != nil {
+		t.Fatalf("svc.Send: %v", err)
+	}
+	if _, err := svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "@kai hello"}); err != nil {
+		t.Fatalf("svc.Send: %v", err)
+	}
 	svc.NoteActive("cy")
 	svc.NoteActive("cy")
 	days := svc.Stats(7)
@@ -35,10 +41,16 @@ func TestStats(t *testing.T) {
 // A deleted bot leaves the busiest bots (the day's totals stay).
 func TestDeletedBotLeavesStats(t *testing.T) {
 	svc, ctx := newService(t, counting(false))
-	svc.SaveBot(ctx, Bot{Name: "kai", Backend: "fake"})
-	svc.SaveBot(ctx, Bot{Name: "zed", Backend: "fake"})
+	if _, err := svc.SaveBot(ctx, Bot{Name: "kai", Backend: "fake"}); err != nil {
+		t.Fatalf("svc.SaveBot: %v", err)
+	}
+	if _, err := svc.SaveBot(ctx, Bot{Name: "zed", Backend: "fake"}); err != nil {
+		t.Fatalf("svc.SaveBot: %v", err)
+	}
 	conv, _ := svc.CreateConversation(ctx, NewConversation{Kind: ConvRoom, Title: "t", Users: []Participant{{ID: "ann"}}, Bots: []string{"kai", "zed"}})
-	svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "@kai @zed hello"})
+	if _, err := svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "@kai @zed hello"}); err != nil {
+		t.Fatalf("svc.Send: %v", err)
+	}
 	svc.flushStats(true)
 	if err := svc.Store().DeleteBot(ctx, "kai"); err != nil {
 		t.Fatal(err)

@@ -257,7 +257,7 @@ func (g *Gateway) notifySecurity(u chat.User, subject, text string) {
 		ctx, cancel := context.WithTimeout(context.Background(), 45*time.Second)
 		defer cancel()
 		if c, ok := g.mailConfig(ctx); ok {
-			g.sendMail(ctx, c, u.Email, u.Label(), subject, fmt.Sprintf("Hi %s,\n\n%s\n\nIf this wasn't you, change your password and tell an admin.%s", u.Label(), text, signature))
+			_ = g.sendMail(ctx, c, u.Email, u.Label(), subject, fmt.Sprintf("Hi %s,\n\n%s\n\nIf this wasn't you, change your password and tell an admin.%s", u.Label(), text, signature))
 		}
 	}()
 }

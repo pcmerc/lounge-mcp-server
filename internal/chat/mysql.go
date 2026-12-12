@@ -706,7 +706,7 @@ func (s *MySQLStore) DeleteUser(ctx context.Context, id string) error {
 	if err != nil {
 		return err
 	}
-	defer tx.Rollback()
+	defer func() { _ = tx.Rollback() }() // a no-op once committed
 	res, err := tx.ExecContext(ctx, `DELETE FROM chat_users WHERE id = ?`, id)
 	if err != nil {
 		return fmt.Errorf("delete user: %w", err)

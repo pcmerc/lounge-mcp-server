@@ -18,7 +18,9 @@ func TestMuteStopsNotifications(t *testing.T) {
 	ann.must("adminSaveMailSettings", map[string]any{"host": smtp.Host, "port": smtp.Port, "security": "none",
 		"from": "lounge@example.com", "base_url": "https://lounge.example.com/"})
 	bo, cy := r.signup(t, "bo"), r.signup(t, "cy")
-	r.svc.Store().SetUserEmail(context.Background(), "bo", "bo@example.com", true)
+	if err := r.svc.Store().SetUserEmail(context.Background(), "bo", "bo@example.com", true); err != nil {
+		t.Fatalf("r.svc.Store().SetUserEmail: %v", err)
+	}
 	bo.must("setMyNotifications", map[string]any{"email": true, "direct": true, "mentions": true})
 	dm := cy.must("openDirect", map[string]any{"kind": "user", "id": "bo"})["id"].(string)
 

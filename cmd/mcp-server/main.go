@@ -939,7 +939,7 @@ func tlsHandler(cfg *tlsutil.Config, next http.Handler) http.Handler {
 			w.Header().Set("Content-Type", "application/x-x509-ca-cert")
 			w.Header().Set("Content-Disposition", `attachment; filename="lounge-ca.crt"`)
 			w.Header().Set("X-CA-Fingerprint-SHA256", cfg.CAFingerprint)
-			w.Write(cfg.CAPEM)
+			_, _ = w.Write(cfg.CAPEM)
 			return
 		}
 		if cfg.Own {

@@ -24,7 +24,9 @@ func TestBotsReuseSeeds(t *testing.T) {
 		return llm.ChatResponse{Content: r}
 	}}
 	svc, ctx, sd := imageService(t, model)
-	svc.SaveBot(ctx, Bot{Name: "kit", Backend: "fake", ImageBackend: "studio", ImageMode: ImageInline})
+	if _, err := svc.SaveBot(ctx, Bot{Name: "kit", Backend: "fake", ImageBackend: "studio", ImageMode: ImageInline}); err != nil {
+		t.Fatalf("svc.SaveBot: %v", err)
+	}
 	conv, _ := svc.OpenDirect(ctx, Participant{Kind: KindUser, ID: "ann"}, Participant{Kind: KindBot, ID: "kit"})
 	send := func() Message {
 		res, err := svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "a picture please"})
@@ -79,13 +81,19 @@ func TestToolBotSeeds(t *testing.T) {
 		return llm.ChatResponse{Content: "Done."}
 	}}
 	svc, ctx, sd := imageService(t, model)
-	svc.SaveBot(ctx, Bot{Name: "kit", Backend: "fake", ImageBackend: "studio", ImageMode: ImageTool})
+	if _, err := svc.SaveBot(ctx, Bot{Name: "kit", Backend: "fake", ImageBackend: "studio", ImageMode: ImageTool}); err != nil {
+		t.Fatalf("svc.SaveBot: %v", err)
+	}
 	conv, _ := svc.OpenDirect(ctx, Participant{Kind: KindUser, ID: "ann"}, Participant{Kind: KindBot, ID: "kit"})
-	svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "draw"})
+	if _, err := svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "draw"}); err != nil {
+		t.Fatalf("svc.Send: %v", err)
+	}
 	if out := model.reqs[1].Messages[len(model.reqs[1].Messages)-1].Content; !strings.Contains(out, "seed 4242") {
 		t.Fatalf("tool result doesn't give the seed: %s", out)
 	}
-	svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "again, same look"})
+	if _, err := svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "again, same look"}); err != nil {
+		t.Fatalf("svc.Send: %v", err)
+	}
 	if b := sd.Requests()[1]; b["seed"] != float64(4242) || b["scheduler"] != "Karras" {
 		t.Fatalf("use_last_seed: %v", b)
 	}
@@ -134,8 +142,12 @@ func TestPictureMarkersHidden(t *testing.T) {
 	n := 0
 	model := &scripted{reply: func(llm.ChatRequest, int) llm.ChatResponse { r := replies[n]; n++; return llm.ChatResponse{Content: r} }}
 	svc, ctx, _ := imageService(t, model)
-	svc.SaveBot(ctx, Bot{Name: "kit", Backend: "fake", ImageBackend: "studio", ImageMode: ImageInline})
-	svc.SaveBot(ctx, Bot{Name: "plain", Backend: "fake"}) // no pictures at all
+	if _, err := svc.SaveBot(ctx, Bot{Name: "kit", Backend: "fake", ImageBackend: "studio", ImageMode: ImageInline}); err != nil {
+		t.Fatalf("svc.SaveBot: %v", err)
+	}
+	if _, err := svc.SaveBot(ctx, Bot{Name: "plain", Backend: "fake"}); err != nil {
+		t.Fatalf("svc.SaveBot: %v", err)
+	} // no pictures at all
 	conv, _ := svc.OpenDirect(ctx, Participant{Kind: KindUser, ID: "ann"}, Participant{Kind: KindBot, ID: "kit"})
 	send := func(c string) Message {
 		res, err := svc.Send(ctx, SendParams{ConversationID: c, User: Participant{ID: "ann"}, Content: "hi"})

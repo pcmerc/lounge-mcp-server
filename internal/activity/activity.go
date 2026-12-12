@@ -98,10 +98,12 @@ func (l *Log) Add(e Entry) error {
 // rotate moves the file to .1 (and older ones along). Called locked.
 func (l *Log) rotate() {
 	l.f.Close()
+	// Older files may not exist yet, and if the current one can't be moved
+	// it is reopened and grows: neither is worth failing a write for.
 	for i := l.Keep - 1; i >= 1; i-- {
-		os.Rename(fmt.Sprintf("%s.%d", l.Path, i), fmt.Sprintf("%s.%d", l.Path, i+1))
+		_ = os.Rename(fmt.Sprintf("%s.%d", l.Path, i), fmt.Sprintf("%s.%d", l.Path, i+1))
 	}
-	os.Rename(l.Path, l.Path+".1")
+	_ = os.Rename(l.Path, l.Path+".1")
 	os.Remove(fmt.Sprintf("%s.%d", l.Path, l.Keep+1))
 	if err := l.open(); err != nil {
 		l.f = nil
@@ -215,6 +217,7 @@ func (l *Log) Prune(cutoff time.Time) (int, error) {
 	sc := bufio.NewScanner(in)
 	sc.Buffer(make([]byte, 64<<10), 4<<20)
 	dropped := 0
+	var werr error
 	for sc.Scan() {
 		var e struct {
 			At time.Time `json:"at"`
@@ -224,10 +227,16 @@ func (l *Log) Prune(cutoff time.Time) (int, error) {
 			dropped++
 			continue
 		}
-		out.Write(append(line, '\n'))
+		if _, werr = out.Write(append(line, '\n')); werr != nil {
+			break // don't swap in a copy that's missing lines
+		}
 	}
 	in.Close()
-	if err := sc.Err(); err != nil || dropped == 0 {
+	err = sc.Err()
+	if err == nil {
+		err = werr
+	}
+	if err != nil || dropped == 0 {
 		out.Close()
 		os.Remove(tmp)
 		return n, err

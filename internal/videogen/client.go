@@ -113,7 +113,7 @@ func (c *Client) Generate(ctx context.Context, r Request) (Result, error) {
 	}
 	c.forget(id)
 	if c.cfg.FreeMemory {
-		c.Free(context.WithoutCancel(ctx))
+		_ = c.Free(context.WithoutCancel(ctx)) // a courtesy to the server: the video is done either way
 	}
 	model := c.cfg.Model
 	if model == "" {
@@ -145,9 +145,15 @@ func (c *Client) upload(ctx context.Context, img []byte) (string, error) {
 	if err != nil {
 		return "", err
 	}
-	fw.Write(img)
-	mw.WriteField("type", "input")
-	mw.WriteField("overwrite", "true")
+	if _, err := fw.Write(img); err != nil {
+		return "", err
+	}
+	if err := mw.WriteField("type", "input"); err != nil {
+		return "", err
+	}
+	if err := mw.WriteField("overwrite", "true"); err != nil {
+		return "", err
+	}
 	mw.Close()
 	var out struct {
 		Name      string `json:"name"`
@@ -254,7 +260,7 @@ func (c *Client) position(ctx context.Context, id string) (string, int) {
 	idOf := func(item []json.RawMessage) string {
 		var s string
 		if len(item) > 1 {
-			json.Unmarshal(item[1], &s)
+			_ = json.Unmarshal(item[1], &s) // unreadable: no id
 		}
 		return s
 	}
@@ -271,7 +277,7 @@ func (c *Client) position(ctx context.Context, id string) (string, int) {
 	for _, it := range q.Pending {
 		var n float64
 		if len(it) > 0 {
-			json.Unmarshal(it[0], &n)
+			_ = json.Unmarshal(it[0], &n) // unreadable: first in line
 		}
 		ps = append(ps, pend{n, idOf(it)})
 	}
@@ -641,7 +647,7 @@ func executionError(msgs [][]json.RawMessage) error {
 			continue
 		}
 		var kind string
-		json.Unmarshal(m[0], &kind)
+		_ = json.Unmarshal(m[0], &kind) // unreadable: skipped
 		if kind != "execution_error" {
 			continue
 		}
@@ -650,7 +656,7 @@ func executionError(msgs [][]json.RawMessage) error {
 			Message  string `json:"exception_message"`
 			Type     string `json:"exception_type"`
 		}
-		json.Unmarshal(m[1], &d)
+		_ = json.Unmarshal(m[1], &d) // unreadable: reported without details
 		msg := strings.TrimSpace(d.Message)
 		low := strings.ToLower(msg + " " + d.Type)
 		if strings.Contains(low, "out of memory") || strings.Contains(low, "outofmemory") {

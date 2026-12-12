@@ -100,15 +100,17 @@ func TestRefuses(t *testing.T) {
 	w, _ := zw.Create("word/document.xml")
 	chunk := bytes.Repeat([]byte("A"), 1<<20)
 	for i := 0; i < 70; i++ {
-		w.Write(chunk)
+		if _, err := w.Write(chunk); err != nil {
+			t.Fatalf("w.Write: %v", err)
+		}
 	}
 	zw.Close()
 	if _, err := Extract(ctx, "bomb.docx", buf.Bytes()); err == nil {
 		t.Error("zip bomb read")
 	}
 	// Text that hides itself with direction overrides loses them.
-	r, err := Extract(ctx, "x.txt", []byte("pay‮evil"))
-	if err != nil || strings.ContainsRune(r.Text, '‮') {
+	r, err := Extract(ctx, "x.txt", []byte("pay\u202eevil"))
+	if err != nil || strings.ContainsRune(r.Text, '\u202e') {
 		t.Errorf("%q %v", r.Text, err)
 	}
 	if !Looks("a.PDF", nil) || Looks("a.png", []byte("\x89PNG")) || !Looks("x", []byte("%PDF-1.7")) {

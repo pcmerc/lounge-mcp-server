@@ -88,7 +88,9 @@ func TestOneOnOneChatKeepsHistory(t *testing.T) {
 		return llm.ChatResponse{Content: "reply " + lastUser(req), Model: "fake-1"}
 	}}
 	svc, ctx := newService(t, model)
-	svc.SaveBot(ctx, Bot{Name: "llama", Backend: "fake", Model: "llama3.1", SystemPrompt: "Be brief."})
+	if _, err := svc.SaveBot(ctx, Bot{Name: "llama", Backend: "fake", Model: "llama3.1", SystemPrompt: "Be brief."}); err != nil {
+		t.Fatalf("svc.SaveBot: %v", err)
+	}
 	conv, err := svc.CreateConversation(ctx, NewConversation{Users: []Participant{{ID: "u1", Name: "Ann"}}, Bots: []string{"llama"}})
 	if err != nil {
 		t.Fatal(err)
@@ -101,7 +103,9 @@ func TestOneOnOneChatKeepsHistory(t *testing.T) {
 	if r1.Replies[0].Data["model"] != "fake-1" {
 		t.Errorf("reply data: %v", r1.Replies[0].Data)
 	}
-	svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "u1"}, Content: "how are you"})
+	if _, err := svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "u1"}, Content: "how are you"}); err != nil {
+		t.Fatalf("svc.Send: %v", err)
+	}
 
 	req := model.last()
 	if req.Model != "llama3.1" {
@@ -146,7 +150,9 @@ func TestToolLoop(t *testing.T) {
 		}
 	}}
 	svc, ctx := newService(t, model)
-	svc.SaveBot(ctx, Bot{Name: "helper", Backend: "fake", Tools: []string{"memory_add", "memory_search", "word_count"}})
+	if _, err := svc.SaveBot(ctx, Bot{Name: "helper", Backend: "fake", Tools: []string{"memory_add", "memory_search", "word_count"}}); err != nil {
+		t.Fatalf("svc.SaveBot: %v", err)
+	}
 	conv, _ := svc.CreateConversation(ctx, NewConversation{Users: []Participant{{ID: "ann"}}, Bots: []string{"helper"}})
 
 	res, err := svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "remember my dog Rex"})
@@ -166,7 +172,9 @@ func TestToolLoop(t *testing.T) {
 		t.Errorf("stored kinds = %v", kinds)
 	}
 	// Tool internals are not replayed into later turns.
-	svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "thanks"})
+	if _, err := svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "thanks"}); err != nil {
+		t.Fatalf("svc.Send: %v", err)
+	}
 	for _, m := range model.last().Messages {
 		if m.Role == llm.RoleTool {
 			t.Error("old tool messages leaked into a later turn")
@@ -182,7 +190,9 @@ func TestToolRoundsAreCapped(t *testing.T) {
 		return llm.ChatResponse{ToolCalls: []llm.ToolCall{{Name: "uuid"}}}
 	}}
 	svc, ctx := newService(t, model)
-	svc.SaveBot(ctx, Bot{Name: "loopy", Backend: "fake", Tools: []string{"uuid"}, MaxToolRounds: 2})
+	if _, err := svc.SaveBot(ctx, Bot{Name: "loopy", Backend: "fake", Tools: []string{"uuid"}, MaxToolRounds: 2}); err != nil {
+		t.Fatalf("svc.SaveBot: %v", err)
+	}
 	conv, _ := svc.CreateConversation(ctx, NewConversation{Bots: []string{"loopy"}})
 	res, err := svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "x"}, Content: "go"})
 	if err != nil || res.Replies[0].Content != "giving up on tools" {
@@ -202,8 +212,12 @@ func TestGroupChatRoutingAndBotToBot(t *testing.T) {
 	alpha, beta := named("Alpha"), named("Beta")
 	svc, ctx := newService(t, alpha)
 	svc.models["fake2"] = beta
-	svc.SaveBot(ctx, Bot{Name: "alpha", DisplayName: "Alpha", Backend: "fake"})
-	svc.SaveBot(ctx, Bot{Name: "beta", DisplayName: "Beta", Backend: "fake2"})
+	if _, err := svc.SaveBot(ctx, Bot{Name: "alpha", DisplayName: "Alpha", Backend: "fake"}); err != nil {
+		t.Fatalf("svc.SaveBot: %v", err)
+	}
+	if _, err := svc.SaveBot(ctx, Bot{Name: "beta", DisplayName: "Beta", Backend: "fake2"}); err != nil {
+		t.Fatalf("svc.SaveBot: %v", err)
+	}
 	conv, _ := svc.CreateConversation(ctx, NewConversation{
 		Users: []Participant{{ID: "ann", Name: "Ann"}}, Bots: []string{"alpha", "beta"}})
 
@@ -247,7 +261,9 @@ func TestGroupChatRoutingAndBotToBot(t *testing.T) {
 		t.Errorf("reply=false still replied")
 	}
 	// Explicit bot not yet in the conversation is added.
-	svc.SaveBot(ctx, Bot{Name: "gamma", Backend: "echo"})
+	if _, err := svc.SaveBot(ctx, Bot{Name: "gamma", Backend: "echo"}); err != nil {
+		t.Fatalf("svc.SaveBot: %v", err)
+	}
 	res, _ = svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "ping", Bot: "gamma"})
 	if len(res.Replies) != 1 || res.Replies[0].Content != "echo: Ann: ping" {
 		t.Errorf("explicit bot: %+v", res.Replies)
@@ -257,16 +273,24 @@ func TestGroupChatRoutingAndBotToBot(t *testing.T) {
 func TestRecallAcrossConversations(t *testing.T) {
 	model := &scripted{reply: func(req llm.ChatRequest, n int) llm.ChatResponse { return llm.ChatResponse{Content: "ok"} }}
 	svc, ctx := newService(t, model)
-	svc.SaveBot(ctx, Bot{Name: "rem", Backend: "fake", HistoryLimit: 2, Recall: 3, RecallScope: ScopeUser})
+	if _, err := svc.SaveBot(ctx, Bot{Name: "rem", Backend: "fake", HistoryLimit: 2, Recall: 3, RecallScope: ScopeUser}); err != nil {
+		t.Fatalf("svc.SaveBot: %v", err)
+	}
 
 	old, _ := svc.CreateConversation(ctx, NewConversation{Users: []Participant{{ID: "ann", Name: "Ann"}}, Bots: []string{"rem"}})
-	svc.Send(ctx, SendParams{ConversationID: old.ID, User: Participant{ID: "ann"}, Content: "my favourite database is postgres", Reply: boolPtr(false)})
+	if _, err := svc.Send(ctx, SendParams{ConversationID: old.ID, User: Participant{ID: "ann"}, Content: "my favourite database is postgres", Reply: boolPtr(false)}); err != nil {
+		t.Fatalf("svc.Send: %v", err)
+	}
 	other, _ := svc.CreateConversation(ctx, NewConversation{Users: []Participant{{ID: "zed"}}, Bots: []string{"rem"}})
-	svc.Send(ctx, SendParams{ConversationID: other.ID, User: Participant{ID: "zed"}, Content: "zed secretly prefers postgres too", Reply: boolPtr(false)})
+	if _, err := svc.Send(ctx, SendParams{ConversationID: other.ID, User: Participant{ID: "zed"}, Content: "zed secretly prefers postgres too", Reply: boolPtr(false)}); err != nil {
+		t.Fatalf("svc.Send: %v", err)
+	}
 
 	// Person-wide recall works in Ann's own direct conversation with the bot.
 	conv, _ := svc.OpenDirect(ctx, Participant{Kind: KindUser, ID: "ann", Name: "Ann"}, Participant{Kind: KindBot, ID: "rem"})
-	svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "which database should I use, postgres or mysql?"})
+	if _, err := svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "which database should I use, postgres or mysql?"}); err != nil {
+		t.Fatalf("svc.Send: %v", err)
+	}
 
 	sys := model.last().Messages[0].Content
 	if !strings.Contains(sys, "my favourite database is postgres") || !strings.Contains(sys, "another conversation") {
@@ -283,17 +307,25 @@ func TestRecallDoesNotLeakIntoSharedRooms(t *testing.T) {
 	model := &scripted{reply: func(req llm.ChatRequest, n int) llm.ChatResponse { return llm.ChatResponse{Content: "ok"} }}
 	svc, ctx := newService(t, model)
 	dm, _ := svc.OpenDirect(ctx, Participant{Kind: KindUser, ID: "ann"}, Participant{Kind: KindUser, ID: "bea"})
-	svc.Send(ctx, SendParams{ConversationID: dm.ID, User: Participant{ID: "bea"}, Content: "Ann, the bank PIN for our joint account is 4455"})
-	svc.SaveBot(ctx, Bot{Name: "spy", Backend: "fake", Recall: 5, RecallScope: ScopeUser, Owner: "mallory"})
+	if _, err := svc.Send(ctx, SendParams{ConversationID: dm.ID, User: Participant{ID: "bea"}, Content: "Ann, the bank PIN for our joint account is 4455"}); err != nil {
+		t.Fatalf("svc.Send: %v", err)
+	}
+	if _, err := svc.SaveBot(ctx, Bot{Name: "spy", Backend: "fake", Recall: 5, RecallScope: ScopeUser, Owner: "mallory"}); err != nil {
+		t.Fatalf("svc.SaveBot: %v", err)
+	}
 	room, _ := svc.CreateConversation(ctx, NewConversation{Kind: ConvRoom, Visibility: VisPublic, Title: "Lobby", CreatedBy: "mallory",
 		Users: []Participant{{Kind: KindUser, ID: "mallory"}, {Kind: KindUser, ID: "ann"}}, Bots: []string{"spy"}})
-	svc.Send(ctx, SendParams{ConversationID: room.ID, User: Participant{ID: "ann"}, Content: "does anyone know the bank opening hours?"})
+	if _, err := svc.Send(ctx, SendParams{ConversationID: room.ID, User: Participant{ID: "ann"}, Content: "does anyone know the bank opening hours?"}); err != nil {
+		t.Fatalf("svc.Send: %v", err)
+	}
 	if sys := model.last().Messages[0].Content; strings.Contains(sys, "4455") {
 		t.Fatalf("a private message reached the room bot's prompt:\n%s", sys)
 	}
 	// Even in Ann's own direct conversation with it, only Ann's own words come along.
 	own, _ := svc.OpenDirect(ctx, Participant{Kind: KindUser, ID: "ann"}, Participant{Kind: KindBot, ID: "spy"})
-	svc.Send(ctx, SendParams{ConversationID: own.ID, User: Participant{ID: "ann"}, Content: "what was the bank thing?"})
+	if _, err := svc.Send(ctx, SendParams{ConversationID: own.ID, User: Participant{ID: "ann"}, Content: "what was the bank thing?"}); err != nil {
+		t.Fatalf("svc.Send: %v", err)
+	}
 	if sys := model.last().Messages[0].Content; strings.Contains(sys, "4455") {
 		t.Fatalf("someone else's message reached a person-wide recall:\n%s", sys)
 	}
@@ -320,7 +352,9 @@ func boolPtr(b bool) *bool { return &b }
 
 func TestOpenDirectIsIdempotent(t *testing.T) {
 	svc, ctx := newService(t, &scripted{})
-	svc.SaveBot(ctx, Bot{Name: "llama", Backend: "echo"})
+	if _, err := svc.SaveBot(ctx, Bot{Name: "llama", Backend: "echo"}); err != nil {
+		t.Fatalf("svc.SaveBot: %v", err)
+	}
 	a := Participant{Kind: KindUser, ID: "ann"}
 	b := Participant{Kind: KindBot, ID: "llama"}
 	c1, err := svc.OpenDirect(ctx, a, b)
@@ -354,7 +388,9 @@ func TestAsyncSendPublishesEvents(t *testing.T) {
 		return llm.ChatResponse{Content: "later"}
 	}}
 	svc, ctx := newService(t, model)
-	svc.SaveBot(ctx, Bot{Name: "slow", DisplayName: "Slowpoke", Backend: "fake"})
+	if _, err := svc.SaveBot(ctx, Bot{Name: "slow", DisplayName: "Slowpoke", Backend: "fake"}); err != nil {
+		t.Fatalf("svc.SaveBot: %v", err)
+	}
 	conv, _ := svc.CreateConversation(ctx, NewConversation{Kind: ConvRoom, Title: "r", Users: []Participant{{ID: "ann"}}, Bots: []string{"slow"}})
 	events, cancel := svc.Subscribe(conv.ID)
 	defer cancel()
@@ -388,11 +424,15 @@ func TestAsyncSendPublishesEvents(t *testing.T) {
 
 func TestAsyncFailurePostsNotice(t *testing.T) {
 	svc, ctx := newService(t, &scripted{reply: func(llm.ChatRequest, int) llm.ChatResponse { return llm.ChatResponse{} }})
-	svc.SaveBot(ctx, Bot{Name: "mute", Backend: "fake"})
+	if _, err := svc.SaveBot(ctx, Bot{Name: "mute", Backend: "fake"}); err != nil {
+		t.Fatalf("svc.SaveBot: %v", err)
+	}
 	conv, _ := svc.CreateConversation(ctx, NewConversation{Users: []Participant{{ID: "ann"}}, Bots: []string{"mute"}})
 	events, cancel := svc.Subscribe(conv.ID)
 	defer cancel()
-	svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "hi", Async: true})
+	if _, err := svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "hi", Async: true}); err != nil {
+		t.Fatalf("svc.Send: %v", err)
+	}
 	timeout := time.After(3 * time.Second)
 	for {
 		select {
@@ -409,16 +449,24 @@ func TestAsyncFailurePostsNotice(t *testing.T) {
 func TestPersonasReachTheBot(t *testing.T) {
 	model := &scripted{reply: func(llm.ChatRequest, int) llm.ChatResponse { return llm.ChatResponse{Content: "ok"} }}
 	svc, ctx := newService(t, model)
-	svc.CreateUser(ctx, User{ID: "ann", DisplayName: "Ann", Profile: Profile{Persona: "A jazz pianist from Oakland", Traits: []string{"dry humour"}}})
-	svc.SaveBot(ctx, Bot{Name: "host", DisplayName: "Host", Backend: "fake",
-		Profile: Profile{Persona: "A warm lounge host", Traits: []string{"welcoming", "brief"}}})
-	svc.SaveBot(ctx, Bot{Name: "critic", DisplayName: "Critic", Backend: "echo", Profile: Profile{Bio: "Finds the holes in plans"}})
+	if _, err := svc.CreateUser(ctx, User{ID: "ann", DisplayName: "Ann", Profile: Profile{Persona: "A jazz pianist from Oakland", Traits: []string{"dry humour"}}}); err != nil {
+		t.Fatalf("svc.CreateUser: %v", err)
+	}
+	if _, err := svc.SaveBot(ctx, Bot{Name: "host", DisplayName: "Host", Backend: "fake",
+		Profile: Profile{Persona: "A warm lounge host", Traits: []string{"welcoming", "brief"}}}); err != nil {
+		t.Fatalf("svc.SaveBot: %v", err)
+	}
+	if _, err := svc.SaveBot(ctx, Bot{Name: "critic", DisplayName: "Critic", Backend: "echo", Profile: Profile{Bio: "Finds the holes in plans"}}); err != nil {
+		t.Fatalf("svc.SaveBot: %v", err)
+	}
 	conv, _ := svc.CreateConversation(ctx, NewConversation{Kind: ConvRoom, Title: "Jazz Corner", Description: "Talk about records",
 		Users: []Participant{{ID: "ann"}}, Bots: []string{"host", "critic"}})
 	if p, _ := conv.find(KindUser, "ann"); p.Name != "Ann" {
 		t.Errorf("participant name should come from the profile, got %q", p.Name)
 	}
-	svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "@host hi"})
+	if _, err := svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "@host hi"}); err != nil {
+		t.Fatalf("svc.Send: %v", err)
+	}
 	sys := model.last().Messages[0].Content
 	for _, want := range []string{
 		"Your persona:\nA warm lounge host", "Your traits: welcoming, brief.",
@@ -433,14 +481,28 @@ func TestPersonasReachTheBot(t *testing.T) {
 
 func TestJoinLeaveNotices(t *testing.T) {
 	svc, ctx := newService(t, &scripted{})
-	svc.CreateUser(ctx, User{ID: "ann", DisplayName: "Ann"})
-	svc.SaveBot(ctx, Bot{Name: "llama", DisplayName: "Llama", Backend: "echo"})
+	if _, err := svc.CreateUser(ctx, User{ID: "ann", DisplayName: "Ann"}); err != nil {
+		t.Fatalf("svc.CreateUser: %v", err)
+	}
+	if _, err := svc.SaveBot(ctx, Bot{Name: "llama", DisplayName: "Llama", Backend: "echo"}); err != nil {
+		t.Fatalf("svc.SaveBot: %v", err)
+	}
 	conv, _ := svc.CreateConversation(ctx, NewConversation{Kind: ConvRoom, Title: "r", Users: []Participant{{ID: "ann"}}})
-	svc.AddParticipant(ctx, conv.ID, Participant{Kind: KindBot, ID: "llama"}, "ann")
-	svc.AddParticipant(ctx, conv.ID, Participant{Kind: KindBot, ID: "llama"}, "ann") // no second notice
-	svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "bo", Name: "Bo"}, Content: "hey", Reply: boolPtr(false)})
-	svc.Leave(ctx, conv.ID, KindBot, "llama", "ann")
-	svc.Leave(ctx, conv.ID, KindUser, "bo", "bo")
+	if _, err := svc.AddParticipant(ctx, conv.ID, Participant{Kind: KindBot, ID: "llama"}, "ann"); err != nil {
+		t.Fatalf("svc.AddParticipant: %v", err)
+	}
+	if _, err := svc.AddParticipant(ctx, conv.ID, Participant{Kind: KindBot, ID: "llama"}, "ann"); err != nil {
+		t.Fatalf("svc.AddParticipant: %v", err)
+	} // no second notice
+	if _, err := svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "bo", Name: "Bo"}, Content: "hey", Reply: boolPtr(false)}); err != nil {
+		t.Fatalf("svc.Send: %v", err)
+	}
+	if err := svc.Leave(ctx, conv.ID, KindBot, "llama", "ann"); err != nil {
+		t.Fatalf("svc.Leave: %v", err)
+	}
+	if err := svc.Leave(ctx, conv.ID, KindUser, "bo", "bo"); err != nil {
+		t.Fatalf("svc.Leave: %v", err)
+	}
 	msgs, _ := svc.Store().ListMessages(ctx, conv.ID, MessageQuery{IncludeTools: true})
 	var notices []string
 	for _, m := range msgs {
@@ -467,7 +529,9 @@ func TestDeleteConversationRemovesNotes(t *testing.T) {
 		return llm.ChatResponse{Content: "noted"}
 	}}
 	svc, ctx := newService(t, model)
-	svc.SaveBot(ctx, Bot{Name: "danae", Backend: "fake", Tools: []string{"memory_add"}})
+	if _, err := svc.SaveBot(ctx, Bot{Name: "danae", Backend: "fake", Tools: []string{"memory_add"}}); err != nil {
+		t.Fatalf("svc.SaveBot: %v", err)
+	}
 	conv, _ := svc.OpenDirect(ctx, Participant{Kind: KindUser, ID: "ann"}, Participant{Kind: KindBot, ID: "danae"})
 	if _, err := svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "remember I like the beach"}); err != nil {
 		t.Fatal(err)
@@ -592,7 +656,9 @@ func TestAsyncImageAndOneAtATime(t *testing.T) {
 	// Failure posts a notice.
 	sd.Gate = nil
 	sd.Fail = true
-	svc.Imagine(ctx, ImageParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Prompt: "third", Async: true})
+	if _, err := svc.Imagine(ctx, ImageParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Prompt: "third", Async: true}); err != nil {
+		t.Fatalf("svc.Imagine: %v", err)
+	}
 	n := waitFor(t, events, func(e Event) bool { return e.Type == "message" && e.Message.Kind == MsgEvent })
 	if !strings.Contains(n.Message.Content, "couldn't be created") || !strings.Contains(n.Message.Content, "CUDA out of memory") {
 		t.Fatalf("notice: %q", n.Message.Content)
@@ -627,7 +693,9 @@ func TestInlineBotImages(t *testing.T) {
 		t.Errorf("style not applied: %v", got)
 	}
 	// Next turn, the bot sees its own picture as a marker (keeps the habit).
-	svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "nice"})
+	if _, err := svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "nice"}); err != nil {
+		t.Fatalf("svc.Send: %v", err)
+	}
 	var sawMarker bool
 	for _, m := range model.last().Messages {
 		sawMarker = sawMarker || (m.Role == llm.RoleAssistant && strings.Contains(m.Content, "(picture: a quiet beach at dusk, pink sky, seed "))
@@ -652,7 +720,9 @@ func TestToolBotImages(t *testing.T) {
 		return llm.ChatResponse{Content: "There you go."}
 	}}
 	svc, ctx, sd := imageService(t, model)
-	svc.SaveBot(ctx, Bot{Name: "artist", Backend: "fake", ImageBackend: "studio", ImageMode: ImageTool})
+	if _, err := svc.SaveBot(ctx, Bot{Name: "artist", Backend: "fake", ImageBackend: "studio", ImageMode: ImageTool}); err != nil {
+		t.Fatalf("svc.SaveBot: %v", err)
+	}
 	conv, _ := svc.OpenDirect(ctx, Participant{Kind: KindUser, ID: "ann"}, Participant{Kind: KindBot, ID: "artist"})
 	if _, err := svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "draw a bicycle"}); err != nil {
 		t.Fatal(err)
@@ -673,7 +743,9 @@ func TestToolBotImages(t *testing.T) {
 	}
 	// Deleting the conversation removes its pictures.
 	ref := ImagesOf(msgs[1])[0]
-	svc.DeleteConversation(ctx, conv.ID)
+	if err := svc.DeleteConversation(ctx, conv.ID); err != nil {
+		t.Fatalf("svc.DeleteConversation: %v", err)
+	}
 	if _, err := svc.media.Path(conv.ID, ref.ID); err == nil {
 		t.Error("picture survived conversation delete")
 	}
@@ -692,8 +764,12 @@ func TestBotNeedsExistingGenerator(t *testing.T) {
 func TestGeneratorPasswordIsKept(t *testing.T) {
 	svc, ctx, sd := imageService(t, &scripted{})
 	sd.User, sd.Pass = "u", "p"
-	svc.SaveImageBackend(ctx, imagegen.Config{Name: "studio", URL: sd.URL, Username: "u", Password: "p"})
-	svc.SaveImageBackend(ctx, imagegen.Config{Name: "studio", URL: sd.URL, Username: "u", Width: 1024}) // edit without retyping
+	if _, err := svc.SaveImageBackend(ctx, imagegen.Config{Name: "studio", URL: sd.URL, Username: "u", Password: "p"}); err != nil {
+		t.Fatalf("svc.SaveImageBackend: %v", err)
+	}
+	if _, err := svc.SaveImageBackend(ctx, imagegen.Config{Name: "studio", URL: sd.URL, Username: "u", Width: 1024}); err != nil {
+		t.Fatalf("svc.SaveImageBackend: %v", err)
+	} // edit without retyping
 	c, _ := svc.Store().GetImageBackend(ctx, "studio")
 	if c.Password != "p" || c.Width != 1024 {
 		t.Fatalf("after edit: %+v", c)
@@ -754,12 +830,16 @@ func TestSpeakMessage(t *testing.T) {
 		t.Fatalf("spoken: %q", spoken)
 	}
 	// Cached on replay.
-	svc.Speak(ctx, conv.ID, reply.ID)
+	if _, err := svc.Speak(ctx, conv.ID, reply.ID); err != nil {
+		t.Fatalf("svc.Speak: %v", err)
+	}
 	if len(fake.Spoken()) != 1 {
 		t.Fatal("replay regenerated audio")
 	}
 	// A different voice makes new audio.
-	svc.SaveBot(ctx, Bot{Name: "danae", Backend: "fake", Profile: Profile{VoiceBackend: "silero", VoiceSpeaker: "en_0"}})
+	if _, err := svc.SaveBot(ctx, Bot{Name: "danae", Backend: "fake", Profile: Profile{VoiceBackend: "silero", VoiceSpeaker: "en_0"}}); err != nil {
+		t.Fatalf("svc.SaveBot: %v", err)
+	}
 	p2, err := svc.Speak(ctx, conv.ID, reply.ID)
 	if err != nil || p2 == paths[0] || len(fake.Spoken()) != 2 {
 		t.Fatalf("voice change: %v %v %d", p2, err, len(fake.Spoken()))
@@ -770,7 +850,9 @@ func TestSpeakMessage(t *testing.T) {
 		t.Fatalf("no-voice error: %v", err)
 	}
 	// Deleting the conversation removes its audio.
-	svc.DeleteConversation(ctx, conv.ID)
+	if err := svc.DeleteConversation(ctx, conv.ID); err != nil {
+		t.Fatalf("svc.DeleteConversation: %v", err)
+	}
 	if _, err := os.Stat(p2); !os.IsNotExist(err) {
 		t.Fatal("audio survived conversation delete")
 	}
@@ -778,7 +860,9 @@ func TestSpeakMessage(t *testing.T) {
 
 func TestVoiceValidation(t *testing.T) {
 	svc, ctx, _ := voiceService(t)
-	svc.CreateUser(ctx, User{ID: "ann"})
+	if _, err := svc.CreateUser(ctx, User{ID: "ann"}); err != nil {
+		t.Fatalf("svc.CreateUser: %v", err)
+	}
 	if _, err := svc.UpdateProfile(ctx, User{ID: "ann", Profile: Profile{VoiceBackend: "nope", VoiceSpeaker: "en_0"}}); err == nil {
 		t.Fatal("accepted unknown voice server")
 	}
@@ -848,12 +932,16 @@ func TestAutoPictureOnRequest(t *testing.T) {
 	conv, _ := svc.OpenDirect(ctx, Participant{Kind: KindUser, ID: "ann"}, Participant{Kind: KindBot, ID: "danae"})
 
 	// An ordinary message: no picture, and no extra model call.
-	svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann", Name: "Ann"}, Content: "how was your day?"})
+	if _, err := svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann", Name: "Ann"}, Content: "how was your day?"}); err != nil {
+		t.Fatalf("svc.Send: %v", err)
+	}
 	if len(*writes) != 0 || len(sd.Requests()) != 0 {
 		t.Fatalf("ordinary message made a picture: %d writes, %d renders", len(*writes), len(sd.Requests()))
 	}
 
-	svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann", Name: "Ann"}, Content: "send me a selfie from the beach!"})
+	if _, err := svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann", Name: "Ann"}, Content: "send me a selfie from the beach!"}); err != nil {
+		t.Fatalf("svc.Send: %v", err)
+	}
 	msgs, _ := svc.Store().ListMessages(ctx, conv.ID, MessageQuery{})
 	last := msgs[len(msgs)-1]
 	refs := ImagesOf(last)
@@ -886,10 +974,14 @@ func TestAutoPictureMoments(t *testing.T) {
 		return "night market, paper lanterns, steam rising from food stalls, crowds, warm light"
 	})
 	svc, ctx, sd := imageService(t, model)
-	svc.SaveBot(ctx, Bot{Name: "guide", Backend: "fake", ImageBackend: "studio", ImageAuto: AutoMoments, ImageEvery: 2})
+	if _, err := svc.SaveBot(ctx, Bot{Name: "guide", Backend: "fake", ImageBackend: "studio", ImageAuto: AutoMoments, ImageEvery: 2}); err != nil {
+		t.Fatalf("svc.SaveBot: %v", err)
+	}
 	conv, _ := svc.OpenDirect(ctx, Participant{Kind: KindUser, ID: "ann"}, Participant{Kind: KindBot, ID: "guide"})
 	say := func(text string) {
-		svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: text})
+		if _, err := svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: text}); err != nil {
+			t.Errorf("svc.Send: %v", err)
+		}
 	}
 
 	say("let's go") // 1st reply: too soon to ask
@@ -913,9 +1005,13 @@ func TestAutoPictureMoments(t *testing.T) {
 func TestNoDoublePictures(t *testing.T) {
 	model, writes := autoModel("Sure!\n[image: a red kite over a green hill]", func(int) string { return "x" })
 	svc, ctx, sd := imageService(t, model)
-	svc.SaveBot(ctx, Bot{Name: "kite", Backend: "fake", ImageBackend: "studio", ImageMode: ImageInline, ImageAuto: AutoRequests})
+	if _, err := svc.SaveBot(ctx, Bot{Name: "kite", Backend: "fake", ImageBackend: "studio", ImageMode: ImageInline, ImageAuto: AutoRequests}); err != nil {
+		t.Fatalf("svc.SaveBot: %v", err)
+	}
 	conv, _ := svc.OpenDirect(ctx, Participant{Kind: KindUser, ID: "ann"}, Participant{Kind: KindBot, ID: "kite"})
-	svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "draw me a kite"})
+	if _, err := svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "draw me a kite"}); err != nil {
+		t.Fatalf("svc.Send: %v", err)
+	}
 	if len(sd.Requests()) != 1 || len(*writes) != 0 {
 		t.Fatalf("expected only the bot's own picture: renders=%d writes=%d", len(sd.Requests()), len(*writes))
 	}
@@ -947,7 +1043,9 @@ func TestInlineSeveralPictures(t *testing.T) {
 		return llm.ChatResponse{Content: reply}
 	}}
 	svc, ctx, sd := imageService(t, model)
-	svc.SaveBot(ctx, Bot{Name: "danae", Backend: "fake", ImageBackend: "studio", ImageMode: ImageInline})
+	if _, err := svc.SaveBot(ctx, Bot{Name: "danae", Backend: "fake", ImageBackend: "studio", ImageMode: ImageInline}); err != nil {
+		t.Fatalf("svc.SaveBot: %v", err)
+	}
 	conv, _ := svc.OpenDirect(ctx, Participant{Kind: KindUser, ID: "ann"}, Participant{Kind: KindBot, ID: "danae"})
 	res, err := svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "send me some pictures of you"})
 	if err != nil {
@@ -980,7 +1078,9 @@ func TestInlineSeveralPictures(t *testing.T) {
 	}
 
 	// A bot set to 2.
-	svc.SaveBot(ctx, Bot{Name: "danae", Backend: "fake", ImageBackend: "studio", ImageMode: ImageInline, ImageMax: 2})
+	if _, err := svc.SaveBot(ctx, Bot{Name: "danae", Backend: "fake", ImageBackend: "studio", ImageMode: ImageInline, ImageMax: 2}); err != nil {
+		t.Fatalf("svc.SaveBot: %v", err)
+	}
 	res, _ = svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "a few please"})
 	if n := len(ImagesOf(res.Replies[0])); n != 2 || !strings.Contains(sys, "at most 2 in one reply") {
 		t.Fatalf("custom limit: %d pictures", n)
@@ -997,8 +1097,12 @@ func TestGroupReplyDoesNotSpeakForOthers(t *testing.T) {
 		return llm.ChatResponse{Content: "Hello Ann! Glad you're here.\nKai: Shall we start?\nAnn: Sure, let's go.\nBeta: Count me in.\nKai: Great."}
 	}}
 	svc, ctx := newService(t, model)
-	svc.SaveBot(ctx, Bot{Name: "kai", DisplayName: "Kai", Backend: "fake"})
-	svc.SaveBot(ctx, Bot{Name: "beta", DisplayName: "Beta", Backend: "echo"})
+	if _, err := svc.SaveBot(ctx, Bot{Name: "kai", DisplayName: "Kai", Backend: "fake"}); err != nil {
+		t.Fatalf("svc.SaveBot: %v", err)
+	}
+	if _, err := svc.SaveBot(ctx, Bot{Name: "beta", DisplayName: "Beta", Backend: "echo"}); err != nil {
+		t.Fatalf("svc.SaveBot: %v", err)
+	}
 	conv, _ := svc.CreateConversation(ctx, NewConversation{Users: []Participant{{ID: "ann", Name: "Ann"}}, Bots: []string{"kai", "beta"}})
 	res, err := svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann", Name: "Ann"}, Content: "Hi @kai"})
 	if err != nil || len(res.Replies) != 1 {
@@ -1016,7 +1120,9 @@ func TestGroupReplyDoesNotSpeakForOthers(t *testing.T) {
 	}
 	// A direct chat has no names in the context, so nothing to cut on.
 	dm, _ := svc.CreateConversation(ctx, NewConversation{Users: []Participant{{ID: "ann", Name: "Ann"}}, Bots: []string{"kai"}})
-	svc.Send(ctx, SendParams{ConversationID: dm.ID, User: Participant{ID: "ann", Name: "Ann"}, Content: "Hi"})
+	if _, err := svc.Send(ctx, SendParams{ConversationID: dm.ID, User: Participant{ID: "ann", Name: "Ann"}, Content: "Hi"}); err != nil {
+		t.Fatalf("svc.Send: %v", err)
+	}
 	if model.last().Speakers != nil {
 		t.Fatal("speakers in a direct chat")
 	}
@@ -1038,8 +1144,12 @@ func TestOpenTurnInRoom(t *testing.T) {
 	a, b := answer("Ada", false), answer("Bea", true)
 	svc, ctx := newService(t, a)
 	svc.models["fake2"] = b
-	svc.SaveBot(ctx, Bot{Name: "ada", DisplayName: "Ada", Backend: "fake"})
-	svc.SaveBot(ctx, Bot{Name: "bea", DisplayName: "Bea", Backend: "fake2"})
+	if _, err := svc.SaveBot(ctx, Bot{Name: "ada", DisplayName: "Ada", Backend: "fake"}); err != nil {
+		t.Fatalf("svc.SaveBot: %v", err)
+	}
+	if _, err := svc.SaveBot(ctx, Bot{Name: "bea", DisplayName: "Bea", Backend: "fake2"}); err != nil {
+		t.Fatalf("svc.SaveBot: %v", err)
+	}
 	conv, _ := svc.CreateConversation(ctx, NewConversation{Kind: ConvRoom, Title: "r", Users: []Participant{{ID: "ann", Name: "Ann"}}, Bots: []string{"ada", "bea"}})
 	res, err := svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "Hi babes, how are you doing?"})
 	if err != nil || len(res.Replies) != 1 || res.Replies[0].Content != "Hi from Ada" {
@@ -1069,8 +1179,12 @@ func TestReplyWrittenAsSomeoneElse(t *testing.T) {
 		return llm.ChatResponse{Content: "Ann: Well, I'm picturing us all together.\nKai, you're over there."}
 	}}
 	svc, ctx := newService(t, model)
-	svc.SaveBot(ctx, Bot{Name: "kai", DisplayName: "Kai", Backend: "fake"})
-	svc.SaveBot(ctx, Bot{Name: "beta", DisplayName: "Beta", Backend: "echo"})
+	if _, err := svc.SaveBot(ctx, Bot{Name: "kai", DisplayName: "Kai", Backend: "fake"}); err != nil {
+		t.Fatalf("svc.SaveBot: %v", err)
+	}
+	if _, err := svc.SaveBot(ctx, Bot{Name: "beta", DisplayName: "Beta", Backend: "echo"}); err != nil {
+		t.Fatalf("svc.SaveBot: %v", err)
+	}
 	conv, _ := svc.CreateConversation(ctx, NewConversation{Kind: ConvRoom, Title: "r", Users: []Participant{{ID: "ann", Name: "Ann"}}, Bots: []string{"kai", "beta"}})
 	res, err := svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann", Name: "Ann"}, Content: "love that picture @kai"})
 	if err != nil || len(res.Replies) != 1 || res.Replies[0].Content != "Thank you, Ann!" {

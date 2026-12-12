@@ -15,7 +15,9 @@ func TestRotateAndRead(t *testing.T) {
 	}
 	l.MaxBytes, l.Keep = 2000, 2
 	for i := 0; i < 100; i++ {
-		l.Add(Entry{Who: fmt.Sprintf("u%d", i%3), Action: "sign-in", OK: i%10 != 0})
+		if err := l.Add(Entry{Who: fmt.Sprintf("u%d", i%3), Action: "sign-in", OK: i%10 != 0}); err != nil {
+			t.Fatalf("l.Add: %v", err)
+		}
 	}
 	if _, err := os.Stat(path + ".1"); err != nil {
 		t.Fatal("not rotated")

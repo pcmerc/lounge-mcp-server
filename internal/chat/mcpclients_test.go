@@ -25,7 +25,9 @@ func fakeMCP(t *testing.T, wantAuth string) (*httptest.Server, *atomic.Int32) {
 			Method string          `json:"method"`
 			Params json.RawMessage `json:"params"`
 		}
-		json.NewDecoder(r.Body).Decode(&m)
+		if err := json.NewDecoder(r.Body).Decode(&m); err != nil {
+			t.Errorf("json.NewDecoder(r.Body).Decode: %v", err)
+		}
 		if len(m.ID) == 0 {
 			w.WriteHeader(http.StatusAccepted)
 			return
@@ -41,7 +43,9 @@ func fakeMCP(t *testing.T, wantAuth string) (*httptest.Server, *atomic.Int32) {
 			var p struct {
 				Arguments struct{ Part string } `json:"arguments"`
 			}
-			json.Unmarshal(m.Params, &p)
+			if err := json.Unmarshal(m.Params, &p); err != nil {
+				t.Errorf("json.Unmarshal: %v", err)
+			}
 			result = fmt.Sprintf(`{"content":[{"type":"text","text":"%s: 12 in stock"}]}`, p.Arguments.Part)
 		}
 		w.Header().Set("Content-Type", "application/json")
@@ -119,7 +123,9 @@ func TestBotUsesMCPServer(t *testing.T) {
 	}
 
 	// Admins-only server: not on someone else's turn.
-	svc.Send(WithUntrusted(ctx), SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "again"})
+	if _, err := svc.Send(WithUntrusted(ctx), SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "again"}); err != nil {
+		t.Fatalf("svc.Send: %v", err)
+	}
 	for _, d := range model.last().Tools {
 		if strings.HasPrefix(d.Name, "mcp_") {
 			t.Fatal("admins-only MCP tool offered on an untrusted turn")
@@ -128,18 +134,26 @@ func TestBotUsesMCPServer(t *testing.T) {
 	// Open to everyone: it is.
 	m, _ := svc.MCPServerByName("inv")
 	m.Access = MCPAccessEveryone
-	svc.SaveMCPServer(ctx, m)
+	if _, err := svc.SaveMCPServer(ctx, m); err != nil {
+		t.Fatalf("svc.SaveMCPServer: %v", err)
+	}
 	if svc.BotUsesAdminMCP(&b) {
 		t.Fatal("still admins-only")
 	}
-	svc.Send(WithUntrusted(ctx), SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "and again"})
+	if _, err := svc.Send(WithUntrusted(ctx), SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "and again"}); err != nil {
+		t.Fatalf("svc.Send: %v", err)
+	}
 	if calls.Load() != 2 {
 		t.Fatalf("calls %d", calls.Load())
 	}
 	// Switched off: no tools.
 	m.Enabled = false
-	svc.SaveMCPServer(ctx, m)
-	svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "off?"})
+	if _, err := svc.SaveMCPServer(ctx, m); err != nil {
+		t.Fatalf("svc.SaveMCPServer: %v", err)
+	}
+	if _, err := svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "off?"}); err != nil {
+		t.Fatalf("svc.Send: %v", err)
+	}
 	for _, d := range model.last().Tools {
 		if strings.HasPrefix(d.Name, "mcp_") {
 			t.Fatal("disabled server's tools offered")

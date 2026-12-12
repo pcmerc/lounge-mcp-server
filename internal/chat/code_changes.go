@@ -167,7 +167,9 @@ func (s *Service) recordChanges(id string, cs []CodeChange) error {
 	if p == "" {
 		return fmt.Errorf("no media folder for snapshots")
 	}
-	os.MkdirAll(filepath.Dir(p), 0o700)
+	if err := os.MkdirAll(filepath.Dir(p), 0o700); err != nil {
+		return err
+	}
 	f, err := os.OpenFile(p, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0o600)
 	if err != nil {
 		return err
@@ -908,7 +910,6 @@ func fileDiff(name string, a, b fileState) string {
 	fmt.Fprintf(&sb, "--- %s\n+++ %s\n", diffName("a/", name, a.exists), diffName("b/", name, b.exists))
 	const ctx = 3
 	// Hunks: runs of changes with context around them.
-	type pos struct{ i, ai, bi int }
 	var changes []int
 	for i, o := range ops {
 		if o.op != ' ' {

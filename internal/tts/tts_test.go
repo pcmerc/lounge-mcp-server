@@ -119,7 +119,9 @@ func TestBothServerKinds(t *testing.T) {
 	}
 	srv.SetFail(true)
 	cfg := Config{Name: "v", URL: srv.URL}
-	cfg.Validate()
+	if err := cfg.Validate(); err != nil {
+		t.Fatalf("cfg.Validate: %v", err)
+	}
 	if _, err := New(cfg).Speak(context.Background(), "en_0", "hi"); err == nil || !strings.Contains(err.Error(), "model not loaded") {
 		t.Errorf("server error should come through: %v", err)
 	}
@@ -128,7 +130,9 @@ func TestBothServerKinds(t *testing.T) {
 func TestVoicesByLanguage(t *testing.T) {
 	srv := ttsfake.New(t)
 	cfg := Config{Name: "tw", Kind: KindSileroTTSAPI, URL: srv.URL}
-	cfg.Validate()
+	if err := cfg.Validate(); err != nil {
+		t.Fatalf("cfg.Validate: %v", err)
+	}
 	vs, err := New(cfg).Voices(context.Background())
 	if err != nil {
 		t.Fatal(err)
@@ -157,13 +161,17 @@ func TestRetryAfterCrash(t *testing.T) {
 	srv := ttsfake.New(t)
 	srv.FailNext = 1
 	cfg := Config{Name: "tw", Kind: KindSileroTTSAPI, URL: srv.URL}
-	cfg.Validate()
+	if err := cfg.Validate(); err != nil {
+		t.Fatalf("cfg.Validate: %v", err)
+	}
 	if _, err := New(cfg).Speak(context.Background(), "en_0", "Hello"); err != nil {
 		t.Fatalf("one failure should be retried: %v", err)
 	}
 	// Refusals aren't retried.
 	n := len(srv.Spoken())
-	New(cfg).Speak(context.Background(), "aidar", "Hello")
+	if _, err := New(cfg).Speak(context.Background(), "aidar", "Hello"); !IsTextRefused(err) {
+		t.Errorf("want a text-refused error, got %v", err)
+	}
 	if len(srv.Spoken()) != n {
 		t.Error("a refused text was retried")
 	}
@@ -172,8 +180,12 @@ func TestRetryAfterCrash(t *testing.T) {
 func TestChunkLimitsPerKind(t *testing.T) {
 	a := Config{Name: "a", Kind: KindSileroAPI, URL: "http://x:8001", ChunkChars: 800}
 	b := Config{Name: "b", Kind: KindSileroTTSAPI, URL: "http://x:8000"}
-	a.Validate()
-	b.Validate()
+	if err := a.Validate(); err != nil {
+		t.Fatalf("a.Validate: %v", err)
+	}
+	if err := b.Validate(); err != nil {
+		t.Fatalf("b.Validate: %v", err)
+	}
 	if a.ChunkChars > 590 || b.ChunkChars != 800 {
 		t.Errorf("chunk sizes: silero-api-server %d, silero-tts-api-server %d", a.ChunkChars, b.ChunkChars)
 	}
@@ -273,13 +285,18 @@ func TestOpenAISpeech(t *testing.T) {
 	}
 	// A server with no voice list gets OpenAI's voice names.
 	other := Config{Name: "plain", Kind: KindOpenAISpeech, URL: srv.URL + "/nolist"}
-	other.Validate()
+	if err := other.Validate(); err != nil {
+		t.Fatalf("other.Validate: %v", err)
+	}
 	if v, err := New(other).Voices(context.Background()); err != nil || len(v) != 6 || v[0].ID != "alloy" {
 		t.Fatalf("fallback voices = %+v, %v", v, err)
 	}
 	// Settings for other kinds are dropped.
 	silero := Config{Name: "s", Kind: KindSileroAPI, URL: srv.URL, APIKey: "x", Model: "m", Steps: 4}
-	if silero.Validate(); silero.APIKey != "" || silero.Model != "" || silero.Steps != 0 {
+	if err := silero.Validate(); err != nil {
+		t.Fatalf("silero.Validate: %v", err)
+	}
+	if silero.APIKey != "" || silero.Model != "" || silero.Steps != 0 {
 		t.Fatalf("silero kept VibeVoice settings: %+v", silero)
 	}
 	if err := (&Config{Name: "v", Kind: KindVibeVoice, URL: srv.URL, CFGScale: 9}).Validate(); err == nil {

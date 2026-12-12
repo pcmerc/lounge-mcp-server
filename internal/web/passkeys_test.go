@@ -298,7 +298,7 @@ func TestPasskeyManagement(t *testing.T) {
 		t.Fatalf("confirm: %d %v", st, out)
 	}
 	// Someone else's passkey doesn't confirm for you.
-	_, copts = postJSON(ann, "/ui/auth/passkey/register-options", nil) // ann has none: confirm-options refuses
+	postJSON(ann, "/ui/auth/passkey/register-options", nil) // ann has none: confirm-options refuses
 	if st, _ := postJSON(ann, "/ui/auth/passkey/confirm-options", nil); st != 400 {
 		t.Errorf("confirm-options without passkeys: %d", st)
 	}

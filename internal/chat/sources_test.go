@@ -32,23 +32,33 @@ func TestLibraryOnly(t *testing.T) {
 	model := counting(false)
 	svc, _ := filesService(t, model)
 	ctx := t.Context()
-	svc.SaveBot(ctx, Bot{Name: "saul", Backend: "fake", LibraryOnly: true, Sources: SourcesStrict})
+	if _, err := svc.SaveBot(ctx, Bot{Name: "saul", Backend: "fake", LibraryOnly: true, Sources: SourcesStrict}); err != nil {
+		t.Fatalf("svc.SaveBot: %v", err)
+	}
 	if _, err := svc.SaveBot(ctx, Bot{Name: "x", Backend: "fake", Sources: "loose"}); err == nil {
 		t.Fatal("odd sources setting accepted")
 	}
 	conv, _ := svc.CreateConversation(ctx, NewConversation{Users: []Participant{{ID: "ann"}}, Bots: []string{"saul"}})
-	svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "What notice does a landlord need to give?"})
+	if _, err := svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "What notice does a landlord need to give?"}); err != nil {
+		t.Fatalf("svc.Send: %v", err)
+	}
 	sys := model.last().Messages[0].Content
 	if !strings.Contains(sys, libraryOnlyEmpty) || !strings.Contains(sys, strictLinkInstructions) {
 		t.Fatalf("instructions missing: %s", sys)
 	}
-	svc.AddLibraryDocument(ctx, "saul", "Lease Guide.txt", "ann", []byte("A landlord must give thirty days notice before ending a month-to-month commercial tenancy."))
-	svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "How much notice does a landlord give for a month-to-month tenancy?"})
+	if _, err := svc.AddLibraryDocument(ctx, "saul", "Lease Guide.txt", "ann", []byte("A landlord must give thirty days notice before ending a month-to-month commercial tenancy.")); err != nil {
+		t.Fatalf("svc.AddLibraryDocument: %v", err)
+	}
+	if _, err := svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "How much notice does a landlord give for a month-to-month tenancy?"}); err != nil {
+		t.Fatalf("svc.Send: %v", err)
+	}
 	sys = model.last().Messages[0].Content
 	if !strings.Contains(sys, "thirty days notice") || !strings.Contains(sys, libraryOnlyRule) {
 		t.Fatalf("library rule missing: %s", sys)
 	}
-	svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "zebra quantum xylophone"})
+	if _, err := svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "zebra quantum xylophone"}); err != nil {
+		t.Fatalf("svc.Send: %v", err)
+	}
 	if sys = model.last().Messages[0].Content; !strings.Contains(sys, libraryOnlyNothing) {
 		t.Fatalf("no-match rule missing: %s", sys)
 	}

@@ -264,7 +264,7 @@ func (g *Gateway) handleLabUpload(w http.ResponseWriter, r *http.Request, me *ch
 		fail(http.StatusBadRequest, "The upload didn't arrive in one piece (files can be up to 20 MB).")
 		return
 	}
-	defer r.MultipartForm.RemoveAll()
+	defer func() { _ = r.MultipartForm.RemoveAll() }()
 	files := r.MultipartForm.File["files"]
 	if len(files) == 0 || len(files) > maxFilesPerMessage {
 		fail(http.StatusBadRequest, "Choose 1 to 10 files.")
@@ -348,5 +348,5 @@ func (g *Gateway) handleLabPage(w http.ResponseWriter, r *http.Request, me *chat
 	h.Set("Content-Security-Policy", "sandbox; default-src 'none'")
 	h.Set("Cache-Control", "private, max-age=3600")
 	h.Set("Content-Disposition", "inline")
-	w.Write(pic)
+	_, _ = w.Write(pic)
 }

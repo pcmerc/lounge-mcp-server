@@ -178,7 +178,7 @@ func Read(a *Archive) Catalog {
 				var ext struct {
 					Source, Repo, URL string
 				}
-				json.Unmarshal(m.Source, &ext)
+				_ = json.Unmarshal(m.Source, &ext) // unreadable: shown as "another repository"
 				cat.Plugins = append(cat.Plugins, Plugin{Name: m.Name, Description: m.Description, Version: m.Version, Category: m.Category,
 					External: firstNonEmpty(ext.Repo, ext.URL, "another repository")})
 				continue
@@ -329,7 +329,7 @@ func (a *Archive) plugin(dir string, m manifest) Plugin {
 				mcp = f.MCPServers
 			}
 		} else {
-			json.Unmarshal(raw, &mcp)
+			_ = json.Unmarshal(raw, &mcp) // unreadable: looked for below
 		}
 	}
 	if mcp == nil {

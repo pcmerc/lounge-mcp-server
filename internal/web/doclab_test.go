@@ -20,7 +20,9 @@ func TestDocumentLabWeb(t *testing.T) {
 		var body bytes.Buffer
 		mw := multipart.NewWriter(&body)
 		fw, _ := mw.CreateFormFile("files", name)
-		fw.Write(data)
+		if _, err := fw.Write(data); err != nil {
+			t.Errorf("fw.Write: %v", err)
+		}
 		mw.Close()
 		req, _ := http.NewRequest("POST", c.ts.URL+"/ui/lab/upload", &body)
 		req.Header.Set("Content-Type", mw.FormDataContentType())
@@ -31,7 +33,9 @@ func TestDocumentLabWeb(t *testing.T) {
 		}
 		defer resp.Body.Close()
 		var out map[string]any
-		json.NewDecoder(resp.Body).Decode(&out)
+		if err := json.NewDecoder(resp.Body).Decode(&out); err != nil {
+			t.Errorf("json.NewDecoder(resp.Body).Decode: %v", err)
+		}
 		return out
 	}
 	out := up(ann, "scan.pdf", scan)

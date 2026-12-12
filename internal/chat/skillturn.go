@@ -28,8 +28,6 @@ const (
 	skillPickTimeout = 30 * time.Second
 )
 
-var slashRe = regexp.MustCompile(`^\s*/([a-z0-9][a-z0-9-]{1,40})(?:\s|$)`)
-
 // slashesRe: the /names a message starts with ("/lease-review /client-memo
 // sum this up"): each is a skill to use, in that order.
 var slashesRe = regexp.MustCompile(`^\s*(?:/[a-z0-9][a-z0-9-]{1,40}(?:\s+|$))+`)

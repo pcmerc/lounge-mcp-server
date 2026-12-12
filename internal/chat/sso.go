@@ -73,7 +73,7 @@ type SSOLink struct {
 // SSO returns the settings (the client secret opened).
 func (s *Service) SSO() SSOConfig {
 	var c SSOConfig
-	json.Unmarshal([]byte(s.settingValues()[ssoConfigKey]), &c)
+	_ = json.Unmarshal([]byte(s.settingValues()[ssoConfigKey]), &c)
 	c.ClientSecret = s.sealer.openOrEmpty(c.ClientSecret)
 	if c.GroupsClaim == "" {
 		c.GroupsClaim = "groups"

@@ -458,7 +458,7 @@ func (c *Client) Upload(ctx context.Context, key string, r io.Reader, size int64
 			Code    string `xml:"Code"`
 			Message string `xml:"Message"`
 		}
-		xml.Unmarshal(b, &x)
+		_ = xml.Unmarshal(b, &x) // it failed either way; the code and message are extras
 		return &Error{Status: 200, Code: x.Code, Message: x.Message}
 	}
 	return nil

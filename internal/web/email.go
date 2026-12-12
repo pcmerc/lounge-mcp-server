@@ -255,7 +255,7 @@ func (g *Gateway) notifyPasswordChanged(u chat.User, how string) {
 		if !ok {
 			return
 		}
-		g.sendMail(ctx, c, u.Email, u.Label(), "Your Lounge password was changed",
+		_ = g.sendMail(ctx, c, u.Email, u.Label(), "Your Lounge password was changed",
 			fmt.Sprintf("Hi %s,\n\nThe password for your Lounge account (%s) was just changed %s. You've been signed out everywhere else.\n\nIf this wasn't you, use \"Forgot password?\" on the sign-in page at %s, or ask an admin.%s",
 				u.Label(), u.ID, how, c.BaseURL, signature))
 	}()
@@ -425,7 +425,7 @@ func (g *Gateway) handleForgot(w http.ResponseWriter, r *http.Request) {
 		go func() { // don't let the timing tell whether the account exists
 			ctx, cancel := context.WithTimeout(context.Background(), 45*time.Second)
 			defer cancel()
-			g.sendMail(ctx, c, u.Email, u.Label(), "Set a new Lounge password",
+			_ = g.sendMail(ctx, c, u.Email, u.Label(), "Set a new Lounge password",
 				fmt.Sprintf("Hi %s,\n\nSomeone (hopefully you) asked to reset the password for your Lounge account (%s). To choose a new one, open:\n\n%s\n\nThe link works once, for one hour. If you didn't ask, ignore this message; your password stays as it is.%s",
 					u.Label(), u.ID, link, signature))
 		}()
@@ -680,7 +680,7 @@ func (g *Gateway) notifyEmailChanged(u chat.User, old, now string) {
 		if now != "" {
 			to = "changed to " + maskEmail(now)
 		}
-		g.sendMail(ctx, c, old, u.Label(), "Your Lounge email address was changed",
+		_ = g.sendMail(ctx, c, old, u.Label(), "Your Lounge email address was changed",
 			fmt.Sprintf("Hi %s,\n\nThe email address for your Lounge account (%s) was just %s. Messages about the account no longer come here.\n\nIf this wasn't you, change your password at %s and ask an admin to set your email back.%s",
 				u.Label(), u.ID, to, c.BaseURL, signature))
 	}()

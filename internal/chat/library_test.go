@@ -19,7 +19,9 @@ func TestLibraryPagesAndReport(t *testing.T) {
 	}}
 	svc, _ := filesService(t, model)
 	ctx := t.Context()
-	svc.SaveBot(ctx, Bot{Name: "kai", Backend: "fake"})
+	if _, err := svc.SaveBot(ctx, Bot{Name: "kai", Backend: "fake"}); err != nil {
+		t.Fatalf("svc.SaveBot: %v", err)
+	}
 	scan, _ := os.ReadFile("../docs/testdata/scanned.pdf")
 	d, err := svc.AddLibraryDocument(ctx, "kai", "scan.pdf", "ann", scan)
 	if err != nil || d.Quality == nil || d.Quality.Grade == "good" || len(d.Quality.EmptyPages) != 1 {

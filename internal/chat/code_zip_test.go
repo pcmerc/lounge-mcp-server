@@ -17,7 +17,7 @@ func zipDir(t *testing.T, dir, prefix string, extra func(zw *zip.Writer)) string
 	t.Helper()
 	var buf bytes.Buffer
 	zw := zip.NewWriter(&buf)
-	filepath.WalkDir(dir, func(p string, d fs.DirEntry, err error) error {
+	err := filepath.WalkDir(dir, func(p string, d fs.DirEntry, err error) error {
 		if err != nil || d.IsDir() {
 			return err
 		}
@@ -31,9 +31,12 @@ func zipDir(t *testing.T, dir, prefix string, extra func(zw *zip.Writer)) string
 			t.Fatal(err)
 		}
 		b, _ := os.ReadFile(p)
-		w.Write(b)
-		return nil
+		_, err = w.Write(b)
+		return err
 	})
+	if err != nil {
+		t.Fatal(err)
+	}
 	if extra != nil {
 		extra(zw)
 	}
@@ -41,7 +44,9 @@ func zipDir(t *testing.T, dir, prefix string, extra func(zw *zip.Writer)) string
 		t.Fatal(err)
 	}
 	out := filepath.Join(t.TempDir(), "p.zip")
-	os.WriteFile(out, buf.Bytes(), 0o600)
+	if err := os.WriteFile(out, buf.Bytes(), 0o600); err != nil {
+		t.Fatalf("os.WriteFile: %v", err)
+	}
 	return out
 }
 
@@ -50,12 +55,16 @@ func gitRepo(t *testing.T, files map[string]string) string {
 	dir := t.TempDir()
 	for name, body := range files {
 		p := filepath.Join(dir, name)
-		os.MkdirAll(filepath.Dir(p), 0o755)
+		if err := os.MkdirAll(filepath.Dir(p), 0o755); err != nil {
+			t.Fatalf("os.MkdirAll: %v", err)
+		}
 		mode := fs.FileMode(0o644)
 		if strings.HasSuffix(name, ".sh") {
 			mode = 0o755
 		}
-		os.WriteFile(p, []byte(body), mode)
+		if err := os.WriteFile(p, []byte(body), mode); err != nil {
+			t.Fatalf("os.WriteFile: %v", err)
+		}
 	}
 	for _, args := range [][]string{{"init", "-q", "-b", "main"}, {"add", "-A"}, {"-c", "user.name=T", "-c", "user.email=t@x", "commit", "-qm", "initial"}} {
 		if out, err := exec.Command("git", append([]string{"-C", dir}, args...)...).CombinedOutput(); err != nil {
@@ -103,13 +112,19 @@ func TestCodeUploadZip(t *testing.T) {
 	})
 	zp := zipDir(t, repo, "proj-main/", func(zw *zip.Writer) {
 		w, _ := zw.Create("proj-main/../escape.txt")
-		w.Write([]byte("nope"))
+		if _, err := w.Write([]byte("nope")); err != nil {
+			t.Errorf("w.Write: %v", err)
+		}
 		h := &zip.FileHeader{Name: "proj-main/link"}
 		h.SetMode(fs.ModeSymlink | 0o777)
 		w, _ = zw.CreateHeader(h)
-		w.Write([]byte("/etc/passwd"))
+		if _, err := w.Write([]byte("/etc/passwd")); err != nil {
+			t.Errorf("w.Write: %v", err)
+		}
 		w, _ = zw.CreateHeader(&zip.FileHeader{Name: "proj-main/secret.txt", Flags: 0x1})
-		w.Write([]byte("encrypted"))
+		if _, err := w.Write([]byte("encrypted")); err != nil {
+			t.Errorf("w.Write: %v", err)
+		}
 	})
 	res, err := svc.CodeUploadZip(ctx, conv.ID, "Ann", "proj.zip", zp, true)
 	if err != nil || res.Files < 4 || res.Skipped < 3 {
@@ -123,7 +138,9 @@ func TestCodeUploadZip(t *testing.T) {
 
 	// A second .zip: its .git is left out (the session has one), the
 	// workspace is saved first, and the branch isn't touched.
-	svc.CodeRun(ctx, conv.ID, "Ann", false, "echo 'work in progress' > notes.txt", 0)
+	if _, err := svc.CodeRun(ctx, conv.ID, "Ann", false, "echo 'work in progress' > notes.txt", 0); err != nil {
+		t.Fatalf("svc.CodeRun: %v", err)
+	}
 	repo2 := gitRepo(t, map[string]string{"src/app.py": "print('changed')\n", "new.txt": "new\n"})
 	res, err = svc.CodeUploadZip(ctx, conv.ID, "Ann", "update.zip", zipDir(t, repo2, "", nil), false)
 	if err != nil || !res.GitOut || !strings.HasPrefix(res.Snapshot, "refs/lounge/before-upload-") || res.Files != 2 {
@@ -144,9 +161,13 @@ func TestCodeUploadZip(t *testing.T) {
 	var buf bytes.Buffer
 	zw := zip.NewWriter(&buf)
 	w, _ := zw.Create("src/app.py")
-	w.Write([]byte("print('src')\n"))
+	if _, err := w.Write([]byte("print('src')\n")); err != nil {
+		t.Fatalf("w.Write: %v", err)
+	}
 	zw.Close()
-	os.WriteFile(only, buf.Bytes(), 0o600)
+	if err := os.WriteFile(only, buf.Bytes(), 0o600); err != nil {
+		t.Fatalf("os.WriteFile: %v", err)
+	}
 	if _, err := svc.CodeUploadZip(ctx, conv.ID, "Ann", "src.zip", only, false); err != nil {
 		t.Fatal(err)
 	}
@@ -157,7 +178,9 @@ func TestCodeUploadZip(t *testing.T) {
 
 	// Not a zip.
 	bad := filepath.Join(t.TempDir(), "x.zip")
-	os.WriteFile(bad, []byte("not a zip"), 0o600)
+	if err := os.WriteFile(bad, []byte("not a zip"), 0o600); err != nil {
+		t.Fatalf("os.WriteFile: %v", err)
+	}
 	if _, err := svc.CodeUploadZip(ctx, conv.ID, "Ann", "x.zip", bad, false); err == nil {
 		t.Fatal("accepted a broken .zip")
 	}

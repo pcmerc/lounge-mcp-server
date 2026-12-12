@@ -20,7 +20,9 @@ func TestModeratorsAndAutoDelete(t *testing.T) {
 	if svc.SetModerator(ctx, conv.ID, "ann", "zed", true) == nil {
 		t.Fatal("a non-member made moderator")
 	}
-	svc.Leave(ctx, conv.ID, KindUser, "bo", "bo")
+	if err := svc.Leave(ctx, conv.ID, KindUser, "bo", "bo"); err != nil {
+		t.Fatalf("svc.Leave: %v", err)
+	}
 	conv, _ = svc.Store().GetConversation(ctx, conv.ID)
 	if svc.IsModerator(&conv, "bo") || len(svc.Moderators(&conv)) != 0 {
 		t.Fatal("still a moderator after leaving")
@@ -29,9 +31,13 @@ func TestModeratorsAndAutoDelete(t *testing.T) {
 	// Auto-delete: messages older than the period go, with their threads.
 	no := false
 	old, _ := svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "old news", Reply: &no})
-	svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "cy"}, Content: "old reply", Thread: old.Message.ID, Reply: &no})
+	if _, err := svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "cy"}, Content: "old reply", Thread: old.Message.ID, Reply: &no}); err != nil {
+		t.Fatalf("svc.Send: %v", err)
+	}
 	backdate(t, svc, conv.ID, 40*24*time.Hour)
-	svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "fresh", Reply: &no})
+	if _, err := svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "fresh", Reply: &no}); err != nil {
+		t.Fatalf("svc.Send: %v", err)
+	}
 	if svc.SetKeepDays(ctx, conv.ID, "ann", 12) == nil {
 		t.Fatal("odd period accepted")
 	}
@@ -52,7 +58,9 @@ func TestModeratorsAndAutoDelete(t *testing.T) {
 	if !found {
 		t.Fatal("a fresh message was deleted")
 	}
-	svc.SetKeepDays(ctx, conv.ID, "ann", 0)
+	if err := svc.SetKeepDays(ctx, conv.ID, "ann", 0); err != nil {
+		t.Fatalf("svc.SetKeepDays: %v", err)
+	}
 	if svc.KeepDays(conv.ID) != 0 {
 		t.Fatal("auto-delete still on")
 	}

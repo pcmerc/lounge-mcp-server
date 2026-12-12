@@ -1,0 +1,127 @@
+name: Go tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A newer push to the same branch or pull request replaces a run in progress.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: go vet and go test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod   # the Go version the module asks for
+
+      # Copied upstream code (internal/third_party) is left as it came.
+      - name: gofmt
+        run: |
+          unformatted=$(git ls-files '*.go' | grep -v '^internal/third_party/' | xargs gofmt -l)
+          if [ -n "$unformatted" ]; then
+            echo "::error::Not gofmt-formatted (run gofmt -w on them):"
+            echo "$unformatted"
+            echo "$unformatted" | xargs gofmt -d
+            exit 1
+          fi
+
+      # go.mod and go.sum list exactly what the code needs; -diff prints the
+      # changes tidy would make, and fails, without writing them.
+      - name: go mod tidy
+        run: |
+          if ! go mod tidy -diff; then
+            echo "::error::go.mod or go.sum isn't tidy: run go mod tidy and commit the result"
+            exit 1
+          fi
+
+      - name: Build
+        run: go build ./...
+
+      - name: Vet
+        run: go vet ./...
+
+      # Everything that needs no outside services (the README's "Testing"),
+      # with the race detector: the server is full of goroutines (live
+      # updates, uploads, code sessions). It needs cgo, which the runner has.
+      - name: Test (race detector)
+        run: go test -race ./...
+
+  lint:
+    name: golangci-lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+
+      # Settings in .golangci.yml. Any issue fails the job.
+      - uses: golangci/golangci-lint-action@v9
+        with:
+          version: v2.16.0
+
+  mysql:
+    name: ${{ matrix.name }} store tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false   # a failure on one database shouldn't hide the other's result
+      matrix:
+        include:
+          - name: MySQL
+            image: mysql:8.4   # the version docker-compose.yml runs
+            # Over TCP: during its first start MySQL runs a temporary server
+            # without networking, which a socket ping would take for ready.
+            health: mysqladmin ping -h 127.0.0.1 -u lounge -ptest --silent
+          - name: MariaDB
+            image: mariadb:12.3   # the current long-term release
+            # The image's own check; --connect also waits out the temporary server.
+            health: healthcheck.sh --connect --innodb_initialized
+    services:
+      db:
+        image: ${{ matrix.image }}
+        env:   # MariaDB's image accepts MySQL's names too
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: lounge_test
+          MYSQL_USER: lounge
+          MYSQL_PASSWORD: test
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd "${{ matrix.health }}"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 30
+    env:
+      # A scratch database: the tests empty their tables.
+      MCP_TEST_MYSQL_DSN: lounge:test@tcp(127.0.0.1:3306)/lounge_test
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+
+      # These tests skip themselves without a database, so a skip here
+      # means the job isn't testing anything: fail instead.
+      - name: Test against ${{ matrix.name }}
+        run: |
+          go test -count=1 -v -run MySQL ./internal/chat ./internal/memory | tee mysql-tests.log
+          if grep -q -- '--- SKIP' mysql-tests.log; then
+            echo "::error::MySQL tests were skipped: is MCP_TEST_MYSQL_DSN reaching them?"
+            exit 1
+          fi

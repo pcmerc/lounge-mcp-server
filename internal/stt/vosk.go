@@ -37,7 +37,7 @@ func (c *Client) transcribeVosk(ctx context.Context, wav []byte) (string, error)
 		return "", fmt.Errorf("can't reach %s: %w", c.cfg.Name, err)
 	}
 	defer ws.Close()
-	stop := context.AfterFunc(ctx, func() { ws.Conn.SetDeadline(time.Now()) })
+	stop := context.AfterFunc(ctx, func() { _ = ws.Conn.SetDeadline(time.Now()) }) // ends a blocked read
 	defer stop()
 
 	var phrases []string
@@ -115,7 +115,7 @@ func pcm16(b []byte) ([]byte, int, error) {
 			rate = int(binary.LittleEndian.Uint32(body[4:8]))
 			bits := binary.LittleEndian.Uint16(body[14:16])
 			if format != 1 || channels != 1 || bits != 16 {
-				return nil, 0, errors.New("Vosk needs 16-bit mono PCM audio")
+				return nil, 0, errors.New("Vosk needs 16-bit mono PCM audio") //nolint:staticcheck // ST1005: a name
 			}
 			ok = true
 		case "data":

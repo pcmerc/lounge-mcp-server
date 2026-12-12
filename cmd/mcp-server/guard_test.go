@@ -22,7 +22,9 @@ func TestAPIKeyFile(t *testing.T) {
 	if err != nil || created || k2 != k1 {
 		t.Fatalf("reload: %q %v %v", k2, created, err)
 	}
-	os.WriteFile(path, []byte("short\n"), 0o600)
+	if err := os.WriteFile(path, []byte("short\n"), 0o600); err != nil {
+		t.Fatalf("os.WriteFile: %v", err)
+	}
 	if _, _, err := loadOrCreateKey(path); err == nil {
 		t.Fatal("short key accepted")
 	}

@@ -130,7 +130,7 @@ func (c *Client) do(ctx context.Context, method, p string, q url.Values, body an
 	if out != nil {
 		return json.NewDecoder(io.LimitReader(resp.Body, 8<<20)).Decode(out)
 	}
-	io.Copy(io.Discard, io.LimitReader(resp.Body, 1<<20))
+	_, _ = io.Copy(io.Discard, io.LimitReader(resp.Body, 1<<20)) // so the connection can be reused
 	return nil
 }
 
@@ -291,7 +291,8 @@ func (c *Client) CreateVolume(ctx context.Context, name, image, user string, lab
 	if err != nil {
 		return err
 	}
-	defer c.Remove(context.WithoutCancel(ctx), id)
+	// Named <volume>-init, so one left behind is removed with the volume.
+	defer func() { _ = c.Remove(context.WithoutCancel(ctx), id) }()
 	if err := c.Start(ctx, id); err != nil {
 		return err
 	}
@@ -643,7 +644,9 @@ func (c *Client) WriteFiles(ctx context.Context, id, dir string, files []File, u
 		}
 	}
 	for _, d := range sortedDirs(dirs) { // parents first: tar extraction needs them in order
-		tw.WriteHeader(&tar.Header{Name: d + "/", Typeflag: tar.TypeDir, Mode: 0o755, Uid: uid, Gid: gid, ModTime: now})
+		if err := tw.WriteHeader(&tar.Header{Name: d + "/", Typeflag: tar.TypeDir, Mode: 0o755, Uid: uid, Gid: gid, ModTime: now}); err != nil {
+			return err
+		}
 	}
 	for _, f := range files {
 		clean := path.Clean("/" + f.Path)[1:]
@@ -657,7 +660,9 @@ func (c *Client) WriteFiles(ctx context.Context, id, dir string, files []File, u
 		if err := tw.WriteHeader(&tar.Header{Name: clean, Typeflag: tar.TypeReg, Mode: mode, Size: int64(len(f.Data)), Uid: uid, Gid: gid, ModTime: now}); err != nil {
 			return err
 		}
-		tw.Write(f.Data)
+		if _, err := tw.Write(f.Data); err != nil {
+			return err
+		}
 	}
 	if err := tw.Close(); err != nil {
 		return err

@@ -68,7 +68,9 @@ func TestDocumentLab(t *testing.T) {
 	svc, _ := filesService(t, labModel())
 	ctx := t.Context()
 	ann := User{ID: "ann"}
-	svc.SaveBot(ctx, Bot{Name: "kai", Backend: "fake", Owner: "ann"})
+	if _, err := svc.SaveBot(ctx, Bot{Name: "kai", Backend: "fake", Owner: "ann"}); err != nil {
+		t.Fatalf("svc.SaveBot: %v", err)
+	}
 	_, tk, _, _ := fakeReaders(t)
 	if err := svc.SaveDocReaders(ctx, []DocReader{{Name: "tika", Kind: "tika", URL: tk.URL}, {Name: "eyes", Kind: "vision", Backend: "fake"}}); err != nil {
 		t.Fatal(err)
@@ -191,11 +193,15 @@ func TestLabCloudBot(t *testing.T) {
 	if _, err := svc.SaveProvider(ctx, Provider{Name: "cloudy", Kind: llm.KindOpenAI, BaseURL: "http://127.0.0.1:1", APIKey: "k", DefaultModel: "m", Cloud: true}); err != nil {
 		t.Fatal(err)
 	}
-	svc.SaveBot(ctx, Bot{Name: "sky", Backend: "cloudy"})
+	if _, err := svc.SaveBot(ctx, Bot{Name: "sky", Backend: "cloudy"}); err != nil {
+		t.Fatalf("svc.SaveBot: %v", err)
+	}
 	if _, err := svc.labBot(ctx, User{ID: "ann", IsAdmin: true}, "sky"); err == nil || !strings.Contains(err.Error(), "cloud") {
 		t.Fatalf("a cloud bot read a document: %v", err)
 	}
-	svc.SetFeatures(ctx, map[string]bool{FeatureDocReaderCloud: true})
+	if _, err := svc.SetFeatures(ctx, map[string]bool{FeatureDocReaderCloud: true}); err != nil {
+		t.Fatalf("svc.SetFeatures: %v", err)
+	}
 	if _, err := svc.labBot(ctx, User{ID: "ann", IsAdmin: true}, "sky"); err != nil {
 		t.Fatal(err)
 	}

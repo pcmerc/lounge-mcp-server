@@ -1,0 +1,36 @@
+# Secrets: never commit these (see the README's "Security").
+.env
+/lounge-secret-key
+/lounge-session-key
+/mcp-api-key
+/tls/
+/code-vm-certs/
+/lounge-client-certs/
+
+# What the server keeps when run from the checkout (-data-dir, -media-dir,
+# -backup-dir, -activity-log). Anchored with a leading slash on purpose: an
+# unanchored "media/" would also ignore the internal/media package.
+/lounge-data/
+/media/
+/backups/
+/activity.jsonl*
+/memory.json
+
+# Builds
+/bin/
+/mcp-server
+*.test
+*.out
+coverage.*
+
+# Python caches (tools/)
+__pycache__/
+*.pyc
+
+# Editors and systems
+.idea/
+.vscode/
+*.swp
+*~
+.DS_Store
+Thumbs.db

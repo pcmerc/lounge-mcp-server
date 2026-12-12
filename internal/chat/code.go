@@ -230,7 +230,6 @@ type codeLive struct {
 	loaded bool
 	events []CodeEvent
 	diff   string
-	diffN  int // the event count the diff was taken at
 }
 
 type codeState struct {
@@ -249,8 +248,8 @@ type codeState struct {
 // CodeConfig returns the admins' settings (normalized).
 func (s *Service) CodeConfig() CodeConfig {
 	var c CodeConfig
-	json.Unmarshal([]byte(s.settingValues()[codeConfigKey]), &c)
-	c.Normalize()
+	_ = json.Unmarshal([]byte(s.settingValues()[codeConfigKey]), &c)
+	_ = c.Normalize() // checked when it was saved; this fills in defaults
 	return c
 }
 
@@ -507,7 +506,9 @@ func (s *Service) provision(cs CodeSession, cfg CodeConfig, token, by string) {
 	defer cancel()
 	fail := func(err error) {
 		s.log.Printf("code: session %s failed to start: %v", cs.ID, err)
-		s.updateCodeSession(ctx, cs.ConversationID, func(c *CodeSession) { c.Status, c.Error = "failed", err.Error() })
+		if _, uerr := s.updateCodeSession(ctx, cs.ConversationID, func(c *CodeSession) { c.Status, c.Error = "failed", err.Error() }); uerr != nil {
+			s.log.Printf("code: session %s: saving its state: %v", cs.ID, uerr)
+		}
 		s.codeEvent(cs, CodeEvent{Kind: "status", Text: "Couldn't start: " + err.Error()})
 	}
 	cl, _, err := s.docker()
@@ -542,7 +543,9 @@ func (s *Service) provision(cs CodeSession, cfg CodeConfig, token, by string) {
 		return
 	}
 	cs.ContainerID = id
-	s.updateCodeSession(ctx, cs.ConversationID, func(c *CodeSession) { c.ContainerID = id })
+	if _, err := s.updateCodeSession(ctx, cs.ConversationID, func(c *CodeSession) { c.ContainerID = id }); err != nil {
+		s.log.Printf("code: session %s: saving its state: %v", cs.ID, err)
+	}
 	if err := cl.Start(ctx, id); err != nil {
 		fail(err)
 		return
@@ -553,7 +556,9 @@ func (s *Service) provision(cs CodeSession, cfg CodeConfig, token, by string) {
 			return
 		}
 	}
-	s.updateCodeSession(ctx, cs.ConversationID, func(c *CodeSession) { c.Status, c.Error, c.LastUsed = "running", "", time.Now().UTC() })
+	if _, err := s.updateCodeSession(ctx, cs.ConversationID, func(c *CodeSession) { c.Status, c.Error, c.LastUsed = "running", "", time.Now().UTC() }); err != nil {
+		s.log.Printf("code: session %s: saving its state: %v", cs.ID, err)
+	}
 	s.codeEvent(cs, CodeEvent{Kind: "status", Text: "Ready. The workspace is " + sandbox.Workspace + "."})
 	s.refreshDiff(cs)
 }
@@ -579,7 +584,11 @@ func (s *Service) cloneInto(ctx context.Context, cl *sandbox.Client, cfg CodeCon
 	if err != nil {
 		return err
 	}
-	defer cl.Remove(context.WithoutCancel(ctx), id)
+	defer func() {
+		if err := cl.Remove(context.WithoutCancel(ctx), id); err != nil {
+			s.log.Printf("code: removing container %s: %v", id, err)
+		}
+	}()
 	if err := cl.Start(ctx, id); err != nil {
 		return err
 	}
@@ -662,7 +671,9 @@ func (s *Service) codeUp(ctx context.Context, convID string) (*sandbox.Client, C
 		return nil, cfg, cs, err
 	}
 	if !exists {
-		s.updateCodeSession(ctx, convID, func(c *CodeSession) { c.Status, c.Error = "failed", "its container was removed outside the Lounge" })
+		if _, err := s.updateCodeSession(ctx, convID, func(c *CodeSession) { c.Status, c.Error = "failed", "its container was removed outside the Lounge" }); err != nil {
+			s.log.Printf("code: session %s: saving its state: %v", cs.ID, err)
+		}
 		return nil, cfg, cs, inputErr("the code session's container is gone; delete the session and start again")
 	}
 	if !up {
@@ -918,8 +929,9 @@ func (s *Service) DeleteCode(ctx context.Context, convID string) error {
 				return err
 			}
 		}
-		cl.Remove(ctx, "lounge-code-"+cs.ID+"-clone")
-		cl.Remove(ctx, cs.Volume+"-init")
+		// Left over only if starting the session failed half way.
+		_ = cl.Remove(ctx, "lounge-code-"+cs.ID+"-clone")
+		_ = cl.Remove(ctx, cs.Volume+"-init")
 		if err := cl.RemoveVolume(ctx, cs.Volume); err != nil {
 			return err
 		}
@@ -1014,12 +1026,12 @@ func (s *Service) codeEvent(cs CodeSession, ev CodeEvent) CodeEvent {
 	if len(l.events) > maxCodeEvents {
 		l.events = l.events[len(l.events)-maxCodeEvents:]
 	}
-	if p := s.codeLogPath(cs.ID); p != "" {
-		os.MkdirAll(filepath.Dir(p), 0o700)
+	if p := s.codeLogPath(cs.ID); p != "" { // best effort: the events stay in memory either way
+		_ = os.MkdirAll(filepath.Dir(p), 0o700)
 		if st, err := os.Stat(p); err != nil || st.Size() < maxCodeLogBytes {
 			if f, err := os.OpenFile(p, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0o600); err == nil {
 				b, _ := json.Marshal(ev)
-				f.Write(append(b, '\n'))
+				_, _ = f.Write(append(b, '\n'))
 				f.Close()
 			}
 		}
@@ -1126,7 +1138,9 @@ func (s *Service) reapCode() {
 	cfg := s.CodeConfig()
 	for _, cs := range s.CodeSessions() {
 		if _, err := s.store.GetConversation(ctx, cs.ConversationID); errors.Is(err, ErrNotFound) {
-			s.DeleteCode(ctx, cs.ConversationID) // its conversation was deleted
+			if err := s.DeleteCode(ctx, cs.ConversationID); err != nil { // its conversation was deleted
+				s.log.Printf("code: deleting session %s: %v", cs.ID, err)
+			}
 			continue
 		}
 		if cs.Status == "running" && time.Since(cs.LastUsed) > time.Duration(cfg.IdleMinutes)*time.Minute {

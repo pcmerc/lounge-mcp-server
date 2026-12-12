@@ -26,7 +26,10 @@ func answer(m message) *message {
 		out.Result = json.RawMessage(`{"protocolVersion":"2025-06-18","capabilities":{"tools":{}},"serverInfo":{"name":"fake","version":"1.0"}}`)
 	case "tools/list":
 		var p struct{ Cursor string }
-		json.Unmarshal(m.Params, &p)
+		if err := json.Unmarshal(m.Params, &p); err != nil {
+			out.Error = &RPCError{Code: -32602, Message: err.Error()}
+			return out
+		}
 		if p.Cursor == "" {
 			out.Result = json.RawMessage(`{"tools":[{"name":"echo","description":"Echo text","inputSchema":{"type":"object","properties":{"text":{"type":"string"}}}}],"nextCursor":"p2"}`)
 		} else {
@@ -37,7 +40,10 @@ func answer(m message) *message {
 			Name      string
 			Arguments map[string]any
 		}
-		json.Unmarshal(m.Params, &p)
+		if err := json.Unmarshal(m.Params, &p); err != nil {
+			out.Error = &RPCError{Code: -32602, Message: err.Error()}
+			return out
+		}
 		if p.Name == "fail" {
 			out.Result = json.RawMessage(`{"content":[{"type":"text","text":"it broke"}],"isError":true}`)
 		} else {
@@ -93,7 +99,9 @@ func TestStreamableHTTP(t *testing.T) {
 			return
 		}
 		var m message
-		json.NewDecoder(r.Body).Decode(&m)
+		if err := json.NewDecoder(r.Body).Decode(&m); err != nil {
+			t.Errorf("json.NewDecoder(r.Body).Decode: %v", err)
+		}
 		if m.Method != "initialize" {
 			sawSession = sawSession || r.Header.Get("Mcp-Session-Id") == "sess-1"
 			sawVersion = sawVersion || r.Header.Get("MCP-Protocol-Version") == ProtocolVersion
@@ -112,7 +120,9 @@ func TestStreamableHTTP(t *testing.T) {
 			return
 		}
 		w.Header().Set("Content-Type", "application/json")
-		w.Write(b)
+		if _, err := w.Write(b); err != nil {
+			t.Errorf("w.Write: %v", err)
+		}
 	}))
 	defer srv.Close()
 	exercise(t, Config{Transport: "http", URL: srv.URL, Headers: map[string]string{"Authorization": "Bearer k"}})
@@ -142,7 +152,9 @@ func TestLegacySSE(t *testing.T) {
 	})
 	mux.HandleFunc("POST /messages", func(w http.ResponseWriter, r *http.Request) {
 		var m message
-		json.NewDecoder(r.Body).Decode(&m)
+		if err := json.NewDecoder(r.Body).Decode(&m); err != nil {
+			t.Errorf("json.NewDecoder(r.Body).Decode: %v", err)
+		}
 		w.WriteHeader(http.StatusAccepted)
 		if out := answer(m); out != nil {
 			b, _ := json.Marshal(out)

@@ -62,7 +62,9 @@ func mcpTool(t *testing.T, r *rig, token, name string, arguments any) (map[strin
 		}
 		Error *struct{ Message string }
 	}
-	json.Unmarshal(body, &resp)
+	if err := json.Unmarshal(body, &resp); err != nil {
+		t.Fatalf("json.Unmarshal: %v", err)
+	}
 	if resp.Error != nil {
 		t.Fatalf("%s: %s", name, resp.Error.Message)
 	}
@@ -84,7 +86,9 @@ func TestAPITokens(t *testing.T) {
 	if _, e := bo.rpc("createApiToken", map[string]any{"name": "x", "scopes": []string{"read"}}); e == nil || !strings.Contains(e.Message, "off") {
 		t.Fatalf("made a token while API access is off: %v", e)
 	}
-	r.svc.SetFeatures(context.Background(), map[string]bool{chat.FeatureAPI: true})
+	if _, err := r.svc.SetFeatures(context.Background(), map[string]bool{chat.FeatureAPI: true}); err != nil {
+		t.Fatalf("r.svc.SetFeatures: %v", err)
+	}
 	if _, e := bo.rpc("createApiToken", map[string]any{"name": "x", "scopes": []string{"admin"}}); e == nil {
 		t.Fatal("a non-admin got the admin scope")
 	}
@@ -134,12 +138,16 @@ func TestAPITokens(t *testing.T) {
 	if code, _ := apiCall(t, r, tok, "POST", "/lounge/mcp", map[string]any{"jsonrpc": "2.0", "id": 1, "method": "ping"}); code != 401 {
 		t.Fatal("a revoked token works")
 	}
-	r.svc.SetFeatures(context.Background(), map[string]bool{chat.FeatureAPI: false})
+	if _, err := r.svc.SetFeatures(context.Background(), map[string]bool{chat.FeatureAPI: false}); err != nil {
+		t.Fatalf("r.svc.SetFeatures: %v", err)
+	}
 	if code, _ := apiCall(t, r, at, "POST", "/lounge/mcp", map[string]any{"jsonrpc": "2.0", "id": 1, "method": "ping"}); code != 403 {
 		t.Fatal("works with API access off")
 	}
 	// Admins see and revoke everyone's.
-	r.svc.SetFeatures(context.Background(), map[string]bool{chat.FeatureAPI: true})
+	if _, err := r.svc.SetFeatures(context.Background(), map[string]bool{chat.FeatureAPI: true}); err != nil {
+		t.Fatalf("r.svc.SetFeatures: %v", err)
+	}
 	all := ann.must("adminApiAccess", nil)["tokens"].([]any)
 	if len(all) != 1 {
 		t.Fatalf("admin sees %d", len(all))
@@ -157,7 +165,9 @@ func TestAgentMCP(t *testing.T) {
 	}
 	r.gw.activity = log
 	ann, bo := r.signup(t, "ann"), r.signup(t, "bo")
-	r.svc.SetFeatures(context.Background(), map[string]bool{chat.FeatureAPI: true})
+	if _, err := r.svc.SetFeatures(context.Background(), map[string]bool{chat.FeatureAPI: true}); err != nil {
+		t.Fatalf("r.svc.SetFeatures: %v", err)
+	}
 	ann.must("saveBot", map[string]any{"bot": map[string]any{"name": "helper", "backend": "echo"}})
 	tok := makeAPIToken(t, bo, "read", "post", "bots")
 
@@ -234,7 +244,9 @@ func TestAgentMCP(t *testing.T) {
 func TestAgentAccounts(t *testing.T) {
 	r := newRig(t)
 	ann, bo := r.signup(t, "ann"), r.signup(t, "bo")
-	r.svc.SetFeatures(context.Background(), map[string]bool{chat.FeatureAPI: true})
+	if _, err := r.svc.SetFeatures(context.Background(), map[string]bool{chat.FeatureAPI: true}); err != nil {
+		t.Fatalf("r.svc.SetFeatures: %v", err)
+	}
 	hooks := make(chan *http.Request, 4)
 	bodies := make(chan []byte, 4)
 	hook := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, req *http.Request) {
@@ -296,7 +308,9 @@ func TestAgentAccounts(t *testing.T) {
 func TestOpenAIEndpoint(t *testing.T) {
 	r := newRig(t)
 	ann, bo := r.signup(t, "ann"), r.signup(t, "bo")
-	r.svc.SetFeatures(context.Background(), map[string]bool{chat.FeatureAPI: true})
+	if _, err := r.svc.SetFeatures(context.Background(), map[string]bool{chat.FeatureAPI: true}); err != nil {
+		t.Fatalf("r.svc.SetFeatures: %v", err)
+	}
 	ann.must("saveBot", map[string]any{"bot": map[string]any{"name": "helper", "backend": "echo", "bio": "Helps"}})
 	ann.must("saveBot", map[string]any{"bot": map[string]any{"name": "private", "backend": "echo", "access": map[string]any{"restricted": true, "users": []string{"ann"}}}})
 	tok := makeAPIToken(t, bo, "bots")
@@ -313,7 +327,9 @@ func TestOpenAIEndpoint(t *testing.T) {
 			FinishReason string `json:"finish_reason"`
 		}
 	}
-	json.Unmarshal(body, &out)
+	if err := json.Unmarshal(body, &out); err != nil {
+		t.Fatalf("json.Unmarshal: %v", err)
+	}
 	if code != 200 || out.Object != "chat.completion" || !strings.Contains(out.Choices[0].Message.Content, "ping please") || out.Choices[0].FinishReason != "stop" {
 		t.Fatalf("completion: %d %s", code, body)
 	}
@@ -346,7 +362,9 @@ func TestOpenAIEndpoint(t *testing.T) {
 				Delta struct{ Content string }
 			}
 		}
-		json.Unmarshal([]byte(line), &ch)
+		if err := json.Unmarshal([]byte(line), &ch); err != nil {
+			t.Fatalf("json.Unmarshal: %v", err)
+		}
 		if len(ch.Choices) > 0 {
 			text.WriteString(ch.Choices[0].Delta.Content)
 		}
@@ -374,7 +392,9 @@ func TestDashboardAPI(t *testing.T) {
 	if ann.must("adminDashboard", nil)["api"] != nil {
 		t.Fatal("API section while it's off and unused")
 	}
-	r.svc.SetFeatures(context.Background(), map[string]bool{chat.FeatureAPI: true})
+	if _, err := r.svc.SetFeatures(context.Background(), map[string]bool{chat.FeatureAPI: true}); err != nil {
+		t.Fatalf("r.svc.SetFeatures: %v", err)
+	}
 	tok := makeAPIToken(t, bo, "read", "post")
 	ann.must("adminCreateAgent", map[string]any{"id": "hermes", "display_name": "Hermes"})
 	agentTok := ann.must("adminCreateAgentToken", map[string]any{"user": "hermes", "name": "server", "scopes": []string{"read", "post"}})["secret"].(string)
