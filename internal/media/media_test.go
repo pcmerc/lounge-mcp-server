@@ -366,7 +366,9 @@ func TestAvatars(t *testing.T) {
 	old, _ := s.SaveAvatar(pngOf(t, 4, 4))
 	past := time.Now().Add(-48 * time.Hour)
 	for _, n := range []string{name, old} {
-		os.Chtimes(filepath.Join(s.Dir(), "avatars", n), past, past)
+		if err := os.Chtimes(filepath.Join(s.Dir(), "avatars", n), past, past); err != nil {
+			t.Fatal(err)
+		}
 	}
 	fresh, _ := s.SaveAvatar(pngOf(t, 5, 5))
 	n, err := s.PruneAvatars(24*time.Hour, func(n string) bool { return n == name })

@@ -58,6 +58,27 @@ jobs:
       - name: Test (race detector)
         run: go test -race ./...
 
+  lint:
+    name: golangci-lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: read   # only-new-issues reads the pull request's changes
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+
+      # Settings in .golangci.yml. Only issues in changed lines fail the job:
+      # the existing code isn't lint-clean yet.
+      - uses: golangci/golangci-lint-action@v9
+        with:
+          version: v2.16.0
+          only-new-issues: true
+
   mysql:
     name: ${{ matrix.name }} store tests
     runs-on: ubuntu-latest

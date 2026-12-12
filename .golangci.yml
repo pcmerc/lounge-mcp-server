@@ -1,0 +1,16 @@
+# golangci-lint settings (https://golangci-lint.run). CI reports only issues
+# in lines a pull request or push changes (only-new-issues in
+# .github/workflows/test.yml): the code from before linting was added has
+# several hundred, mostly unchecked errors in tests and style suggestions.
+# To see them all: golangci-lint run ./...
+version: "2"
+
+linters:
+  # errcheck, govet, ineffassign, staticcheck and unused.
+  default: standard
+  exclusions:
+    presets:
+      - std-error-handling       # unchecked Close, os.Remove, fmt.Fprint and the like
+      - common-false-positives
+    paths:
+      - internal/third_party     # copied upstream code, kept as it came
