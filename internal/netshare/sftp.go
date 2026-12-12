@@ -57,14 +57,13 @@ func NewKey() (private, public string, err error) {
 }
 
 type sftpFS struct {
-	conn   *ssh.Client
-	sess   *ssh.Session
-	w      io.WriteCloser
-	r      io.Reader
-	id     uint32
-	base   string // the folder on the server everything is under
-	maxPkt uint32
-	dead   bool
+	conn *ssh.Client
+	sess *ssh.Session
+	w    io.WriteCloser
+	r    io.Reader
+	id   uint32
+	base string // the folder on the server everything is under
+	dead bool
 }
 
 const (

@@ -335,13 +335,12 @@ func checkAuthData(a authData, rpID string) error {
 
 // newPasskey is a checked registration.
 type newPasskey struct {
-	credID     []byte
-	coseKey    []byte
-	alg        int
-	signCount  uint32
-	aaguid     string
-	synced     bool
-	transports []string
+	credID    []byte
+	coseKey   []byte
+	alg       int
+	signCount uint32
+	aaguid    string
+	synced    bool
 }
 
 // verifyRegistration checks navigator.credentials.create()'s answer.

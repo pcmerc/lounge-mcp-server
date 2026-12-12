@@ -87,11 +87,11 @@ func TestBotsJoinInAndPause(t *testing.T) {
 	if _, err := svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "what does everyone think?"}); err != nil {
 		t.Fatalf("svc.Send: %v", err)
 	}
-	msgs := waitMessages(t, svc, conv.ID, func(m []Message) bool {
+	waitMessages(t, svc, conv.ID, func(m []Message) bool {
 		return count(m, func(x Message) bool { return x.Data["event"] == "auto_paused" }) == 1
 	})
 	time.Sleep(100 * time.Millisecond)
-	msgs, _ = svc.store.ListMessages(ctx, conv.ID, MessageQuery{Limit: 200, IncludeTools: true})
+	msgs, _ := svc.store.ListMessages(ctx, conv.ID, MessageQuery{Limit: 200, IncludeTools: true})
 	bots := count(msgs, func(x Message) bool { return x.AuthorKind == KindBot && x.Kind == MsgMessage })
 	if bots != maxAutoChain {
 		t.Fatalf("%d auto replies before pausing", bots)
@@ -170,9 +170,9 @@ func TestStandInWritesAsPerson(t *testing.T) {
 		t.Fatal(err)
 	}
 	// tim speaks → Ann's stand-in answers → tim answers that → the stand-in has used its one reply this hour.
-	msgs := waitMessages(t, svc, conv.ID, func(m []Message) bool { return len(m) >= 3 })
+	waitMessages(t, svc, conv.ID, func(m []Message) bool { return len(m) >= 3 })
 	time.Sleep(150 * time.Millisecond)
-	msgs, _ = svc.store.ListMessages(ctx, conv.ID, MessageQuery{Limit: 50})
+	msgs, _ := svc.store.ListMessages(ctx, conv.ID, MessageQuery{Limit: 50})
 	if len(msgs) != 3 {
 		t.Fatalf("messages: %+v", msgs)
 	}

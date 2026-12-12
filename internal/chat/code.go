@@ -230,7 +230,6 @@ type codeLive struct {
 	loaded bool
 	events []CodeEvent
 	diff   string
-	diffN  int // the event count the diff was taken at
 }
 
 type codeState struct {

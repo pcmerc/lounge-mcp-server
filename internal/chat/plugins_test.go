@@ -31,12 +31,12 @@ func newFakeRepo(t *testing.T) *fakeRepo {
 	r.srv = httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, q *http.Request) {
 		r.mu.Lock()
 		defer r.mu.Unlock()
-		switch {
-		case q.URL.Path == "/repos/o/r/commits/HEAD":
+		switch q.URL.Path {
+		case "/repos/o/r/commits/HEAD":
 			if _, err := w.Write([]byte(r.sha)); err != nil {
 				t.Errorf("w.Write: %v", err)
 			}
-		case q.URL.Path == "/o/r/zip/"+r.sha:
+		case "/o/r/zip/" + r.sha:
 			var b bytes.Buffer
 			zw := zip.NewWriter(&b)
 			for n, text := range r.files {

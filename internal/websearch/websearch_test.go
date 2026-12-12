@@ -29,8 +29,8 @@ func TestValidate(t *testing.T) {
 
 func TestProviders(t *testing.T) {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		switch {
-		case r.URL.Path == "/search": // SearXNG
+		switch r.URL.Path {
+		case "/search": // SearXNG
 			if r.URL.Query().Get("format") != "json" || r.URL.Query().Get("safesearch") != "1" {
 				w.WriteHeader(403)
 				return
@@ -42,7 +42,7 @@ func TestProviders(t *testing.T) {
 			}}); err != nil {
 				t.Errorf("json.NewEncoder(w).Encode: %v", err)
 			}
-		case r.URL.Path == "/brave":
+		case "/brave":
 			if r.Header.Get("X-Subscription-Token") != "bk" {
 				w.WriteHeader(401)
 				return
@@ -50,7 +50,7 @@ func TestProviders(t *testing.T) {
 			if err := json.NewEncoder(w).Encode(map[string]any{"web": map[string]any{"results": []any{map[string]any{"title": "B", "url": "https://b.example", "description": "brave hit"}}}}); err != nil {
 				t.Errorf("json.NewEncoder(w).Encode: %v", err)
 			}
-		case r.URL.Path == "/tavily":
+		case "/tavily":
 			if r.Header.Get("Authorization") != "Bearer tk" {
 				w.WriteHeader(401)
 				return

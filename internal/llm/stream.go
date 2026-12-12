@@ -42,24 +42,24 @@ func streamRefused(err error) bool {
 // When the server ignored "stream" and answered all at once, that answer is
 // returned as plain, for the caller to read as an ordinary response (no
 // second request).
-func tryStream(key string, req ChatRequest, stream func() (ChatResponse, error)) (resp ChatResponse, err error, handled bool, plain []byte) {
+func tryStream(key string, req ChatRequest, stream func() (ChatResponse, error)) (resp ChatResponse, handled bool, plain []byte, err error) {
 	if req.OnText == nil {
-		return ChatResponse{}, nil, false, nil
+		return ChatResponse{}, false, nil, nil
 	}
 	if _, refused := noStream.Load(key); refused {
-		return ChatResponse{}, nil, false, nil
+		return ChatResponse{}, false, nil, nil
 	}
 	resp, err = stream()
 	var ns *notStreamed
 	switch {
 	case errors.As(err, &ns):
 		noStream.Store(key, true)
-		return ChatResponse{}, nil, false, ns.body
+		return ChatResponse{}, false, ns.body, nil
 	case err != nil && streamRefused(err):
 		noStream.Store(key, true)
-		return ChatResponse{}, nil, false, nil
+		return ChatResponse{}, false, nil, nil
 	}
-	return resp, err, true, nil
+	return resp, true, nil, err
 }
 
 func copyBody(b map[string]any) map[string]any {

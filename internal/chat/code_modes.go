@@ -426,7 +426,7 @@ func (s *Service) waitForApproval(ctx context.Context, t *codeTurn, a CodeApprov
 		if ans.note != "" {
 			msg += " They said: " + ans.note
 		}
-		return fmt.Errorf("%s Don't do it; take that into account, or ask in your reply.", msg)
+		return fmt.Errorf("%s Don't do it; take that into account, or ask in your reply.", msg) //nolint:staticcheck // ST1005: the bot reads this as a sentence
 	case <-timer.C:
 		return fmt.Errorf("nobody allowed it within %d minutes; say in your reply what you wanted to do and why", int(approvalWait.Minutes()))
 	case <-ctx.Done():

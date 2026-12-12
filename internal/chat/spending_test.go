@@ -180,7 +180,7 @@ func TestSpendingImports(t *testing.T) {
 	if err := svc.SetSpendCategory(ctx, "ann", []string{by["corner cafe"].ID}, "Dining", true); err != nil {
 		t.Fatal(err)
 	}
-	set, txns, _ = svc.SpendData("ann")
+	set, _, _ = svc.SpendData("ann")
 	if set.Rules[0].Match != "corner cafe" || set.Rules[0].Category != "Dining" {
 		t.Fatalf("%+v", set.Rules)
 	}

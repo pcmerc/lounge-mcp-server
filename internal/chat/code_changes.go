@@ -910,7 +910,6 @@ func fileDiff(name string, a, b fileState) string {
 	fmt.Fprintf(&sb, "--- %s\n+++ %s\n", diffName("a/", name, a.exists), diffName("b/", name, b.exists))
 	const ctx = 3
 	// Hunks: runs of changes with context around them.
-	type pos struct{ i, ai, bi int }
 	var changes []int
 	for i, o := range ops {
 		if o.op != ' ' {

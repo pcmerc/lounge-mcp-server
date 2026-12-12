@@ -56,7 +56,7 @@ func fakeReaders(t *testing.T) (docling, tika *httptest.Server, hits *atomic.Int
 		}
 		hits.Add(1)
 		if r.Method != "PUT" || r.Header.Get("Accept") != "text/plain" {
-			http.Error(w, "no", 405)
+			http.Error(w, "no", http.StatusMethodNotAllowed)
 			return
 		}
 		b, _ := io.ReadAll(r.Body)

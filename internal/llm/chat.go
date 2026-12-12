@@ -199,7 +199,7 @@ func (o *Ollama) chat(ctx context.Context, req ChatRequest) (ChatResponse, error
 		PromptEvalCount int    `json:"prompt_eval_count"`
 		EvalCount       int    `json:"eval_count"`
 	}
-	resp0, err, ok, plain := tryStream("ollama|"+o.BaseURL+"|"+model, req, func() (ChatResponse, error) {
+	resp0, ok, plain, err := tryStream("ollama|"+o.BaseURL+"|"+model, req, func() (ChatResponse, error) {
 		return o.stream(ctx, copyBody(body), model, req.OnText, req.Speakers)
 	})
 	if ok {
@@ -307,7 +307,7 @@ func (o *OpenAI) chat(ctx context.Context, req ChatRequest) (ChatResponse, error
 		} `json:"usage"`
 	}
 	headers := map[string]string{"Authorization": "Bearer " + o.APIKey}
-	resp0, err, ok, plain := tryStream("openai|"+o.BaseURL+"|"+model, req, func() (ChatResponse, error) {
+	resp0, ok, plain, err := tryStream("openai|"+o.BaseURL+"|"+model, req, func() (ChatResponse, error) {
 		return o.stream(ctx, copyBody(body), model, headers, req.OnText, req.Speakers)
 	})
 	if ok {
@@ -431,7 +431,7 @@ func (a *Anthropic) Chat(ctx context.Context, req ChatRequest) (ChatResponse, er
 		} `json:"usage"`
 	}
 	headers := map[string]string{"x-api-key": a.APIKey, "anthropic-version": "2023-06-01"}
-	resp0, err, ok, plain := tryStream("anthropic|"+a.BaseURL+"|"+model, req, func() (ChatResponse, error) {
+	resp0, ok, plain, err := tryStream("anthropic|"+a.BaseURL+"|"+model, req, func() (ChatResponse, error) {
 		return a.stream(ctx, copyBody(body), model, headers, req.OnText, req.Speakers)
 	})
 	if ok {

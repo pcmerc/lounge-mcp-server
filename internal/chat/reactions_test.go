@@ -12,7 +12,7 @@ func TestValidEmoji(t *testing.T) {
 			t.Errorf("%q refused", ok)
 		}
 	}
-	for _, bad := range []string{"", "a", "1", "hi👍", "👍 ", "<b>", "👍👍👍👍👍👍👍👍👍👍👍👍👍", "‮👍", "#"} {
+	for _, bad := range []string{"", "a", "1", "hi👍", "👍 ", "<b>", "👍👍👍👍👍👍👍👍👍👍👍👍👍", "\u202e👍", "#"} {
 		if ValidEmoji(bad) {
 			t.Errorf("%q accepted", bad)
 		}

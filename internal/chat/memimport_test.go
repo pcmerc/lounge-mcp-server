@@ -213,12 +213,12 @@ func TestPreviewRefusesBadFiles(t *testing.T) {
 
 func TestTidyImportedNote(t *testing.T) {
 	cases := map[string]string{
-		"- [stated] likes tea":          "likes tea",
-		"[stated] [inferred] two tags":  "two tags",
-		"works in Go (for=code)":        "works in Go",
-		"1. numbered":                   "numbered",
-		"see [[chat-lounge]]":           "see Chat lounge",
-		"zero​width and ‮reversed text": "zerowidth and reversed text",
+		"- [stated] likes tea":                    "likes tea",
+		"[stated] [inferred] two tags":            "two tags",
+		"works in Go (for=code)":                  "works in Go",
+		"1. numbered":                             "numbered",
+		"see [[chat-lounge]]":                     "see Chat lounge",
+		"zero\u200bwidth and \u202ereversed text": "zerowidth and reversed text",
 	}
 	for in, want := range cases {
 		if got, _ := tidyImportedNote(in); got != want {

@@ -65,7 +65,7 @@ func TestPublishing(t *testing.T) {
 	}
 
 	// A new version: publishing again keeps the link; "latest" moves it.
-	status, res = cy.addFiles(map[string]string{"conversation_id": convID}, map[string][]byte{"plan.md": []byte("# Launch plan v2")})
+	status, _ = cy.addFiles(map[string]string{"conversation_id": convID}, map[string][]byte{"plan.md": []byte("# Launch plan v2")})
 	if status != 200 {
 		t.Fatalf("upload 2: %d", status)
 	}

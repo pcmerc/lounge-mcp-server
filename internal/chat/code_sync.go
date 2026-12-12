@@ -316,7 +316,7 @@ func (s *Service) codeUpload(ctx context.Context, convID, by string, r io.Reader
 		if err != nil {
 			return res, inputErr("that isn't a tar file the Lounge can read (%v)", err)
 		}
-		if h.Typeflag != tar.TypeReg && h.Typeflag != tar.TypeRegA {
+		if h.Typeflag != tar.TypeReg {
 			continue // folders are made as needed; links and devices aren't copied
 		}
 		name := strings.TrimPrefix(path.Clean("/"+h.Name), "/")
