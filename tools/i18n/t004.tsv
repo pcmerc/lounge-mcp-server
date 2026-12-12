@@ -1,0 +1,300 @@
+1200	Passkey añadida. La próxima vez, elige «Iniciar sesión con una passkey».	Clé d'accès ajoutée. La prochaine fois, choisissez « Se connecter avec une clé d'accès ».	Passkey hinzugefügt. Wähle nächstes Mal „Mit einem Passkey anmelden“.	Chave de acesso adicionada. Da próxima vez, escolha "Entrar com uma chave de acesso".
+1201	Nombre de la passkey	Nom de la clé d'accès	Name des Passkeys	Nome da chave de acesso
+1202	Passkey quitada. Bórrala también en el dispositivo, o la seguirá ofreciendo.	Clé d'accès retirée. Supprimez-la aussi sur l'appareil, sinon il continuera de la proposer.	Passkey entfernt. Lösche ihn auch auf dem Gerät, sonst bietet es ihn weiter an.	Chave de acesso removida. Apague também no dispositivo, senão ele vai continuar oferecendo.
+1203	Passkeys	Clés d'accès	Passkeys	Chaves de acesso
+1204	Las passkeys necesitan el Lounge abierto por su nombre por HTTPS, en un navegador compatible.	Les clés d'accès nécessitent d'ouvrir le Lounge par son nom en HTTPS, dans un navigateur compatible.	Passkeys brauchen die Lounge unter ihrem Namen über HTTPS, in einem Browser, der sie unterstützt.	As chaves de acesso precisam do Lounge aberto pelo nome via HTTPS, num navegador compatível.
+1205	Passkeys, inicio de sesión en dos pasos y dónde tienes la sesión iniciada.	Clés d'accès, connexion en deux étapes et appareils connectés.	Passkeys, Zwei-Schritt-Anmeldung und wo du angemeldet bist.	Chaves de acesso, login em duas etapas e onde você está conectado.
+1206	Frase (al menos 10 caracteres)	Phrase secrète (au moins 10 caractères)	Passphrase (mindestens 10 Zeichen)	Frase (pelo menos 10 caracteres)
+1207	Contraseña	Mot de passe	Passwort	Senha
+1208	Contraseña	Mot de passe	Passwort	Senha
+1209	Contraseña cambiada	Mot de passe changé	Passwort geändert	Senha alterada
+1210	Las contraseñas necesitan al menos 8 caracteres.	Les mots de passe doivent faire au moins 8 caractères.	Passwörter brauchen mindestens 8 Zeichen.	As senhas precisam de pelo menos 8 caracteres.
+1211	Contraseñas también	Mots de passe aussi	Passwörter auch	Senhas também
+1212	Pausa	Pause	Pause	Pausar
+1213	Pausa (espacio)	Pause (espace)	Pause (Leertaste)	Pausar (espaço)
+1214	Pausar tras inactividad (minutos)	Mettre en pause après inactivité (minutes)	Pausieren nach Nichtnutzung (Minuten)	Pausar após inatividade (minutos)
+1215	En pausa	En pause	Pausiert	Pausado
+1216	En pausa ·	En pause ·	Pausiert ·	Pausado ·
+1217	En pausa: los enlaces públicos están desactivados	En pause : les liens publics sont désactivés	Pausiert: öffentliche Links sind aus	Pausado: links públicos estão desativados
+1218	Personas y acceso	Personnes et accès	Personen & Zugriff	Pessoas e acesso
+1219	La gente pidió compartir esto con todos: abre uno para aprobarlo o rechazarlo.	Des personnes ont demandé à partager ceci avec tout le monde : ouvrez-en un pour l'approuver ou le refuser.	Leute haben gebeten, diese mit allen zu teilen: öffne eins, um es freizugeben oder abzulehnen.	As pessoas pediram para compartilhar isto com todos: abra um para aprovar ou recusar.
+1220	Cada persona crea sus tokens en Tu perfil → Acceso API. Los agentes se conectan a	Chacun crée ses jetons dans Votre profil → Accès API. Les agents se connectent à	Leute erstellen ihre Tokens unter Dein Profil → API-Zugang. Agenten verbinden sich mit	As pessoas criam os próprios tokens em Seu perfil → Acesso à API. Os agentes se conectam a
+1221	La gente inicia sesión con las cuentas de tu organización (Microsoft Entra ID, Google Workspace, Okta, Keycloak… cualquier cosa que hable OpenID Connect). Registra allí el Lounge como app web, con la dirección de redirección de abajo.	Les gens se connectent avec les comptes de votre organisation (Microsoft Entra ID, Google Workspace, Okta, Keycloak… tout ce qui parle OpenID Connect). Enregistrez-y le Lounge comme application web, avec l'adresse de redirection ci-dessous.	Leute melden sich mit den Konten deiner Organisation an (Microsoft Entra ID, Google Workspace, Okta, Keycloak… alles, was OpenID Connect spricht). Registriere die Lounge dort als Web-App, mit der Weiterleitungsadresse unten.	As pessoas entram com as contas da sua organização (Microsoft Entra ID, Google Workspace, Okta, Keycloak… qualquer coisa que fale OpenID Connect). Registre o Lounge lá como app web, com o endereço de redirecionamento abaixo.
+1222	Personas con sesión iniciada en este Lounge	Personnes connectées à ce Lounge	Personen, die in dieser Lounge angemeldet sind	Pessoas conectadas a este Lounge
+1223	Personas que pueden gestionar este servidor.	Personnes qui peuvent gérer ce serveur.	Personen, die diesen Server verwalten können.	Pessoas que podem gerenciar este servidor.
+1224	Las conexiones propias de cada persona solo se leen en sus chats directos con los bots que elijan. Las conexiones compartidas (abajo) las leen los bots que elijas, estén donde estén, así que usa una cuenta que solo vea lo que pueden ver todos los que usan esos bots.	Les connexions propres de chacun ne sont lues que dans ses discussions directes avec les bots qu'il choisit. Les connexions partagées (ci-dessous) sont lues par les bots que vous choisissez, où qu'ils soient : prenez un compte qui ne voit que ce que tous les utilisateurs de ces bots peuvent voir.	Eigene Verbindungen werden nur in Direktchats mit den gewählten Bots gelesen. Geteilte Verbindungen (unten) lesen die Bots deiner Wahl überall, also nimm ein Konto, das nur sieht, was alle Nutzer dieser Bots sehen dürfen.	As conexões próprias de cada pessoa só são lidas nas conversas diretas dela com os bots que escolher. As conexões compartilhadas (abaixo) são lidas pelos bots que você escolher, onde estiverem, então use uma conta que só veja o que todos que usam esses bots podem ver.
+1225	Modo de permisos	Mode d'autorisation	Berechtigungsmodus	Modo de permissão
+1226	Persona	Personne	Person	Pessoa
+1227	Persona (nombre de usuario)	Personne (nom d'utilisateur)	Person (Benutzername)	Pessoa (nome de usuário)
+1228	Persona a exportar	Personne à exporter	Zu exportierende Person	Pessoa a exportar
+1229	Personalidad	Persona	Persona	Persona
+1230	Teléfono	Téléphone	Handy	Telefone
+1231	Elige un archivo para ver qué cambió.	Choisissez un fichier pour voir ce qui a changé.	Wähle eine Datei, um zu sehen, was sich geändert hat.	Escolha um arquivo para ver o que mudou.
+1232	Elige un archivo.	Choisissez un fichier.	Wähle eine Datei.	Escolha um arquivo.
+1233	Elige una sala o empieza algo.	Choisissez un salon, ou lancez quelque chose.	Wähle einen Raum oder starte etwas.	Escolha uma sala ou comece algo.
+1234	Imagen	Image	Bild	Imagem
+1235	Generador de imágenes	Générateur d'images	Bildgenerator	Gerador de imagens
+1236	Tamaño de imagen	Taille d'image	Bildgröße	Tamanho da imagem
+1237	Estilo de imagen	Style d'image	Bildstil	Estilo da imagem
+1238	Imágenes	Images	Bilder	Imagens
+1239	Imágenes y vídeo	Images et vidéo	Bilder & Video	Imagens e vídeo
+1240	Imágenes y clips de cerca	Images et clips en grand	Bilder und Clips aus der Nähe	Imagens e clipes de perto
+1241	Las imágenes y documentos también se cifran. Las encuestas y los bots no están disponibles.	Les images et documents sont aussi chiffrés. Les sondages et les bots n'y sont pas disponibles.	Bilder und Dokumente werden auch verschlüsselt. Umfragen und Bots sind darin nicht verfügbar.	Imagens e documentos também são criptografados. Enquetes e bots não ficam disponíveis.
+1242	Las imágenes pueden ser de hasta 8 MB.	Les images peuvent faire jusqu'à 8 Mo.	Bilder dürfen bis zu 8 MB groß sein.	As imagens podem ter até 8 MB.
+1243	Fijados	Épinglés	Angeheftet	Fixadas
+1244	Mensajes fijados	Messages épinglés	Angeheftete Nachrichten	Mensagens fixadas
+1245	Aplicar una retención	Mettre en place une conservation	Eine Aufbewahrung setzen	Aplicar uma retenção
+1246	Aplicar la retención	Mettre en place la conservation	Aufbewahrung setzen	Aplicar a retenção
+1247	Planificar (solo lectura)	Planifier (lecture seule)	Planen (nur lesen)	Planejar (somente leitura)
+1248	Planificar una refactorización	Planifier une refactorisation	Ein Refactoring planen	Planejar uma refatoração
+1249	Planificarlo	Le planifier	Planen	Planejar
+1250	Reproducir	Lire	Abspielen	Reproduzir
+1251	Reproducir (espacio)	Lire (espace)	Abspielen (Leertaste)	Reproduzir (espaço)
+1252	Reproduciendo muestra…	Lecture de l'échantillon…	Probe wird abgespielt…	Tocando amostra…
+1253	Reproduce los mensajes de cualquiera con voz, según llegan.	Lit les messages de toute personne ayant une voix, dès leur arrivée.	Spielt Nachrichten von allen mit Stimme ab, sobald sie ankommen.	Toca as mensagens de quem tiver voz, assim que chegam.
+1254	Plugin	Plugin	Plugin	Plugin
+1255	Agente de plugin	Agent de plugin	Plugin-Agent	Agente de plugin
+1256	Plugins desde repositorios	Plugins depuis des dépôts	Plugins aus Repositorys	Plugins de repositórios
+1257	Los servidores MCP stdio (programas) de los plugins se listan pero no se añaden: este servidor se ejecuta sin -mcp-stdio.	Les serveurs MCP stdio (programmes) des plugins sont listés mais pas ajoutés : ce serveur tourne sans -mcp-stdio.	Die stdio-MCP-Server (Programme) der Plugins werden aufgelistet, aber nicht hinzugefügt: dieser Server läuft ohne -mcp-stdio.	Os servidores MCP stdio (programas) dos plugins são listados mas não adicionados: este servidor roda sem -mcp-stdio.
+1258	Ciruela	Prune	Pflaume	Ameixa
+1259	Apunta a un repositorio de habilidades o de plugins de Claude Code (un	Indiquez un dépôt de compétences ou de plugins Claude Code (un	Gib ein Repository mit Skills oder Claude-Code-Plugins an (eine	Aponte para um repositório de habilidades ou plugins do Claude Code (um
+1260	Polaco	Polonais	Polnisch	Polonês
+1261	Puerto	Port	Port	Porta
+1262	Vertical	Portrait	Hochformat	Retrato
+1263	Portugués	Portugais	Portugiesisch	Português
+1264	Português (Brasil)	Português (Brasil)	Português (Brasil)	Português (Brasil)
+1265	Publicar	Publier	Posten	Publicar
+1266	Publicar cuando	Publier quand	Posten, wenn	Publicar quando
+1267	Publicado por	Publié par	Gepostet von	Publicado por
+1268	Pulsa el micrófono en el cuadro de mensaje y habla. Lo que dices se escribe para que lo revises antes de enviarlo.	Appuyez sur le micro dans la zone de message et parlez. Ce que vous dites est écrit pour que vous le vérifiiez avant l'envoi.	Drück auf das Mikrofon im Nachrichtenfeld und sprich. Was du sagst, wird aufgeschrieben, damit du es vor dem Senden prüfen kannst.	Toque no microfone na caixa de mensagem e fale. O que você diz é escrito para você conferir antes de enviar.
+1269	Vista previa	Aperçu	Vorschau	Pré-visualização
+1270	Imagen anterior	Image précédente	Vorheriges Bild	Imagem anterior
+1271	Precio de entrada	Prix en entrée	Preis Eingabe	Preço de entrada
+1272	Precio de salida	Prix en sortie	Preis Ausgabe	Preço de saída
+1273	Los precios solo sirven para la estimación de esta pantalla; consulta la lista de precios del proveedor. Al alcanzar un límite, sus bots lo dicen en vez de responder hasta que cambie el día o el mes.	Les prix ne servent qu'à l'estimation de cet écran ; consultez la grille tarifaire du fournisseur. Quand une limite est atteinte, ses bots le disent au lieu de répondre jusqu'au jour ou au mois suivant.	Preise dienen nur der Schätzung auf diesem Bildschirm; prüfe die Preisliste des Anbieters. Ist ein Limit erreicht, sagen seine Bots das, statt zu antworten, bis der Tag oder Monat wechselt.	Os preços servem só para a estimativa desta tela; confira a tabela do provedor. Quando um limite é atingido, os bots dele avisam em vez de responder até virar o dia ou o mês.
+1274	Imprimir o guardar como PDF	Imprimer ou enregistrer en PDF	Drucken oder als PDF speichern	Imprimir ou salvar como PDF
+1275	Privacidad	Confidentialité	Privatsphäre	Privacidade
+1276	Privada	Privé	Privat	Privada
+1277	Sala privada	Salon privé	Privater Raum	Sala privada
+1278	Habilidades privadas: solo las usan los bots de sus dueños.	Compétences privées : seuls les bots de leurs propriétaires les utilisent.	Private Skills: nur die Bots ihrer Besitzer nutzen sie.	Habilidades privadas: só os bots dos donos usam.
+1279	Procesos	Processus	Prozesse	Processos
+1280	Perfil	Profil	Profil	Perfil
+1281	Foto de perfil	Photo de profil	Profilbild	Foto de perfil
+1282	Perfil guardado	Profil enregistré	Profil gespeichert	Perfil salvo
+1283	Programa	Programme	Programm	Programa
+1284	Los programas iniciados por este servidor (stdio) están desactivados; inícialo con -mcp-stdio para permitirlos.	Les programmes lancés par ce serveur (stdio) sont désactivés ; démarrez-le avec -mcp-stdio pour les autoriser.	Von diesem Server gestartete Programme (stdio) sind aus; starte ihn mit -mcp-stdio, um sie zu erlauben.	Programas iniciados por este servidor (stdio) estão desativados; inicie-o com -mcp-stdio para permitir.
+1285	Proyecto	Projet	Projekt	Projeto
+1286	Nombre del proyecto	Nom du projet	Projektname	Nome do projeto
+1287	Prometheus	Prometheus	Prometheus	Prometheus
+1288	Prometheus (o Grafana Agent, Datadog, cualquier cosa que lea métricas de Prometheus) puede leer los números del servidor en /metrics con un token creado aquí: peticiones y errores, llamadas a modelos, su tiempo y tokens, inicios de sesión, conexiones en vivo, memoria. Nunca quién hizo qué, ni nada de lo que nadie escribió.	Prometheus (ou Grafana Agent, Datadog, tout ce qui lit des métriques Prometheus) peut lire les chiffres du serveur sur /metrics avec un jeton créé ici : requêtes et erreurs, appels de modèles, leur durée et leurs jetons, connexions, connexions en direct, mémoire. Jamais qui a fait quoi, ni ce que quiconque a écrit.	Prometheus (oder Grafana Agent, Datadog, alles, was Prometheus-Metriken liest) kann die Zahlen des Servers unter /metrics mit einem hier erstellten Token lesen: Anfragen und Fehler, Modellaufrufe, ihre Dauer und Tokens, Anmeldungen, Live-Verbindungen, Speicher. Nie, wer was getan hat, oder was jemand geschrieben hat.	O Prometheus (ou Grafana Agent, Datadog, qualquer coisa que leia métricas do Prometheus) pode ler os números do servidor em /metrics com um token criado aqui: requisições e erros, chamadas a modelos, tempo e tokens, logins, conexões ao vivo, memória. Nunca quem fez o quê, nem o que alguém escreveu.
+1289	Prometheus (prometheus.yml)	Prometheus (prometheus.yml)	Prometheus (prometheus.yml)	Prometheus (prometheus.yml)
+1290	Prompt	Invite	Prompt	Prompt
+1291	Nombre del prompt	Nom de l'invite	Name des Prompts	Nome do prompt
+1292	Prompts	Invites	Prompts	Prompts
+1293	Proveedor	Fournisseur	Anbieter	Provedor
+1294	Proveedor añadido. Elígelo como backend de un bot en el editor de bots.	Fournisseur ajouté. Choisissez-le comme backend d'un bot dans l'éditeur de bot.	Anbieter hinzugefügt. Wähle ihn im Bot-Editor als Backend eines Bots.	Provedor adicionado. Escolha como backend de um bot no editor de bots.
+1295	Proveedor borrado	Fournisseur supprimé	Anbieter gelöscht	Provedor apagado
+1296	Grupo del proveedor	Groupe du fournisseur	Gruppe beim Anbieter	Grupo do provedor
+1297	Proveedor guardado	Fournisseur enregistré	Anbieter gespeichert	Provedor salvo
+1298	Dirección del proxy	Adresse du proxy	Proxy-Adresse	Endereço do proxy
+1299	Ajustes del proxy guardados	Réglages du proxy enregistrés	Proxy-Einstellungen gespeichert	Configurações do proxy salvas
+1300	Pública	Public	Öffentlich	Pública
+1301	Los enlaces públicos están desactivados (Ajustes), así que esos están en pausa.	Les liens publics sont désactivés (Réglages), donc ceux-ci sont en pause.	Öffentliche Links sind aus (Einstellungen), daher sind diese pausiert.	Os links públicos estão desativados (Configurações), então esses estão pausados.
+1302	Sala pública	Salon public	Öffentlicher Raum	Sala pública
+1303	Salas públicas	Salons publics	Öffentliche Räume	Salas públicas
+1304	Publicar	Publier	Veröffentlichen	Publicar
+1305	Publicar la página de la sesión	Publier la page de la session	Die Sitzungsseite veröffentlichen	Publicar a página da sessão
+1306	Publicado	Publié	Veröffentlicht	Publicado
+1307	Enlaces publicados	Liens publiés	Veröffentlichte Links	Links publicados
+1308	Página de sesión publicada	Page de session publiée	Veröffentlichte Sitzungsseite	Página da sessão publicada
+1309	Publicado; enlace copiado	Publié ; lien copié	Veröffentlicht; Link kopiert	Publicado; link copiado
+1310	Publica la página de la sesión en vivo: el informe, los cambios y cada comando con su salida. Se sigue actualizando mientras dura la sesión.	Publie la page de la session en direct : le rapport, les changements et chaque commande avec sa sortie. Elle continue de se mettre à jour pendant la session.	Veröffentlicht die Live-Sitzungsseite: den Bericht, die Änderungen und jeden Befehl mit Ausgabe. Sie wird laufend aktualisiert, solange die Sitzung läuft.	Publica a página da sessão ao vivo: o relatório, as mudanças e cada comando com a saída. Ela continua atualizando enquanto a sessão dura.
+1311	-	-	-	-
+1312	Restaurar archivos	Remettre les fichiers	Dateien zurücklegen	Restaurar arquivos
+1313	Restaurar el	Remettre le	Zurücklegen:	Restaurar o
+1314	Devolverla a tu lista	La remettre dans votre liste	Wieder in deine Liste legen	Colocar de volta na sua lista
+1315	Restaurando los archivos del chat…	Remise en place des fichiers de la discussion…	Die Dateien des Chats werden zurückgelegt…	Restaurando os arquivos da conversa…
+1316	Scripts de Python y shell que vienen con las habilidades, en un contenedor desechable sin red (o en la sesión de código del chat). Usa el Docker configurado en Admin → Sesiones de código.	Les scripts Python et shell fournis avec les compétences, dans un conteneur jetable sans réseau (ou dans la session de code de la discussion). Utilise le Docker configuré dans Admin → Sessions de code.	Python- und Shell-Skripte, die mit Skills kommen, in einem Wegwerf-Container ohne Netz (oder in der Code-Sitzung des Chats). Nutzt das unter Admin → Code-Sitzungen eingerichtete Docker.	Scripts Python e shell que vêm com as habilidades, num contêiner descartável sem rede (ou na sessão de código da conversa). Usa o Docker configurado em Admin → Sessões de código.
+1317	Código QR para tu app de autenticación	Code QR pour votre application d'authentification	QR-Code für deine Authenticator-App	QR code para seu app autenticador
+1318	Rara vez	Rarement	Selten	Raramente
+1319	Acceder directamente a estos	Joindre ceux-ci directement	Diese direkt erreichen	Acessar estes diretamente
+1320	Leer	Lire	Lesen	Ler
+1321	Leer las respuestas nuevas en voz alta	Lire les nouvelles réponses à voix haute	Neue Antworten vorlesen	Ler as respostas novas em voz alta
+1322	Solo lectura mediante los permisos de la GitHub App.	En lecture seule via les permissions de la GitHub App.	Nur lesend über die Berechtigungen der GitHub App.	Somente leitura pelas permissões do GitHub App.
+1323	La lectura en voz alta está desactivada	La lecture à voix haute est désactivée	Vorlesen ist aus	A leitura em voz alta está desativada
+1324	Leyendo la carpeta…	Lecture du dossier…	Ordner wird gelesen…	Lendo a pasta…
+1325	Recordar de	Se souvenir depuis	Erinnern aus	Lembrar de
+1326	Recordar mensajes antiguos	Se souvenir des anciens messages	Ältere Nachrichten erinnern	Lembrar mensagens antigas
+1327	Reconectando… los mensajes nuevos aparecerán en cuanto vuelva.	Reconnexion… les nouveaux messages apparaîtront dès le retour.	Verbindung wird wiederhergestellt… neue Nachrichten erscheinen, sobald sie zurück ist.	Reconectando… as mensagens novas aparecem assim que voltar.
+1328	Código de recuperación	Code de récupération	Wiederherstellungscode	Código de recuperação
+1329	Código de recuperación	Code de récupération	Wiederherstellungscode	Código de recuperação
+1330	Códigos de recuperación	Codes de récupération	Wiederherstellungscodes	Códigos de recuperação
+1331	Dirección de redirección	Adresse de redirection	Weiterleitungsadresse	Endereço de redirecionamento
+1332	Dirección de redirección para cada app:	Adresse de redirection à donner à chaque application :	Weiterleitungsadresse für jede App:	Endereço de redirecionamento para cada app:
+1333	Refactorizar…	Refactoriser…	Refactoring…	Refatorar…
+1334	Archivos de referencia	Fichiers de référence	Referenzdateien	Arquivos de referência
+1335	Refinador	Raffineur	Refiner	Refinador
+1336	Actualizar	Actualiser	Aktualisieren	Atualizar
+1337	Actualizar la lista de modelos	Actualiser la liste des modèles	Modellliste aktualisieren	Atualizar a lista de modelos
+1338	Preguntas sobre reembolsos	Questions de remboursement	Fragen zu Erstattungen	Perguntas sobre reembolso
+1339	Levantar	Lever	Aufheben	Liberar
+1340	¿Levantarla? Se borra lo que solo ella conservaba. Haz clic otra vez	La lever ? Ce qu'elle seule gardait est supprimé. Cliquez à nouveau	Aufheben? Was nur sie behalten hat, wird gelöscht. Noch einmal klicken	Liberar? O que só ela guardava é apagado. Clique de novo
+1341	Recargar	Recharger	Neu laden	Recarregar
+1342	Recargar (un enlace nuevo)	Recharger (un nouveau lien)	Neu laden (neuer Link)	Recarregar (um link novo)
+1343	Recargar la vista previa	Recharger l'aperçu	Vorschau neu laden	Recarregar a pré-visualização
+1344	Recordar en este dispositivo	Mémoriser sur cet appareil	Auf diesem Gerät merken	Lembrar neste dispositivo
+1345	Recordar en este dispositivo	Mémoriser sur cet appareil	Auf diesem Gerät merken	Lembrar neste dispositivo
+1346	Quitar	Retirer	Entfernen	Remover
+1347	Quitar	Retirer	Entfernen	Remover
+1348	Quitar administrador	Retirer les droits d'administration	Admin entfernen	Remover administrador
+1349	Quitar todo	Tout retirer	Alle entfernen	Remover todos
+1350	Quitar como moderador	Retirer comme modérateur	Als Moderator entfernen	Remover como moderador
+1351	Quitar de la sala	Retirer du salon	Aus dem Raum entfernen	Remover da sala
+1352	Quitar passkeys	Retirer les clés d'accès	Passkeys entfernen	Remover chaves de acesso
+1353	Quitar prompt	Retirer l'invite	Prompt entfernen	Remover prompt
+1354	Quitar este LoRA	Retirer ce LoRA	Dieses LoRA entfernen	Remover este LoRA
+1355	Quitar este respaldo	Retirer ce secours	Dieses Ersatzmodell entfernen	Remover este reserva
+1356	Quitar esta comprobación	Retirer cette vérification	Diese Prüfung entfernen	Remover esta verificação
+1357	Quitar esta correspondencia	Retirer cette correspondance	Diese Zuordnung entfernen	Remover este mapeamento
+1358	Quitado:	Retiré :	Entfernt:	Removido:
+1359	Renombrar	Renommer	Umbenennen	Renomear
+1360	Renombrar el chat	Renommer la discussion	Chat umbenennen	Renomear a conversa
+1361	Reabrir la sala	Rouvrir le salon	Raum wieder öffnen	Reabrir a sala
+1362	Respondió por su cuenta (respuestas automáticas)	A répondu de lui-même (réponses automatiques)	Hat selbst geantwortet (automatische Antworten)	Respondeu por conta própria (respostas automáticas)
+1363	Respuestas	Réponses	Antworten	Respostas
+1364	Responder	Répondre	Antworten	Responder
+1365	Responder por mí automáticamente	Répondre pour moi automatiquement	Automatisch für mich antworten	Responder por mim automaticamente
+1366	Responder en un hilo	Répondre dans un fil	In einem Thread antworten	Responder num tópico
+1367	Responder en el hilo	Répondre dans le fil	Im Thread antworten	Responder no tópico
+1368	Dirección del repositorio	Adresse du dépôt	Repository-Adresse	Endereço do repositório
+1369	Repositorio o enlace .zip	Dépôt ou lien .zip	Repository oder .zip-Link	Repositório ou link .zip
+1370	Peticiones a la vez	Requêtes simultanées	Anfragen gleichzeitig	Requisições ao mesmo tempo
+1371	Peticiones a la vez: en Ollama, igual a su OLLAMA_NUM_PARALLEL (a menudo 1–4), para que las peticiones esperen aquí, donde esperar no consume el límite de tiempo y la gente ve que el bot está esperando.	Requêtes simultanées : pour Ollama, alignez-vous sur son OLLAMA_NUM_PARALLEL (souvent 1–4) pour que les requêtes attendent ici, où l'attente ne consomme pas le délai et où l'on voit que le bot patiente.	Anfragen gleichzeitig: bei Ollama passend zu OLLAMA_NUM_PARALLEL (oft 1–4), damit Anfragen hier warten, wo das Warten das Zeitlimit nicht verbraucht und man sieht, dass der Bot wartet.	Requisições ao mesmo tempo: no Ollama, igual ao OLLAMA_NUM_PARALLEL (geralmente 1–4), para as requisições esperarem aqui, onde esperar não gasta o limite de tempo e as pessoas veem que o bot está esperando.
+1372	Exigir inicio de sesión único	Exiger l'authentification unique	Single Sign-on verlangen	Exigir login único
+1373	Investiga las preguntas que lo necesitan	Fait des recherches pour les questions qui en ont besoin	Recherchiert Fragen, die es brauchen	Pesquisa as perguntas que precisam
+1374	Restablecer mi clave…	Réinitialiser ma clé…	Meinen Schlüssel zurücksetzen…	Redefinir minha chave…
+1375	Restablecer su contraseña	Réinitialiser son mot de passe	Passwort zurücksetzen	Redefinir a senha dela
+1376	Restablecer dos pasos	Réinitialiser les deux étapes	Zwei Schritte zurücksetzen	Redefinir duas etapas
+1377	Cambiar el tamaño del panel	Redimensionner le panneau	Bereichsgröße ändern	Redimensionar o painel
+1378	Restaurar caras	Restaurer les visages	Gesichter wiederherstellen	Restaurar rostos
+1379	Restaurar este archivo	Restaurer ce fichier	Diese Datei wiederherstellen	Restaurar este arquivo
+1380	Restaurar una copia de seguridad	Restaurer une sauvegarde	Ein Backup wiederherstellen	Restaurar um backup
+1381	Resultados por búsqueda	Résultats par recherche	Ergebnisse pro Suche	Resultados por busca
+1382	Reanudar	Reprendre	Fortsetzen	Retomar
+1383	Retención	Conservation	Aufbewahrung	Retenção
+1384	Revisar (solo lectura)	Relire (lecture seule)	Prüfen (nur lesen)	Revisar (somente leitura)
+1385	Revisar un contrato de alquiler comercial: qué comprobar y cómo informar	Relire un bail commercial : quoi vérifier et comment le rapporter	Einen Gewerbemietvertrag prüfen: worauf achten und wie berichten	Revisar um contrato de locação comercial: o que verificar e como relatar
+1386	Revisar…	Relire…	Prüfen…	Revisar…
+1387	Revocar	Révoquer	Widerrufen	Revogar
+1388	Sala archivada para todos	Salon archivé pour tout le monde	Raum für alle archiviert	Sala arquivada para todos
+1389	Sala borrada	Salon supprimé	Raum gelöscht	Sala apagada
+1390	Sala reabierta	Salon rouvert	Raum wieder geöffnet	Sala reaberta
+1391	Salas	Salons	Räume	Salas
+1392	Salas y conversaciones directas con personas y bots.	Salons et conversations directes avec des personnes et des bots.	Räume und direkte Gespräche mit Menschen und Bots.	Salas e conversas diretas com pessoas e bots.
+1393	Las salas son para grupos. Las conversaciones directas son entre dos, con una persona o un bot.	Les salons sont pour les groupes. Les conversations directes sont en tête-à-tête, avec une personne ou un bot.	Räume sind für Gruppen. Direkte Gespräche sind zu zweit, mit einer Person oder einem Bot.	Salas são para grupos. Conversas diretas são a dois, com uma pessoa ou um bot.
+1394	Ejecutar	Exécuter	Ausführen	Executar
+1395	Ejecutar un comando en /workspace (Intro)	Exécuter une commande dans /workspace (Entrée)	Einen Befehl in /workspace ausführen (Enter)	Executar um comando em /workspace (Enter)
+1396	Ejecutar ahora	Lancer maintenant	Jetzt ausführen	Executar agora
+1397	Ejecuta el conjunto cada vez que cambies el bot; cada ejecución se guarda (las últimas 20), para que puedas comparar.	Lancez l'ensemble à chaque modification du bot ; chaque exécution est gardée (les 20 dernières), pour comparer.	Lass den Satz bei jeder Änderung am Bot laufen; jeder Lauf wird behalten (die letzten 20), damit du vergleichen kannst.	Rode o conjunto sempre que mudar o bot; cada execução fica guardada (as últimas 20), para você comparar.
+1398	En ejecución	En cours	Läuft	Em execução
+1399	Ejecutando…	Exécution…	Läuft…	Executando…
+1400	Ejecuciones	Exécutions	Läufe	Execuções
+1401	Se ejecuta como	S'exécute en tant que	Läuft als	Roda como
+1402	Se ejecuta aislado en su propia dirección, separado de tu cuenta.	S'exécute dans un bac à sable à sa propre adresse, à l'écart de votre compte.	Läuft in einer Sandbox unter eigener Adresse, getrennt von deinem Konto.	Roda isolado no próprio endereço, separado da sua conta.
+1403	Se ejecuta aislado en su propia dirección: no puede ver tu cuenta del Lounge. El enlace funciona 30 minutos; Recargar da uno nuevo.	S'exécute dans un bac à sable à sa propre adresse : il ne voit pas votre compte Lounge. Le lien fonctionne 30 minutes ; Recharger en donne un nouveau.	Läuft in einer Sandbox unter eigener Adresse: es sieht dein Lounge-Konto nicht. Der Link gilt 30 Minuten; Neu laden holt einen neuen.	Roda isolado no próprio endereço: não vê sua conta do Lounge. O link vale 30 minutos; Recarregar gera um novo.
+1404	Se ejecuta aislado, separado de tu cuenta.	S'exécute dans un bac à sable, à l'écart de votre compte.	Läuft in einer Sandbox, getrennt von deinem Konto.	Roda isolado, separado da sua conta.
+1405	Se ejecuta aislado: no puede ver tu cuenta del Lounge. El enlace funciona 30 minutos; Recargar da uno nuevo.	S'exécute dans un bac à sable : il ne voit pas votre compte Lounge. Le lien fonctionne 30 minutes ; Recharger en donne un nouveau.	Läuft in einer Sandbox: es sieht dein Lounge-Konto nicht. Der Link gilt 30 Minuten; Neu laden holt einen neuen.	Roda isolado: não vê sua conta do Lounge. O link vale 30 minutos; Recarregar gera um novo.
+1406	Se ejecuta fuera de tu red	S'exécute hors de votre réseau	Läuft außerhalb deines Netzes	Roda fora da sua rede
+1407	Entorno de ejecución	Environnement d'exécution	Laufzeit	Ambiente de execução
+1408	Ruso	Russe	Russisch	Russo
+1409	SHA-256	SHA-256	SHA-256	SHA-256
+1410	SHA-512	SHA-512	SHA-512	SHA-512
+1411	SKILL.md	SKILL.md	SKILL.md	SKILL.md
+1412	Servidor SMTP	Serveur SMTP	SMTP-Server	Servidor SMTP
+1413	SSO obligatorio	SSO obligatoire	SSO verpflichtend	SSO obrigatório
+1414	STARTTLS (normalmente puerto 587)	STARTTLS (généralement port 587)	STARTTLS (meist Port 587)	STARTTLS (geralmente porta 587)
+1415	Búsqueda segura	Recherche sécurisée	SafeSearch	Busca segura
+1416	Número de seguridad (	Numéro de sécurité (	Sicherheitsnummer (	Número de segurança (
+1417	Sam Lee	Sam Lee	Sam Lee	Sam Lee
+1418	Misma semilla	Même graine	Gleicher Seed	Mesma semente
+1419	Misma semilla, imagen nueva	Même graine, nouvelle image	Gleicher Seed, neues Bild	Mesma semente, imagem nova
+1420	Frecuencia de muestreo	Fréquence d'échantillonnage	Abtastrate	Taxa de amostragem
+1421	Sampler	Sampler	Sampler	Sampler
+1422	Guardar	Enregistrer	Speichern	Salvar
+1423	Guardar y volver a preguntar	Enregistrer et redemander	Speichern und neu fragen	Salvar e perguntar de novo
+1424	Guardar bot	Enregistrer le bot	Bot speichern	Salvar bot
+1425	Guardar el código como archivos	Enregistrer le code en fichiers	Code als Dateien speichern	Salvar o código como arquivos
+1426	Guardar correo	Enregistrer l'e-mail	E-Mail speichern	Salvar e-mail
+1427	Guardar perfil	Enregistrer le profil	Profil speichern	Salvar perfil
+1428	Guardar retención	Enregistrer la conservation	Aufbewahrung speichern	Salvar retenção
+1429	Guardar conjunto	Enregistrer l'ensemble	Satz speichern	Salvar conjunto
+1430	Guardar ajustes	Enregistrer les réglages	Einstellungen speichern	Salvar configurações
+1431	Guardar palabras	Enregistrer les mots	Wörter speichern	Salvar palavras
+1432	Guardado	Enregistré	Gespeichert	Salvo
+1433	Guardado (déjalo vacío para conservarlo)	Enregistré (laissez vide pour le garder)	Gespeichert (leer lassen, um es zu behalten)	Salvo (deixe vazio para manter)
+1434	Se guarda al cambiarlo.	Enregistré au fur et à mesure.	Wird beim Ändern gespeichert.	Salvo conforme você muda.
+1435	Mensajes guardados	Messages enregistrés	Gespeicherte Nachrichten	Mensagens salvas
+1436	Ajustes de habilidades guardados.	Réglages des compétences enregistrés.	Skill-Einstellungen gespeichert.	Configurações de habilidades salvas.
+1437	Guardado en tu cuenta.	Enregistré dans votre compte.	In deinem Konto gespeichert.	Salvo na sua conta.
+1438	Guardado, pero no se pudo enviar el correo. Inténtalo de nuevo en un momento.	Enregistré, mais l'e-mail n'a pas pu être envoyé. Réessayez dans un instant.	Gespeichert, aber die E-Mail konnte nicht gesendet werden. Versuch es gleich noch einmal.	Salvo, mas o e-mail não pôde ser enviado. Tente de novo em instantes.
+1439	Guardado.	Enregistré.	Gespeichert.	Salvo.
+1440	Guardado. La gente ve cuándo estás en línea y lo que has leído.	Enregistré. Les gens voient quand vous êtes en ligne et ce que vous avez lu.	Gespeichert. Andere sehen, wann du online bist und was du gelesen hast.	Salvo. As pessoas veem quando você está online e o que você leu.
+1441	Guardado. Recargando en el idioma nuevo…	Enregistré. Rechargement dans la nouvelle langue…	Gespeichert. Wird in der neuen Sprache neu geladen…	Salvo. Recarregando no novo idioma…
+1442	Guardado. Estás oculto, y tampoco verás a los demás.	Enregistré. Vous êtes masqué, et vous ne verrez pas non plus les autres.	Gespeichert. Du bist verborgen und siehst die anderen auch nicht.	Salvo. Você está oculto, e também não verá os outros.
+1443	Guardado: se aplica desde la próxima respuesta	Enregistré : s'applique dès la prochaine réponse	Gespeichert: gilt ab der nächsten Antwort	Salvo: vale a partir da próxima resposta
+1444	Guardado: sin correos de notificación.	Enregistré : pas d'e-mails de notification.	Gespeichert: keine Benachrichtigungs-E-Mails.	Salvo: sem e-mails de notificação.
+1445	Guardado: sin palabras.	Enregistré : aucun mot.	Gespeichert: keine Wörter.	Salvo: nenhuma palavra.
+1446	Guardado; déjalo vacío para conservarlo	Enregistré ; laissez vide pour le garder	Gespeichert; leer lassen, um es zu behalten	Salvo; deixe vazio para manter
+1447	Guardado; enlace copiado	Enregistré ; lien copié	Gespeichert; Link kopiert	Salvo; link copiado
+1448	Di qué cambiar.	Dites quoi changer.	Sag, was geändert werden soll.	Diga o que mudar.
+1449	Programado	Programmé	Geplant	Agendado
+1450	Publicaciones programadas: haz que un bot publique aquí según un horario	Publications programmées : faites publier un bot ici selon un calendrier	Geplante Beiträge: lass einen Bot hier nach Zeitplan posten	Publicações agendadas: faça um bot publicar aqui num horário
+1451	Planificador	Planificateur	Scheduler	Agendador
+1452	Scheduler, VAE, hires fix, refinador y lo demás.	Scheduler, VAE, hires fix, raffineur et le reste.	Scheduler, VAE, Hires Fix, Refiner und der Rest.	Scheduler, VAE, hires fix, refinador e o resto.
+1453	Ámbitos	Portées	Scopes	Escopos
+1454	Buscar	Rechercher	Suchen	Buscar
+1455	Buscar en todas tus conversaciones	Rechercher dans toutes vos conversations	In allen deinen Gesprächen suchen	Buscar em todas as suas conversas
+1456	Búsqueda por significado	Recherche par le sens	Suche nach Bedeutung	Busca por significado
+1457	La búsqueda por significado está desactivada	La recherche par le sens est désactivée	Suche nach Bedeutung ist aus	A busca por significado está desativada
+1458	La búsqueda por significado está desactivada.	La recherche par le sens est désactivée.	Suche nach Bedeutung ist aus.	A busca por significado está desativada.
+1459	La búsqueda por significado está activada	La recherche par le sens est activée	Suche nach Bedeutung ist an	A busca por significado está ativada
+1460	La búsqueda por significado está activada.	La recherche par le sens est activée.	Suche nach Bedeutung ist an.	A busca por significado está ativada.
+1461	Buscar en la ayuda	Rechercher dans l'aide	Hilfe durchsuchen	Buscar na ajuda
+1462	Buscar mensajes	Rechercher des messages	Nachrichten suchen	Buscar mensagens
+1463	Buscar personas y bots	Rechercher des personnes et des bots	Personen und Bots suchen	Buscar pessoas e bots
+1464	Servicio de búsqueda	Service de recherche	Suchdienst	Serviço de busca
+1465	Buscar en el registro	Rechercher dans le journal	Protokoll durchsuchen	Buscar no registro
+1466	Segundos por imagen	Secondes par image	Sekunden pro Bild	Segundos por imagem
+1467	Secciones	Sections	Abschnitte	Seções
+1468	Seguridad	Sécurité	Sicherheit	Segurança
+1469	-	-	-	-
+1470	Ver la copia instalada	Voir la copie installée	Installierte Kopie ansehen	Ver a cópia instalada
+1471	Ver tus conversaciones y mensajes, buscar en ellos y recibir tus @menciones	Voir vos conversations et messages, y chercher, et recevoir vos @mentions	Deine Gespräche und Nachrichten sehen, durchsuchen und deine @Erwähnungen bekommen	Ver suas conversas e mensagens, buscar nelas e receber suas @menções
+1472	Semilla	Graine	Seed	Semente
+1473	Semilla	Graine	Seed	Semente
+1474	Ver fotos	Voir les photos	Fotos sehen	Ver fotos
+1475	Visto	Vu	Gesehen	Visto
+1476	Visto por	Vu par	Gesehen von	Visto por
+1477	Seleccionar todo	Tout sélectionner	Alle auswählen	Selecionar todos
+1478	Seleccionar todo	Tout sélectionner	Alle auswählen	Selecionar todos
+1479	Selecciónalo y cópialo	Sélectionnez-le et copiez-le	Markieren und kopieren	Selecione e copie
+1480	Selecciónalos y cópialos	Sélectionnez-les et copiez-les	Markieren und kopieren	Selecione e copie
+1481	Enviar	Envoyer	Senden	Enviar
+1482	Enviar una prueba	Envoyer un test	Einen Test senden	Enviar um teste
+1483	Envía un correo de prueba con estos ajustes (antes de guardarlos).	Envoyez un e-mail de test avec ces réglages (avant de les enregistrer).	Sende eine Test-E-Mail mit diesen Einstellungen (bevor du sie speicherst).	Envie um e-mail de teste com estas configurações (antes de salvar).
+1484	Enviar una prueba a	Envoyer un test à	Einen Test senden an	Enviar um teste para
+1485	Enviar otro código	Envoyer un autre code	Noch einen Code senden	Enviar outro código
+1486	Enviar desde	Envoyer depuis	Senden von	Enviar de
+1487	Enviar mensajes como tú, crear salas y abrir chats directos	Envoyer des messages en votre nom, créer des salons et ouvrir des discussions directes	Nachrichten als du senden, Räume erstellen und Direktchats öffnen	Enviar mensagens como você, criar salas e abrir conversas diretas
+1488	Enviar enseguida	Envoyer tout de suite	Sofort senden	Enviar na hora
+1489	Enviar prueba	Envoyer le test	Test senden	Enviar teste
+1490	Enviar el enlace	Envoyer le lien	Link senden	Enviar o link
+1491	Volver a enviar el enlace	Renvoyer le lien	Link erneut senden	Enviar o link de novo
+1492	Remitente	Expéditeur	Absender	Remetente
+1493	Nombre del remitente	Nom de l'expéditeur	Name des Absenders	Nome do remetente
+1494	Enviando…	Envoi…	Wird gesendet…	Enviando…
+1495	Enviada. Debería aparecer en un momento (cambia a otra app o pestaña para verla).	Envoyée. Elle devrait apparaître dans un instant (passez à une autre application ou un autre onglet pour la voir).	Gesendet. Sie sollte gleich erscheinen (wechsle zu einer anderen App oder einem anderen Tab, um sie zu sehen).	Enviada. Deve aparecer num instante (mude para outro app ou aba para ver).
+1496	Servidor	Serveur	Server	Servidor
+1497	Servidor añadido	Serveur ajouté	Server hinzugefügt	Servidor adicionado
+1498	Predeterminado del servidor	Par défaut du serveur	Standard des Servers	Padrão do servidor
+1499	Servidor borrado	Serveur supprimé	Server gelöscht	Servidor apagado

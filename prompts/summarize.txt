@@ -1,0 +1,8 @@
+{{- /* Summarize a passage of text in a few sentences. */ -}}
+Summarize the following text in 2-3 clear sentences. Keep the key facts and drop filler.
+{{- if .style}}
+Style: {{.style}}
+{{- end}}
+
+Text:
+{{.input}}

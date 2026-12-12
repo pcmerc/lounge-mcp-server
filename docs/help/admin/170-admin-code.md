@@ -1,0 +1,65 @@
+---
+id: admin-code
+group: Bots and models
+title: Code sessions
+---
+
+A **code session** is a Docker container for one conversation. People run commands there, and so do bots with the Code skill. A live session page shows the report, the changes and every command. This is the most powerful feature in the Lounge, so set it up carefully.
+
+{{shot:admin-code|Admin → Code sessions.}}
+
+## Before you start: where Docker runs
+
+Access to Docker is **root-level access to its machine**. Choose in this order of safety:
+
+1. **A separate Docker host or VM** reached over `tcp://…:2376`, with a folder of TLS client certificates. `docker/code-vm/setup-docker-tls.sh` sets up the VM's side and makes that folder; see the README's *Code sessions on a separate VM*. Recommended.
+2. **Rootless Docker** on the Lounge's machine.
+3. `unix:///var/run/docker.sock`: simplest, but **whoever controls the Lounge controls that machine**.
+
+With Docker Compose, the `code` profile starts a Docker-in-Docker engine (`COMPOSE_PROFILES=auto,code`); a separate VM is still safer.
+
+## Setting it up (Admin → Code sessions)
+
+1. **Docker address**: as above. Press **Check Docker**.
+2. **Image**: needs `sh`, coreutils and `git` (the default is `node:22-bookworm`). **Download** fetches it. You can offer several images.
+3. **Runs as**: a numeric user, **never root** (default `1000:1000`).
+4. **Network**:
+   - `none` (**recommended**): commands get no network at all.
+   - `bridge`: lets them install packages and reach the internet **and your LAN**.
+   - Cloning a repository uses its own network setting, only for that step.
+5. **Runtime** (optional): `runsc` (gVisor) for a stronger boundary between containers and the host.
+6. **Limits**: memory, CPUs, processes, the longest command, pausing after it's unused, and how many sessions run at once.
+7. **Who can start sessions**: admins, **Admins and these groups**, or everyone.
+8. Tick **Turn on code sessions** and **Save** (asks for your password). Also turn on **Settings → Code sessions**.
+
+## Running sessions
+
+- **Admin → Code sessions → Sessions** lists every session, with its conversation, who started it, and **Pause** and **Delete**.
+- Deleting removes the container, workspace and log.
+- Sessions of deleted conversations are removed by themselves.
+
+## Permission modes and undo
+
+- Each session has a mode for what bots may do without asking: **Ask every time**, **Accept edits** (the default: file changes go ahead, commands that might change things wait), **Plan** (read-only) or **Full auto**. Whoever started the session, and admins, change it in the Code panel.
+- Requests wait up to **15 minutes** for someone in the conversation to allow or deny them. **Allow for this session** (starter and admins only) allows a command's programs from then on.
+- Bots' file changes are saved first, so they can be undone (**Changes** tab). Snapshots take up to **256 MB** per session in the media folder and go with the session. **Commands' changes aren't covered**: keep sessions in **Ask every time** or **Accept edits** unless you trust the bot and the sandbox.
+
+## Projects from a .zip
+
+People can start a session from a `.zip`, or upload one into a running session (**⋯ → Upload a .zip…**). The server keeps the upload in a private temporary file only while reading it, and puts its files through the same checks as a folder upload: names cleaned and kept inside `/workspace`, no links or devices, no folder on the way that leads outside, at most 50 MB a file, 300 MB and 20,000 files in all (reading stops at the limits, whatever sizes the zip claims), and encrypted entries skipped. A `.git` folder in it is kept (git then runs only inside the container). Before an upload replaces files in a running session, the workspace is saved in git under `refs/lounge/before-upload-…` without touching the branch, so it can be undone. Uploads count towards the same per-person limit as folder uploads.
+
+## Privacy and security
+
+- **Isolate the Docker host**: a separate VM, with nothing else valuable on it, and no route to sensitive parts of your network.
+- **Network `none`** unless people really need to install packages. With `bridge`, a session can reach anything the Docker host can, including your LAN.
+- **Never root.** Keep `Runs as` numeric and non-zero.
+- **Limit who can start sessions** to groups who need them.
+- **Git tokens** people paste for private repositories are used once and not saved, but command output can still print secrets: published session pages show it.
+- Keep images updated; pull new versions from trusted publishers only.
+
+## Troubleshooting
+
+- **Check Docker fails.** Wrong address, certificates not readable by the Lounge, or the VM's firewall blocks 2376.
+- **Image download is slow.** Large images take a while the first time; later sessions reuse it.
+- **"Too many sessions".** The limit on sessions at once is reached; pause or delete unused ones, or raise it.
+- **Commands can't install packages.** Network is `none`. Use an image with the tools preinstalled (safer), or switch to `bridge`.

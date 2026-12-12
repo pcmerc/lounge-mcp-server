@@ -1,0 +1,300 @@
+600	Más fácil de ver	Plus lisible	Besser lesbar	Mais fácil de ver
+601	Editar	Modifier	Bearbeiten	Editar
+602	Editar	Modifier	Bearbeiten	Editar
+603	Editar bot	Modifier le bot	Bot bearbeiten	Editar bot
+604	Editar perfil	Modifier le profil	Profil bearbeiten	Editar perfil
+605	Editar este mensaje	Modifier ce message	Diese Nachricht bearbeiten	Editar esta mensagem
+606	Editar tu perfil	Modifier votre profil	Dein Profil bearbeiten	Editar seu perfil
+607	Editado	Modifié	Bearbeitet	Editado
+608	Correo	E-mail	E-Mail	E-mail
+609	Correo	E-mail	E-Mail	E-mail
+610	Dirección de correo	Adresse e-mail	E-Mail-Adresse	Endereço de e-mail
+611	Dominios de correo	Domaines e-mail	E-Mail-Domains	Domínios de e-mail
+612	El correo está configurado	L'e-mail est configuré	E-Mail ist eingerichtet	O e-mail está configurado
+613	El correo no está configurado (sin notificaciones ni enlaces de acceso por correo)	L'e-mail n'est pas configuré (pas de notifications ni de liens de connexion par e-mail)	E-Mail ist nicht eingerichtet (keine Benachrichtigungen oder Anmeldelinks per E-Mail)	O e-mail não está configurado (sem notificações nem links de login por e-mail)
+614	El correo aún no está configurado en este servidor.	L'e-mail n'est pas encore configuré sur ce serveur.	E-Mail ist auf diesem Server noch nicht eingerichtet.	O e-mail ainda não está configurado neste servidor.
+615	El correo aún no está configurado en este servidor; pregunta a un administrador.	L'e-mail n'est pas encore configuré sur ce serveur ; demandez à un administrateur.	E-Mail ist auf diesem Server noch nicht eingerichtet; frag einen Admin.	O e-mail ainda não está configurado neste servidor; pergunte a um administrador.
+616	El correo no está configurado en este servidor.	L'e-mail n'est pas configuré sur ce serveur.	E-Mail ist auf diesem Server nicht eingerichtet.	O e-mail não está configurado neste servidor.
+617	Envíame un código por correo	M'envoyer plutôt un code par e-mail	Schick mir stattdessen einen Code per E-Mail	Me mande um código por e-mail
+618	Avísame por correo cuando no esté	M'envoyer un e-mail quand je suis absent	Schick mir eine E-Mail, wenn ich weg bin	Me avise por e-mail quando eu estiver fora
+619	Correo guardado	E-mail enregistré	E-Mail gespeichert	E-mail salvo
+620	Ajustes de correo guardados	Réglages e-mail enregistrés	E-Mail-Einstellungen gespeichert	Configurações de e-mail salvas
+621	Enviar la invitación por correo	Envoyer l'invitation par e-mail	Einladung per E-Mail senden	Enviar o convite por e-mail
+622	Correo desactivado	E-mail désactivé	E-Mail ausgeschaltet	E-mail desativado
+623	Correo…	E-mail…	E-Mail…	E-mail…
+624	Modelo de embeddings	Modèle d'embeddings	Embedding-Modell	Modelo de embeddings
+625	Brasa	Braise	Glut	Brasa
+626	Emoji (o escribe : y un nombre)	Emoji (ou tapez : et un nom)	Emoji (oder tippe : und einen Namen)	Emoji (ou digite : e um nome)
+627	Emoji o letras	Emoji ou lettres	Emoji oder Buchstaben	Emoji ou letras
+628	Emoji o letras (se ven si la imagen no carga)	Emoji ou lettres (affichés si l'image ne charge pas)	Emoji oder Buchstaben (sichtbar, wenn das Bild nicht lädt)	Emoji ou letras (aparecem se a imagem não carregar)
+629	Vacío significa el ajuste del propio servidor. Personas y bots pueden cambiar semilla, pasos, guía, sampler, scheduler, variación y hires fix en cada imagen.	Vide signifie le réglage du serveur lui-même. Les personnes et les bots peuvent changer graine, étapes, guidage, sampler, scheduler, variante et hires fix pour chaque image.	Leer heißt: die eigene Einstellung des Servers. Personen und Bots können Seed, Schritte, Guidance, Sampler, Scheduler, Variation und Hires Fix pro Bild ändern.	Vazio significa a configuração do próprio servidor. Pessoas e bots podem mudar semente, passos, guidance, sampler, scheduler, variação e hires fix em cada imagem.
+630	Cifrar	Chiffrer	Verschlüsseln	Criptografar
+631	Cifrar este chat	Chiffrer cette discussion	Diesen Chat verschlüsseln	Criptografar esta conversa
+632	¿Cifrar este chat de extremo a extremo?	Chiffrer cette discussion de bout en bout ?	Diesen Chat Ende-zu-Ende verschlüsseln?	Criptografar esta conversa de ponta a ponta?
+633	Cifrado	Chiffré	Verschlüsselt	Criptografado
+634	Los mensajes cifrados nunca se indexan. Cambiar el modelo vuelve a indexarlo todo.	Les messages chiffrés ne sont jamais indexés. Changer de modèle réindexe tout.	Verschlüsselte Nachrichten werden nie indexiert. Ein Modellwechsel indexiert alles neu.	Mensagens criptografadas nunca são indexadas. Trocar o modelo reindexa tudo.
+635	Cifrado	Chiffrement	Verschlüsselung	Criptografia
+636	El cifrado está configurado.	Le chiffrement est configuré.	Die Verschlüsselung ist eingerichtet.	A criptografia está configurada.
+637	El cifrado necesita el Lounge abierto por HTTPS.	Le chiffrement nécessite d'ouvrir le Lounge en HTTPS.	Verschlüsselung braucht die Lounge über HTTPS.	A criptografia precisa do Lounge aberto por HTTPS.
+638	Frase de contraseña de cifrado	Phrase secrète de chiffrement	Verschlüsselungs-Passphrase	Frase secreta de criptografia
+639	Frase de contraseña de cifrado cambiada.	Phrase secrète de chiffrement modifiée.	Verschlüsselungs-Passphrase geändert.	Frase secreta de criptografia alterada.
+640	Fin	Fin	Ende	Fim
+641	Cifrado de extremo a extremo	Chiffré de bout en bout	Ende-zu-Ende-verschlüsselt	Criptografado de ponta a ponta
+642	Chats directos con otras personas cifrados de extremo a extremo: solo vuestros navegadores pueden leerlos. Actívalo con el candado en la parte superior de un chat directo.	Discussions directes avec d'autres personnes chiffrées de bout en bout : seuls vos navigateurs peuvent les lire. Activez-le avec le cadenas en haut d'une discussion directe.	Ende-zu-Ende-verschlüsselte Direktchats mit anderen Personen: nur eure Browser können sie lesen. Schalte es mit dem Schloss oben in einem Direktchat ein.	Conversas diretas com outras pessoas criptografadas de ponta a ponta: só os navegadores de vocês conseguem ler. Ative com o cadeado no topo de uma conversa direta.
+643	Cifrado de extremo a extremo para este chat	Chiffrement de bout en bout pour cette discussion	Ende-zu-Ende-Verschlüsselung für diesen Chat	Criptografia de ponta a ponta para esta conversa
+644	Inglés	Anglais	Englisch	Inglês
+645	Introduce uno de los códigos de recuperación que guardaste al configurarlo. Cada uno funciona una vez.	Saisissez l'un des codes de récupération enregistrés lors de la configuration. Chacun ne fonctionne qu'une fois.	Gib einen der Wiederherstellungscodes ein, die du beim Einrichten gespeichert hast. Jeder funktioniert einmal.	Digite um dos códigos de recuperação que você guardou ao configurar. Cada um funciona uma vez.
+646	Intro envía, Mayús+Intro añade una línea. Escribe @ para llamar a alguien, &lt;/&gt; para código; ↑ edita tu último mensaje.	Entrée envoie, Maj+Entrée ajoute une ligne. Tapez @ pour appeler quelqu'un, &lt;/&gt; pour du code ; ↑ modifie votre dernier message.	Enter sendet, Umschalt+Enter fügt eine Zeile hinzu. Tippe @, um jemanden anzusprechen, &lt;/&gt; für Code; ↑ bearbeitet deine letzte Nachricht.	Enter envia, Shift+Enter adiciona uma linha. Digite @ para chamar alguém, &lt;/&gt; para código; ↑ edita sua última mensagem.
+647	Intro envía, Mayús+Intro añade una línea. Escribe @ para llamar a alguien, : para emoji	Entrée envoie, Maj+Entrée ajoute une ligne. Tapez @ pour appeler quelqu'un, : pour un emoji	Enter sendet, Umschalt+Enter fügt eine Zeile hinzu. Tippe @, um jemanden anzusprechen, : für Emoji	Enter envia, Shift+Enter adiciona uma linha. Digite @ para chamar alguém, : para emoji
+648	Introduce la dirección de ComfyUI para listar sus archivos de modelo.	Saisissez l'adresse de ComfyUI pour lister ses fichiers de modèle.	Gib die ComfyUI-Adresse ein, um seine Modelldateien aufzulisten.	Digite o endereço do ComfyUI para listar os arquivos de modelo.
+649	Introduce el código de recuperación que guardaste al configurar el cifrado y elige una frase nueva. Tu clave sigue siendo la misma, así que tus chats cifrados siguen siendo legibles.	Saisissez le code de récupération enregistré lors de la configuration du chiffrement, et choisissez une nouvelle phrase secrète. Votre clé reste la même, donc vos discussions chiffrées restent lisibles.	Gib den Wiederherstellungscode ein, den du beim Einrichten der Verschlüsselung gespeichert hast, und wähle eine neue Passphrase. Dein Schlüssel bleibt gleich, deine verschlüsselten Chats bleiben lesbar.	Digite o código de recuperação que você guardou ao configurar a criptografia e escolha uma nova frase. Sua chave continua a mesma, então suas conversas criptografadas continuam legíveis.
+650	Introduce primero la dirección del servidor.	Saisissez d'abord l'adresse du serveur.	Gib zuerst die Adresse des Servers ein.	Digite primeiro o endereço do servidor.
+651	Introduce el código de seis dígitos de tu app de autenticación.	Saisissez le code à six chiffres de votre application d'authentification.	Gib den sechsstelligen Code aus deiner Authenticator-App ein.	Digite o código de seis dígitos do seu app autenticador.
+652	Introduce tu nombre de usuario o tu correo. Si tu cuenta tiene un correo confirmado, le enviaremos un enlace para elegir una contraseña nueva.	Saisissez votre nom d'utilisateur ou votre adresse e-mail. Si votre compte a une adresse confirmée, nous y enverrons un lien pour choisir un nouveau mot de passe.	Gib deinen Benutzernamen oder deine E-Mail-Adresse ein. Hat dein Konto eine bestätigte Adresse, schicken wir dorthin einen Link für ein neues Passwort.	Digite seu nome de usuário ou e-mail. Se sua conta tiver um e-mail confirmado, enviaremos um link para escolher uma nova senha.
+653	Entorno	Environnement	Umgebung	Ambiente
+654	Español	Español	Español	Español
+655	Evaluaciones	Évaluations	Evaluierungen	Avaliações
+656	Evaluaciones…	Évaluations…	Evaluierungen…	Avaliações…
+657	Cada	Toutes les	Alle	A cada
+658	Todos los bots con los que puedes hablar. Abre uno para escribirle, o para editarlo si es tuyo.	Tous les bots avec lesquels vous pouvez parler. Ouvrez-en un pour lui écrire, ou pour le modifier s'il est à vous.	Alle Bots, mit denen du reden kannst. Öffne einen, um ihm zu schreiben, oder um ihn zu bearbeiten, wenn er dir gehört.	Todos os bots com que você pode falar. Abra um para mandar mensagem, ou para editar se for seu.
+659	Todas las sesiones de código de este servidor.	Toutes les sessions de code de ce serveur.	Alle Code-Sitzungen auf diesem Server.	Todas as sessões de código deste servidor.
+660	Cada comando y cambio de archivo espera a que alguien de aquí lo permita.	Chaque commande et modification de fichier attend que quelqu'un ici l'autorise.	Jeder Befehl und jede Dateiänderung wartet, bis jemand hier sie erlaubt.	Cada comando e alteração de arquivo espera alguém daqui permitir.
+661	Todos los mensajes	Chaque message	Jede Nachricht	Todas as mensagens
+662	Todos	Tout le monde	Alle	Todos
+663	Todos pueden instalar, en privado	Tout le monde peut installer, en privé	Alle dürfen installieren, privat	Todos podem instalar, em privado
+664	Todos los que pueden editar bots	Tous ceux qui peuvent modifier des bots	Alle, die Bots bearbeiten können	Todos que podem editar bots
+665	Ya están todos aquí.	Tout le monde est déjà là.	Alle sind schon hier.	Todos já estão aqui.
+666	Todo lo publicado en este servidor.	Tout ce qui est publié sur ce serveur.	Alles, was auf diesem Server veröffentlicht ist.	Tudo o que foi publicado neste servidor.
+667	Todo lo que el Lounge guarda de una persona, en un zip: su perfil, cada conversación en la que está (con imágenes y documentos), mensajes guardados, bots y publicaciones programadas. Para una solicitud de ver o trasladar los datos de alguien. Queda en el registro de actividad.	Tout ce que le Lounge garde sur une personne, en zip : son profil, chaque conversation où elle est (avec images et documents), messages enregistrés, bots et publications programmées. Pour une demande d'accès ou de portabilité. C'est inscrit dans le journal d'activité.	Alles, was die Lounge über eine Person speichert, als Zip: Profil, jedes Gespräch, in dem sie ist (mit Bildern und Dokumenten), gespeicherte Nachrichten, Bots und geplante Beiträge. Für eine Anfrage auf Auskunft oder Datenübertragung. Es steht im Aktivitätsprotokoll.	Tudo o que o Lounge guarda de uma pessoa, num zip: o perfil, cada conversa de que participa (com imagens e documentos), mensagens salvas, bots e publicações agendadas. Para um pedido de acesso ou portabilidade dos dados. Fica no registro de atividade.
+668	En todas partes	Partout	Überall	Em todo lugar
+669	Salir de pantalla completa	Quitter le plein écran	Vollbild beenden	Sair da tela cheia
+670	Salir de pantalla completa (F)	Quitter le plein écran (F)	Vollbild beenden (F)	Sair da tela cheia (F)
+671	Caduca tras	Expire après	Läuft ab nach	Expira após
+672	Exportar	Exporter	Exportieren	Exportar
+673	Exportar (.zip)	Exporter (.zip)	Exportieren (.zip)	Exportar (.zip)
+674	Exportaciones	Exports	Exporte	Exportações
+675	Exportar…	Exporter…	Exportieren…	Exportar…
+676	Instrucciones extra	Instructions supplémentaires	Zusätzliche Anweisungen	Instruções extras
+677	Lo bastante rápido para dictar con comodidad.	Assez rapide pour dicter confortablement.	Schnell genug für bequemes Diktieren.	Rápido o bastante para ditar com conforto.
+678	Canal	Flux	Feed	Feed
+679	Dirección del canal	Adresse du flux	Feed-Adresse	Endereço do feed
+680	Canales y páginas vigiladas	Flux et pages surveillées	Feeds und beobachtete Seiten	Feeds e páginas monitoradas
+681	Los canales están desactivados en este servidor.	Les flux sont désactivés sur ce serveur.	Feeds sind auf diesem Server aus.	Os feeds estão desativados neste servidor.
+682	Canales…	Flux…	Feeds…	Feeds…
+683	Fieltro	Feutre	Filz	Feltro
+684	Obteniendo el repositorio… (los grandes tardan un poco)	Récupération du dépôt… (les gros prennent un moment)	Repository wird geholt… (große dauern etwas)	Buscando o repositório… (os grandes demoram um pouco)
+685	Archivo	Fichier	Datei	Arquivo
+686	Los cambios de archivos se aplican (puedes deshacerlos); los comandos que podrían cambiar algo esperan un OK. Los de solo lectura (ls, cat, grep, git diff…) no.	Les modifications de fichiers s'appliquent (vous pouvez les annuler) ; les commandes qui pourraient changer quelque chose attendent un OK. Celles en lecture seule (ls, cat, grep, git diff…) non.	Dateiänderungen werden ausgeführt (du kannst sie rückgängig machen); Befehle, die etwas ändern könnten, warten auf ein OK. Nur lesende (ls, cat, grep, git diff…) nicht.	As alterações de arquivos seguem (você pode desfazer); comandos que podem mudar algo esperam um OK. Os somente leitura (ls, cat, grep, git diff…) não.
+687	Archivos	Fichiers	Dateien	Arquivos
+688	Archivos añadidos	Fichiers ajoutés	Dateien hinzugefügt	Arquivos adicionados
+689	Archivos para tu flujo: cada uno va donde pongas su marcador (	Fichiers pour votre workflow : chacun va là où vous mettez son repère (	Dateien für deinen Workflow: jede kommt dorthin, wo du ihren Platzhalter setzt (	Arquivos para o seu fluxo: cada um vai onde você puser o marcador dele (
+690	Archivos para enviar	Fichiers à envoyer	Zu sendende Dateien	Arquivos para enviar
+691	Archivos:	Fichiers :	Dateien:	Arquivos:
+692	Filtrar habilidades	Filtrer les compétences	Skills filtern	Filtrar habilidades
+693	Filtros	Filtres	Filter	Filtros
+694	Buscar un bot	Trouver un bot	Einen Bot finden	Encontrar um bot
+695	Buscar una conversación	Trouver une conversation	Ein Gespräch finden	Encontrar uma conversa
+696	Busca una conversación por título o por quién está	Trouvez une conversation par titre ou par participants	Finde ein Gespräch nach Titel oder Teilnehmenden	Encontre uma conversa pelo título ou por quem participa
+697	Buscar una persona	Trouver une personne	Eine Person finden	Encontrar uma pessoa
+698	Buscar un plugin o habilidad	Trouver un plugin ou une compétence	Ein Plugin oder einen Skill finden	Encontrar um plugin ou habilidade
+699	Buscar un prompt	Trouver une invite	Einen Prompt finden	Encontrar um prompt
+700	Buscar un conjunto	Trouver un ensemble	Einen Satz finden	Encontrar um conjunto
+701	Buscar un ajuste	Trouver un réglage	Eine Einstellung finden	Encontrar uma configuração
+702	Buscar una habilidad	Trouver une compétence	Einen Skill finden	Encontrar uma habilidade
+703	Encuentra mensajes que significan lo que escribiste, aunque usen otras palabras (y también las palabras exactas).	Trouve les messages qui veulent dire ce que vous avez tapé, même avec d'autres mots (et aussi les mots exacts).	Findet Nachrichten, die meinen, was du getippt hast, auch mit anderen Worten (und auch genau diese Wörter).	Encontra mensagens que querem dizer o que você digitou, mesmo com outras palavras (e as palavras exatas também).
+704	Encuentra mensajes con las palabras que escribiste.	Trouve les messages contenant les mots que vous avez tapés.	Findet Nachrichten mit den Wörtern, die du getippt hast.	Encontra mensagens com as palavras que você digitou.
+705	Terminando…	Finalisation…	Wird abgeschlossen…	Finalizando…
+706	Arreglar…	Corriger…	Beheben…	Corrigir…
+707	Durante 1 día	Pendant 1 jour	Für 1 Tag	Por 1 dia
+708	Durante 1 hora	Pendant 1 heure	Für 1 Stunde	Por 1 hora
+709	Durante 1 semana	Pendant 1 semaine	Für 1 Woche	Por 1 semana
+710	Durante 8 horas	Pendant 8 heures	Für 8 Stunden	Por 8 horas
+711	Para VibeVoice tras un servidor compatible con OpenAI (como vibevoice-realtime-openai-api), o cualquier otro servidor con /v1/audio/speech. Usa la dirección sin /v1.	Pour VibeVoice derrière un serveur compatible OpenAI (comme vibevoice-realtime-openai-api), ou tout autre serveur avec /v1/audio/speech. Utilisez l'adresse sans /v1.	Für VibeVoice hinter einem OpenAI-kompatiblen Server (etwa vibevoice-realtime-openai-api) oder jeden anderen Server mit /v1/audio/speech. Nutze die Adresse ohne /v1.	Para VibeVoice atrás de um servidor compatível com OpenAI (como vibevoice-realtime-openai-api), ou qualquer outro servidor com /v1/audio/speech. Use o endereço sem /v1.
+712	Para chats sin las suyas; vacío: el predeterminado mostrado.	Pour les discussions sans les leurs ; vide : celui par défaut affiché.	Für Chats ohne eigene; leer: der angezeigte Standard.	Para conversas sem as próprias; vazio: o padrão mostrado.
+713	Para siempre	Pour toujours	Für immer	Para sempre
+714	Para modelos solo de texto (como la mayoría de modelos de rol). Un modelo de visión pequeño en el mismo backend describe cada foto una vez, y el bot lee la descripción.	Pour les modèles texte seulement (comme la plupart des modèles de jeu de rôle). Un petit modèle de vision sur le même backend décrit chaque photo une fois, et le bot lit la description.	Für reine Textmodelle (wie die meisten Rollenspielmodelle). Ein kleines Vision-Modell auf demselben Backend beschreibt jedes Foto einmal, und der Bot liest die Beschreibung.	Para modelos só de texto (como a maioria dos modelos de RPG). Um modelo de visão pequeno no mesmo backend descreve cada foto uma vez, e o bot lê a descrição.
+715	Para modelos de visión como llama3.2-vision, gemma3, qwen2.5vl, llava, Claude o GPT-4o. La foto va directa al modelo del bot.	Pour les modèles de vision comme llama3.2-vision, gemma3, qwen2.5vl, llava, Claude ou GPT-4o. La photo va directement au modèle du bot.	Für Vision-Modelle wie llama3.2-vision, gemma3, qwen2.5vl, llava, Claude oder GPT-4o. Das Foto geht direkt an das Modell des Bots.	Para modelos de visão como llama3.2-vision, gemma3, qwen2.5vl, llava, Claude ou GPT-4o. A foto vai direto para o modelo do bot.
+716	¿La olvidaste?	Oubliée ?	Vergessen?	Esqueceu?
+717	¿La olvidaste? Usa tu código de recuperación	Oubliée ? Utilisez votre code de récupération	Vergessen? Nimm deinen Wiederherstellungscode	Esqueceu? Use seu código de recuperação
+718	¿Olvidaste la contraseña?	Mot de passe oublié ?	Passwort vergessen?	Esqueceu a senha?
+719	¿Olvidaste tu contraseña?	Vous avez oublié votre mot de passe ?	Passwort vergessen?	Esqueceu sua senha?
+720	Formatear como código	Mettre en forme comme code	Als Code formatieren	Formatar como código
+721	Fotogramas por segundo	Images par seconde	Bilder pro Sekunde	Quadros por segundo
+722	Français	Français	Français	Français
+723	Liberar memoria de la GPU	Libérer la mémoire GPU	GPU-Speicher freigeben	Liberar memória da GPU
+724	Liberar memoria de la GPU tras cada vídeo	Libérer la mémoire GPU après chaque vidéo	GPU-Speicher nach jedem Video freigeben	Liberar memória da GPU após cada vídeo
+725	Francés	Français	Französisch	Francês
+726	De	De	Von	De
+727	Desde la fecha	À partir du	Ab Datum	A partir da data
+728	Del registro de la app en tu proveedor	De l'enregistrement de l'application chez votre fournisseur	Aus der App-Registrierung bei deinem Anbieter	Do registro do app no seu provedor
+729	Completo	Complet	Voll	Completo
+730	Totalmente automático	Entièrement automatique	Vollautomatisch	Totalmente automático
+731	Pantalla completa	Plein écran	Vollbild	Tela cheia
+732	Pantalla completa (F)	Plein écran (F)	Vollbild (F)	Tela cheia (F)
+733	La pantalla completa no está disponible aquí:	Le plein écran n'est pas disponible ici :	Vollbild ist hier nicht verfügbar:	Tela cheia não está disponível aqui:
+734	Ancho completo	Pleine largeur	Volle Breite	Largura total
+735	Reuniendo la conversación…	Rassemblement de la conversation…	Gespräch wird gesammelt…	Juntando a conversa…
+736	General	Général	Allgemein	Geral
+737	Generador	Générateur	Generator	Gerador
+738	Generador añadido	Générateur ajouté	Generator hinzugefügt	Gerador adicionado
+739	Predeterminado del generador	Par défaut du générateur	Standard des Generators	Padrão do gerador
+740	Generador borrado	Générateur supprimé	Generator gelöscht	Gerador apagado
+741	Generador guardado	Générateur enregistré	Generator gespeichert	Gerador salvo
+742	Alemán	Allemand	Deutsch	Alemão
+743	Consigue una clave en console.anthropic.com → API keys.	Obtenez une clé sur console.anthropic.com → API keys.	Hol dir einen Schlüssel unter console.anthropic.com → API keys.	Obtenha uma chave em console.anthropic.com → API keys.
+744	Consigue una clave en platform.openai.com → API keys.	Obtenez une clé sur platform.openai.com → API keys.	Hol dir einen Schlüssel unter platform.openai.com → API keys.	Obtenha uma chave em platform.openai.com → API keys.
+745	Dirección de GitLab	Adresse GitLab	GitLab-Adresse	Endereço do GitLab
+746	Dale un nombre (minúsculas, dígitos y -) y di cuándo usarla.	Donnez-lui un nom (minuscules, chiffres et -) et dites quand l'utiliser.	Gib ihm einen Namen (Kleinbuchstaben, Ziffern und -) und sag, wann er genutzt werden soll.	Dê um nome (letras minúsculas, dígitos e -) e diga quando usar.
+747	Dale al bot un identificador: letras, dígitos, - y _ (hasta 64).	Donnez un identifiant au bot : lettres, chiffres, - et _ (jusqu'à 64).	Gib dem Bot einen Handle: Buchstaben, Ziffern, - und _ (bis 64).	Dê um identificador ao bot: letras, dígitos, - e _ (até 64).
+748	Ponle un nombre a la sala.	Donnez un nom au salon.	Gib dem Raum einen Namen.	Dê um nome à sala.
+749	Da al bot las herramientas write_files y read_file. Lo mejor para proyectos grandes. Necesita un modelo que admita llamadas a herramientas.	Donne au bot les outils write_files et read_file. Idéal pour les gros projets. Nécessite un modèle qui gère l'appel d'outils.	Gibt dem Bot die Werkzeuge write_files und read_file. Am besten für größere Projekte. Braucht ein Modell, das Werkzeugaufrufe unterstützt.	Dá ao bot as ferramentas write_files e read_file. Melhor para projetos maiores. Precisa de um modelo que suporte chamadas de ferramentas.
+750	Adelante	Allez-y	Los	Pode seguir
+751	Adelante con el plan.	Allez-y avec le plan.	Los mit dem Plan.	Pode seguir com o plano.
+752	Buena respuesta	Bonne réponse	Gute Antwort	Boa resposta
+753	Google Authenticator, 1Password, Authy, Microsoft Authenticator y otras.	Google Authenticator, 1Password, Authy, Microsoft Authenticator et d'autres.	Google Authenticator, 1Password, Authy, Microsoft Authenticator und andere.	Google Authenticator, 1Password, Authy, Microsoft Authenticator e outros.
+754	Evaluador	Correcteur	Bewerter	Avaliador
+755	Evaluador	Correcteur	Bewerter	Avaliador
+756	Grafito	Graphite	Graphit	Grafite
+757	Groq	Groq	Groq	Groq
+758	Nombre o id del grupo en el proveedor	Nom ou id du groupe chez le fournisseur	Gruppenname oder -ID beim Anbieter	Nome ou id do grupo no provedor
+759	Grupos	Groupes	Gruppen	Grupos
+760	Claim de grupos	Claim des groupes	Gruppen-Claim	Claim de grupos
+761	Guía	Guidage	Guidance	Guidance
+762	Guía	Guidage	Guidance	Guidance
+763	Guía (CFG)	Guidage (CFG)	Guidance (CFG)	Guidance (CFG)
+764	Guía (CFG)	Guidage (CFG)	Guidance (CFG)	Guidance (CFG)
+765	HTTP + SSE (servidores MCP antiguos)	HTTP + SSE (anciens serveurs MCP)	HTTP + SSE (ältere MCP-Server)	HTTP + SSE (servidores MCP antigos)
+766	Identificador	Identifiant	Handle	Identificador
+767	Cabeceras	En-têtes	Header	Cabeçalhos
+768	Alto	Hauteur	Höhe	Altura
+769	Ayuda	Aide	Hilfe	Ajuda
+770	Temas de ayuda	Sujets d'aide	Hilfethemen	Tópicos de ajuda
+771	Hermes	Hermes	Hermes	Hermes
+772	Hermes (~/.hermes/config.yaml)	Hermes (~/.hermes/config.yaml)	Hermes (~/.hermes/config.yaml)	Hermes (~/.hermes/config.yaml)
+773	Hermes Agent en el servidor de la oficina: reserva salas, abre tickets	Hermes Agent sur le serveur du bureau : réserve des salles, ouvre des tickets	Hermes Agent auf dem Büroserver: bucht Räume, legt Tickets an	Hermes Agent no servidor do escritório: reserva salas, abre chamados
+774	Hermes en mi portátil	Hermes sur mon portable	Hermes auf meinem Laptop	Hermes no meu notebook
+775	Ocultar	Masquer	Ausblenden	Ocultar
+776	Hindi	Hindi	Hindi	Hindi
+777	Hires fix	Hires fix	Hires Fix	Hires fix
+778	Hires fix	Hires fix	Hires Fix	Hires fix
+779	Pasos de hires	Étapes hires	Hires-Schritte	Passos de hires
+780	Retener	Conserver	Aufbewahren	Reter
+781	Retención aplicada	Conservation mise en place	Aufbewahrung gesetzt	Retenção aplicada
+782	Inicio	Accueil	Start	Início
+783	Lo grande que se ve la imagen de este bot junto a sus mensajes, para todos.	Taille de l'image de ce bot à côté de ses messages, pour tout le monde.	Wie groß das Bild dieses Bots neben seinen Nachrichten erscheint, für alle.	O tamanho da imagem deste bot ao lado das mensagens dele, para todos.
+784	Lo grande que se ve tu imagen junto a tus mensajes, para todos.	Taille de votre image à côté de vos messages, pour tout le monde.	Wie groß dein Bild neben deinen Nachrichten erscheint, für alle.	O tamanho da sua imagem ao lado das suas mensagens, para todos.
+785	Cómo lo ven los bots	Comment les bots les voient	Wie Bots sie sehen	Como os bots os veem
+786	Cómo deberían verte los bots	Comment les bots devraient vous voir	Wie Bots dich sehen sollen	Como os bots devem ver você
+787	Su aspecto y quién es.	Son apparence et qui il est.	Wie er aussieht und wer er ist.	A aparência e quem ele é.
+788	Cuánto puede tardar una respuesta, cuántas a la vez y cuántos tokens puede usar.	Combien de temps une réponse peut prendre, combien à la fois, et combien de jetons elle peut utiliser.	Wie lange eine Antwort dauern darf, wie viele gleichzeitig und wie viele Tokens sie nutzen darf.	Quanto tempo uma resposta pode levar, quantas ao mesmo tempo e quantos tokens pode usar.
+789	Cuánto tiempo guarda las cosas el Lounge.	Combien de temps le Lounge garde les choses.	Wie lange die Lounge Dinge aufbewahrt.	Por quanto tempo o Lounge guarda as coisas.
+790	Con qué frecuencia	À quelle fréquence	Wie oft	Com que frequência
+791	¿Cómo debe moverse?	Comment doit-il bouger ?	Wie soll es sich bewegen?	Como deve se mover?
+792	Cómo se ve el Lounge para ti, en cada dispositivo donde inicies sesión. Los colores de cada persona se quedan como los eligió.	L'apparence du Lounge pour vous, sur chaque appareil où vous vous connectez. Les couleurs de chacun restent celles qu'il a choisies.	Wie die Lounge für dich aussieht, auf jedem Gerät, auf dem du dich anmeldest. Die eigenen Farben der anderen bleiben, wie sie sie gewählt haben.	Como o Lounge aparece para você, em cada dispositivo em que você entra. As cores de cada pessoa ficam como ela escolheu.
+793	Cómo suenan tus mensajes leídos en voz alta, y hablar en vez de escribir.	Comment vos messages sonnent lus à voix haute, et parler au lieu de taper.	Wie deine Nachrichten vorgelesen klingen, und sprechen statt tippen.	Como suas mensagens soam lidas em voz alta, e falar em vez de digitar.
+794	Ya tengo una cuenta	J'ai déjà un compte	Ich habe schon ein Konto	Já tenho uma conta
+795	He abierto el enlace	J'ai ouvert le lien	Ich habe den Link geöffnet	Abri o link
+796	He guardado mi código de recuperación	J'ai enregistré mon code de récupération	Ich habe meinen Wiederherstellungscode gespeichert	Guardei meu código de recuperação
+797	Si el proxy lo pide	Si le proxy en demande un	Falls der Proxy eins will	Se o proxy pedir
+798	Si la sesión ya tiene archivos, los que tengan el mismo nombre se sustituyen por los tuyos. Se omiten: .git, node_modules y carpetas similares (la sesión confirma lo que envías como punto de partida, para que los bots vean qué cambió).	Si la session a déjà des fichiers, ceux portant le même nom sont remplacés par les vôtres. Exclus : .git, node_modules et dossiers semblables (la session enregistre ce que vous envoyez comme point de départ, pour que les bots voient ce qui a changé).	Hat die Sitzung schon Dateien, werden die mit gleichem Namen durch deine ersetzt. Ausgelassen: .git, node_modules und ähnliche Ordner (die Sitzung committet, was du schickst, als Ausgangspunkt, damit Bots sehen, was sich geändert hat).	Se a sessão já tiver arquivos, os de mesmo nome são substituídos pelos seus. Ficam de fora: .git, node_modules e pastas parecidas (a sessão registra o que você envia como ponto de partida, para os bots verem o que mudou).
+799	Si olvidas tu frase de contraseña de cifrado, este código te permite elegir una nueva y seguir leyendo tus chats cifrados. Guárdalo en un lugar seguro, lejos de este dispositivo: un gestor de contraseñas, o en papel.	Si vous oubliez votre phrase secrète de chiffrement, ce code vous permet d'en choisir une nouvelle et de continuer à lire vos discussions chiffrées. Gardez-le en lieu sûr, loin de cet appareil : un gestionnaire de mots de passe, ou sur papier.	Vergisst du deine Verschlüsselungs-Passphrase, kannst du mit diesem Code eine neue wählen und deine verschlüsselten Chats weiter lesen. Bewahre ihn sicher auf, nicht auf diesem Gerät: in einem Passwortmanager oder auf Papier.	Se você esquecer sua frase secreta de criptografia, este código permite escolher uma nova e continuar lendo suas conversas criptografadas. Guarde num lugar seguro, longe deste dispositivo: um gerenciador de senhas, ou no papel.
+800	Si olvidas tu frase de contraseña de cifrado, pierdes el acceso a los mensajes cifrados.	Si vous oubliez votre phrase secrète de chiffrement, vous perdez l'accès aux messages chiffrés.	Vergisst du deine Verschlüsselungs-Passphrase, verlierst du den Zugang zu verschlüsselten Nachrichten.	Se você esquecer sua frase secreta de criptografia, perde o acesso às mensagens criptografadas.
+801	Si pierdes el móvil o no recibes correos, cada uno de estos te deja entrar una vez. Guárdalos en un lugar seguro, como un gestor de contraseñas. No se vuelven a mostrar.	Si vous perdez votre téléphone ou n'avez plus accès à vos e-mails, chacun de ces codes vous connecte une fois. Gardez-les en lieu sûr, comme un gestionnaire de mots de passe. Ils ne seront plus affichés.	Wenn du dein Handy verlierst oder keine E-Mails bekommst, meldet dich jeder dieser Codes einmal an. Bewahre sie sicher auf, etwa in einem Passwortmanager. Sie werden nicht noch einmal angezeigt.	Se você perder o celular ou não receber e-mails, cada um destes faz login uma vez. Guarde num lugar seguro, como um gerenciador de senhas. Eles não aparecem de novo.
+802	Si llevas unos minutos fuera, el Lounge puede enviarte un correo con lo que te perdiste: como mucho un correo cada media hora, nada si vuelves antes.	Si vous êtes absent quelques minutes, le Lounge peut vous envoyer un e-mail sur ce que vous avez manqué : au plus un e-mail par demi-heure, rien si vous revenez avant.	Bist du ein paar Minuten weg, kann dir die Lounge per E-Mail schreiben, was du verpasst hast: höchstens eine E-Mail pro halbe Stunde, nichts, wenn du vorher zurückkommst.	Se você ficar alguns minutos fora, o Lounge pode mandar um e-mail sobre o que você perdeu: no máximo um e-mail a cada meia hora, nada se você voltar antes.
+803	Imagen	Image	Bild	Imagem
+804	Imagen (necesita python3)	Image (nécessite python3)	Bild (braucht python3)	Imagem (precisa de python3)
+805	Imagen descargada	Image téléchargée	Bild heruntergeladen	Imagem baixada
+806	Generadores de imágenes	Générateurs d'images	Bildgeneratoren	Geradores de imagens
+807	Importar (.zip)…	Importer (.zip)…	Importieren (.zip)…	Importar (.zip)…
+808	En sus respuestas	Dans ses réponses	In seinen Antworten	Nas respostas
+809	Incluir el texto del mensaje	Inclure le texte du message	Den Nachrichtentext einschließen	Incluir o texto da mensagem
+810	Instalar desde un repositorio	Installer depuis un dépôt	Aus einem Repository installieren	Instalar de um repositório
+811	Instalar desde un repositorio…	Installer depuis un dépôt…	Aus einem Repository installieren…	Instalar de um repositório…
+812	Instalar desde repositorios	Installer depuis des dépôts	Aus Repositorys installieren	Instalar de repositórios
+813	Instalar los plugins seleccionados	Installer les plugins sélectionnés	Ausgewählte Plugins installieren	Instalar os plugins selecionados
+814	Instalar este plugin	Installer ce plugin	Dieses Plugin installieren	Instalar este plugin
+815	Instalado	Installé	Installiert	Instalado
+816	Instalados desde repositorios: abre uno para buscar actualizaciones o desinstalarlo.	Installés depuis des dépôts : ouvrez-en un pour chercher des mises à jour ou le désinstaller.	Aus Repositorys installiert: öffne eins, um nach Updates zu suchen oder es zu deinstallieren.	Instalados de repositórios: abra um para procurar atualizações ou desinstalar.
+817	Plugins instalados	Plugins installés	Installierte Plugins	Plugins instalados
+818	Instalando…	Installation…	Wird installiert…	Instalando…
+819	Instrucciones	Instructions	Anweisungen	Instruções
+820	Instrucciones	Instructions	Anweisungen	Instruções
+821	Instrucciones para un tipo de tarea: empieza un mensaje con /nombre, o el modelo elige una cuando tu mensaje encaja con su descripción.	Des instructions pour un type de tâche : commencez un message par /nom, ou le modèle en choisit une quand votre message correspond à sa description.	Anweisungen für eine Art von Aufgabe: beginne eine Nachricht mit /Name, oder das Modell wählt einen, wenn deine Nachricht zu seiner Beschreibung passt.	Instruções para um tipo de tarefa: comece uma mensagem com /nome, ou o modelo escolhe uma quando sua mensagem combina com a descrição.
+822	Instrucciones para él	Instructions pour lui	Anweisungen dafür	Instruções para ele
+823	Instrucciones, temperatura, búsqueda web, herramientas, habilidades e imágenes para este chat	Instructions, température, recherche web, outils, compétences et images pour cette discussion	Anweisungen, Temperatur, Websuche, Werkzeuge, Skills und Bilder für diesen Chat	Instruções, temperatura, pesquisa na web, ferramentas, habilidades e imagens para esta conversa
+824	-	-	-	-
+825	A	En	In	Para
+826	-	-	-	-
+827	Invitación	Invitation	Einladung	Convite
+828	Invitar	Inviter	Einladen	Convidar
+829	Invitar por correo	Inviter par e-mail	Per E-Mail einladen	Convidar por e-mail
+830	Invitar a personas	Inviter des personnes	Personen einladen	Convidar pessoas
+831	Aislamiento y límites	Isolement et limites	Isolierung & Limits	Isolamento e limites
+832	Emisor	Émetteur	Aussteller	Emissor
+833	No se puede desactivar en este chat.	Impossible de le désactiver pour cette discussion.	Lässt sich für diesen Chat nicht abschalten.	Não dá para desativar nesta conversa.
+834	Tiene hooks: se omiten (son de Claude Code).	Il a des hooks : ils sont exclus (ils appartiennent à Claude Code).	Es hat Hooks: sie werden ausgelassen (sie gehören zu Claude Code).	Tem hooks: ficam de fora (são do Claude Code).
+835	Puede	Il peut	Es darf	Pode
+836	Menciona palabras	Mentionne des mots	Es nennt Wörter	Menciona palavras
+837	Se ejecuta aislado, separado de las cuentas de todos. Tú (o un administrador) puedes retirarlo en cualquier momento.	Il tourne isolé, à l'écart des comptes de chacun. Vous (ou un administrateur) pouvez le retirer à tout moment.	Es läuft abgeschottet, getrennt von allen Konten. Du (oder ein Admin) kannst es jederzeit offline nehmen.	Roda isolado, separado das contas de todos. Você (ou um administrador) pode tirá-lo do ar a qualquer momento.
+838	Era el proveedor Ollama configurado al arrancar, que ahora solo aparece si OLLAMA_HOST está definido, o con MCP_OLLAMA=1 (o -ollama) para Ollama en este ordenador. Añade aquí un proveedor llamado «ollama», o pasa esos bots a otro proveedor en sus editores.	C'était le fournisseur Ollama défini au démarrage, qui n'apparaît plus que si OLLAMA_HOST est défini, ou avec MCP_OLLAMA=1 (ou -ollama) pour Ollama sur cet ordinateur. Ajoutez ici un fournisseur nommé « ollama », ou passez ces bots à un autre fournisseur dans leurs éditeurs.	Das war der beim Start festgelegte Ollama-Anbieter, der jetzt nur noch erscheint, wenn OLLAMA_HOST gesetzt ist, oder mit MCP_OLLAMA=1 (oder -ollama) für Ollama auf diesem Computer. Füge hier einen Anbieter namens „ollama“ hinzu oder stelle diese Bots in ihren Editoren auf einen anderen Anbieter um.	Era o provedor Ollama definido na inicialização, que agora só aparece se OLLAMA_HOST estiver definido, ou com MCP_OLLAMA=1 (ou -ollama) para Ollama neste computador. Adicione aqui um provedor chamado "ollama", ou mude esses bots para outro provedor nos editores deles.
+839	Solo se muestra ahora. Quien lo tenga junto con tu cuenta puede leer tus chats cifrados, así que no lo compartas.	Il n'est affiché que maintenant. Quiconque l'a, avec votre compte, peut lire vos discussions chiffrées : ne le partagez pas.	Er wird nur jetzt angezeigt. Wer ihn und dein Konto hat, kann deine verschlüsselten Chats lesen, also teile ihn nicht.	Ele só aparece agora. Quem tiver ele e sua conta pode ler suas conversas criptografadas, então não compartilhe.
+840	Se le dice que alguien compartió una foto, y lee una descripción si otro bot ya la hizo.	On lui dit que quelqu'un a partagé une photo, et il lit une description si un autre bot en a déjà fait une.	Er erfährt, dass jemand ein Foto geteilt hat, und liest eine Beschreibung, falls ein anderer Bot schon eine gemacht hat.	Ele fica sabendo que alguém compartilhou uma foto, e lê uma descrição se outro bot já fez uma.
+841	Italiano	Italien	Italienisch	Italiano
+842	Su modelo predeterminado	Son modèle par défaut	Sein Standardmodell	O modelo padrão dele
+843	Su modelo puede ver fotos	Son modèle peut voir les photos	Sein Modell kann Fotos sehen	O modelo dele vê fotos
+844	Su nombre, y lo que siempre debe hacer.	Son nom, et ce qu'il doit toujours faire.	Sein Name und was er immer tun soll.	O nome, e o que ele deve sempre fazer.
+845	Su propio título	Son propre titre	Eigener Titel	O próprio título
+846	Sus respuestas, los recuentos de las salas y sus tokens de modelo no aparecen ahí (para bots de prueba o privados). Solo los administradores ven esto.	Ses réponses, les comptes qu'en font les salons et ses jetons de modèle n'y apparaissent pas (pour les bots de test ou privés). Seuls les administrateurs voient ceci.	Seine Antworten, die Zählungen der Räume und seine Modell-Tokens erscheinen dort nicht (für Test- oder private Bots). Nur Admins sehen das.	As respostas dele, as contagens das salas e os tokens de modelo não aparecem lá (para bots de teste ou privados). Só administradores veem isto.
+847	Su token	Son jeton	Sein Token	O token dele
+848	JPG, PNG, GIF, WebP o un clip corto MP4/MOV/WebM. Los vídeos se reproducen sin sonido en bucle.	JPG, PNG, GIF, WebP ou un court clip MP4/MOV/WebM. Les vidéos tournent en boucle, sans son.	JPG, PNG, GIF, WebP oder ein kurzer MP4/MOV/WebM-Clip. Videos laufen stumm in Schleife.	JPG, PNG, GIF, WebP ou um clipe curto MP4/MOV/WebM. Vídeos tocam sem som, em loop.
+849	Japonés	Japonais	Japanisch	Japonês
+850	Unirse a la sala	Rejoindre le salon	Raum beitreten	Entrar na sala
+851	Únete a esta conversación para usar su sesión de código.	Rejoignez cette conversation pour utiliser sa session de code.	Tritt diesem Gespräch bei, um seine Code-Sitzung zu nutzen.	Entre nesta conversa para usar a sessão de código dela.
+852	Evaluado por un modelo	Jugé par un modèle	Von einem Modell bewertet	Avaliado por um modelo
+853	Mantener sincronizado automáticamente	Garder synchronisé automatiquement	Automatisch synchron halten	Manter sincronizado automaticamente
+854	Guardar mensajes (desactivado)	Garder les messages (désactivé)	Nachrichten behalten (aus)	Manter mensagens (desativado)
+855	Guardar mensajes durante	Garder les messages pendant	Nachrichten behalten für	Manter mensagens por
+856	Guardar mensajes durante	Garder les messages pendant	Nachrichten behalten für	Manter mensagens por
+857	Guardar el registro de actividad durante	Garder le journal d'activité pendant	Aktivitätsprotokoll behalten für	Manter o registro de atividade por
+858	Guardar el registro de actividad durante	Garder le journal d'activité pendant	Aktivitätsprotokoll behalten für	Manter o registro de atividade por
+859	Mantener el de la sesión	Garder celui de la session	Das der Sitzung behalten	Manter o da sessão
+860	Mantener el tuyo	Garder le vôtre	Deins behalten	Manter o seu
+861	Tipo	Type	Art	Tipo
+862	Coreano	Coréen	Koreanisch	Coreano
+863	LM Studio	LM Studio	LM Studio	LM Studio
+864	Etiqueta	Libellé	Bezeichnung	Rótulo
+865	Etiqueta para	Libellé pour	Bezeichnung für	Rótulo para
+866	Horizontal	Paysage	Querformat	Paisagem
+867	Idioma	Langue	Sprache	Idioma
+868	Idioma que hablas	Langue que vous parlez	Sprache, die du sprichst	Idioma que você fala
+869	Grande	Grand	Groß	Grande
+870	El de la última imagen	Celle de la dernière image	Vom letzten Bild	Da última imagem
+871	Jazz de madrugada	Jazz de fin de soirée	Jazz spät in der Nacht	Jazz de madrugada
+872	Latente	Latent	Latent	Latente
+873	Modelo de escalado latente	Modèle d'agrandissement latent	Latentes Upscale-Modell	Modelo de upscale latente
+874	Respuesta posterior	Réponse suivante	Spätere Antwort	Resposta seguinte
+875	Más reciente	Le plus récent	Neueste	Mais recente
+876	Aprendizaje y biblioteca	Apprentissage et bibliothèque	Lernen & Bibliothek	Aprendizado e biblioteca
+877	Revisión de contrato	Revue de bail	Mietvertragsprüfung	Revisão de contrato
+878	Omitir	Exclure	Auslassen	Deixar de fora
+879	Omitir	Exclure	Auslassen	Deixar de fora
+880	Omitir enlaces que no se pueden verificar	Exclure les liens qui ne se vérifient pas	Links auslassen, die sich nicht bestätigen lassen	Deixar de fora links que não se confirmam
+881	Omitir del panel de administración	Exclure du tableau de bord d'administration	Aus der Admin-Übersicht auslassen	Deixar de fora do painel de administração
+882	Salir de la sala	Quitter le salon	Raum verlassen	Sair da sala
+883	Omitir este bot del panel	Exclure ce bot du tableau de bord	Diesen Bot in der Übersicht auslassen	Deixar este bot fora do painel
+884	Omitido	Exclu	Ausgelassen	Deixado de fora
+885	Omitido:	Exclu :	Ausgelassen:	Deixado de fora:
+886	Se omiten: .git, node_modules y carpetas similares. Desde aquí no se pueden marcar archivos como ejecutables en tu ordenador.	Exclus : .git, node_modules et dossiers semblables. D'ici, on ne peut pas rendre des fichiers exécutables sur votre ordinateur.	Ausgelassen: .git, node_modules und ähnliche Ordner. Von hier aus lassen sich Dateien auf deinem Computer nicht als ausführbar markieren.	Ficam de fora: .git, node_modules e pastas parecidas. Daqui não é possível marcar arquivos como executáveis no seu computador.
+887	Retenciones legales	Conservations légales	Rechtliche Aufbewahrungen	Retenções legais
+888	Longitud	Longueur	Länge	Comprimento
+889	Lecciones	Leçons	Lektionen	Lições
+890	Deja que los bots que elijas lean tus archivos, incidencias y páginas, en tus chats directos con ellos.	Laissez les bots de votre choix lire vos fichiers, tickets et pages, dans vos discussions directes avec eux.	Lass Bots deiner Wahl deine Dateien, Tickets und Seiten lesen, in deinen Direktchats mit ihnen.	Deixe os bots que você escolher lerem seus arquivos, issues e páginas, nas suas conversas diretas com eles.
+891	Dejar que cargue más de sus habilidades mientras responde	Le laisser charger d'autres compétences en répondant	Ihn beim Antworten weitere Skills laden lassen	Deixar carregar mais habilidades enquanto responde
+892	Dejar que la gente vuelva a publicar	Laisser les gens publier à nouveau	Wieder Beiträge erlauben	Deixar as pessoas publicarem de novo
+893	Deja que los bots busquen en la web. Tras guardar, actívalo en cada bot en Búsqueda web de sus ajustes. El interruptor de Ajustes lo desactiva para todos.	Permet aux bots de chercher sur le web. Après l'enregistrement, activez-le pour chaque bot dans Recherche web de ses réglages. L'interrupteur des Réglages le désactive pour tout le monde.	Lässt Bots im Web nachschlagen. Schalte es nach dem Speichern für jeden Bot unter Websuche in seinen Einstellungen ein. Der Schalter unter Einstellungen schaltet es für alle aus.	Deixa os bots pesquisarem na web. Depois de salvar, ative em cada bot em Pesquisa na web nas configurações dele. O botão em Configurações desativa para todos.
+894	Claro	Clair	Hell	Claro
+895	Claro u oscuro	Clair ou sombre	Hell oder dunkel	Claro ou escuro
+896	Límites y coste	Limites et coût	Limits & Kosten	Limites e custo
+897	Enlace	Lien	Link	Link
+898	Vincular una carpeta…	Lier un dossier…	Einen Ordner verknüpfen…	Vincular uma pasta…
+899	Vincula esta sesión con una carpeta de tu ordenador: el Lounge la copia y luego mantiene ambas al día. Los cambios de los bots pueden escribirse en tu carpeta, y tus ediciones enviarse a la sesión.	Liez cette session à un dossier de votre ordinateur : le Lounge le copie, puis garde les deux synchronisés. Les changements des bots peuvent être écrits dans votre dossier, et vos modifications envoyées à la session.	Verknüpfe diese Sitzung mit einem Ordner auf deinem Computer: die Lounge kopiert ihn hinein und hält beide dann gleich. Änderungen von Bots können in deinen Ordner geschrieben und deine Änderungen an die Sitzung geschickt werden.	Vincule esta sessão a uma pasta do seu computador: o Lounge a copia e depois mantém as duas em dia. As mudanças dos bots podem ser gravadas na sua pasta, e suas edições enviadas à sessão.

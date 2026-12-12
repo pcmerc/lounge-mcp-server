@@ -1,0 +1,10 @@
+{
+  "servers": [
+    {
+      "name": "silero",
+      "kind": "silero_tts_api",
+      "url": "http://172.21.5.92:8000",
+      "sample_rate": 48000
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "servers": [
+    {
+      "name": "speaches",
+      "kind": "openai",
+      "url": "http://172.21.5.92:8000",
+      "model": "Systran/faster-whisper-large-v3",
+      "language": "en",
+      "timeout_seconds": 120
+    },
+    {
+      "name": "whisper-cpp",
+      "kind": "whisper_cpp",
+      "url": "http://192.168.1.20:8080",
+      "language": "en"
+    }
+  ]
+}

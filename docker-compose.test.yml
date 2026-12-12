@@ -1,0 +1,6 @@
+# For the backend tests: publishes MySQL on this machine only.
+#   docker compose -f docker-compose.yml -f docker-compose.test.yml up -d mysql
+services:
+  mysql:
+    ports:
+      - "127.0.0.1:3306:3306"

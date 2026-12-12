@@ -1,0 +1,376 @@
+2432	(y {0} más)	(et {0} de plus)	(und {0} weitere)	(e mais {0})
+2433	(se detiene a las {0}:00)	(s'arrête à {0}:00)	(hört um {0}:00 auf)	(para às {0}:00)
+2434	-	-	-	-
+2435	-	-	-	-
+2436	Una frase de prueba de {0} segundos ({1}) tardó {2} s en hacerse.	Une phrase de test de {0} secondes ({1}) a pris {2} s.	Ein {0}-Sekunden-Testsatz ({1}) brauchte {2} s.	Uma frase de teste de {0} segundos ({1}) levou {2} s para ficar pronta.
+2437	Pero la frase de prueba falló: {0}	Mais la phrase de test a échoué : {0}	Aber der Testsatz ist fehlgeschlagen: {0}	Mas a frase de teste falhou: {0}
+2438	Sugiere el modelo «{0}».	Il suggère le modèle « {0} ».	Er schlägt das Modell „{0}“ vor.	Ela sugere o modelo "{0}".
+2439	Se escribió para las herramientas de Claude Code ({0}): elige las herramientas de este bot en Herramientas y web.	Elle a été écrite pour les outils de Claude Code ({0}) : choisissez les outils de ce bot dans Outils et web.	Er wurde für die Werkzeuge von Claude Code geschrieben ({0}): wähle die Werkzeuge dieses Bots unter Werkzeuge & Web.	Foi escrita para as ferramentas do Claude Code ({0}): escolha as ferramentas deste bot em Ferramentas e web.
+2440	Se omitió (no es texto): {0}.	Laissé de côté (pas du texte) : {0}.	Ausgelassen (kein Text): {0}.	Deixado de fora (não é texto): {0}.
+2441	-	-	-	-
+2442	-	-	-	-
+2443	No desinstalado: {0}.	Non désinstallé : {0}.	Nicht deinstalliert: {0}.	Não desinstalado: {0}.
+2444	-	-	-	-
+2445	-	-	-	-
+2446	-	-	-	-
+2447	· No compartido: {0}	· Non partagé : {0}	· Nicht geteilt: {0}	· Não compartilhado: {0}
+2448	· para {0}	· pour {0}	· für {0}	· para {0}
+2449	· de {0}	· de {0}	· von {0}	· de {0}
+2450	· usado por última vez {0}	· dernière utilisation {0}	· zuletzt genutzt {0}	· usado pela última vez {0}
+2451	· herramientas: {0}	· outils : {0}	· Werkzeuge: {0}	· ferramentas: {0}
+2452	· actualizado {0}	· mis à jour {0}	· aktualisiert {0}	· atualizado {0}
+2453	· usado por {0}	· utilisé par {0}	· genutzt von {0}	· usado por {0}
+2454	· el webhook falló {0}×	· le webhook a échoué {0}×	· Webhook fehlgeschlagen {0}×	· o webhook falhou {0}×
+2455	· {0} instalados desde repositorios	· {0} installés depuis des dépôts	· {0} aus Repositorys installiert	· {0} instalados de repositórios
+2456	· {0} nuevos	· {0} nouveaux	· {0} neu	· {0} novos
+2457	· {0} no (ábrelo en Habilidades → Plugins instalados para ver por qué)	· {0} non (ouvrez-le dans Compétences → Plugins installés pour voir pourquoi)	· {0} nicht (öffne es unter Skills → Installierte Plugins, um zu sehen, warum)	· {0} não (abra em Habilidades → Plugins instalados para ver por quê)
+2458	· {0} que la ejecución anterior	· {0} que l'exécution précédente	· {0} als beim Lauf davor	· {0} que a execução anterior
+2459	· {0} esta semana	· {0} cette semaine	· {0} diese Woche	· {0} esta semana
+2460	({0} elegidos)	({0} choisis)	({0} ausgewählt)	({0} escolhidos)
+2461	-	-	-	-
+2462	, quitado de {0} sala(s)	, retiré de {0} salon(s)	, aus {0} Raum/Räumen entfernt	, removido de {0} sala(s)
+2463	, {0} peticiones a la API	, {0} requêtes API	, {0} API-Anfragen	, {0} requisições à API
+2464	, {0} activos	, {0} actifs	, {0} aktiv	, {0} ativos
+2465	, {0} por agentes	, {0} par des agents	, {0} von Agenten	, {0} por agentes
+2466	, {0} nuevos	, {0} nouveaux	, {0} neu	, {0} novos
+2467	, {0} con mensajes nuevos	, {0} avec de nouveaux messages	, {0} mit neuen Nachrichten	, {0} com mensagens novas
+2468	/{0} vuelve a ser privado.	/{0} est de nouveau privé.	/{0} ist wieder privat.	/{0} voltou a ser privado.
+2469	/{0} está compartido.	/{0} est partagé.	/{0} ist geteilt.	/{0} está compartilhado.
+2470	/{0} sigue siendo privado.	/{0} reste privé.	/{0} bleibt privat.	/{0} continua privado.
+2471	@{0} ha cerrado sesión en todas partes y la próxima vez entra con esta contraseña.	@{0} est déconnecté partout et se connectera avec ce mot de passe la prochaine fois.	@{0} ist überall abgemeldet und meldet sich nächstes Mal mit diesem Passwort an.	@{0} saiu de todos os lugares e da próxima vez entra com esta senha.
+2472	@{0} · se unió {1}	@{0} · arrivé {1}	@{0} · dabei seit {1}	@{0} · entrou {1}
+2473	Se quitan las llaves de acceso de @{0} y se cierra su sesión en todas partes; puede entrar con su contraseña	Les clés d'accès de @{0} sont supprimées et il est déconnecté partout ; il peut se connecter avec son mot de passe	Die Passkeys von @{0} werden entfernt und überall abgemeldet; Anmeldung mit Passwort ist möglich	As chaves de acesso de @{0} são removidas e a pessoa sai de todos os lugares; pode entrar com a senha
+2474	Se hace una copia cada {0} en {1} en el servidor; se conservan las {2} más recientes.	Une sauvegarde est faite tous les {0} dans {1} sur le serveur ; les {2} plus récentes sont gardées.	Alle {0} wird ein Backup in {1} auf dem Server gemacht; die neuesten {2} werden behalten.	Um backup é feito a cada {0} em {1} no servidor; os {2} mais recentes são mantidos.
+2475	Un archivo binario ({0}). Descárgalo para abrirlo.	Un fichier binaire ({0}). Téléchargez-le pour l'ouvrir.	Eine Binärdatei ({0}). Lade sie herunter, um sie zu öffnen.	Um arquivo binário ({0}). Baixe para abrir.
+2476	Se envía un código a {0} cada vez que inicias sesión.	Un code est envoyé à {0} à chaque connexion.	Bei jeder Anmeldung wird ein Code an {0} geschickt.	Um código é enviado para {0} cada vez que você entra.
+2477	Añade un proveedor llamado «{0}», o pasa esos bots a otro proveedor en sus editores.	Ajoutez un fournisseur nommé « {0} », ou déplacez ces bots vers un autre fournisseur dans leurs éditeurs.	Füge einen Anbieter namens „{0}“ hinzu oder stelle diese Bots in ihren Editoren auf einen anderen Anbieter um.	Adicione um provedor chamado "{0}", ou mova esses bots para outro provedor nos editores deles.
+2478	Añadido {0}	{0} ajouté	{0} hinzugefügt	{0} adicionado
+2479	Los {0} archivos ya están ahí	Les {0} fichiers sont déjà là	Alle {0} Dateien sind schon da	Os {0} arquivos já estão lá
+2480	Los {0} modelos tienen plantilla de chat y palabras de parada.	Les {0} modèles ont un modèle de discussion et des mots d'arrêt.	Alle {0} Modelle haben eine Chat-Vorlage und Stoppwörter.	Os {0} modelos têm template de chat e palavras de parada.
+2481	Permitir comandos {0} en esta sesión	Autoriser les commandes {0} pour cette session	{0}-Befehle für diese Sitzung erlauben	Permitir comandos {0} nesta sessão
+2482	También responden automáticamente: {0}.	Répondent aussi automatiquement : {0}.	Antworten auch automatisch: {0}.	Também respondem automaticamente: {0}.
+2483	Se pidió a un administrador que comparta /{0}.	Demande envoyée à un administrateur pour partager /{0}.	Einen Admin gebeten, /{0} zu teilen.	Pedido enviado a um administrador para compartilhar /{0}.
+2484	Borrado automático: los mensajes se borran para todos {0} después de enviarse	Suppression automatique : les messages sont supprimés pour tous {0} après leur envoi	Automatisches Löschen: Nachrichten werden {0} nach dem Senden für alle gelöscht	Exclusão automática: as mensagens são apagadas para todos {0} depois de enviadas
+2485	Las copias solo se hacen cuando las pides, en {0} en el servidor.	Les sauvegardes ne sont faites que sur demande, dans {0} sur le serveur.	Backups werden nur auf Anfrage gemacht, in {0} auf dem Server.	Os backups só são feitos quando você pede, em {0} no servidor.
+2486	-	-	-	-
+2487	Bots ({0})	Bots ({0})	Bots ({0})	Bots ({0})
+2488	Bots que pueden leerlo: {0}	Bots qui peuvent le lire : {0}	Bots, die es lesen dürfen: {0}	Bots que podem ler: {0}
+2489	-	-	-	-
+2490	Cambiado en ambos lados ({0})	Modifié des deux côtés ({0})	Auf beiden Seiten geändert ({0})	Alterado nos dois lados ({0})
+2491	Archivos cambiados: {0}	Fichiers modifiés : {0}	Geänderte Dateien: {0}	Arquivos alterados: {0}
+2492	Cambios desde la versión {0}	Changements depuis la version {0}	Änderungen seit Version {0}	Mudanças desde a versão {0}
+2493	Los chats, cuentas y ajustes se guardan en {0}. Una copia lo contiene todo, más las imágenes, vídeos y otros archivos, en un solo archivo .tar.gz.	Les discussions, comptes et réglages sont gardés dans {0}. Une sauvegarde contient tout cela, plus les images, vidéos et autres fichiers, dans un seul fichier .tar.gz.	Chats, Konten und Einstellungen liegen in {0}. Ein Backup enthält all das, plus Bilder, Videos und andere Dateien, in einer .tar.gz-Datei.	Conversas, contas e configurações ficam em {0}. Um backup contém tudo isso, mais imagens, vídeos e outros arquivos, num único arquivo .tar.gz.
+2494	Revisar los modelos de {0}	Vérifier les modèles de {0}	Modelle von {0} prüfen	Verificar os modelos de {0}
+2495	Elegir {0}	Choisir {0}	{0} auswählen	Escolher {0}
+2496	Borrar los contadores de {0}	Effacer les compteurs de {0}	Zähler von {0} löschen	Limpar os contadores de {0}
+2497	Comparado con la ejecución anterior ({0}): {1}.	Par rapport à l'exécution précédente ({0}) : {1}.	Verglichen mit dem Lauf davor ({0}): {1}.	Comparado com a execução anterior ({0}): {1}.
+2498	Conectar {0}	Connecter {0}	{0} verbinden	Conectar {0}
+2499	Conectado a ComfyUI{0}{1}.	Connecté à ComfyUI{0}{1}.	Mit ComfyUI verbunden{0}{1}.	Conectado ao ComfyUI{0}{1}.
+2500	Conectado a {0}{1}. Herramientas: {2}.	Connecté à {0}{1}. Outils : {2}.	Mit {0} verbunden{1}. Werkzeuge: {2}.	Conectado a {0}{1}. Ferramentas: {2}.
+2501	Conectado. Un sonido de prueba de {0} segundos tardó {1} s en transcribirse.	Connecté. Un son de test de {0} secondes a été transcrit en {1} s.	Verbunden. Ein {0}-Sekunden-Testton wurde in {1} s transkribiert.	Conectado. Um som de teste de {0} segundos levou {1} s para ser transcrito.
+2502	Conectado. Modelos disponibles: {0}	Connecté. Modèles disponibles : {0}	Verbunden. Verfügbare Modelle: {0}	Conectado. Modelos disponíveis: {0}
+2503	Conectado. Modelos disponibles: {0}; los bots de este proveedor pueden elegir entre ellos.	Connecté. Modèles disponibles : {0} ; les bots de ce fournisseur peuvent choisir parmi eux.	Verbunden. Verfügbare Modelle: {0}; Bots dieses Anbieters können daraus wählen.	Conectado. Modelos disponíveis: {0}; os bots deste provedor podem escolher entre eles.
+2504	Conectado. {0} voces	Connecté. {0} voix	Verbunden. {0} Stimmen	Conectado. {0} vozes
+2505	Conectado: Docker {0} (API {1}, {2}/{3}).	Connecté : Docker {0} (API {1}, {2}/{3}).	Verbunden: Docker {0} (API {1}, {2}/{3}).	Conectado: Docker {0} (API {1}, {2}/{3}).
+2506	Copiado {0}	{0} copié	{0} kopiert	{0} copiado
+2507	No se pudo crear el audio (error {0}).	Impossible de créer l'audio (erreur {0}).	Audio konnte nicht erstellt werden (Fehler {0}).	Não foi possível criar o áudio (erro {0}).
+2508	No se pudo enviar {0} (error {1}).	Impossible d'envoyer {0} (erreur {1}).	{0} konnte nicht gesendet werden (Fehler {1}).	Não foi possível enviar {0} (erro {1}).
+2509	No se pudieron compartir los archivos (error {0}).	Impossible de partager les fichiers (erreur {0}).	Dateien konnten nicht geteilt werden (Fehler {0}).	Não foi possível compartilhar os arquivos (erro {0}).
+2510	Crea tu cuenta para {0}. Tu dirección de correo ya está confirmada.	Créez votre compte pour {0}. Votre adresse e-mail est déjà confirmée.	Erstelle dein Konto für {0}. Deine E-Mail-Adresse ist schon bestätigt.	Crie sua conta para {0}. Seu e-mail já está confirmado.
+2511	Predeterminado ({0})	Par défaut ({0})	Standard ({0})	Padrão ({0})
+2512	¿Borrar a @{0}?	Supprimer @{0} ?	@{0} löschen?	Apagar @{0}?
+2513	Borrar después de {0}	Supprimer après {0}	Nach {0} löschen	Apagar depois de {0}
+2514	Borrado «{0}»	« {0} » supprimé	„{0}“ gelöscht	"{0}" apagado
+2515	Borrado «{0}». Dejó de funcionar al instante.	« {0} » supprimé. Il a cessé de fonctionner immédiatement.	„{0}“ gelöscht. Es funktioniert ab sofort nicht mehr.	"{0}" apagado. Parou de funcionar na hora.
+2516	Borrado /{0}.	/{0} supprimé.	/{0} gelöscht.	/{0} apagado.
+2517	Borrado @{0}	@{0} supprimé	@{0} gelöscht	@{0} apagado
+2518	Borrado {0}.	{0} supprimé.	{0} gelöscht.	{0} apagado.
+2519	No funcionó ({0}): {1}.	Échec ({0}) : {1}.	Hat nicht funktioniert ({0}): {1}.	Não funcionou ({0}): {1}.
+2520	¿Dejar de compartir /{0}?	Ne plus partager /{0} ?	/{0} nicht mehr teilen?	Parar de compartilhar /{0}?
+2521	Descargar {0}	Télécharger {0}	{0} herunterladen	Baixar {0}
+2522	Editar {0}	Modifier {0}	{0} bearbeiten	Editar {0}
+2523	Correo de {0}	E-mail de {0}	E-Mail für {0}	E-mail de {0}
+2524	Cada token ({0})	Chaque jeton ({0})	Jedes Token ({0})	Cada token ({0})
+2525	Exportado {0} por {1} · {2} mensajes	Exporté {0} par {1} · {2} messages	Exportiert {0} von {1} · {2} Nachrichten	Exportado {0} por {1} · {2} mensagens
+2526	Rellenado desde {0}.	Rempli depuis {0}.	Aus {0} ausgefüllt.	Preenchido a partir de {0}.
+2527	Encontrado: inicia sesión en {0}; tokens desde {1}.	Trouvé : connexion sur {0} ; jetons depuis {1}.	Gefunden: Anmeldung bei {0}; Tokens von {1}.	Encontrado: login em {0}; tokens de {1}.
+2528	De la sesión ({0})	De la session ({0})	Aus der Sitzung ({0})	Da sessão ({0})
+2529	De tu carpeta ({0})	De votre dossier ({0})	Aus deinem Ordner ({0})	Da sua pasta ({0})
+2530	De {0} @ {1} · instalado {2}	De {0} @ {1} · installé {2}	Von {0} @ {1} · installiert {2}	De {0} @ {1} · instalado {2}
+2531	Las comprobaciones de salud (balanceadores, monitores de disponibilidad) pueden usar {0}/healthz sin token: solo dice «ok», o «unavailable» cuando la base de datos no responde.	Les contrôles de santé (répartiteurs de charge, moniteurs de disponibilité) peuvent utiliser {0}/healthz sans jeton : il répond seulement « ok », ou « unavailable » quand la base de données ne répond pas.	Health-Checks (Load Balancer, Uptime-Monitore) können {0}/healthz ohne Token nutzen: es sagt nur „ok“ oder „unavailable“, wenn die Datenbank nicht antwortet.	Verificações de saúde (balanceadores, monitores de disponibilidade) podem usar {0}/healthz sem token: só responde "ok", ou "unavailable" quando o banco de dados não responde.
+2532	¿Cómo podría {0} hacerlo mejor?	Comment {0} pourrait-il mieux faire ?	Wie könnte {0} es besser machen?	Como {0} poderia fazer melhor?
+2533	Importado /{0}.	/{0} importé.	/{0} importiert.	/{0} importado.
+2534	Sincronizado: {0} archivos iguales.	Synchronisé : {0} fichiers identiques.	Synchron: {0} Dateien gleich.	Sincronizado: {0} arquivos iguais.
+2535	En uso ahora: {0}.	Utilisé maintenant : {0}.	Gerade in Gebrauch: {0}.	Em uso agora: {0}.
+2536	Instalar los plugins seleccionados ({0})	Installer les plugins sélectionnés ({0})	Ausgewählte Plugins installieren ({0})	Instalar os plugins selecionados ({0})
+2537	Ya instalado (en {0}). Para obtener la versión más nueva, abre la copia instalada y busca actualizaciones.	Déjà installé (dans {0}). Pour la version la plus récente, ouvrez la copie installée et cherchez les mises à jour.	Schon installiert (in {0}). Für die neueste Version öffne die installierte Kopie und such nach Updates.	Já instalado (em {0}). Para a versão mais nova, abra a cópia instalada e procure atualizações.
+2538	Instalado desde {0}	Installé depuis {0}	Aus {0} installiert	Instalado de {0}
+2539	Instalado desde {0} ({1}, {2}) @ {3}.	Installé depuis {0} ({1}, {2}) @ {3}.	Aus {0} installiert ({1}, {2}) @ {3}.	Instalado de {0} ({1}, {2}) @ {3}.
+2540	Instalado {0} desde {1}.	{0} installé depuis {1}.	{0} aus {1} installiert.	{0} instalado de {1}.
+2541	Instalados {0} de {1}	{0} sur {1} installés	{0} von {1} installiert	{0} de {1} instalados
+2542	Instalados {0} de {1} plugins.	{0} plugins sur {1} installés.	{0} von {1} Plugins installiert.	{0} de {1} plugins instalados.
+2543	Instalando {0} ({1} de {2})…	Installation de {0} ({1} sur {2})…	{0} wird installiert ({1} von {2})…	Instalando {0} ({1} de {2})…
+2544	Invitación para {0}. Envíale este enlace:	Invitation pour {0}. Envoyez-lui ce lien :	Einladung für {0}. Schick ihnen diesen Link:	Convite para {0}. Envie este link:
+2545	Invitación enviada a {0}.	Invitation envoyée à {0}.	Einladung an {0} geschickt.	Convite enviado para {0}.
+2546	Invitar a {0}	Inviter dans {0}	In {0} einladen	Convidar para {0}
+2547	Sigue siendo privado de {0}, que ve tu nota.	Il reste privé à {0}, qui voit votre note.	Es bleibt privat bei {0}, der deine Notiz sieht.	Continua privado de {0}, que vê sua nota.
+2548	Funciona: vectores de {0} números.	Ça marche : vecteurs de {0} nombres.	Funktioniert: Vektoren mit {0} Zahlen.	Funciona: vetores de {0} números.
+2549	Ya está en {0}.	C'est déjà dans {0}.	Ist schon in {0}.	Já está em {0}.
+2550	Su propio modelo no respondió, así que respondió su respaldo: {0}	Son propre modèle n'a pas répondu, son modèle de secours l'a fait : {0}	Sein eigenes Modell hat nicht geantwortet, also hat sein Ersatz übernommen: {0}	O próprio modelo não respondeu, então o reserva respondeu: {0}
+2551	Guardado en el servidor en {0}.	Gardé sur le serveur dans {0}.	Auf dem Server in {0} aufbewahrt.	Guardado no servidor em {0}.
+2552	Última copia {0} ({1} conservadas{2})	Dernière sauvegarde {0} ({1} gardées{2})	Letztes Backup {0} ({1} behalten{2})	Último backup {0} ({1} mantidos{2})
+2553	-	-	-	-
+2554	Lecciones ({0} por revisar)	Leçons ({0} à revoir)	Lektionen ({0} zu prüfen)	Lições ({0} para revisar)
+2555	Permitir que la gente conecte {0}	Permettre de connecter {0}	Leuten erlauben, {0} zu verbinden	Deixar as pessoas conectarem {0}
+2556	-	-	-	-
+2557	Escuchar a {0}	Écouter {0}	{0} anhören	Ouvir {0}
+2558	Escuchando… {0}	Écoute… {0}	Hört zu… {0}	Ouvindo… {0}
+2559	-	-	-	-
+2560	Creado /{0}.	/{0} créé.	/{0} erstellt.	/{0} criado.
+2561	Creado {0}.	{0} créé.	{0} erstellt.	{0} criado.
+2562	Hace un clip mudo de unos {0} segundos. Tarda unos minutos{1}; puedes seguir chateando y aparece aquí cuando esté listo.	Crée un clip muet d'environ {0} secondes. Cela prend quelques minutes{1} ; vous pouvez continuer à discuter, il apparaîtra ici une fois prêt.	Macht einen stummen Clip von etwa {0} Sekunden. Das dauert ein paar Minuten{1}; du kannst weiterchatten, er erscheint hier, wenn er fertig ist.	Faz um clipe sem som de uns {0} segundos. Leva alguns minutos{1}; você pode continuar conversando, e ele aparece aqui quando ficar pronto.
+2563	-	-	-	-
+2564	Escribir a {0}	Écrire à {0}	{0} schreiben	Mandar mensagem para {0}
+2565	Los mensajes en otros idiomas se muestran traducidos, con el original a un clic.{0} Nunca en chats cifrados.	Les messages dans d'autres langues s'affichent traduits, l'original à un clic.{0} Jamais dans les discussions chiffrées.	Nachrichten in anderen Sprachen werden übersetzt angezeigt, das Original ist einen Klick entfernt.{0} Nie in verschlüsselten Chats.	Mensagens em outros idiomas aparecem traduzidas, com o original a um clique.{0} Nunca em conversas criptografadas.
+2566	Los mensajes de este chat se cifran en tu navegador y en el de {0}; el servidor no puede leerlos.	Les messages de cette discussion sont chiffrés dans votre navigateur et celui de {0} ; le serveur ne peut pas les lire.	Nachrichten in diesem Chat werden in deinem und im Browser von {0} verschlüsselt; der Server kann sie nicht lesen.	As mensagens desta conversa são criptografadas no seu navegador e no de {0}; o servidor não consegue ler.
+2567	Los mensajes en {0} se borrarán para todos {1} después de enviarse, con sus imágenes, archivos e hilos. Lo más antiguo se borra ahora. Todos aquí ven un aviso.	Les messages de {0} seront supprimés pour tous {1} après leur envoi, avec leurs images, fichiers et fils. Tout ce qui est plus ancien est supprimé maintenant. Tout le monde ici voit un avis.	Nachrichten in {0} werden {1} nach dem Senden für alle gelöscht, mit ihren Bildern, Dateien und Threads. Ältere werden jetzt gelöscht. Alle hier sehen einen Hinweis.	As mensagens em {0} serão apagadas para todos {1} depois de enviadas, com imagens, arquivos e threads. O que for mais antigo é apagado agora. Todos aqui veem um aviso.
+2568	Se borrarán los mensajes de más de {0}	Les messages de plus de {0} seront supprimés	Nachrichten älter als {0} werden gelöscht	Mensagens com mais de {0} serão apagadas
+2569	Mensajes de los últimos {0} días: {1} en total	Messages des {0} derniers jours : {1} au total	Nachrichten der letzten {0} Tage: {1} insgesamt	Mensagens dos últimos {0} dias: {1} no total
+2570	Los mensajes se borrarán después de {0}.	Les messages seront supprimés après {0}.	Nachrichten werden nach {0} gelöscht.	As mensagens serão apagadas depois de {0}.
+2571	Los mensajes nuevos entre tú y {0} se cifrarán en vuestros navegadores. El servidor, los administradores y los bots no pueden leerlos, y no se pueden buscar en el servidor.	Les nouveaux messages entre vous et {0} seront chiffrés dans vos navigateurs. Le serveur, les administrateurs et les bots ne peuvent pas les lire, et ils ne sont pas cherchables sur le serveur.	Neue Nachrichten zwischen dir und {0} werden in euren Browsern verschlüsselt. Server, Admins und Bots können sie nicht lesen, und sie sind auf dem Server nicht durchsuchbar.	As novas mensagens entre você e {0} serão criptografadas nos seus navegadores. O servidor, os administradores e os bots não conseguem ler, e elas não podem ser buscadas no servidor.
+2572	Contraseña nueva para {0}	Nouveau mot de passe pour {0}	Neues Passwort für {0}	Nova senha para {0}
+2573	No instalado ({0})	Non installé ({0})	Nicht installiert ({0})	Não instalado ({0})
+2574	Ahora muestra la versión {0}	Affiche maintenant la version {0}	Zeigt jetzt Version {0}	Agora mostra a versão {0}
+2575	Hablando ahora con {0}	Vous parlez maintenant à {0}	Du sprichst jetzt mit {0}	Falando agora com {0}
+2576	Desactivado ({0} conservados, sin funcionar)	Désactivé ({0} gardés, inactifs)	Aus ({0} behalten, ohne Funktion)	Desativado ({0} mantidos, sem funcionar)
+2577	Activado: {0} en {1}{2}. La búsqueda de mensajes y los pasajes que los bots leen de los documentos coinciden por significado, no solo por palabras.	Activé : {0} sur {1}{2}. La recherche de messages et les passages que les bots lisent dans les documents correspondent au sens, pas seulement aux mots.	An: {0} auf {1}{2}. Nachrichtensuche und die Passagen, die Bots aus Dokumenten lesen, passen nach Bedeutung, nicht nur nach Wörtern.	Ativado: {0} em {1}{2}. A busca de mensagens e os trechos que os bots leem dos documentos combinam pelo sentido, não só pelas palavras.
+2578	Solo estas herramientas: {0}. Revisa la conexión para cambiar la lista.	Seulement ces outils : {0}. Vérifiez la connexion pour changer la liste.	Nur diese Werkzeuge: {0}. Prüfe die Verbindung, um die Liste zu ändern.	Só estas ferramentas: {0}. Verifique a conexão para mudar a lista.
+2579	Contraseña de @{0}:	Mot de passe de @{0} :	Passwort für @{0}:	Senha de @{0}:
+2580	Personas ({0})	Personnes ({0})	Personen ({0})	Pessoas ({0})
+2581	Foto compartida por {0}	Photo partagée par {0}	Foto geteilt von {0}	Foto compartilhada por {0}
+2582	Imagen de {0}	Image de {0}	Bild von {0}	Imagem de {0}
+2583	Imagen {0}	Image {0}	Bild {0}	Imagem {0}
+2584	Imágenes en {0}	Images dans {0}	Bilder in {0}	Imagens em {0}
+2585	Vista previa de {0}	Aperçu de {0}	Vorschau von {0}	Prévia de {0}
+2586	Prompt {0}	Invite {0}	Prompt {0}	Prompt {0}
+2587	-	-	-	-
+2588	-	-	-	-
+2589	Liberado «{0}»	« {0} » libéré	„{0}“ freigegeben	"{0}" liberado
+2590	Quitar {0}	Retirer {0}	{0} entfernen	Remover {0}
+2591	¿Quitar {0}?	Retirer {0} ?	{0} entfernen?	Remover {0}?
+2592	La petición falló ({0})	La requête a échoué ({0})	Anfrage fehlgeschlagen ({0})	A requisição falhou ({0})
+2593	Revocado «{0}»	« {0} » révoqué	„{0}“ widerrufen	"{0}" revogado
+2594	Revocado «{1}» de {0}.	« {1} » de {0} révoqué.	„{1}“ von {0} widerrufen.	"{1}" de {0} revogado.
+2595	Se ejecuta en {0}{1}.	Tourne dans {0}{1}.	Läuft in {0}{1}.	Roda em {0}{1}.
+2596	Se ejecuta en {0}: los mensajes a este bot se envían allí	Tourne sur {0} : les messages à ce bot y sont envoyés	Läuft auf {0}: Nachrichten an diesen Bot werden dorthin geschickt	Roda em {0}: as mensagens para este bot são enviadas para lá
+2597	Guardado /{0}.	/{0} enregistré.	/{0} gespeichert.	/{0} salvo.
+2598	Guardado. Los correos van a {0}.	Enregistré. Les e-mails vont à {0}.	Gespeichert. E-Mails gehen an {0}.	Salvo. Os e-mails vão para {0}.
+2599	Publicación programada ({0}), configurada por {1}	Publication programmée ({0}), configurée par {1}	Geplanter Beitrag ({0}), eingerichtet von {1}	Publicação agendada ({0}), configurada por {1}
+2600	Buscar en {0}	Rechercher dans {0}	{0} durchsuchen	Buscar em {0}
+2601	Semilla {0}	Graine {0}	Seed {0}	Semente {0}
+2602	Enviar {0} a la sesión	Envoyer {0} à la session	{0} an die Sitzung senden	Enviar {0} para a sessão
+2603	Enviando {0} archivos…	Envoi de {0} fichiers…	{0} Dateien werden gesendet…	Enviando {0} arquivos…
+2604	Enviando… {0}%	Envoi… {0} %	Wird gesendet… {0} %	Enviando… {0}%
+2605	Enlace de confirmación enviado a {0}	Lien de confirmation envoyé à {0}	Bestätigungslink an {0} geschickt	Link de confirmação enviado para {0}
+2606	Enviado desde {0}. Este navegador no puede escribir en carpetas, así que descarga lo que cambió y descomprímelo sobre tu carpeta.	Envoyé depuis {0}. Ce navigateur ne peut pas écrire dans les dossiers : téléchargez ce qui a changé et décompressez-le dans votre dossier.	Gesendet aus {0}. Dieser Browser kann nicht in Ordner schreiben, also lade das Geänderte herunter und entpacke es über deinen Ordner.	Enviado de {0}. Este navegador não consegue gravar em pastas, então baixe o que mudou e descompacte sobre a sua pasta.
+2607	Enviado a {0}	Envoyé à {0}	An {0} gesendet	Enviado para {0}
+2608	Enviados {0} archivos desde {1}	{0} fichiers envoyés depuis {1}	{0} Dateien aus {1} gesendet	{0} arquivos enviados de {1}
+2609	-	-	-	-
+2610	Enviados a la sesión {0} archivos desde {2}	{0} fichiers envoyés à la session depuis {2}	{0} Dateien aus {2} an die Sitzung gesendet	{0} arquivos de {2} enviados para a sessão
+2611	¡Enviado! Revisa {0} (y la carpeta de spam) y abre el enlace.	Envoyé ! Consultez {0} (et les spams), puis ouvrez le lien.	Gesendet! Schau in {0} (und im Spam-Ordner) und öffne dann den Link.	Enviado! Confira {0} (e a pasta de spam) e abra o link.
+2612	Enviado. Revisa {0}.	Envoyé. Consultez {0}.	Gesendet. Schau in {0}.	Enviado. Confira {0}.
+2613	Compartir con la clave nueva de {0}	Partager avec la nouvelle clé de {0}	Mit dem neuen Schlüssel von {0} teilen	Compartilhar com a nova chave de {0}
+2614	Mostrar la versión {0}	Afficher la version {0}	Version {0} anzeigen	Mostrar a versão {0}
+2615	Sesión iniciada como {0}	Connecté en tant que {0}	Angemeldet als {0}	Conectado como {0}
+2616	Habilidades ({0})	Compétences ({0})	Skills ({0})	Habilidades ({0})
+2617	Falló el reconocimiento de voz (error {0}).	La reconnaissance vocale a échoué (erreur {0}).	Spracherkennung fehlgeschlagen (Fehler {0}).	O reconhecimento de voz falhou (erro {0}).
+2618	Detener el vídeo de {0}	Arrêter la vidéo de {0}	Video von {0} stoppen	Parar o vídeo de {0}
+2619	Pasar {0} al modelo nuevo	Passer {0} au nouveau modèle	{0} auf das neue Modell umstellen	Mudar {0} para o modelo novo
+2620	¡Gracias! {0} está confirmado.	Merci ! {0} est confirmé.	Danke! {0} ist bestätigt.	Obrigado! {0} está confirmado.
+2621	¡Gracias! {0} aprenderá de eso.	Merci ! {0} en tirera des leçons.	Danke! {0} lernt daraus.	Obrigado! {0} vai aprender com isso.
+2622	Esa carpeta tiene más de {0} archivos; elige una más pequeña.	Ce dossier contient plus de {0} fichiers ; choisissez-en un plus petit.	Dieser Ordner hat mehr als {0} Dateien; wähle einen kleineren.	Essa pasta tem mais de {0} arquivos; escolha uma menor.
+2623	Esa carpeta supera los {0} MB (sin node_modules, .git y similares); elige una más pequeña.	Ce dossier dépasse {0} Mo (sans node_modules, .git et autres) ; choisissez-en un plus petit.	Dieser Ordner ist größer als {0} MB (ohne node_modules, .git und Ähnliches); wähle einen kleineren.	Essa pasta passa de {0} MB (sem node_modules, .git e afins); escolha uma menor.
+2624	Esa carpeta supera los {0} MB.	Ce dossier dépasse {0} Mo.	Dieser Ordner ist größer als {0} MB.	Essa pasta passa de {0} MB.
+2625	La última copia falló ({0}): {1}	La dernière sauvegarde a échoué ({0}) : {1}	Das letzte Backup ist fehlgeschlagen ({0}): {1}	O último backup falhou ({0}): {1}
+2626	La última copia falló {0}: {1}	La dernière sauvegarde a échoué {0} : {1}	Das letzte Backup ist {0} fehlgeschlagen: {1}	O último backup falhou {0}: {1}
+2627	El enlace muestra la versión {0}, la que estás viendo.	Le lien affiche la version {0}, celle que vous regardez.	Der Link zeigt Version {0}, die du gerade ansiehst.	O link mostra a versão {0}, a que você está vendo.
+2628	El enlace muestra la versión {0}. Al guardar apuntará a la versión {1}, la que estás viendo.	Le lien affiche la version {0}. Enregistrer le fait pointer vers la version {1}, celle que vous regardez.	Der Link zeigt Version {0}. Speichern lässt ihn auf Version {1} zeigen, die du gerade ansiehst.	O link mostra a versão {0}. Salvar faz ele apontar para a versão {1}, a que você está vendo.
+2629	El webhook respondió {0}	Le webhook a répondu {0}	Der Webhook antwortete {0}	O webhook respondeu {0}
+2630	Es un cambio delicado, así que vuelve a escribir tu contraseña{0}{1}.	C'est un changement sensible, saisissez à nouveau votre mot de passe{0}{1}.	Das ist eine sensible Änderung, also gib dein Passwort erneut ein{0}{1}.	É uma mudança sensível, então digite sua senha de novo{0}{1}.
+2631	Esto crea un modelo nuevo en Ollama a partir de los pesos de {0} (no se copia ni descarga nada), con plantilla de chat y palabras de parada. {1} se queda como está.	Cela crée un nouveau modèle dans Ollama à partir des poids de {0} (rien n'est copié ni téléchargé), avec un modèle de discussion et des mots d'arrêt. {1} reste tel quel.	Das erstellt in Ollama ein neues Modell aus den Gewichten von {0} (nichts wird kopiert oder heruntergeladen), mit Chat-Vorlage und Stoppwörtern. {1} bleibt, wie es ist.	Isto cria um modelo novo no Ollama a partir dos pesos de {0} (nada é copiado nem baixado), com template de chat e palavras de parada. {1} continua como está.
+2632	Contadores de tokens de {0} borrados	Compteurs de jetons de {0} effacés	Token-Zähler von {0} gelöscht	Contadores de tokens de {0} limpos
+2633	Traducido{0}{1} ·	Traduit{0}{1} ·	Übersetzt{0}{1} ·	Traduzido{0}{1} ·
+2634	El inicio de sesión en dos pasos está desactivado para @{0}; puede entrar con su contraseña y volver a configurarlo	La connexion en deux étapes est désactivée pour @{0} ; il peut se connecter avec son mot de passe et la reconfigurer	Zwei-Schritt-Anmeldung ist für @{0} aus; Anmeldung mit Passwort und erneutes Einrichten sind möglich	O login em duas etapas está desativado para @{0}; pode entrar com a senha e configurar de novo
+2635	-	-	-	-
+2636	Deshacer {0}	Annuler {0}	{0} rückgängig machen	Desfazer {0}
+2637	Desinstalado {0}.	{0} désinstallé.	{0} deinstalliert.	{0} desinstalado.
+2638	¿Actualizar {0}?	Mettre à jour {0} ?	{0} aktualisieren?	Atualizar {0}?
+2639	Actualizado {0} a {1}.	{0} mis à jour vers {1}.	{0} auf {1} aktualisiert.	{0} atualizado para {1}.
+2640	La subida falló ({0})	L'envoi a échoué ({0})	Upload fehlgeschlagen ({0})	O envio falhou ({0})
+2641	Usado {0}	Utilisé {0}	Genutzt {0}	Usado {0}
+2642	Versión {0}	Version {0}	Version {0}	Versão {0}
+2643	-	-	-	-
+2644	Versión {0}, activo {1}, {2} de almacenamiento	Version {0}, en service depuis {1}, {2} de stockage	Version {0}, läuft seit {1}, {2} Speicher	Versão {0}, no ar há {1}, {2} de armazenamento
+2645	Versión {0}{1} · {2}	Version {0}{1} · {2}	Version {0}{1} · {2}	Versão {0}{1} · {2}
+2646	Versión {0}{1}{2} · {3}	Version {0}{1}{2} · {3}	Version {0}{1}{2} · {3}	Versão {0}{1}{2} · {3}
+2647	Vídeo de {0}	Vidéo de {0}	Video von {0}	Vídeo de {0}
+2648	Ver la imagen de {0}	Voir l'image de {0}	Bild von {0} ansehen	Ver a imagem de {0}
+2649	Ver el perfil de {0}	Voir le profil de {0}	Profil von {0} ansehen	Ver o perfil de {0}
+2650	Enviamos un código a {0}. Escríbelo para activarlo.	Nous avons envoyé un code à {0}. Saisissez-le pour l'activer.	Wir haben einen Code an {0} geschickt. Gib ihn ein, um das einzuschalten.	Enviamos um código para {0}. Digite para ativar.
+2651	Enviamos un código a {0}. Sirve durante 10 minutos.	Nous avons envoyé un code à {0}. Il est valable 10 minutes.	Wir haben einen Code an {0} geschickt. Er gilt 10 Minuten.	Enviamos um código para {0}. Vale por 10 minutos.
+2652	Enviamos un enlace de confirmación a {0}	Nous avons envoyé un lien de confirmation à {0}	Wir haben einen Bestätigungslink an {0} geschickt	Enviamos um link de confirmação para {0}
+2653	Enviamos un enlace a {0}. Ábrelo para continuar.	Nous avons envoyé un lien à {0}. Ouvrez-le pour continuer.	Wir haben einen Link an {0} geschickt. Öffne ihn, um weiterzumachen.	Enviamos um link para {0}. Abra para continuar.
+2654	Enviaremos un código por correo a {0}.	Nous enverrons un code par e-mail à {0}.	Wir schicken einen Code per E-Mail an {0}.	Vamos mandar um código por e-mail para {0}.
+2655	¿En qué trabajamos? ({0})	Sur quoi travaille-t-on ? ({0})	Woran arbeiten wir? ({0})	No que vamos trabalhar? ({0})
+2656	¿Qué hizo bien {0}?	Qu'est-ce que {0} a bien fait ?	Was hat {0} richtig gemacht?	O que {0} acertou?
+2657	El que esté cargado (ahora {0})	Celui qui est chargé (actuellement {0})	Was gerade geladen ist (jetzt {0})	O que estiver carregado (agora {0})
+2658	Funcionó ({0}): {1} en {2} ms.	Ça marche ({0}) : {1} en {2} ms.	Hat funktioniert ({0}): {1} in {2} ms.	Funcionou ({0}): {1} em {2} ms.
+2659	Escribir {0} en {1}	Écrire {0} dans {1}	{0} nach {1} schreiben	Gravar {0} em {1}
+2660	Escritos {0} archivos en {2}	{0} fichiers écrits dans {2}	{0} Dateien nach {2} geschrieben	{0} arquivos gravados em {2}
+2661	Puedes compartir hasta {0} archivos a la vez.	Vous pouvez partager jusqu'à {0} fichiers à la fois.	Du kannst bis zu {0} Dateien auf einmal teilen.	Você pode compartilhar até {0} arquivos por vez.
+2662	Tienes {0} sin guardar. Cierra otra vez para descartarlos.	Vous avez des {0} non enregistrés. Fermez à nouveau pour les abandonner.	Du hast nicht gespeicherte {0}. Schließe nochmal, um sie zu verwerfen.	Você tem {0} não salvos. Feche de novo para descartar.
+2663	Tu conversación con {0}	Votre conversation avec {0}	Dein Gespräch mit {0}	Sua conversa com {0}
+2664	Tus habilidades instaladas usan {0} de tu cupo de {1}.	Vos compétences installées utilisent {0} de votre quota de {1}.	Deine installierten Skills nutzen {0} deines Kontingents von {1}.	Suas habilidades instaladas usam {0} da sua cota de {1}.
+2665	-	-	-	-
+2666	conectado {0} · {1}{2}	connecté {0} · {1}{2}	verbunden {0} · {1}{2}	conectado {0} · {1}{2}
+2667	-	-	-	-
+2668	-	-	-	-
+2669	cada {0} · publicado por {1} · revisado {2} · {3} publicaciones	tous les {0} · publié par {1} · vérifié {2} · {3} publications	alle {0} · gepostet von {1} · geprüft {2} · {3} Beiträge	a cada {0} · publicado por {1} · verificado {2} · {3} publicações
+2670	-	-	-	-
+2671	del plugin {0}	du plugin {0}	aus dem Plugin {0}	do plugin {0}
+2672	leído por última vez {0}{1}	lu pour la dernière fois {0}{1}	zuletzt gelesen {0}{1}	lido pela última vez {0}{1}
+2673	-	-	-	-
+2674	-	-	-	-
+2675	creado {0} por {1} · {2}	créé {0} par {1} · {2}	erstellt {0} von {1} · {2}	criado {0} por {1} · {2}
+2676	-	-	-	-
+2677	-	-	-	-
+2678	-	-	-	-
+2679	-	-	-	-
+2680	leído {0}	lu {0}	gelesen {0}	lido {0}
+2681	-	-	-	-
+2682	-	-	-	-
+2683	temperatura {0}	température {0}	Temperatur {0}	temperatura {0}
+2684	versión {0}	version {0}	Version {0}	versão {0}
+2685	-	-	-	-
+2686	-	-	-	-
+2687	-	-	-	-
+2688	{0} (no encontrado en ComfyUI)	{0} (introuvable sur ComfyUI)	{0} (nicht auf ComfyUI gefunden)	{0} (não encontrado no ComfyUI)
+2689	{0} (ya no se ofrece)	{0} (plus proposé)	{0} (wird nicht mehr angeboten)	{0} (não é mais oferecido)
+2690	{0} (ya no está en el servidor)	{0} (plus sur le serveur)	{0} (nicht mehr auf dem Server)	{0} (não está mais no servidor)
+2691	{0} (ya no está en este backend)	{0} (plus sur ce backend)	{0} (nicht mehr auf diesem Backend)	{0} (não está mais neste backend)
+2692	{0} (ya no está en este servidor)	{0} (plus sur ce serveur)	{0} (nicht mehr auf diesem Server)	{0} (não está mais neste servidor)
+2693	{0} (semilla {1})	{0} (graine {1})	{0} (Seed {1})	{0} (semente {1})
+2694	{0} (el predeterminado)	{0} (par défaut)	{0} (Standard)	{0} (o padrão)
+2695	{0} peticiones a la API rechazadas hoy por ir demasiado rápido	{0} requêtes API refusées aujourd'hui pour excès de vitesse	{0} API-Anfragen heute wegen zu hoher Geschwindigkeit abgelehnt	{0} requisições à API recusadas hoje por irem rápido demais
+2696	{0} peticiones a la API con un token incorrecto o caducado hoy: puede que un agente necesite un token nuevo, o que se haya filtrado uno	{0} requêtes API avec un jeton erroné ou expiré aujourd'hui : un agent a peut-être besoin d'un nouveau jeton, ou l'un d'eux a fuité	{0} API-Anfragen heute mit falschem oder abgelaufenem Token: ein Agent braucht vielleicht ein neues Token, oder eins ist durchgesickert	{0} requisições à API com token errado ou expirado hoje: um agente pode precisar de um token novo, ou um vazou
+2697	{0} Está en {1}: instálalo desde allí.	{0} Il se trouve dans {1} : installez-le depuis là.	{0} Es liegt in {1}: installiere es von dort.	{0} Está em {1}: instale de lá.
+2698	Cuentas: {0}	Comptes : {0}	Konten: {0}	Contas: {0}
+2699	{0} añadido	{0} ajouté	{0} hinzugefügt	{0} adicionado
+2700	{0} archivó esta sala el {1}. Es de solo lectura; todo el historial sigue aquí.	{0} a archivé ce salon le {1}. Il est en lecture seule ; tout l'historique est toujours là.	{0} hat diesen Raum am {1} archiviert. Er ist schreibgeschützt; der ganze Verlauf ist noch da.	{0} arquivou esta sala em {1}. Ela é somente leitura; todo o histórico continua aqui.
+2701	{0} respuestas de bots · {1} + {2} esta semana	{0} réponses de bots · {1} + {2} cette semaine	{0} Bot-Antworten · {1} + {2} diese Woche	{0} respostas de bots · {1} + {2} esta semana
+2702	Bots: {0}	Bots : {0}	Bots: {0}	Bots: {0}
+2703	Bots que usan «{3}», que no está configurado: {0}	Bots qui utilisent « {3} », non configuré : {0}	Bots, die „{3}“ nutzen, das nicht eingerichtet ist: {0}	Bots que usam "{3}", que não está configurado: {0}
+2704	-	-	-	-
+2705	{0} bytes	{0} octets	{0} Bytes	{0} bytes
+2706	{0} cambió después, así que deshacer también descartaría esos cambios posteriores.	{0} a changé depuis, annuler supprimerait donc aussi ces changements ultérieurs.	{0} hat sich danach geändert, Rückgängigmachen würde also auch diese späteren Änderungen verwerfen.	{0} mudou depois disso, então desfazer também descartaria essas mudanças posteriores.
+2707	-	-	-	-
+2708	{0} cambió desde entonces: deshazlo desde la pestaña Cambios del panel de Código.	{0} a changé depuis : annulez depuis l'onglet Changements du panneau Code.	{0} hat sich seitdem geändert: mach es im Tab Änderungen des Code-Fensters rückgängig.	{0} mudou desde então: desfaça pela aba Mudanças do painel Código.
+2709	{0} caracteres	{0} caractères	{0} Zeichen	{0} caracteres
+2710	{0} elegidos	{0} choisis	{0} ausgewählt	{0} escolhidos
+2711	{0} días	{0} jours	{0} Tage	{0} dias
+2712	Archivos: {0}	Fichiers : {0}	Dateien: {0}	Arquivos: {0}
+2713	Archivos distintos: {0} · {2} iguales · revisado {3}	Fichiers différents : {0} · {2} identiques · vérifié {3}	Abweichende Dateien: {0} · {2} gleich · geprüft {3}	Arquivos diferentes: {0} · {2} iguais · verificado {3}
+2714	Archivos: {0}, {2}	Fichiers : {0}, {2}	Dateien: {0}, {2}	Arquivos: {0}, {2}
+2715	{0} libres en el disco de medios ({1} %)	{0} libres sur le disque des médias ({1} %)	{0} frei auf dem Medienlaufwerk ({1} %)	{0} livres no disco de mídia ({1}%)
+2716	hace {0} h	il y a {0} h	vor {0} Std.	há {0} h
+2717	{0} tiene una clave de cifrado nueva (la restableció o volvió a configurarla). Comparte este chat con ella solo si te dice que lo hizo: compara primero este número de seguridad con esa persona.	{0} a une nouvelle clé de chiffrement (réinitialisée ou reconfigurée). Ne partagez cette discussion avec elle que si la personne vous dit l'avoir fait : comparez d'abord ce numéro de sécurité avec elle.	{0} hat einen neuen Verschlüsselungsschlüssel (zurückgesetzt oder neu eingerichtet). Teile diesen Chat nur damit, wenn die Person dir sagt, dass sie das getan hat: vergleicht zuerst diese Sicherheitsnummer.	{0} tem uma nova chave de criptografia (redefiniu ou configurou de novo). Só compartilhe esta conversa com ela se a pessoa disser que fez isso: compare primeiro este número de segurança com ela.
+2718	{0} aún no ha configurado el cifrado. Pídele que abra Tu perfil → Cifrado y vuelve a intentarlo.	{0} n'a pas encore configuré le chiffrement. Demandez-lui d'ouvrir Votre profil → Chiffrement, puis réessayez.	{0} hat die Verschlüsselung noch nicht eingerichtet. Bitte darum, Dein Profil → Verschlüsselung zu öffnen, und versuch es dann nochmal.	{0} ainda não configurou a criptografia. Peça para abrir Seu perfil → Criptografia e tente de novo.
+2719	{0} horas	{0} heures	{0} Stunden	{0} horas
+2720	{0} instalados	{0} installés	{0} installiert	{0} instalados
+2721	{0} es un archivo binario ({1} bytes).	{0} est un fichier binaire ({1} octets).	{0} ist eine Binärdatei ({1} Bytes).	{0} é um arquivo binário ({1} bytes).
+2722	{0} ya no es administrador	{0} n'est plus administrateur	{0} ist kein Admin mehr	{0} não é mais administrador
+2723	{0} ahora es administrador	{0} est maintenant administrateur	{0} ist jetzt Admin	{0} agora é administrador
+2724	{0} supera 1 MB.	{0} dépasse 1 Mo.	{0} ist größer als 1 MB.	{0} passa de 1 MB.
+2725	{0} supera 20 MB.	{0} dépasse 20 Mo.	{0} ist größer als 20 MB.	{0} passa de 20 MB.
+2726	{0} está ejecutando un comando…	{0} exécute une commande…	{0} führt einen Befehl aus…	{0} está rodando um comando…
+2727	{0} ha cerrado sesión en todas partes	{0} est déconnecté partout	{0} ist überall abgemeldet	{0} saiu de todos os lugares
+2728	{0} está ahí.	{0} est là.	{0} ist da.	{0} está lá.
+2729	{0} está al día ({1}).	{0} est à jour ({1}).	{0} ist aktuell ({1}).	{0} está atualizado ({1}).
+2730	{0} está esperando aprobación	{0} attend une approbation	{0} wartet auf Freigabe	{0} está aguardando aprovação
+2731	{0} no es una imagen (JPG, PNG, GIF, WebP) ni un documento (PDF, Word, Excel, PowerPoint, OpenDocument, página web o texto).	{0} n'est ni une image (JPG, PNG, GIF, WebP) ni un document (PDF, Word, Excel, PowerPoint, OpenDocument, page web ou texte).	{0} ist kein Bild (JPG, PNG, GIF, WebP) und kein Dokument (PDF, Word, Excel, PowerPoint, OpenDocument, Webseite oder Text).	{0} não é uma imagem (JPG, PNG, GIF, WebP) nem um documento (PDF, Word, Excel, PowerPoint, OpenDocument, página web ou texto).
+2732	{0} aún no se ha descargado; las sesiones lo descargan al empezar por primera vez, o	{0} n'est pas encore téléchargé ; les sessions le téléchargent à leur premier démarrage, ou	{0} ist noch nicht heruntergeladen; Sitzungen laden es beim ersten Start, oder	{0} ainda não foi baixado; as sessões baixam quando iniciam pela primeira vez, ou
+2733	{0} kHz	{0} kHz	{0} kHz	{0} kHz
+2734	{0} deja {1} y no puede volver salvo que lo invite el creador de la sala, un moderador o un administrador.	{0} quitte {1} et ne peut revenir que sur invitation du créateur du salon, d'un modérateur ou d'un administrateur.	{0} verlässt {1} und kann nur zurück, wenn der Ersteller des Raums, ein Moderator oder ein Admin einlädt.	{0} sai de {1} e não pode voltar a menos que o criador da sala, um moderador ou um administrador convide.
+2735	Quedan {0}. Cada uno te deja entrar una vez si no puedes recibir un código.	Il en reste {0}. Chacun vous connecte une fois si vous ne recevez pas de code.	Noch {0} übrig. Jeder meldet dich einmal an, wenn du keinen Code bekommst.	Restam {0}. Cada um deixa você entrar uma vez se não conseguir receber um código.
+2736	{0} líneas añadidas, {2} quitadas	{0} lignes ajoutées, {2} supprimées	{0} Zeilen hinzugefügt, {2} entfernt	{0} linhas adicionadas, {2} removidas
+2737	{0} asignados	{0} associés	{0} zugeordnet	{0} mapeados
+2738	hace {0} min	il y a {0} min	vor {0} Min.	há {0} min
+2739	{0} minutos	{0} minutes	{0} Minuten	{0} minutos
+2740	Archivos de modelo en ComfyUI: {0} · listado {2}	Fichiers de modèle sur ComfyUI : {0} · listé {2}	Modelldateien auf ComfyUI: {0} · gelistet {2}	Arquivos de modelo no ComfyUI: {0} · listado {2}
+2741	Proveedores de modelos: {0}	Fournisseurs de modèles : {0}	Modellanbieter: {0}	Provedores de modelos: {0}
+2742	Modelos: {0}	Modèles : {0}	Modelle: {0}	Modelos: {0}
+2743	Modelos disponibles: {0}.	Modèles disponibles : {0}.	Verfügbare Modelle: {0}.	Modelos disponíveis: {0}.
+2744	Notas de lectura: {0}	Notes de lecture : {0}	Lesehinweise: {0}	Notas de leitura: {0}
+2745	{0} de estos {1} ya están instalados.	{0} de ces {1} sont déjà installés.	{0} von diesen {1} sind schon installiert.	{0} destes {1} já estão instalados.
+2746	{0} de hasta {1} elegidos	{0} sur {1} maximum choisis	{0} von bis zu {1} ausgewählt	{0} de até {1} escolhidos
+2747	{0} de {1} necesitan atención. Un modelo sin plantilla de chat ve la conversación como un solo texto seguido y escribe ambas partes.	{0} sur {1} demandent attention. Un modèle sans modèle de discussion voit la conversation comme un seul texte continu et écrit les deux côtés.	{0} von {1} brauchen Aufmerksamkeit. Ein Modell ohne Chat-Vorlage sieht das Gespräch als einen Fließtext und schreibt beide Seiten.	{0} de {1} precisam de atenção. Um modelo sem template de chat vê a conversa como um texto corrido e escreve os dois lados.
+2748	{0} de {1} superadas	{0} sur {1} réussis	{0} von {1} bestanden	{0} de {1} passaram
+2749	{0} de {1} este mes	{0} sur {1} ce mois-ci	{0} von {1} diesen Monat	{0} de {1} este mês
+2750	{0} de {1} hoy	{0} sur {1} aujourd'hui	{0} von {1} heute	{0} de {1} hoje
+2751	{0} en el servidor	{0} sur le serveur	{0} auf dem Server	{0} no servidor
+2752	{0} llaves de acceso	{0} clés d'accès	{0} Passkeys	{0} chaves de acesso
+2753	{0} personas, {1} conversaciones, {2} mensajes, {3} archivos	{0} personnes, {1} conversations, {2} messages, {3} fichiers	{0} Personen, {1} Gespräche, {2} Nachrichten, {3} Dateien	{0} pessoas, {1} conversas, {2} mensagens, {3} arquivos
+2754	Plugins: {0}	Plugins : {0}	Plugins: {0}	Plugins: {0}
+2755	{0} privados	{0} privés	{0} privat	{0} privados
+2756	Prompts: {0}	Invites : {0}	Prompts: {0}	Prompts: {0}
+2757	-	-	-	-
+2758	{0} respuestas	{0} réponses	{0} Antworten	{0} respostas
+2759	-	-	-	-
+2760	{0} s, {1} fotogramas a {2} fps	{0} s, {1} images à {2} i/s	{0} s, {1} Bilder mit {2} fps	{0} s, {1} quadros a {2} fps
+2761	{0} segundos{1}	{0} secondes{1}	{0} Sekunden{1}	{0} segundos{1}
+2762	Habilidades: {0}	Compétences : {0}	Skills: {0}	Habilidades: {0}
+2763	{0} este mes	{0} ce mois-ci	{0} diesen Monat	{0} este mês
+2764	{0} esta semana · {1} en 30 días · {2} cuentas	{0} cette semaine · {1} sur 30 jours · {2} comptes	{0} diese Woche · {1} in 30 Tagen · {2} Konten	{0} esta semana · {1} em 30 dias · {2} contas
+2765	{0} esta semana · {1} usados · {2} hoy	{0} cette semaine · {1} utilisés · {2} aujourd'hui	{0} diese Woche · {1} genutzt · {2} heute	{0} esta semana · {1} usados · {2} hoje
+2766	{0} por la API esta semana	{0} via l'API cette semaine	{0} über die API diese Woche	{0} pela API esta semana
+2767	{0} hoy	{0} aujourd'hui	{0} heute	{0} hoje
+2768	{0} convierte esto en una lección para sí mismo, que su creador revisa antes de usarla. Hazlo general: sin nombres ni datos privados.	{0} en fait une leçon pour lui-même, que son créateur relit avant qu'elle serve. Restez général : pas de noms ni de détails privés.	{0} macht daraus eine Lektion für sich, die sein Ersteller prüft, bevor sie genutzt wird. Bleib allgemein: keine Namen oder privaten Details.	{0} transforma isto numa lição para si, que o criador revisa antes de ser usada. Seja genérico: sem nomes nem detalhes privados.
+2769	Voz {0}: solo lee texto en {1}.	Voix {0} : elle ne lit que du texte en {1}.	{0}-Stimme: liest nur {1} Text.	Voz {0}: só lê texto em {1}.
+2770	Voces: {0}	Voix : {0}	Stimmen: {0}	Vozes: {0}
+2771	{0} esperando aprobación	{0} en attente d'approbation	{0} warten auf Freigabe	{0} aguardando aprovação
+2772	{0} se borró.	{0} a été supprimé.	{0} wurde gelöscht.	{0} foi apagado.
+2773	{0} se quitó.	{0} a été retiré.	{0} wurde entfernt.	{0} foi removido.
+2774	{0} escribió más allá de sus respuestas {1}×: revísalo en Proveedores de modelos	{0} a écrit au-delà de ses réponses {1}× : vérifiez-le dans Fournisseurs de modèles	{0} hat {1}× über seine Antworten hinaus geschrieben: prüfe es unter Modellanbieter	{0} escreveu além das respostas {1}×: verifique em Provedores de modelos
+2775	Años: {0}	Années : {0}	Jahre: {0}	Anos: {0}
+2776	-	-	-	-
+2777	-	-	-	-
+2778	¿{0} {1}? Haz clic otra vez	{0} {1} ? Cliquez à nouveau	{0} {1}? Nochmal klicken	{0} {1}? Clique de novo
+2779	-	-	-	-
+2780	{0} · de {1} @ {2}	{0} · de {1} @ {2}	{0} · von {1} @ {2}	{0} · de {1} @ {2}
+2781	{0} · iniciado por {1} · usado por última vez {2}	{0} · lancé par {1} · dernière utilisation {2}	{0} · gestartet von {1} · zuletzt genutzt {2}	{0} · iniciado por {1} · usado pela última vez {2}
+2782	-	-	-	-
+2783	{0} · {1} · comandos de hasta {2} s · se pausa tras {3} min sin uso	{0} · {1} · commandes jusqu'à {2} s · pause après {3} min d'inactivité	{0} · {1} · Befehle bis {2} s · pausiert nach {3} Min. ungenutzt	{0} · {1} · comandos de até {2} s · pausa depois de {3} min sem uso
+2784	{0} · {1} · ejecutado por {2}	{0} · {1} · lancé par {2}	{0} · {1} · ausgeführt von {2}	{0} · {1} · executado por {2}
+2785	-	-	-	-
+2786	-	-	-	-
+2787	-	-	-	-
+2788	-	-	-	-
+2789	La clave de {0} cambió	La clé de {0} a changé	Der Schlüssel von {0} hat sich geändert	A chave de {0} mudou
+2790	Modelos de {0}	Modèles de {0}	Modelle von {0}	Modelos de {0}
+2791	Imagen de {0}	Image de {0}	Bild von {0}	Imagem de {0}
+2792	Clip de perfil de {0}	Clip de profil de {0}	Profilclip von {0}	Clipe de perfil de {0}
+2793	Foto de perfil de {0}	Photo de profil de {0}	Profilbild von {0}	Foto de perfil de {0}
+2794	El webhook de {0} falló {1}× esta semana: revísalo en Acceso a la API	Le webhook de {0} a échoué {1}× cette semaine : vérifiez-le dans Accès API	Der Webhook von {0} ist diese Woche {1}× fehlgeschlagen: prüfe ihn unter API-Zugang	O webhook de {0} falhou {1}× esta semana: verifique em Acesso à API
+2795	-	-	-	-
+2796	-	-	-	-
+2797	{0}: las fotos HEIC del iPhone deben ser JPG. En el iPhone, pon Cámara > Formatos en «Más compatible», o comparte la foto como JPG.	{0} : les photos HEIC d'iPhone doivent être en JPG. Sur iPhone, réglez Appareil photo > Formats sur « Le plus compatible », ou partagez la photo en JPG.	{0}: iPhone-HEIC-Fotos müssen JPG sein. Stell auf dem iPhone Kamera > Formate auf „Maximale Kompatibilität“ oder teile das Foto als JPG.	{0}: fotos HEIC do iPhone precisam ser JPG. No iPhone, ajuste Câmera > Formatos para "Mais Compatível", ou compartilhe a foto como JPG.
+2798	{0}: desactivado	{0} : désactivé	{0}: aus	{0}: desativado
+2799	{0}: {1} por personas, {2} por bots	{0} : {1} par des personnes, {2} par des bots	{0}: {1} von Personen, {2} von Bots	{0}: {1} por pessoas, {2} por bots
+2800	-	-	-	-
+2801	{0}versión {1}	{0}version {1}	{0}Version {1}	{0}versão {1}
+2802	×{0}, eliminación de ruido {1}	×{0}, débruitage {1}	×{0}, Entrauschen {1}	×{0}, redução de ruído {1}
+2803	☁ {0} se ejecuta fuera de tu red: las conversaciones con este bot (y las fotos que ve) se envían allí, y puede rechazar algunos contenidos. La gente ve una etiqueta «nube» en sus mensajes.	☁ {0} tourne hors de votre réseau : les conversations avec ce bot (et les photos qu'il voit) y sont envoyées, et il peut refuser certains contenus. Les gens voient une étiquette « cloud » sur ses messages.	☁ {0} läuft außerhalb deines Netzes: Gespräche mit diesem Bot (und Fotos, die er sieht) werden dorthin geschickt, und er lehnt eventuell manche Inhalte ab. Leute sehen ein „Cloud“-Label an seinen Nachrichten.	☁ {0} roda fora da sua rede: as conversas com este bot (e as fotos que ele vê) são enviadas para lá, e ele pode recusar alguns conteúdos. As pessoas veem um rótulo "nuvem" nas mensagens dele.
+2804	⚠ {0} (en {1}) escribió más allá del final de su respuesta {2}, la última {3}. El texto extra se cortó; revisa sus modelos para arreglarlo.	⚠ {0} (sur {1}) a écrit au-delà de la fin de sa réponse {2}, la dernière {3}. Le texte en trop a été coupé ; vérifiez ses modèles pour corriger.	⚠ {0} (auf {1}) hat {2} über das Ende seiner Antwort hinaus geschrieben, zuletzt {3}. Der zusätzliche Text wurde abgeschnitten; prüfe seine Modelle, um das zu beheben.	⚠ {0} (em {1}) escreveu além do fim da resposta {2}, a última {3}. O texto extra foi cortado; verifique os modelos para corrigir.
+2805	⚠️ La clave de cifrado de {0} cambió. Si te dijo que la restableció, comparad los números de seguridad y luego comparte este chat con la clave nueva.	⚠️ La clé de chiffrement de {0} a changé. Si la personne vous a dit l'avoir réinitialisée, comparez vos numéros de sécurité, puis partagez cette discussion avec la nouvelle clé.	⚠️ Der Verschlüsselungsschlüssel von {0} hat sich geändert. Wenn die Person gesagt hat, dass sie ihn zurückgesetzt hat, vergleicht die Sicherheitsnummern und teile den Chat dann mit dem neuen Schlüssel.	⚠️ A chave de criptografia de {0} mudou. Se a pessoa disse que redefiniu, comparem os números de segurança e depois compartilhe esta conversa com a nova chave.
+2806	🔒 Configuraste una clave de cifrado nueva, así que la clave de este chat debe compartirse con ella otra vez: pide a {0} que abra este chat y confirme tu clave nueva.	🔒 Vous avez créé une nouvelle clé de chiffrement, la clé de cette discussion doit donc lui être partagée à nouveau : demandez à {0} d'ouvrir cette discussion et de confirmer votre nouvelle clé.	🔒 Du hast einen neuen Verschlüsselungsschlüssel eingerichtet, also muss der Schlüssel dieses Chats erneut damit geteilt werden: bitte {0}, diesen Chat zu öffnen und deinen neuen Schlüssel zu bestätigen.	🔒 Você configurou uma nova chave de criptografia, então a chave desta conversa precisa ser compartilhada com ela de novo: peça para {0} abrir esta conversa e confirmar sua nova chave.
+2807	🕓 Los mensajes aquí se borran {0} después de enviarse.	🕓 Les messages ici sont supprimés {0} après leur envoi.	🕓 Nachrichten hier werden {0} nach dem Senden gelöscht.	🕓 As mensagens aqui são apagadas {0} depois de enviadas.

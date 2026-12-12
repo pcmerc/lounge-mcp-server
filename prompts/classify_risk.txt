@@ -1,0 +1,10 @@
+{{- /* Classify the risk level of a change or situation as low, medium or high. */ -}}
+Classify the risk of the following as LOW, MEDIUM or HIGH.
+Respond with the level on the first line, then one short paragraph explaining why.
+{{- if .context}}
+
+Context: {{.context}}
+{{- end}}
+
+Item to assess:
+{{.input}}

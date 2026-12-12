@@ -1,0 +1,24 @@
+{
+  "tools": [
+    {
+      "name": "disk_usage",
+      "description": "Show disk usage for mounted filesystems.",
+      "command": "df",
+      "args": ["-h"]
+    },
+    {
+      "name": "system_info",
+      "description": "Kernel and machine information.",
+      "command": "uname",
+      "args": ["-a"]
+    },
+    {
+      "name": "sleep_then_echo",
+      "description": "Sleep for N seconds then print done (handy for testing callToolAsync).",
+      "command": "sh",
+      "args": ["-c", "sleep \"$0\" && echo done"],
+      "allow_args": true,
+      "timeout_seconds": 120
+    }
+  ]
+}

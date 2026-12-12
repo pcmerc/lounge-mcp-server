@@ -1,0 +1,60 @@
+# Media and backups on a network share (SMB or NFS), mounted by the host.
+#
+#   docker compose -f docker-compose.yml -f docker-compose.storage.yml --profile auto up -d
+#
+# Keep accounts and chats (the lounge-data volume) on a local disk: network
+# filesystems don't lock files reliably. Admin → Storage shows where each
+# folder is, what kind of disk it's on and whether the Lounge can write to it.
+#
+# 1. Mount the share on this machine, owned by the Lounge's user (uid 10001).
+#    Keep the password in a root-only file, not in this one:
+#
+#    SMB: /etc/fstab
+#      //nas.lan/lounge  /mnt/lounge  cifs  credentials=/etc/lounge-smb.cred,vers=3.0,seal,uid=10001,gid=10001,file_mode=0600,dir_mode=0700,_netdev,nofail  0 0
+#    with /etc/lounge-smb.cred (chmod 600): username=...  password=...
+#
+#    NFS: /etc/fstab
+#      nas.lan:/export/lounge  /mnt/lounge  nfs  vers=3,hard,timeo=600,_netdev,nofail  0 0
+#    and on the NAS, files owned by uid 10001 (or all_squash,anonuid=10001,anongid=10001)
+#
+#    then: sudo mkdir -p /mnt/lounge/media /mnt/lounge/backups && sudo mount -a
+#
+# 2. In .env: LOUNGE_MEDIA_PATH=/mnt/lounge/media and LOUNGE_BACKUP_PATH=/mnt/lounge/backups
+#
+# The Lounge starts even if the share isn't mounted (nofail), but then writes
+# to the empty folder underneath; Admin → Storage says which it's using.
+#
+# Docker can mount the share itself instead (no fstab), but then the SMB
+# password is kept in the volume's options, which anyone who can run docker
+# can read. See the commented volumes at the end.
+
+x-storage: &storage
+  volumes:
+    - lounge-data:/data
+    - ${LOUNGE_MEDIA_PATH:?set LOUNGE_MEDIA_PATH in .env}:/data/media
+    - ${LOUNGE_BACKUP_PATH:?set LOUNGE_BACKUP_PATH in .env}:/data/backups
+
+services:
+  lounge:
+    <<: *storage
+  lounge-proxy:
+    <<: *storage
+  lounge-local:
+    <<: *storage
+
+# Docker-managed mounts instead of fstab: replace a path above with the
+# volume's name (e.g. lounge-media:/data/media) and uncomment one of these.
+#
+# volumes:
+#   lounge-media:
+#     driver: local
+#     driver_opts:
+#       type: nfs
+#       o: "addr=nas.lan,vers=3,hard,timeo=600"
+#       device: ":/export/lounge/media"
+#   lounge-backups:
+#     driver: local
+#     driver_opts:
+#       type: cifs
+#       o: "addr=nas.lan,username=lounge,password=CHANGE-ME,vers=3.0,seal,uid=10001,gid=10001,file_mode=0600,dir_mode=0700"
+#       device: "//nas.lan/lounge/backups"

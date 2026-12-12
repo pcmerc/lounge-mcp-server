@@ -1,0 +1,14 @@
+{
+  "generators": [
+    {
+      "name": "studio",
+      "url": "http://172.21.5.80:7860",
+      "width": 512,
+      "steps": 25,
+      "cfg_scale": 7,
+      "sampler": "DPM++ 2M",
+      "negative_prompt": "lowres, blurry, bad anatomy, watermark, text",
+      "prompt_prefix": "best quality"
+    }
+  ]
+}

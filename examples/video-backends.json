@@ -1,0 +1,33 @@
+{
+  "generators": [
+    {
+      "name": "ltx",
+      "url": "http://172.21.5.90:8188",
+      "preset": "ltxv",
+      "model": "ltx-video-2b-v0.9.5.safetensors",
+      "text_encoder": "t5xxl_fp16.safetensors",
+      "width": 768,
+      "height": 512,
+      "seconds": 4,
+      "fps": 24,
+      "steps": 30,
+      "cfg": 3
+    },
+    {
+      "name": "wan",
+      "url": "http://172.21.5.90:8188",
+      "preset": "wan22_5b",
+      "model": "wan2.2_ti2v_5B_fp16.safetensors",
+      "text_encoder": "umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+      "vae": "wan2.2_vae.safetensors",
+      "width": 1280,
+      "height": 704,
+      "seconds": 5,
+      "fps": 24,
+      "steps": 20,
+      "cfg": 5,
+      "free_memory": true,
+      "timeout_seconds": 1200
+    }
+  ]
+}

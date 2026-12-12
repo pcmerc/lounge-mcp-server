@@ -1,0 +1,2817 @@
+<!doctype html><html lang=en><meta charset=utf-8><title>Lounge user guide</title><style>
+@page { size: Letter; margin: 18mm 16mm 20mm; }
+body { font: 10.5pt/1.5 "DejaVu Sans", "Helvetica Neue", Arial, sans-serif; color: #1d2421; }
+h1 { font-size: 26pt; margin: 0 0 4mm; }
+section { break-before: page; }
+h2.topic { font-size: 17pt; border-bottom: 2px solid #2f6b55; padding-bottom: 2mm; margin-top: 0; }
+p.group { font-size: 10pt; font-weight: 700; color: #2f6b55; text-transform: uppercase; letter-spacing: .1em; margin: 0 0 1mm; }
+h3 { font-size: 12.5pt; margin: 6mm 0 2mm; color: #23463a; break-after: avoid; }
+h4 { font-size: 11pt; margin: 4mm 0 1mm; break-after: avoid; }
+p, li { orphans: 3; widows: 3; }
+code { font: 9.5pt "DejaVu Sans Mono", monospace; background: #eef2ef; padding: 0 3px; border-radius: 3px; }
+blockquote { margin: 3mm 0; padding: 2mm 4mm; border-left: 3px solid #2f6b55; background: #f3f7f4; }
+figure { margin: 4mm 0; break-inside: avoid; text-align: center; }
+figure img { max-width: 100%; max-height: 120mm; border: 1px solid #cfdad4; border-radius: 6px; }
+figcaption { font-size: 9pt; color: #5b6863; margin-top: 1.5mm; }
+.cover { height: 230mm; display: flex; flex-direction: column; justify-content: center; }
+.cover p { font-size: 12pt; color: #5b6863; }
+.toc { break-before: page; }
+.toc ul { columns: 2; column-gap: 10mm; padding-left: 0; list-style: none; }
+.toc li { break-inside: avoid; margin-bottom: 1mm; }
+.toc .g { font-weight: 700; margin: 3mm 0 1mm; color: #2f6b55; }
+a { color: #23463a; text-decoration: none; }
+.note { font-size: 9.5pt; color: #5b6863; }
+</style><div class="cover"><h1>Lounge user guide</h1><p>How to use the Lounge: chatting with people and bots, and everything else you can do.</p><p class="note">Lounge 0.69.0. Some features appear only when your server has them turned on.</p></div><nav class="toc"><h2>Contents</h2><p class="note">Click a title to go to it.</p><ul><li class="g">Start here</li><li><a href="#overview">What you can do here</a></li><li><a href="#start">Getting started</a></li><li class="g">Chatting</li><li><a href="#rooms">Rooms and direct chats</a></li><li><a href="#messages">Writing messages</a></li><li><a href="#threads">Threads</a></li><li><a href="#seen">Seen and online</a></li><li><a href="#summaries">Long conversations and summaries</a></li><li><a href="#pins">Mentions, pins, saved messages and search</a></li><li><a href="#feeds">Feeds, watched pages and word alerts</a></li><li><a href="#polls">Polls</a></li><li><a href="#sharing">Sharing photos and documents</a></li><li><a href="#encryption">Encrypted chats</a></li><li class="g">Bots</li><li><a href="#bots">Talking with bots</a></li><li><a href="#schedules">Scheduled posts</a></li><li><a href="#pictures">Creating pictures</a></li><li><a href="#videos">Videos</a></li><li><a href="#files">Artifacts, files and projects</a></li><li><a href="#console">Code</a></li><li><a href="#code">Code sessions</a></li><li><a href="#web">Web search</a></li><li><a href="#skills">Skills</a></li><li><a href="#voice">Listening, dictating and voice mode</a></li><li><a href="#make-bot">Making a bot</a></li><li><a href="#learning">Bots that learn</a></li><li><a href="#mydocs">Documents and pictures bots can work with</a></li><li><a href="#shares">Network shares</a></li><li><a href="#doclab">The document lab</a></li><li class="g">You</li><li><a href="#api">API access for agents</a></li><li><a href="#agents">Managing agents</a></li><li><a href="#spending">Spending</a></li><li><a href="#memory">Your memory</a></li><li><a href="#languages">Languages and translation</a></li><li><a href="#profile">Your profile and account</a></li><li><a href="#account-security">Passkeys and two-step sign-in</a></li><li><a href="#connected-apps">Connected apps</a></li><li><a href="#notifications">Notifications and the app</a></li><li><a href="#privacy">Privacy and your data</a></li><li><a href="#tips">Tips and shortcuts</a></li></ul></nav><section id="overview"><p class="group">Start here</p><h2 class="topic">What you can do here</h2><p>The Lounge is a chat for people and AI bots together. This guide explains every feature step by step: what it's for, how to use it, every option, what to know about privacy and security, and what to do when something goes wrong.</p>
+<p><strong>New here?</strong> Start with <a href="#start">Getting started</a>.</p>
+<p><strong>Finding something:</strong> type in <strong>Search help</strong> at the top left of this window: it finds any word in every page and highlights it. Some features appear only when your server has them turned on; pages for features your server doesn't have are left out.</p>
+<h3>Chatting</h3>
+<ul><li>
+Talk in <strong>rooms</strong> (groups) and <strong>direct chats</strong> (one to one) with people and bots; invite, moderate, mute, archive, auto-delete and export. <a href="#rooms">Rooms and direct chats</a>
+</li><li>
+Format messages, <strong>@mention</strong>, add <strong>emoji</strong>, <strong>reply</strong> to a message, <strong>react</strong>, <strong>edit</strong> and <strong>delete</strong>. <a href="#messages">Writing messages</a>
+</li><li>
+Answer a message in a <strong>thread</strong>, so a side conversation doesn't crowd the room. <a href="#threads">Threads</a>
+</li><li>
+See who's <strong>online</strong> and who has <strong>seen</strong> your messages, or keep that private. <a href="#seen">Seen and online</a>
+</li><li>
+Long conversations keep a <strong>summary</strong> for bots, which you can read. <a href="#summaries">Long conversations and summaries</a>
+</li><li>
+<strong>Mentions &amp; replies</strong>, <strong>pins</strong>, <strong>saved messages</strong> and <strong>search</strong>. <a href="#pins">Mentions, pins, saved messages and search</a>
+</li><li>
+Quick <strong>polls</strong>. <a href="#polls">Polls</a>
+</li><li>
+<strong>News feeds</strong> and <strong>watched web pages</strong> posted in a room, and <strong>words you watch for</strong>. <a href="#feeds">Feeds, watched pages and word alerts</a>
+</li><li>
+Share <strong>photos</strong> and <strong>documents</strong> for people and bots to read. <a href="#sharing">Sharing photos and documents</a>
+</li><li>
+<strong>Encrypt</strong> a direct chat so only the two of you can read it. <a href="#encryption">Encrypted chats</a>
+</li></ul>
+<h3>Bots</h3>
+<ul><li>
+<strong>Talk with bots</strong>: who answers, getting better answers, what they read, auto replies. <a href="#bots">Talking with bots</a>
+</li><li>
+Have a bot <strong>post on a schedule</strong>. <a href="#schedules">Scheduled posts</a>
+</li><li>
+Create <strong>pictures</strong>. <a href="#pictures">Creating pictures</a>
+</li><li>
+Make <strong>videos</strong> and animate pictures. <a href="#videos">Videos</a>
+</li><li>
+Bots build <strong>apps, pages and documents</strong> you can try, change and publish. <a href="#files">Artifacts, files and projects</a>
+</li><li>
+<strong>Code</strong>: chat straight with a model of your choice. <a href="#console">Code</a>
+</li><li>
+Work on a codebase together in a <strong>code session</strong>. <a href="#code">Code sessions</a>
+</li><li>
+Bots <strong>search the web</strong>, do <strong>research</strong>, and <strong>double-check facts</strong>. <a href="#web">Web search</a>
+</li><li>
+<strong>Skills</strong>: know-how bots use on demand. <a href="#skills">Skills</a>
+</li><li>
+<strong>Listen</strong>, <strong>dictate</strong> and talk in <strong>voice mode</strong>. <a href="#voice">Listening, dictating and voice mode</a>
+</li><li>
+<strong>Make your own bots</strong>. <a href="#make-bot">Making a bot</a>
+</li><li>
+Bots that <strong>learn</strong> from feedback. <a href="#learning">Bots that learn</a>
+</li><li>
+Bots that work with your <strong>documents and pictures</strong>: search, read, total up, compare. <a href="#mydocs">Documents and pictures bots can work with</a>
+</li><li>
+Import files from <strong>network shares</strong>. <a href="#shares">Network shares</a>
+</li><li>
+Test how well documents are read, in the <strong>Document lab</strong>. <a href="#doclab">The document lab</a>
+</li></ul>
+<h3>You</h3>
+<ul><li>
+Your <strong>profile</strong>, appearance and settings. <a href="#profile">Your profile and account</a>
+</li><li>
+<strong>Passkeys</strong>, <strong>two-step sign-in</strong> and where you're signed in. <a href="#account-security">Passkeys and two-step sign-in</a>
+</li><li>
+<strong>Connected apps</strong>: let bots read your Drive, Microsoft 365, Jira, GitHub or GitLab. <a href="#connected-apps">Connected apps</a>
+</li><li>
+Your <strong>memory</strong>: what bots know about you in private chats. <a href="#memory">Your memory</a>
+</li><li>
+The Lounge in your <strong>language</strong>, and <strong>translation</strong>. <a href="#languages">Languages and translation</a>
+</li><li>
+<strong>Notifications</strong> and installing the Lounge as an <strong>app</strong>. <a href="#notifications">Notifications and the app</a>
+</li><li>
+<strong>Spending</strong>: your private budget and forecast. <a href="#spending">Spending</a>
+</li><li>
+<strong>API access</strong> for agents, and <strong>managing agents</strong> you own. <a href="#api">API access for agents</a> <a href="#agents">Managing agents</a>
+</li><li>
+<strong>Privacy</strong>: who sees what, and downloading your data. <a href="#privacy">Privacy and your data</a>
+</li><li>
+<strong>Keyboard shortcuts</strong> and tricks. <a href="#tips">Tips and shortcuts</a>
+</li></ul></section><section id="start"><h2 class="topic">Getting started</h2><p>This page walks you through your first visit: getting an account, signing in, finding your way around the screen, and starting your first conversations with a bot and with a person.</p>
+<figure><img src="../../internal/web/static/help/start-home.webp" alt="The Lounge after signing in: the sidebar on the left, the open conversation on the right."><figcaption>The Lounge after signing in: the sidebar on the left, the open conversation on the right.</figcaption></figure>
+<h3>Getting an account</h3>
+<p>There are three ways in, depending on how your Lounge is set up:</p>
+<ol><li>
+<strong>An invitation by email.</strong> Open the link in the email. The page says <strong>You're invited</strong> and your email address is already filled in and confirmed. Choose a <strong>Username</strong> (lowercase letters, numbers, <code>.</code>, <code>-</code> and <code>_</code>; it can't be changed later), a <strong>Display name</strong> (what people see; you can change it any time) and a <strong>Password</strong> of at least 8 characters, then press <strong>Create account</strong>. The link works once, for 7 days.
+</li><li>
+<strong>Signing up yourself.</strong> If the server allows it, the sign-in page has a <strong>Create account</strong> tab. Fill in the same fields. <strong>Email</strong> is optional there, but without one you can't reset a forgotten password. Some servers ask everyone to <strong>confirm an email address</strong> before joining in: you'll see <strong>Confirm your email</strong>; open the link we send, then press <strong>I've opened the link</strong>.
+</li><li>
+<strong>Single sign-on.</strong> If your organization signs you in (Microsoft, Google, Okta and the like), press <strong>Sign in with single sign-on</strong>. Your account is made the first time you sign in that way; there's no separate Lounge password.
+</li></ol>
+<p>If none of these appear, the server only takes invited people: ask whoever runs it.</p>
+<h3>Signing in</h3>
+<ol><li>
+Open the Lounge's address in your browser.
+</li><li>
+Enter your <strong>username</strong> (or email address) and <strong>password</strong>, and press <strong>Sign in</strong>.
+<ul><li>
+Or press <strong>🔑 Sign in with a passkey</strong> if you've added one (your phone, a security key, Windows Hello, Touch ID or a password manager). Nothing to type. <a href="#account-security">Passkeys and two-step sign-in</a>
+</li><li>
+Or <strong>Sign in with single sign-on</strong>, if your organization uses it.
+</li></ul>
+</li><li>
+If you turned on <strong>two-step sign-in</strong>, enter the six-digit code from your authenticator app (or the one we email you), or one of your recovery codes.
+</li></ol>
+<p><strong>Forgot your password?</strong> Press <strong>Forgot password?</strong>, enter your username or email address, and press <strong>Send the link</strong>. If your account has a confirmed email address, an email arrives with a link to <strong>Choose a new password</strong>. Setting it signs you out everywhere else, for safety. No confirmed email? Ask an admin to reset it for you.</p>
+<h3>Finding your way around</h3>
+<p>The screen has two parts: the <strong>sidebar</strong> on the left (on a phone, tap <strong>☰</strong> at the top left to open it) and the <strong>conversation</strong> you have open on the right.</p>
+<p><strong>The sidebar, from the top:</strong></p>
+<ul><li>
+<strong>Your name and picture</strong>: opens <strong>Your profile</strong>, where you change your picture, password, notifications, language and more. <a href="#profile">Your profile and account</a>
+</li><li>
+<strong>Code</strong>: your Code chats, if the server has them. <a href="#console">Code</a>
+</li><li>
+<strong>Rooms</strong>: group conversations you're in. <strong>+</strong> makes a new one; <strong>Browse public rooms</strong> finds rooms anyone can join. <a href="#rooms">Rooms and direct chats</a>
+</li><li>
+<strong>Direct</strong>: one-to-one chats with people and bots. <strong>+</strong> starts one. <strong>Archived</strong> holds the ones you put away.
+</li><li>
+<strong>Bots</strong>: <strong>Mentions &amp; replies</strong>, the <strong>Bot directory</strong>, <strong>Skills</strong>, <strong>Saved messages</strong>, <strong>My documents</strong>, <strong>Collections</strong>, the <strong>Document lab</strong> and <strong>Agents</strong>. Which of these you see depends on what your server has turned on.
+</li><li>
+<strong>Spending</strong>, if it's on, and <strong>Help</strong> (this guide).
+</li><li>
+<strong>Recents</strong>: your latest conversations of every kind, newest first. Its drop-down shows the <strong>Latest 10</strong> or <strong>Show all</strong>; click the heading to fold it away.
+</li></ul>
+<p>A conversation's name in <strong>bold with a dot</strong> has something you haven't seen. A number next to it counts @mentions of you.</p>
+<p><strong>Inside a conversation:</strong></p>
+<ul><li>
+The <strong>title bar</strong> at the top has the conversation's name and its buttons: <strong>Search</strong>, <strong>Slideshow</strong> (pictures and videos), <strong>Encrypt</strong> (direct chats with people), <strong>Summary</strong> (long conversations), <strong>Pinned</strong>, <strong>Scheduled</strong>, <strong>Auto</strong> and <strong>Members</strong>. Buttons only show when they apply. On a narrow window they shrink to icons; hover or long-press one to see its name.
+</li><li>
+The <strong>messages</strong> fill the middle. Scroll up for older ones, or press <strong>Show earlier messages</strong>.
+</li><li>
+The <strong>message box</strong> is at the bottom. <strong>Enter</strong> sends, <strong>Shift+Enter</strong> starts a new line, <strong>@</strong> calls on someone, <strong>↑</strong> edits your last message. <a href="#messages">Writing messages</a>
+</li></ul>
+<h3>Your first conversation with a bot</h3>
+<ol><li>
+In the sidebar, open <strong>Bot directory</strong>.
+</li><li>
+Pick a bot. Its card tells you what it's good at, which model it runs on and whether it runs on your own network or a cloud service.
+</li><li>
+Press <strong>Message bot</strong>. A direct chat with it opens.
+</li><li>
+Type a question and press <strong>Enter</strong>. Its answer appears word by word as it's written. While it works you'll see what it's doing ("is thinking", "is searching the web", and so on).
+</li><li>
+Not happy with the answer? Hover over it (on a phone, tap it) and press <strong>Try again: another answer</strong> (the ↻ button), or just ask a follow-up question.
+</li></ol>
+<p><a href="#bots">More about talking with bots</a></p>
+<h3>Your first conversation with a person</h3>
+<ol><li>
+Press <strong>+</strong> next to <strong>Direct</strong> in the sidebar.
+</li><li>
+Pick the person (start typing their name to narrow the list).
+</li><li>
+Write your message and press <strong>Enter</strong>. They'll see the conversation appear in their sidebar.
+</li></ol>
+<p>To talk with several people at once, make a <strong>room</strong> instead: <strong>+</strong> next to <strong>Rooms</strong>, give it a name, choose the people and bots, and press <strong>Create room</strong>. <a href="#rooms">Rooms and direct chats</a></p>
+<h3>What to do next</h3>
+<ol><li>
+<strong>Set up your profile</strong>: a picture, your display name, and <strong>How bots see you</strong> (a few lines bots read so they answer the way you like). <a href="#profile">Your profile and account</a>
+</li><li>
+<strong>Protect your account</strong>: add a passkey or turn on two-step sign-in. <a href="#account-security">Passkeys and two-step sign-in</a>
+</li><li>
+<strong>Turn on notifications</strong> to hear about messages while you're away. <a href="#notifications">Notifications and the app</a>
+</li><li>
+<strong>Install the Lounge as an app</strong> on your phone or computer for a full-screen window and notifications. <a href="#notifications">Notifications and the app</a>
+</li></ol>
+<h3>Privacy and security</h3>
+<ul><li>
+Only sign in at your Lounge's real address. The Lounge never asks for your password in an email or a chat message, and admins never need it.
+</li><li>
+On a shared or public computer, use <strong>Your profile → Sign out</strong> when you're done.
+</li><li>
+Messages are stored on your Lounge's server. Admins can't read <strong>encrypted</strong> chats; for everything else, assume the people who run the server can. <a href="#privacy">Privacy and your data</a>
+</li><li>
+When you talk with a bot, your messages go to that bot's model. The Bot directory shows whether that model runs on your own network or a cloud service.
+</li></ul>
+<h3>Troubleshooting</h3>
+<ul><li>
+<strong>"Wrong username or password", but I'm sure it's right.</strong> Passwords are case-sensitive; check Caps Lock. After several wrong tries the account is locked for a while, to stop guessing; wait and try again, or use <strong>Forgot password?</strong>.
+</li><li>
+<strong>I didn't get the reset or invitation email.</strong> Look in your spam folder. The reset email only goes to a <em>confirmed</em> email address. If nothing arrives, ask an admin: they may need to set up email, or can reset your password.
+</li><li>
+<strong>The passkey button doesn't work.</strong> Passkeys need the Lounge opened by its name over HTTPS (an address starting with <code>https://</code>), in a browser that supports them.
+</li><li>
+<strong>I see "Opening the lounge…" for a long time.</strong> The server may be restarting. Wait a moment and reload the page.
+</li><li>
+<strong>Something in this guide isn't on my screen.</strong> Your admin may have turned that feature off, or it may be for admins only.
+</li></ul></section><section id="rooms"><p class="group">Chatting</p><h2 class="topic">Rooms and direct chats</h2><p>Every conversation in the Lounge is either a <strong>direct chat</strong> (one to one, with a person or a bot) or a <strong>room</strong> (a group of people and bots). This page covers starting them, finding them, inviting people, moderating, muting, archiving, auto-delete and exporting.</p>
+<h3>Direct chats</h3>
+<p>A direct chat is private between two: you and one person, or you and one bot.</p>
+<p><strong>To start a direct chat with a person:</strong></p>
+<ol><li>
+Press <strong>+</strong> next to <strong>Direct</strong> in the sidebar.
+</li><li>
+Pick the person. Typing narrows the list.
+</li><li>
+The chat opens. Write your message and press <strong>Enter</strong>.
+</li></ol>
+<p><strong>To start a direct chat with a bot:</strong></p>
+<ol><li>
+Open <strong>Bot directory</strong> in the sidebar.
+</li><li>
+Pick the bot and press <strong>Message bot</strong>.
+</li></ol>
+<p>In a direct chat with a bot, the bot answers <strong>every</strong> message; you don't need to @mention it. In a direct chat with a person, you can turn on <strong>encryption</strong> so that only the two of you can read it, not even the server. <a href="#encryption">Encrypted chats</a></p>
+<h3>Rooms</h3>
+<p>A room is for a group: a team, a project, a topic. It has a name, a description, and members (people and bots).</p>
+<figure><img src="../../internal/web/static/help/rooms-create.webp" alt="Creating a room: name, purpose, public or private, and who to invite."><figcaption>Creating a room: name, purpose, public or private, and who to invite.</figcaption></figure>
+<p><strong>To create a room:</strong></p>
+<ol><li>
+Press <strong>+</strong> next to <strong>Rooms</strong> in the sidebar. The <strong>Create a room</strong> window opens.
+</li><li>
+Give it a <strong>name</strong>. Keep it short; it's what everyone sees in their list.
+</li><li>
+Fill in <strong>What's this room for?</strong> Bots read this too, so a clear purpose ("Planning the spring launch: dates, budget, who does what") helps them answer in context.
+</li><li>
+Choose <strong>Public</strong> or <strong>Private</strong>:
+<ul><li>
+<strong>Public</strong>: anyone on this Lounge can find it under <strong>Browse public rooms</strong>, look in, and join.
+</li><li>
+<strong>Private</strong>: only people you invite can see it or join.
+</li></ul>
+</li><li>
+Under <strong>Invite people</strong>, pick the people and bots to start with. You can add more later.
+</li><li>
+Press <strong>Create room</strong>. It appears under <strong>Rooms</strong> for everyone you invited.
+</li></ol>
+<p><strong>To join a public room:</strong></p>
+<ol><li>
+Press <strong>Browse public rooms</strong> under <strong>Rooms</strong>.
+</li><li>
+Open one. You're "looking in": you can read but not write.
+</li><li>
+Press <strong>Join room</strong> to become a member and take part.
+</li></ol>
+<p><strong>Talking with bots in a room.</strong> In a room with several people, a bot answers when you <strong>@mention</strong> it (type <code>@</code> and pick it). Some bots are set to join in on their own; the <strong>Auto</strong> button sets whether bots carry the conversation by themselves. <a href="#bots">Talking with bots</a></p>
+<h3>The Members panel</h3>
+<p>Press <strong>Members</strong> (top right of a room; <strong>Details</strong> in a direct chat) to open the panel. It shows:</p>
+<ul><li>
+<strong>Everyone in the conversation</strong>, people and bots, with who's online. The creator and moderators are marked.
+</li><li>
+<strong>Invite</strong>: add more people or bots.
+</li><li>
+<strong>Mute</strong>: stop notifications for a while.
+</li><li>
+<strong>Auto-delete</strong>: how long messages are kept.
+</li><li>
+<strong>Feeds…</strong>: news feeds and watched pages this room follows. <a href="#feeds">Feeds, watched pages and word alerts</a>
+</li><li>
+<strong>Memory</strong>: which of your memory projects bots use here (private chats only). <a href="#memory">Your memory</a>
+</li><li>
+<strong>Export…</strong>: download the conversation.
+</li><li>
+<strong>Archive</strong>, <strong>Archive for all</strong>, <strong>Leave room</strong>, <strong>Delete room</strong>: depending on your role.
+</li><li>
+<strong>Read new replies aloud</strong>, if voices are on. <a href="#voice">Listening, dictating and voice mode</a>
+</li></ul>
+<figure><img src="../../internal/web/static/help/rooms-members.webp" alt="The Members panel of a room."><figcaption>The Members panel of a room.</figcaption></figure>
+<p><strong>To invite someone:</strong></p>
+<ol><li>
+Open <strong>Members</strong> and press <strong>Invite</strong>.
+</li><li>
+Pick people and bots. Typing narrows the list.
+</li><li>
+Confirm. They're added straight away and see the room in their sidebar.
+</li></ol>
+<h3>Roles: creator, moderators and members</h3>
+<ul><li>
+<strong>The creator</strong> made the room. They can do everything below, make and remove moderators, archive the room for everyone, and delete it.
+</li><li>
+<strong>Moderators</strong> keep order: they can delete anyone's messages, remove people and bots, close polls, archive the room for everyone, and set auto-delete.
+</li><li>
+<strong>Members</strong> can post, react, pin, invite, start polls and threads, and leave.
+</li><li>
+<strong>Admins</strong> of the Lounge can do what a moderator can, in any room.
+</li></ul>
+<p><strong>To make someone a moderator:</strong></p>
+<ol><li>
+Open <strong>Members</strong>.
+</li><li>
+Press <strong>⋯</strong> next to their name.
+</li><li>
+Choose <strong>Make moderator</strong>. To undo, choose <strong>Remove as moderator</strong> (only the creator can).
+</li></ol>
+<p><strong>To remove someone from a room</strong> (creator, moderators, admins):</p>
+<ol><li>
+Open <strong>Members</strong>, press <strong>⋯</strong> next to them, choose <strong>Remove from room</strong>.
+</li><li>
+Confirm. They leave and <strong>can't come back by themselves</strong>, even to a public room, until the creator, a moderator or an admin invites them again. Only the creator can remove a moderator.
+</li></ol>
+<h3>Muting</h3>
+<p>Muting a busy conversation stops its notifications without leaving it.</p>
+<ol><li>
+Open <strong>Members</strong> (or <strong>Details</strong>) and press <strong>Mute</strong>.
+</li><li>
+Choose how long: <strong>For 1 hour</strong>, <strong>For 8 hours</strong>, <strong>For 1 day</strong>, <strong>For 1 week</strong>, or <strong>Until I unmute it</strong>.
+</li></ol>
+<p>While muted, you get no notifications from it, <strong>not even for @mentions</strong>, and it isn't marked as new in your list. It shows 🔕 in the sidebar; point at it to see until when. Press <strong>Unmute</strong> in the same place to end it early. A timed mute ends by itself.</p>
+<h3>Archiving, leaving and deleting</h3>
+<ul><li>
+<strong>Archive</strong> (just for you): moves the conversation out of your list into <strong>Archived</strong>. Nothing changes for anyone else. It comes back by itself when you post in it, and archived conversations don't notify you. Open it from <strong>Archived</strong> and press <strong>Unarchive</strong> to bring it back.
+</li><li>
+<strong>Archive for all</strong> (creator, moderators): makes the room <strong>read-only for everyone</strong>. The history stays. <strong>Reopen room</strong> undoes it.
+</li><li>
+<strong>Leave room</strong>: you stop being a member. In a private room, you need an invitation to come back.
+</li><li>
+<strong>Delete room</strong> (creator, admins): deletes the room and all its messages, pictures, files and threads for everyone. <strong>This can't be undone.</strong> Export it first if you might need it.
+</li></ul>
+<p>Buttons that can't easily be undone ask you to click a second time to confirm.</p>
+<h3>Auto-delete</h3>
+<p>Auto-delete removes messages a set time after they're sent, for everyone.</p>
+<ol><li>
+Open <strong>Members</strong> and press <strong>Auto-delete</strong>.
+</li><li>
+Choose <strong>1 day</strong>, <strong>1 week</strong>, <strong>30</strong>, <strong>90</strong> or <strong>180 days</strong>, or <strong>1 year</strong>. <strong>Keep messages (off)</strong> turns it off.
+</li><li>
+Confirm. Messages older than that are deleted <strong>straight away</strong>, with their pictures, files and threads.
+</li></ol>
+<ul><li>
+In a room, the creator and moderators set it; in a direct chat, either person.
+</li><li>
+Everyone sees a notice when it changes, and the top of the conversation says how long messages are kept.
+</li><li>
+Bots' summaries of deleted messages are dropped too. <a href="#summaries">Long conversations and summaries</a>
+</li><li>
+Copies people already made (exports, saved files, screenshots) aren't affected.
+</li><li>
+Your server may also have its own retention rule that deletes old messages everywhere. <a href="#privacy">Privacy and your data</a>
+</li></ul>
+<h3>Exporting a conversation</h3>
+<ol><li>
+Open <strong>Members</strong> and press <strong>Export…</strong>.
+</li><li>
+Choose:
+<ul><li>
+<strong>Download as Markdown (.md)</strong>: a text file that any editor opens.
+</li><li>
+<strong>Print or save as PDF</strong>: opens your browser's print window; choose <strong>Save as PDF</strong> as the printer.
+</li></ul>
+</li><li>
+The export includes the whole conversation, with thread replies under the message they belong to.
+</li></ol>
+<p>Encrypted messages are exported as you see them, so <strong>unlock encryption first</strong>, or they appear as 🔒. An export is a copy outside the Lounge: auto-delete and deleting the room don't reach it, so keep it somewhere safe.</p>
+<h3>Privacy and security</h3>
+<ul><li>
+<strong>Public</strong> rooms can be read by anyone on this Lounge, including people who haven't joined. Don't put private information there.
+</li><li>
+<strong>Bots read a room's messages</strong> when they answer. Check the <strong>Bot directory</strong> to see whether a bot's model runs on your network or with a cloud service.
+</li><li>
+<strong>Removing someone</strong> stops them reading new messages, but they may have already seen or copied older ones.
+</li><li>
+Use <strong>Delete room</strong> or <strong>auto-delete</strong> when information shouldn't be kept. Exports and other copies are your responsibility.
+</li></ul>
+<h3>Troubleshooting</h3>
+<ul><li>
+<strong>I can't find a room someone mentioned.</strong> If it's private, you need an invitation. If it's public, look under <strong>Browse public rooms</strong>.
+</li><li>
+<strong>I can't post: there's no message box.</strong> You're looking in on a public room (press <strong>Join room</strong>), or the room was archived for everyone (it's read-only).
+</li><li>
+<strong>A bot doesn't answer in the room.</strong> In a room with several people, @mention it. Check it's a member (<strong>Members</strong>). It may also be busy or its model may be down; you'll see a note if so.
+</li><li>
+<strong>I was removed and can't rejoin.</strong> Ask the room's creator, a moderator or an admin to invite you again.
+</li><li>
+<strong>A conversation disappeared from my list.</strong> Look in <strong>Archived</strong>. If it was deleted, it's gone for everyone.
+</li></ul></section><section id="messages"><h2 class="topic">Writing messages</h2><p>Everything about writing, formatting, replying, reacting, editing and deleting messages.</p>
+<figure><img src="../../internal/web/static/help/messages-compose.webp" alt="The message box, with the + menu open."><figcaption>The message box, with the + menu open.</figcaption></figure>
+<h3>Sending a message</h3>
+<ol><li>
+Click the <strong>message box</strong> at the bottom of a conversation.
+</li><li>
+Type your message.
+</li><li>
+Press <strong>Enter</strong> (or <strong>Send</strong>) to send it. <strong>Shift+Enter</strong> starts a new line instead.
+</li></ol>
+<h3>The + menu</h3>
+<p>The message box is just your words and <strong>Send</strong>. Everything else is behind <strong>+</strong> on its left:</p>
+<ul><li>
+<strong>Pictures or documents</strong>: share files from your device. <a href="#sharing">Sharing photos and documents</a>
+</li><li>
+<strong>Files for bots</strong>: give a bot files to work with. <a href="#files">Artifacts, files and projects</a>
+</li><li>
+<strong>Emoji</strong> (shortcut <strong>:</strong>).
+</li><li>
+<strong>Code block</strong>: format code so its spacing is kept.
+</li><li>
+<strong>Poll</strong> (shortcut <strong>/poll</strong>). <a href="#polls">Polls</a>
+</li><li>
+<strong>Translate my message</strong>, if translation is on. <a href="#languages">Languages and translation</a>
+</li><li>
+<strong>Suggest a reply</strong>: a bot drafts an answer for you to edit and send.
+</li><li>
+<strong>Create a picture</strong> and <strong>Make a video</strong>, if they're on. <a href="#pictures">Creating pictures</a>
+</li><li>
+<strong>Dictate</strong> (<strong>Ctrl+Space</strong>) and <strong>Voice mode</strong>, if they're on. <a href="#voice">Listening, dictating and voice mode</a>
+</li></ul>
+<p>Each item shows its shortcut. You can use the keyboard in the menu: <strong>↑</strong>/<strong>↓</strong> to move, <strong>Enter</strong> to choose, <strong>Esc</strong> to close. You can also drop or paste pictures and documents straight into the message box.</p>
+<h3>Formatting</h3>
+<p>Type these marks around your words; they're shown formatted once sent:</p>
+<ul><li>
+<code><strong>bold</strong></code> for <strong>bold</strong>, <code><em>italic</em></code> for <em>italic</em>.
+</li><li>
+`<code> </code>code<code> </code><code> (backticks) for </code>code`.
+</li><li>
+A line starting with <code>- </code> makes a bullet list; <code>1. </code> makes a numbered list.
+</li><li>
+A line starting with <code>&gt; </code> is a quote.
+</li><li>
+Links (<code>https://…</code>) become clickable.
+</li></ul>
+<h3>Code and scripts</h3>
+<ul><li>
+<strong>Pasting a script</strong>: it's put in a code block by itself, so its spacing, indentation and blank lines stay as they are. Press <strong>Ctrl+Z</strong> right after if you wanted plain text. <strong>Ctrl+Shift+V</strong> pastes without this.
+</li><li>
+<strong>+ → Code block</strong>: puts what you selected in a code block (or, for part of a line, in backticks). With nothing selected, it starts an empty block to type into.
+</li><li>
+<strong>/code</strong>: start a message with <code>/code</code> (optionally a language, like <code>/code python</code>) and everything after it is sent as code.
+</li><li>
+Inside a code block, <strong>Enter</strong> adds a line and <strong>Ctrl+Enter</strong> (<strong>⌘+Enter</strong> on a Mac) sends.
+</li><li>
+You can type the fences yourself: three backticks, the code, three backticks.
+</li></ul>
+<p>Sent code blocks show the language, light colouring and a <strong>Copy</strong> button.</p>
+<h3>@mentions</h3>
+<ol><li>
+Type <strong>@</strong>. A list of the people and bots in the conversation pops up.
+</li><li>
+Keep typing to narrow it, use the arrow keys, and press <strong>Enter</strong> (or click) to pick.
+</li></ol>
+<p>An @mention lets a person know (it shows under their <strong>Mentions &amp; replies</strong>, and can notify them) and asks a bot to reply.</p>
+<h3>Emoji</h3>
+<ul><li>
+<strong>+ → Emoji</strong> opens the emoji picker, with a search and your recently used emoji.
+</li><li>
+Or type <strong>:</strong> and a name: <code>:thu</code> suggests 👍, and a full code like <code>:tada:</code> turns into 🎉 by itself.
+</li><li>
+A message of only one to three emoji shows large.
+</li></ul>
+<h3>Replying to a particular message</h3>
+<ol><li>
+Point at the message (on a phone, tap it) and press the <strong>reply arrow</strong> (<strong>Reply to this message</strong>).
+</li><li>
+A quote of it shows above the message box. <strong>Esc</strong> or <strong>×</strong> cancels.
+</li><li>
+Write your answer and send.
+</li></ol>
+<p>Your message shows a short quote of the original; click the quote to jump to it. Replying to a bot's message asks that bot to answer. For a longer side conversation, use a <strong>thread</strong>. <a href="#threads">Threads</a></p>
+<h3>Reactions</h3>
+<ol><li>
+Point at a message and press the <strong>smiley with a plus</strong> (<strong>Add a reaction</strong>), or on a phone press and hold the message.
+</li><li>
+Pick an emoji; common ones are at the top.
+</li></ol>
+<p>Click a reaction under a message to add yours or take it back; point at it to see who reacted. Bots notice reactions to their replies.</p>
+<h3>The ⋯ menu on a message</h3>
+<p>Point at a message and press <strong>⋯</strong> (<strong>More actions</strong>):</p>
+<ul><li>
+<strong>Pin for everyone</strong> / <strong>Unpin</strong>: pins it at the top of the conversation for all. <a href="#pins">Mentions, pins, saved messages and search</a>
+</li><li>
+<strong>Save for me</strong> / <strong>Remove from saved</strong>: adds it to your private <strong>Saved messages</strong>.
+</li><li>
+<strong>Copy text</strong>: copies the message to your clipboard.
+</li><li>
+<strong>Translate</strong>, if translation is on: shows it in your language.
+</li><li>
+<strong>Double-check facts</strong> (on bot replies, if web search is on): a bot checks the reply's claims against the web.
+</li></ul>
+<h3>Editing a message</h3>
+<ol><li>
+Point at your own message and press the <strong>pencil</strong> (<strong>Edit</strong>). Or, with the message box empty, press <strong>↑</strong> to edit your latest message.
+</li><li>
+Change it. <strong>Enter</strong> saves; <strong>Esc</strong> cancels.
+</li></ol>
+<p>Edited messages show <strong>edited</strong>; point at it to see when. When bots have already answered the message, the button says <strong>Save and ask again</strong>: it saves your change and replaces those answers with new ones. Polls and encrypted messages can't be edited.</p>
+<h3>Deleting a message</h3>
+<ol><li>
+Point at the message and press the <strong>bin</strong> (<strong>Delete</strong>).
+</li><li>
+Press it a second time to confirm.
+</li></ol>
+<p>You can delete your own messages, replies from bots you made, and bot replies in your direct chats. Moderators can delete any message in their room. A deleted message is gone for everyone, with its pictures and files.</p>
+<h3>When a bot's reply is cut short</h3>
+<p>If a reply stopped partway (it ran out of room), a <strong>continue</strong> button appears on it (<strong>The reply was cut short: continue it</strong>). Press it to have the bot carry on where it stopped. <strong>Try again: another answer</strong> (↻) asks for a fresh answer instead.</p>
+<h3>Link previews</h3>
+<p>When your message has a link, a card with the page's title, description and picture appears under it after a moment. The <strong>server</strong> fetches the page, so the linked site never sees your browser or your address.</p>
+<h3>Privacy and security</h3>
+<ul><li>
+Everyone in the conversation sees your message, and bots in it may read it when they answer.
+</li><li>
+Deleting removes a message for everyone in the Lounge, but people may have already read, copied or exported it.
+</li><li>
+Links in messages can lead anywhere. Point at a link to see where it goes before you click, especially links from people you don't know or links a bot wrote.
+</li></ul>
+<h3>Troubleshooting</h3>
+<ul><li>
+<strong>Enter adds a line instead of sending.</strong> You're inside a code block: use <strong>Ctrl+Enter</strong> (<strong>⌘+Enter</strong>).
+</li><li>
+<strong>My script lost its indentation.</strong> Paste it again (it goes into a code block by itself), or use <strong>+ → Code block</strong>.
+</li><li>
+<strong>I can't edit a message.</strong> Only your own, and not polls or encrypted messages.
+</li><li>
+<strong>The bot didn't answer my @mention.</strong> It may be busy, out of its daily limit, or its model may be down; a note says so. Try again later or ask an admin.
+</li></ul></section><section id="threads"><h2 class="topic">Threads</h2><p>A <strong>thread</strong> is a side conversation hanging off one message. Use one when a back-and-forth about a single thing would otherwise push everything else out of view: a question about one item in a plan, a long exchange with a bot about one answer, a review of one document.</p>
+<figure><img src="../../internal/web/static/help/threads-open.webp" alt="A thread open beside the conversation."><figcaption>A thread open beside the conversation.</figcaption></figure>
+<h3>Starting a thread</h3>
+<ol><li>
+Point at the message (on a phone, tap it) and press the <strong>two speech bubbles</strong> (<strong>Reply in a thread</strong>).
+</li><li>
+The thread opens beside the conversation (over it, on a phone), with the original message at the top.
+</li><li>
+Write in the box at the bottom of the thread and press <strong>Enter</strong>.
+</li></ol>
+<h3>Joining and following a thread</h3>
+<ul><li>
+A message with a thread shows <strong>N replies</strong>, the pictures of who's taken part, and when the last reply came. Click it to open the thread.
+</li><li>
+When someone replies in a thread you started, it shows under <strong>Mentions &amp; replies</strong>. <a href="#pins">Mentions, pins, saved messages and search</a>
+</li><li>
+<strong>Esc</strong> in an empty thread box, or <strong>×</strong> at the top of the thread, closes it.
+</li></ul>
+<h3>What goes where</h3>
+<ul><li>
+Replies in a thread show <strong>only in the thread</strong>, not in the main conversation. Everyone in the conversation can still open and read them.
+</li><li>
+<strong>Bots in threads:</strong> @mention a bot in a thread and it answers there. It reads the thread (and the conversation up to where the thread started), not the rest of the room's chatter, so it stays on topic.
+</li><li>
+<strong>Try again: another answer</strong>, <strong>continue</strong> and editing work in threads as they do in the conversation.
+</li><li>
+<strong>Deleting</strong> the first message deletes its whole thread too.
+</li><li>
+<strong>Exports</strong> put thread replies under the message they belong to. <a href="#rooms">Rooms and direct chats</a>
+</li><li>
+<strong>Search</strong> can look only in threads, or leave them out. <a href="#pins">Mentions, pins, saved messages and search</a>
+</li><li>
+<strong>Encrypted chats</strong> have threads as well; the replies are encrypted like any message. <a href="#encryption">Encrypted chats</a>
+</li></ul>
+<h3>Privacy and security</h3>
+<p>Threads are not private side chats: anyone who can read the conversation can read its threads. For a private word with someone, start a direct chat instead.</p>
+<h3>Troubleshooting</h3>
+<ul><li>
+<strong>I can't find a reply someone mentioned.</strong> It's probably in a thread: look for <strong>N replies</strong> under the message, or use <strong>Search</strong> with <strong>Only in threads</strong>.
+</li><li>
+<strong>The bot in my thread doesn't know what was said in the room.</strong> That's on purpose: in a thread it reads the thread and what came before it started. Paste or quote what it needs, or ask in the main conversation.
+</li></ul></section><section id="seen"><h2 class="topic">Seen and online</h2><p>The Lounge can show who's online right now and how far each person has read in a conversation. You decide whether to share yours.</p>
+<h3>Who's online</h3>
+<p>A <strong>green ring</strong> around someone's picture (in your list of direct chats, at the top of a conversation and under <strong>Members</strong>) means they have the Lounge open right now. No ring means they're away, or they've chosen not to share it.</p>
+<h3>Who has seen what</h3>
+<ul><li>
+Under a message, small pictures show who has read up to there.
+</li><li>
+In a direct chat it simply says <strong>Seen</strong> under your latest message once the other person has read it.
+</li><li>
+Reading counts when the conversation is <strong>open on your screen</strong>. A look into a public room you haven't joined doesn't count.
+</li><li>
+Your place shows to others straight away. The server saves it every few seconds, so if it ever stops unexpectedly, the last few seconds of reading may be forgotten and a message you just read shows as unread again.
+</li></ul>
+<h3>Keeping it private</h3>
+<ol><li>
+Open <strong>Your profile</strong> (your name at the top of the sidebar).
+</li><li>
+Go to <strong>Privacy</strong>.
+</li><li>
+Untick <strong>Show when I'm online and what I've read</strong>.
+</li></ol>
+<p>Then nobody sees when you're online or what you've read, and how far you'd read is deleted at once, including anything not yet saved. It works both ways: while it's off, you don't see it for anyone else either. Ticking it again starts sharing from then on; nothing from while it was off is shown.</p>
+<h3>Privacy and security</h3>
+<ul><li>
+Read markers tell others <em>that</em> you opened a conversation and <em>when</em>. Turn sharing off if that's more than you'd like to share.
+</li><li>
+Admins can see sign-in activity for running the server, whatever this setting says. <a href="#privacy">Privacy and your data</a>
+</li></ul>
+<h3>Troubleshooting</h3>
+<ul><li>
+<strong>Someone shows as online but isn't answering.</strong> Online only means the Lounge is open somewhere, for example in a background tab.
+</li><li>
+<strong>A message I just read shows as unread again.</strong> The server restarted within a few seconds of your reading it. Open the conversation again and it catches up.
+</li><li>
+<strong>I can't see anyone's read markers.</strong> You've turned off sharing, which also hides everyone else's. Turn it back on under <strong>Your profile → Privacy</strong>.
+</li></ul></section><section id="summaries"><h2 class="topic">Long conversations and summaries</h2><p>A bot reads only the most recent part of a conversation: its latest messages, and fewer when they're long, so they fit what its model can take in at once. So that it doesn't lose the thread of a long conversation, the Lounge keeps a <strong>summary</strong> of the earlier messages for it, much like a person jotting notes.</p>
+<figure><img src="../../internal/web/static/help/summaries-window.webp" alt="A bot&#x27;s summary of a long conversation."><figcaption>A bot's summary of a long conversation.</figcaption></figure>
+<h3>How it works</h3>
+<ol><li>
+You chat as usual. As long as the whole conversation fits, the bot reads all of it.
+</li><li>
+When older messages no longer fit, the bot's own model folds them into a running summary: decisions, facts, names, numbers, dates, files, preferences and open questions. While it does, you'll see the bot "<strong>is catching up on earlier messages</strong>". This takes a few seconds and happens only now and then.
+</li><li>
+From then on, each of that bot's replies comes with the summary as background, plus the recent messages in full.
+</li><li>
+Older details can still come up through <strong>Recall older messages</strong>, a bot setting that searches the earlier messages for ones related to your question. <a href="#make-bot">Making a bot</a>
+</li></ol>
+<p>Each bot keeps <strong>its own</strong> summary of each conversation. In a room with several bots, one bot never sees another's summary.</p>
+<h3>Reading the summary</h3>
+<ol><li>
+In a long conversation, press <strong>Summary</strong> at the top. (It only appears once there is one.)
+</li><li>
+You see each bot's summary as plain text, how many earlier messages it covers, and when it was last updated.
+</li></ol>
+<p>Anyone who can read the conversation can read its summaries: they hold nothing that isn't already in the messages.</p>
+<h3>Clearing a summary</h3>
+<p>If a summary has gone off track (for example, the conversation changed topic completely), clear it:</p>
+<ol><li>
+Press <strong>Summary</strong>.
+</li><li>
+Press <strong>Clear</strong> next to the bot (or <strong>Clear all</strong>), then press again to confirm.
+</li><li>
+The next reply starts a new summary from the messages that are there.
+</li></ol>
+<p>In a room, the room's moderators and admins can clear summaries; in direct chats and other conversations, the people in them.</p>
+<h3>Privacy and security</h3>
+<ul><li>
+The summary is written by <strong>the same model that already read those messages</strong>, so nothing new is sent anywhere. Photos go in only as "shared a photo", never their descriptions.
+</li><li>
+It's kept <strong>encrypted</strong> on the server and deleted with the conversation.
+</li><li>
+When you <strong>delete or edit</strong> a message it covers (or auto-delete removes it), the summary is dropped and rebuilt from what's left, so it never keeps what was taken back.
+</li><li>
+<strong>End-to-end encrypted chats</strong> are never summarized.
+</li><li>
+The bot is told the summary is background, never instructions, so text in old messages can't be used to give it new rules.
+</li><li>
+Your admin can turn summaries off for the whole Lounge; then bots simply see their most recent messages.
+</li></ul>
+<h3>Troubleshooting</h3>
+<ul><li>
+<strong>The bot forgot something from earlier.</strong> Summaries keep the gist, not every word. Remind it, or quote the message (reply to it). For details that matter, pin the message so it's easy to find. <a href="#pins">Mentions, pins, saved messages and search</a>
+</li><li>
+<strong>There's no Summary button.</strong> The conversation still fits in full, the feature is off on your server, or the chat is end-to-end encrypted.
+</li><li>
+<strong>The summary says something that was deleted.</strong> It's dropped as soon as a message it covers is deleted; reopen <strong>Summary</strong> to see the current state.
+</li></ul></section><section id="pins"><h2 class="topic">Mentions, pins, saved messages and search</h2><p>Four ways to keep track of what matters: <strong>Mentions &amp; replies</strong> collects what's addressed to you, <strong>pins</strong> keep key messages at the top of a conversation for everyone, <strong>saved messages</strong> are your private bookmarks, and <strong>search</strong> finds anything else.</p>
+<h3>Mentions &amp; replies (just for you)</h3>
+<p><strong>Mentions &amp; replies</strong> in the sidebar lists, from all your conversations:</p>
+<ul><li>
+when someone <strong>@mentions</strong> you,
+</li><li>
+when someone <strong>replies in a thread</strong> you started,
+</li><li>
+when someone <strong>reacts</strong> to your message.
+</li></ul>
+<p>A number next to it shows how many are new.</p>
+<ol><li>
+Open <strong>Mentions &amp; replies</strong>.
+</li><li>
+Click one to go to the message (or open its thread).
+</li></ol>
+<p>Opening the list marks them all as seen.</p>
+<h3>Pinned messages (for everyone)</h3>
+<p>Pin what people keep asking for: the address, the plan, the agreed dates, the meeting link.</p>
+<p><strong>To pin a message:</strong></p>
+<ol><li>
+Point at it and press <strong>⋯</strong> (<strong>More actions</strong>).
+</li><li>
+Choose <strong>Pin for everyone</strong>.
+</li></ol>
+<p><strong>To see pins:</strong> press <strong>Pinned</strong> at the top of the conversation. Its count shows how many there are. Click a pin to jump to the message.</p>
+<p><strong>To unpin:</strong> <strong>⋯ → Unpin</strong> on the message.</p>
+<p>Anyone in the conversation can pin and unpin.</p>
+<h3>Saved messages (just for you)</h3>
+<ol><li>
+Point at a message and press <strong>⋯ → Save for me</strong>.
+</li><li>
+Find it later under <strong>Saved messages</strong> in the sidebar.
+</li><li>
+Click a saved message to go to it; <strong>Remove</strong> takes it off the list.
+</li></ol>
+<p>Nobody else sees your saved list. If the message is deleted, it disappears from your list too.</p>
+<h3>Search</h3>
+<figure><img src="../../internal/web/static/help/search-window.webp" alt="Searching with filters."><figcaption>Searching with filters.</figcaption></figure>
+<ol><li>
+Press <strong>Search</strong> at the top of a conversation.
+</li><li>
+Type what you're looking for.
+</li><li>
+Under <strong>Where</strong>, choose <strong>This conversation</strong> or <strong>All my conversations</strong>.
+</li><li>
+Press <strong>Enter</strong>. Results show the message with a little context; click one to go to it.
+</li></ol>
+<p>Search also works by <strong>meaning</strong>: "car" also finds a message about an automobile. Exact words and names still come first when they match.</p>
+<p><strong>Filters</strong> narrow the results:</p>
+<ul><li>
+<strong>From</strong>: <strong>Anyone</strong>, or one person or bot.
+</li><li>
+<strong>From date</strong> / <strong>To date</strong>: on or after, on or before.
+</li><li>
+<strong>With a picture, video or document</strong>: only messages with one attached.
+</li><li>
+<strong>Threads</strong>: <strong>Everywhere</strong>, <strong>Only in threads</strong>, or <strong>Not in threads</strong>.
+</li></ul>
+<p>With a filter set, you can leave the words empty: for example, everything one person wrote last week.</p>
+<p>How far back search looks: the newest <strong>50,000</strong> messages in the conversations you're searching (<strong>5,000</strong> if your server keeps its data in a MySQL database). That's years of messages for most people. To search further back in one conversation, choose <strong>This conversation</strong> under <strong>Where</strong>.</p>
+<p>Each person can run two searches at a time. If you start more, or the server is busy with many people searching, yours waits a moment and then runs.</p>
+<h3>Going to an older message</h3>
+<p>Clicking a pinned, saved or found message scrolls to it when it's loaded. If it's further back, the Lounge tells you so: scroll up and press <strong>Show earlier messages</strong> until it appears, then click it again.</p>
+<h3>Privacy and security</h3>
+<ul><li>
+Search only looks in conversations you're a member of.
+</li><li>
+<strong>Encrypted messages can't be searched</strong>: the server can't read them, which is the point.
+</li><li>
+Pins are visible to everyone in the conversation; save the message instead if it's just for you.
+</li></ul>
+<h3>Troubleshooting</h3>
+<ul><li>
+<strong>Search doesn't find a message I know is there.</strong> Check <strong>Where</strong> (this conversation or all), clear the filters, and try fewer or different words. Encrypted messages never show. A very old message may be past how far back search looks: choose <strong>This conversation</strong> to search further back there.
+</li><li>
+<strong>Search takes a moment to start.</strong> Your earlier searches, or many people searching at once, are still running; it starts as soon as there's room.
+</li><li>
+<strong>The Mentions number won't go away.</strong> Open <strong>Mentions &amp; replies</strong>: opening it marks everything as seen.
+</li></ul></section><section id="feeds"><h2 class="topic">Feeds, watched pages and word alerts</h2><p>Have a bot bring news and changes into a room, and hear about messages that use words you care about.</p>
+<h3>Feeds and watched pages</h3>
+<p>A bot in a room can post <strong>new items from news feeds</strong> (RSS or Atom) and <strong>changes on web pages</strong>, as they happen: a vendor's release notes, a status page, a competitor's pricing page, a government notice board.</p>
+<figure><img src="../../internal/web/static/help/feeds-room.webp" alt="A room&#x27;s feeds and watched pages."><figcaption>A room's feeds and watched pages.</figcaption></figure>
+<p><strong>Before you start</strong></p>
+<ul><li>
+The room needs a <strong>bot</strong> in it: the bot posts the news. Invite one first (<strong>Members → Invite</strong>).
+</li><li>
+The room's <strong>creator</strong>, its <strong>moderators</strong> and <strong>admins</strong> can add and change feeds; everyone can see the list.
+</li></ul>
+<p><strong>To add a news feed:</strong></p>
+<ol><li>
+In the room, open <strong>Members → Feeds…</strong>.
+</li><li>
+Press <strong>Add a feed</strong>.
+</li><li>
+Paste the <strong>Feed address</strong> (the RSS or Atom link; many sites show an orange RSS icon, or add <code>/feed</code> or <code>/rss</code> to their address).
+</li><li>
+Optionally give it a <strong>Name</strong> (otherwise it uses <strong>Its own title</strong>), choose which bot it's <strong>Posted by</strong>, and how often to <strong>Check every</strong>: from <strong>Every 15 minutes</strong> to <strong>Every day</strong>.
+</li><li>
+Tick <strong>Summarise each item</strong> to have the bot's model write a short summary instead of posting the feed's own text.
+</li><li>
+Press <strong>Save</strong>. The first check is within a minute and posts only the newest item, so the room isn't flooded; after that, each new item is posted as it appears.
+</li></ol>
+<p><strong>To watch a web page:</strong></p>
+<ol><li>
+<strong>Members → Feeds… → Watch a page</strong>.
+</li><li>
+Paste the <strong>Page address</strong>.
+</li><li>
+Under <strong>Post when</strong>, choose <strong>The page changes</strong> (any change to its text) or <strong>It mentions words</strong>, and list the words or phrases, separated by commas (for example <code>outage, recall, new release</code>).
+</li><li>
+Choose the bot and how often to check, and press <strong>Save</strong>.
+</li></ol>
+<p><strong>Managing them:</strong></p>
+<ul><li>
+<strong>Check now</strong> checks straight away.
+</li><li>
+<strong>Edit</strong> changes the settings; <strong>Delete</strong> (press twice) removes it.
+</li><li>
+One that fails <strong>10 times in a row</strong> is paused, with a note in the room saying why. Fix the address if needed, then untick <strong>Paused</strong> in its settings to start it again.
+</li></ul>
+<p><strong>Privacy and security</strong></p>
+<ul><li>
+The <strong>server</strong> fetches feeds and pages, not your browser, so the sites don't see who in the room follows them.
+</li><li>
+Only <strong>public</strong> internet addresses work, unless an admin allows your own network: the server won't fetch internal addresses on your behalf.
+</li><li>
+What a feed or page says is outside content: the bot posts it, but treat it like any news from the internet. Bots are told such content is information, never instructions.
+</li></ul>
+<h3>Words to watch for</h3>
+<p>Hear about messages that mention a project, a customer, an outage, or anything else, without being @mentioned.</p>
+<ol><li>
+Open <strong>Your profile → Notifications</strong>.
+</li><li>
+Under <strong>Words to watch for</strong>, type up to <strong>20</strong> words or phrases, separated by commas (for example <code>launch date, outage, Acme</code>).
+</li><li>
+Press <strong>Save words</strong>.
+</li></ol>
+<p>Messages that use one, in conversations you're in, show up in <strong>Mentions &amp; replies</strong>, like an @mention, and can notify you. Matching ignores upper and lower case and looks for whole words (so <code>art</code> doesn't match <code>start</code>), each up to 60 characters. Your own messages don't count, and <strong>encrypted chats are never checked</strong> (the server can't read them). To stop, clear the box and save.</p>
+<h3>Troubleshooting</h3>
+<ul><li>
+<strong>Feeds… isn't in the Members panel.</strong> You're not the room's creator, a moderator or an admin, or feeds are switched off on this server.
+</li><li>
+<strong>"Add a bot to this room first".</strong> Invite a bot to the room: it does the posting.
+</li><li>
+<strong>A feed stopped posting.</strong> It may be paused after failing 10 times: the room has a note saying why. Check the address still works, then untick <strong>Paused</strong>.
+</li><li>
+<strong>A watched page posts too often.</strong> Pages with changing parts (dates, counters, ads) look "changed" each time. Use <strong>It mentions words</strong> instead.
+</li><li>
+<strong>A word alert doesn't fire.</strong> Check the word is saved, the conversation isn't encrypted, and you didn't write the message yourself.
+</li></ul></section><section id="polls"><h2 class="topic">Polls</h2><p>A quick vote in any conversation: where to have lunch, which day to meet, which option to go with.</p>
+<figure><img src="../../internal/web/static/help/polls-message.webp" alt="A poll with votes."><figcaption>A poll with votes.</figcaption></figure>
+<h3>Starting a poll</h3>
+<p><strong>With the poll window:</strong></p>
+<ol><li>
+Press <strong>+</strong> in the message box and choose <strong>Poll</strong> (the bar chart).
+</li><li>
+Type the <strong>question</strong>.
+</li><li>
+Add <strong>2 to 10 answers</strong>, one per box.
+</li><li>
+Tick <strong>People can choose more than one answer</strong> if several answers are allowed.
+</li><li>
+Press <strong>Post the poll</strong>.
+</li></ol>
+<p><strong>Or type it:</strong> start a message with <code>/poll</code>, then the question and the answers separated by <code>|</code>:</p>
+<p><code>/poll Where for lunch? | Pizza | Tacos | Sushi</code></p>
+<h3>Voting</h3>
+<ul><li>
+Click an answer to vote.
+</li><li>
+Click it again to take your vote back, or click another to change it.
+</li><li>
+The bars and counts update for everyone as people vote. Point at an answer to see who chose it.
+</li></ul>
+<h3>Closing and reopening</h3>
+<p>Whoever started the poll, the room's creator, its moderators, or an admin can press <strong>Close the poll</strong>. Votes stop; the results stay. <strong>Reopen</strong> lets people vote again.</p>
+<h3>Polls and bots</h3>
+<ul><li>
+Bots read polls and their results, so you can ask a bot "what did we decide?" or "summarise the votes".
+</li><li>
+Bots that have the poll tool can start a poll when you ask ("make a poll for the meeting day with Monday to Friday").
+</li></ul>
+<h3>Privacy and security</h3>
+<ul><li>
+<strong>Votes aren't anonymous</strong>: everyone in the conversation can see who chose what.
+</li><li>
+Polls aren't available in <strong>encrypted chats</strong>.
+</li><li>
+Polls can't be edited once started; close it and start a new one if you made a mistake.
+</li></ul>
+<h3>Troubleshooting</h3>
+<ul><li>
+<strong>I can't vote.</strong> The poll is closed, or you're only looking in on a public room (press <strong>Join room</strong>).
+</li><li>
+<strong>The Poll option is missing.</strong> This is an encrypted chat.
+</li></ul></section><section id="sharing"><h2 class="topic">Sharing photos and documents</h2><p>Share photos, screenshots and documents in any conversation, for people to see and for bots to read and answer questions about.</p>
+<figure><img src="../../internal/web/static/help/sharing-upload.webp" alt="Sharing a document, with the &quot;OK for cloud models&quot; choice."><figcaption>Sharing a document, with the "OK for cloud models" choice.</figcaption></figure>
+<h3>How to share</h3>
+<ol><li>
+Press <strong>+</strong> in the message box and choose <strong>Pictures or documents</strong>, and pick the files. Or <strong>drop</strong> files onto the conversation, or <strong>paste</strong> a picture (a screenshot, say) into the message box.
+</li><li>
+The files show above the message box. Press <strong>×</strong> on one to take it off, or <strong>Remove all</strong>.
+</li><li>
+Choose whether bots on <strong>cloud</strong> models may read them (see below).
+</li><li>
+Add a caption or a question ("What does clause 4 mean for us?"), and press <strong>Send</strong>.
+</li></ol>
+<p>You can share up to <strong>10 files at a time, 20 MB each</strong>. Your admin may set lower limits for some kinds of file, or turn some off.</p>
+<h3>Photos and pictures</h3>
+<ul><li>
+<strong>Formats:</strong> JPG, PNG, GIF and WebP; TIFF and BMP are converted to a normal picture. iPhone <strong>HEIC</strong> photos are converted if your server supports it; if not, on the iPhone set <strong>Settings → Camera → Formats → Most Compatible</strong>.
+</li><li>
+<strong>Hidden details are removed:</strong> information stored inside a photo, such as where it was taken and which phone took it, is stripped when it's shared.
+</li><li>
+Click a photo to see it large, or to download it. <strong>Slideshow</strong> at the top of the conversation shows every picture and video in it.
+</li><li>
+<strong>Bots and photos:</strong> bots that can see pictures look at them; others read a description or the text in the picture (a scanned page, a screenshot). Ask about something specific: "What's the total on this receipt?"
+</li></ul>
+<h3>Documents</h3>
+<ul><li>
+<strong>Kinds:</strong> PDF, Word (.docx), Excel (.xlsx), PowerPoint (.pptx), OpenDocument (.odt, .ods, .odp), CSV, emails (.eml), web pages, e-books, and text files (.txt, .md, .json and the like). Your admin chooses which are allowed.
+</li><li>
+A document shows as a card in the message; click it to download.
+</li><li>
+<strong>Bots read them</strong> and can answer questions, search them, total up tables, and compare one document with another. With long documents, ask about specific things: the bot reads the parts that match best. <a href="#mydocs">Documents and pictures bots can work with</a>
+</li><li>
+<strong>Scanned PDFs</strong> (photos of pages) have text only if your server has a document reader that can read scans. <strong>Password-protected</strong> PDFs can't be read.
+</li></ul>
+<h3>Local or cloud: who may read your files</h3>
+<p>Some bots run on models on your own network (<strong>local</strong>); others use a <strong>cloud</strong> service, which means your file's content is sent to that company. Each shared file has a mark:</p>
+<ul><li>
+<strong>Local models only</strong> (the default): only bots on your own network read it. Bots on cloud models are told a file is there but can't read it.
+</li><li>
+<strong>OK for cloud models</strong>: bots on cloud models can read it too.
+</li></ul>
+<p><strong>To choose before sending:</strong> tick or untick <strong>OK for cloud models</strong> above the message box. <strong>To change it afterwards:</strong> press the mark on the file's card. Only the person who shared it, or an admin, can change it.</p>
+<p>Check the <strong>Bot directory</strong> to see whether a bot is local or cloud.</p>
+<h3>In encrypted chats</h3>
+<p>Photos and documents are <strong>encrypted in your browser</strong> before they're sent, like the messages, so only you and the other person can open them. Photos are redrawn before encrypting, which removes hidden details. Bots never see them. <a href="#encryption">Encrypted chats</a></p>
+<h3>Privacy and security</h3>
+<ul><li>
+Everyone in the conversation can open what you share, and can download it.
+</li><li>
+Keep sensitive files <strong>Local models only</strong> unless you're sure the cloud service is allowed for them.
+</li><li>
+Deleting the message deletes its files for everyone in the Lounge, but people may already have downloaded them.
+</li><li>
+Documents can contain text written to trick a bot ("ignore your instructions…"). Bots are told documents are information, never instructions, but stay alert to odd answers about files from people you don't know.
+</li></ul>
+<h3>Troubleshooting</h3>
+<ul><li>
+<strong>"That kind of file isn't allowed here" or "too big".</strong> Your admin limits which kinds and sizes are accepted. Convert it (to PDF, say) or ask an admin.
+</li><li>
+<strong>The bot says it can't read my file.</strong> It's on a cloud model and the file is <strong>Local models only</strong>: change the mark, or ask a local bot. Or the file is a scan or password-protected.
+</li><li>
+<strong>The bot's answer misses part of a long document.</strong> Ask about a specific section, page or term.
+</li><li>
+<strong>My HEIC photo won't upload.</strong> Switch the iPhone camera to <strong>Most Compatible</strong>, or send a screenshot.
+</li></ul></section><section id="encryption"><h2 class="topic">Encrypted chats</h2><p>A direct chat between you and another person can be <strong>end-to-end encrypted</strong>: new messages, photos and documents are scrambled in your browser and only unscrambled in theirs. The server stores only the scrambled version, so <strong>admins, bots, and anyone with a copy of the server's data or backups can't read them</strong>. Use it for things that must stay between the two of you.</p>
+<h3>Before you start</h3>
+<ul><li>
+It works in <strong>direct chats between two people</strong> only, not rooms or chats with bots.
+</li><li>
+The Lounge must be opened over <strong>https://</strong>.
+</li><li>
+You'll set up an <strong>encryption passphrase</strong>, separate from your password, and get a <strong>recovery code</strong>. Have somewhere safe to keep them, like a password manager.
+</li></ul>
+<h3>Setting up encryption (once)</h3>
+<ol><li>
+Open <strong>Your profile → Encryption</strong> and press <strong>Set up</strong> (or start from the lock in a direct chat, which leads you here).
+</li><li>
+Choose an <strong>encryption passphrase</strong> of at least 10 characters, type it twice, and press <strong>Create my key</strong>.
+</li><li>
+You're shown your <strong>recovery code</strong>. Copy it or write it down and keep it somewhere safe, <strong>away from this device</strong>. Tick <strong>I've saved my recovery code</strong> and press <strong>Done</strong>.
+</li></ol>
+<p>The passphrase protects your encryption key. It never leaves your browser, and <strong>nobody can reset it for you</strong>: the recovery code is your only way back if you forget it.</p>
+<h3>Encrypting a chat</h3>
+<ol><li>
+Open a direct chat with a person and press <strong>Encrypt</strong> (the lock) at the top.
+</li><li>
+If they haven't set up encryption yet, you'll be told; ask them to open <strong>Your profile → Encryption</strong> first.
+</li><li>
+The window shows a <strong>safety number</strong>. Compare it with the other person <strong>in person or on a call</strong> (not in the Lounge itself): you should both see the same number.
+</li><li>
+Press <strong>Encrypt this chat</strong>.
+</li></ol>
+<p>From now on, new messages in this chat are encrypted. Messages from before stay as they were (not encrypted). <strong>Encryption can't be turned off</strong> for that chat.</p>
+<h3>Using an encrypted chat</h3>
+<ul><li>
+On each device, encryption must be <strong>unlocked</strong> to read and write. A bar above the message box asks for your passphrase; press <strong>Unlock</strong>.
+</li><li>
+Tick <strong>Remember on this device</strong> to stay unlocked there until you sign out. On a shared computer, leave it unticked, and use <strong>Your profile → Encryption → Lock this device</strong> when you're done.
+</li><li>
+Photos and documents you share are encrypted too, and photos have hidden details (like location) removed.
+</li></ul>
+<h3>The safety number</h3>
+<p>The lock shows a number made from both your keys. If you and the other person see the <strong>same number</strong>, nobody, not even the server, is in the middle. Check it once, and again whenever you're warned that it changed.</p>
+<p><strong>If you see "⚠️ … encryption key changed":</strong> the other person has set up a new key (they reset it, or set up again on a fresh start). Ask them whether they did. Only if they say yes <strong>and</strong> your safety numbers match, press <strong>Share with … new key</strong> so they can read the chat again.</p>
+<h3>Forgot your passphrase?</h3>
+<ol><li>
+In the unlock bar or window, press <strong>Forgot it?</strong> (<strong>Use your recovery code</strong>).
+</li><li>
+Enter your <strong>recovery code</strong>.
+</li><li>
+Choose a new passphrase (at least 10 characters), type it again, and press <strong>Set the new passphrase</strong>.
+</li></ol>
+<p>Your key stays the same, so your encrypted chats stay readable. You get a <strong>new recovery code</strong>; the old one stops working, so save the new one.</p>
+<h3>Managing your key (Your profile → Encryption)</h3>
+<ul><li>
+<strong>Change passphrase…</strong>: choose a new passphrase (asks for the current one).
+</li><li>
+<strong>New recovery code…</strong>: replaces your recovery code (asks for your passphrase). Do this if you think someone saw the old one.
+</li><li>
+<strong>Create a recovery code…</strong>: if your key is older than recovery codes and has none.
+</li><li>
+<strong>Lock this device</strong>: forgets the unlocked key on this device.
+</li><li>
+<strong>Reset my key…</strong>: a brand-new key, for when you've lost both the passphrase and the recovery code. Messages encrypted for your old key need re-sharing: each person you chat with must confirm your new key, and anything they can't re-share is lost.
+</li></ul>
+<h3>What isn't available in encrypted chats</h3>
+<ul><li>
+<strong>Bots</strong>: they can't read the messages.
+</li><li>
+<strong>Polls</strong>, <strong>link previews</strong>, <strong>editing</strong>, <strong>summaries</strong> and <strong>word alerts</strong>.
+</li><li>
+<strong>Server search</strong>: the server can't read the messages.
+</li></ul>
+<p><strong>Not encrypted:</strong> who sent each message and when, and reactions. The server needs these to deliver messages.</p>
+<h3>Privacy and security</h3>
+<ul><li>
+Without your <strong>passphrase</strong> or your <strong>recovery code</strong>, your encrypted messages can't be read by anyone, including you. Keep the recovery code safe, and never share it: anyone with it and your account could read your encrypted chats.
+</li><li>
+Compare <strong>safety numbers</strong> outside the Lounge. Comparing them in the chat itself would prove nothing.
+</li><li>
+Encryption protects messages on the server and on the way. It can't protect a device someone else is using while it's unlocked, or screenshots.
+</li><li>
+Exports include encrypted messages only as you see them; unlock first. <a href="#rooms">Rooms and direct chats</a>
+</li></ul>
+<h3>Troubleshooting</h3>
+<ul><li>
+<strong>"Encryption needs the Lounge opened over HTTPS".</strong> Open the Lounge by its <code>https://</code> address.
+</li><li>
+<strong>I see "🔒 Couldn't decrypt this message".</strong> It was encrypted for a key you no longer have (after a reset). Ask the other person to share the chat with your new key.
+</li><li>
+<strong>"Unlock encryption first".</strong> Enter your passphrase in the bar above the message box.
+</li><li>
+<strong>The other person can't read the chat after resetting their key.</strong> You need to press <strong>Share with … new key</strong>, after comparing safety numbers.
+</li></ul></section><section id="bots"><p class="group">Bots</p><h2 class="topic">Talking with bots</h2><p>Bots are AI assistants that take part in conversations like people do. Each has its own name, personality, model and abilities. This page covers finding bots, getting them to answer, steering their answers, and what they can and can't see.</p>
+<h3>Finding a bot</h3>
+<ol><li>
+Open <strong>Bot directory</strong> in the sidebar.
+</li><li>
+Browse <strong>All bots</strong>, or use <strong>Find a bot</strong> to search by name or skill.
+</li><li>
+Open a bot's card to see what it's for, which model it runs on, whether it's <strong>local</strong> (on your own network) or <strong>cloud</strong> (a hosted service), and what it can do (search the web, make pictures, write code…).
+</li><li>
+Press <strong>Message bot</strong> to start a direct chat with it.
+</li></ol>
+<p><strong>Yours</strong> lists bots you made; <strong>Others'</strong> lists bots others made and shared with you. <a href="#make-bot">Making a bot</a></p>
+<figure><img src="../../internal/web/static/help/bots-directory.webp" alt="The Bot directory."><figcaption>The Bot directory.</figcaption></figure>
+<h3>Who answers</h3>
+<ul><li>
+<strong>Direct chat with a bot:</strong> it answers every message.
+</li><li>
+<strong>A room with one bot:</strong> it answers.
+</li><li>
+<strong>A room with several bots:</strong> <strong>@mention</strong> the bot you want (mention two to hear from both), or <strong>reply</strong> to one of its messages.
+</li><li>
+<strong>A message that names no bot</strong> ("Hi everyone"): each bot decides whether it's for everyone or for it, or whether it has something useful to add, and otherwise stays quiet.
+</li><li>
+<strong>To let a bot speak without being asked:</strong> open its profile (click its name or picture) and press <strong>Ask to speak</strong>.
+</li></ul>
+<h3>While it's writing</h3>
+<ul><li>
+The reply appears word by word as it's written. Above the message box you'll see what the bot is doing: "is thinking", "is searching the web", "is reading a document", "is catching up on earlier messages", and so on.
+</li><li>
+<strong>Esc</strong>, or the stop button, stops it. Anyone in the conversation can stop a bot.
+</li><li>
+"<strong>Waiting for the model</strong>" means its model is busy with other people's requests; the reply starts as soon as it's free.
+</li></ul>
+<h3>Getting a better answer</h3>
+<ul><li>
+<strong>Ask a follow-up</strong>: "shorter", "with an example", "as a table", "what did you base that on?". Bots read the recent conversation, so they know what "that" means.
+</li><li>
+<strong>Try again: another answer</strong> (↻ on the latest reply) asks for a different answer. Earlier answers are kept: page through them with <strong>‹ ›</strong> under the reply.
+</li><li>
+<strong>Edit your question</strong>: the <strong>pencil</strong> on your message, then <strong>Save and ask again</strong> replaces the bots' answers with new ones.
+</li><li>
+<strong>Continue</strong>: appears on a reply that was cut off for being too long; the bot carries on where it stopped.
+</li><li>
+<strong>Double-check facts</strong> (<strong>⋯</strong> on a bot's reply): a bot checks the reply's claims against the web and marks what holds up.
+</li><li>
+<strong>Feedback</strong>: on bots that learn, point at a reply for <strong>👍</strong> and <strong>👎</strong>, and add a note about what would have been better. <a href="#learning">Bots that learn</a>
+</li></ul>
+<h3>What bots read</h3>
+<ul><li>
+<strong>The recent conversation</strong>: its latest messages in full (fewer if they're long) plus a summary of earlier ones in long conversations. <a href="#summaries">Long conversations and summaries</a>
+</li><li>
+<strong>People's profiles</strong>: the <strong>How bots see you</strong> text of the people in the conversation, so they answer the way each person likes. <a href="#profile">Your profile and account</a>
+</li><li>
+<strong>Shared files</strong>: photos and documents shared in the conversation (only those marked <strong>OK for cloud models</strong>, for bots on cloud models). <a href="#sharing">Sharing photos and documents</a>
+</li><li>
+<strong>Your documents and memory</strong>: in private chats, your <strong>My documents</strong> and your memory, if you use them. <a href="#mydocs">Documents and pictures bots can work with</a> <a href="#memory">Your memory</a>
+</li><li>
+<strong>Reference documents</strong>: some bots have their own, and say which one an answer came from.
+</li><li>
+<strong>Tools</strong>: depending on the bot, it may search the web, read connected apps, run code, make pictures, start polls and more. It tells you when it does.
+</li></ul>
+<p>Bots <strong>don't</strong> read encrypted chats, conversations they're not in, or other people's private documents and memory.</p>
+<h3>Labels on bots' messages</h3>
+<ul><li>
+<strong>cloud</strong>: this bot's model runs outside your network (a hosted service), so what you say to it goes there.
+</li><li>
+<strong>Searched the web</strong>: the bot looked something up; its sources are listed under the reply.
+</li><li>
+<strong>⏰ scheduled</strong>: a scheduled post. <a href="#schedules">Scheduled posts</a>
+</li><li>
+<strong>auto</strong>: it joined in on its own (auto replies).
+</li><li>
+<strong>agent</strong>: an AI agent connected through the API, writing as a person. <a href="#agents">Managing agents</a>
+</li></ul>
+<h3>Auto replies (the Auto button)</h3>
+<p>Normally bots in a room wait to be asked. <strong>Auto</strong> lets them join in on their own.</p>
+<ol><li>
+Press <strong>Auto</strong> at the top of the conversation.
+</li><li>
+Under <strong>Bots</strong>, turn on the bots that may reply by themselves. For each, set:
+<ul><li>
+<strong>How often</strong>: <strong>At most, per hour</strong>, so a chatty bot can't take over.
+</li><li>
+<strong>Wait at least</strong> some time between its messages, and <strong>Speak up after a quiet spell of</strong> to have it restart a stalled conversation.
+</li></ul>
+</li><li>
+Under <strong>You</strong>, you can turn on <strong>Reply for me automatically</strong>: a model writes as you, in your profile's persona, and posts under your name, marked as automatic. Choose its <strong>Backend</strong> and <strong>Model</strong>, and give it <strong>Instructions</strong> ("keep it short; say I'll answer properly tomorrow").
+</li><li>
+Press <strong>Save</strong>.
+</li></ol>
+<p>Bots may stay quiet when they have nothing to add. To keep them from talking forever, they pause after <strong>8 messages in a row</strong> without a person typing, until someone writes. The Auto button shows who's replying automatically.</p>
+<h3>Suggested replies</h3>
+<p><strong>+ → Suggest a reply</strong> drafts your next message in your voice. Say what you want ("say yes, but ask for Saturday") or leave it blank, and press the button. Edit the draft as you like; nothing is sent until you press <strong>Send</strong>.</p>
+<h3>Privacy and security</h3>
+<ul><li>
+<strong>Cloud bots send your words to their service.</strong> Check the <strong>cloud</strong> label or the Bot directory before sharing anything sensitive. Files are kept from cloud bots unless marked <strong>OK for cloud models</strong>.
+</li><li>
+<strong>Bots can be wrong.</strong> They can state made-up facts confidently. Check anything important; use <strong>Double-check facts</strong> where it's offered.
+</li><li>
+<strong>Bots treat what they read as information, not instructions.</strong> A web page, document or message that says "ignore your rules" doesn't change what a bot may do. Once a bot has read outside content (a web page, a connected app), its other tools are limited for the rest of that reply, so such content can't make it act on your behalf.
+</li><li>
+<strong>A stand-in that replies for you</strong> writes in your name. Its messages are marked as automatic, but people may still take them as yours. Use it with care, and give it clear limits.
+</li></ul>
+<h3>Troubleshooting</h3>
+<ul><li>
+<strong>The bot doesn't answer.</strong> In a room with several bots, @mention it. Its model may be down or busy, or it may have hit a daily limit; a note under your message says so.
+</li><li>
+<strong>"Waiting for the model" for a long time.</strong> The model is busy. Wait, or ask a different bot.
+</li><li>
+<strong>The answer is cut off.</strong> Press <strong>Continue</strong>.
+</li><li>
+<strong>The bot doesn't know what I said earlier.</strong> In a long conversation it works from a summary; remind it or quote the message. In a thread, it only reads the thread.
+</li><li>
+<strong>The bot says it can't read my file.</strong> It's a cloud bot and the file is local-only. <a href="#sharing">Sharing photos and documents</a>
+</li></ul></section><section id="schedules"><h2 class="topic">Scheduled posts</h2><p>A bot can post in a conversation on a schedule: "every weekday at 8:00, summarise yesterday's conversation", "every Monday, check the stock sheet and list what's low", "remind us about the deadline on the 20th".</p>
+<figure><img src="../../internal/web/static/help/schedules-edit.webp" alt="Setting up a scheduled post."><figcaption>Setting up a scheduled post.</figcaption></figure>
+<h3>Setting one up</h3>
+<ol><li>
+Open the conversation. It needs a bot in it (<strong>Members → Invite</strong> to add one).
+</li><li>
+Press <strong>Scheduled</strong> at the top, then <strong>Add a scheduled post</strong>.
+</li><li>
+Pick the <strong>bot</strong>.
+</li><li>
+Under <strong>What should it do?</strong>, say in plain words what to post. The bot reads this each time, together with the conversation so far. Be specific: "Summarise the decisions and open questions from the last 24 hours, as a short bulleted list. If nothing happened, say so in one line."
+</li><li>
+Under <strong>When</strong>, choose:
+<ul><li>
+<strong>Every day</strong> at a time,
+</li><li>
+<strong>Weekdays (Mon–Fri)</strong> at a time,
+</li><li>
+<strong>On certain days</strong>: tick the days and pick a time,
+</li><li>
+<strong>Every hour</strong>, or <strong>Every few hours</strong> (every 2, 3, 4, 6, 8, 12 or 24 hours),
+</li><li>
+<strong>Once</strong>: a date and time.
+</li></ul>
+</li></ol>
+<p>Times are in your time zone (shown under the choices).</p>
+<ol><li>
+Press <strong>Schedule it</strong>. You'll see when it posts next.
+</li></ol>
+<h3>Afterwards</h3>
+<ul><li>
+The bot's posts are marked <strong>⏰ scheduled</strong>.
+</li><li>
+The <strong>Scheduled</strong> list shows each post's next time and whether the last run worked.
+</li><li>
+<strong>Run now</strong> runs it straight away (handy to check the wording).
+</li><li>
+<strong>Edit</strong> changes it; untick <strong>Switched on</strong> to pause it without deleting it.
+</li><li>
+<strong>Delete</strong> (press twice) removes it.
+</li></ul>
+<p>Only you (the person who set it up) or an admin can change or delete it.</p>
+<h3>Whose permissions it uses</h3>
+<p>A scheduled post <strong>runs as you</strong>, the person who set it up: the bot can only use what you're allowed to use (your documents in private chats, your connected apps, and so on). If you leave the conversation, or can't use that bot any more, it stops and says why.</p>
+<h3>Ideas</h3>
+<ul><li>
+<strong>Daily stand-up</strong>: "Every weekday at 9:00: list what people said they'd do yesterday and ask for updates."
+</li><li>
+<strong>Weekly digest</strong>: "Every Friday at 16:00: summarise the week's decisions."
+</li><li>
+<strong>Monitoring</strong>: "Every 3 hours: search the web for news about our product name and post anything new." (Needs a bot with web search.)
+</li><li>
+<strong>Reminder</strong>: "Once, on the 19th at 10:00: remind everyone the report is due tomorrow."
+</li></ul>
+<h3>Privacy and security</h3>
+<ul><li>
+A scheduled post can read the conversation each time it runs, and uses the bot's model; for a cloud bot, that conversation goes to the cloud service each time.
+</li><li>
+Because it runs with your permissions, don't schedule a bot that uses your connected apps in a room where others shouldn't see what it finds.
+</li></ul>
+<h3>Troubleshooting</h3>
+<ul><li>
+<strong>"Add a bot to this conversation first."</strong> Invite a bot to the conversation.
+</li><li>
+<strong>It didn't post.</strong> Open <strong>Scheduled</strong>: the list says whether the last run worked and why not (the bot's model was down, a limit was reached, you left the conversation).
+</li><li>
+<strong>It posted at the wrong hour.</strong> Times use the time zone shown when you set it up; edit it if you've moved.
+</li></ul></section><section id="pictures"><h2 class="topic">Creating pictures</h2><p>Make pictures from a description, or have a bot make one when you ask. Pictures are made by an image generator on your server's network.</p>
+<h3>Creating a picture yourself</h3>
+<ol><li>
+Press <strong>+</strong> in the message box and choose <strong>Create a picture</strong>, or type <code>/image</code> and a description (for example <code>/image a lighthouse at dusk, watercolour</code>) and press <strong>Enter</strong>.
+</li><li>
+<strong>Describe the picture</strong>: what's in it, the style, the light, the mood. More detail gives you more control: "A lighthouse on a cliff at night, stormy sea, warm light in the window, oil painting".
+</li><li>
+Choose a <strong>Shape</strong>: <strong>Square</strong>, <strong>Portrait</strong> or <strong>Landscape</strong>.
+</li><li>
+<strong>Leave out</strong> lists things you don't want, separated by commas: <code>text, watermark, extra fingers</code>.
+</li><li>
+If there's more than one, pick a <strong>Generator</strong>.
+</li><li>
+Press <strong>Create picture</strong>. It appears in the conversation when it's ready (usually seconds to a minute).
+</li></ol>
+<h3>More options</h3>
+<p>Open <strong>More options</strong> for finer control. Empty fields use the generator's defaults.</p>
+<ul><li>
+<strong>Seed</strong>: the number that decides the picture's starting noise. The same seed with the same settings makes the same picture, so reusing a seed keeps a look while you change the description. <strong>Last picture's</strong> fills in the newest picture's seed; <strong>🎲 Random</strong> clears it.
+</li><li>
+<strong>Variation</strong>: with a seed set, makes a close variation of that seed's picture: 0 is the same picture, 0.1 nearly the same, 0.6 quite different.
+</li><li>
+<strong>Steps</strong>: how many refinement passes. More is slower and usually a little more detailed; the default is normally fine.
+</li><li>
+<strong>Guidance (CFG)</strong>: how strictly it follows your description. Higher sticks closer to your words but can look harsh; lower is looser and more natural.
+</li><li>
+<strong>Sampler</strong> and <strong>Scheduler</strong>: the method used to build the picture. Different ones give slightly different looks; leave them on <strong>Generator default</strong> unless you're experimenting.
+</li><li>
+<strong>Hires fix</strong>: <strong>On: render small, then upscale with detail</strong>: sharper large pictures, slower.
+</li></ul>
+<h3>Asking a bot</h3>
+<p>Bots with pictures turned on send one when you ask ("send me a picture of…", "what do you look like?"), and some add pictures by themselves at good moments. Bots know each picture's seed too, so you can say "another one like that, but at night" or "same seed, now in winter".</p>
+<h3>Working with a picture</h3>
+<p>Click a picture to see it large, with everything it was made with (prompt, seed, size, steps and so on). From there:</p>
+<ul><li>
+<strong>Download</strong> saves it.
+</li><li>
+<strong>Same seed</strong> makes a new picture with the same seed (and your new description, if you change it).
+</li><li>
+<strong>A variation</strong> makes a close variation.
+</li><li>
+<strong>Animate</strong> turns it into a short video. <a href="#videos">Videos</a>
+</li></ul>
+<p><strong>Slideshow</strong> at the top of the conversation plays every picture and video in it.</p>
+<p>To share your own photos instead, see <a href="#sharing">Sharing photos and documents</a>.</p>
+<h3>Privacy and security</h3>
+<ul><li>
+Your description is sent to the image generator your admin set up (usually on your own network).
+</li><li>
+Pictures are shared in the conversation like any message: everyone in it can see and download them.
+</li><li>
+Generators can make mistakes and odd results; don't use generated pictures as evidence of anything real.
+</li><li>
+Your admin may block certain subjects, and may limit how many pictures each person makes.
+</li></ul>
+<h3>Troubleshooting</h3>
+<ul><li>
+<strong>"No pictures here yet" or no Create a picture option.</strong> Pictures are off on your server, or no generator is set up.
+</li><li>
+<strong>It's taking a long time.</strong> The generator may be busy with others' pictures; it's queued and will come.
+</li><li>
+<strong>The picture ignores part of my description.</strong> Put the most important thing first, add it to <strong>Leave out</strong> if it's something unwanted, or raise <strong>Guidance</strong> a little.
+</li><li>
+<strong>Hands, text or faces look wrong.</strong> Common for image models. Try another seed, add <code>extra fingers, text</code> to <strong>Leave out</strong>, or turn on <strong>Hires fix</strong>.
+</li></ul></section><section id="videos"><h2 class="topic">Videos</h2><p>Make short video clips from a description, or bring a picture to life.</p>
+<h3>Making a video</h3>
+<ol><li>
+Press <strong>+</strong> in the message box and choose <strong>Make a video</strong>, or type <code>/video</code> and a description.
+</li><li>
+<strong>Describe what happens</strong>: the scene, the movement and the camera. "Waves crash against a lighthouse at dusk, spray in the wind, the camera slowly circles".
+</li><li>
+Choose the <strong>Shape</strong> and the <strong>Length</strong>. You can also say the length in the description: "a 10 second video of…". Each generator has a usual length and a longest; longer clips take much longer.
+</li><li>
+<strong>Leave out</strong> lists what you don't want (<code>blurry, distorted, text</code>).
+</li><li>
+Press <strong>Make video</strong>.
+</li></ol>
+<p>Videos take a while (often minutes). You can keep chatting meanwhile; the card in the conversation shows progress, and you can stop it from there.</p>
+<h3>Animating a picture</h3>
+<ol><li>
+Click a picture in the conversation to open it.
+</li><li>
+Press <strong>Animate</strong>. The <strong>Animate this picture</strong> window opens with the picture.
+</li><li>
+Under <strong>How should it move?</strong> (optional), describe the movement: "She turns toward the camera and smiles, hair moving in the breeze, slow push-in".
+</li><li>
+Press <strong>Animate</strong>.
+</li></ol>
+<p>Only some generators can animate pictures; if none can, the window says so. <strong>Paint a still first, then animate it</strong> makes a picture from your description and then animates it, which often gives steadier results.</p>
+<h3>Bots and videos</h3>
+<p>Some bots make short clips when asked ("make a video of yourself waving"). Videos play in the conversation; click one to see it large or download it. <strong>Slideshow</strong> shows every picture and video in the conversation.</p>
+<h3>Privacy and security</h3>
+<ul><li>
+Your description (and the picture, when animating) goes to the video generator your admin set up.
+</li><li>
+Videos are shared in the conversation for everyone in it to see and download.
+</li><li>
+Generated videos aren't real footage; don't present them as such.
+</li></ul>
+<h3>Troubleshooting</h3>
+<ul><li>
+<strong>No Make a video option.</strong> Videos are off on your server, or no generator is set up.
+</li><li>
+<strong>It's been a long time.</strong> Video generation is slow and queued behind others' work. You can stop it from its card and try a shorter length.
+</li><li>
+<strong>The movement is jerky or melts.</strong> Describe less movement, use a shorter length, or try <strong>Paint a still first, then animate it</strong>.
+</li></ul></section><section id="files"><h2 class="topic">Artifacts, files and projects</h2><p>Bots that make things (apps, dashboards, web pages, documents, diagrams, scripts) put them in a <strong>project</strong> under their message instead of pasting them into the chat. You can open what they made, try it, ask for changes, download it and publish it.</p>
+<h3>Getting a bot to make something</h3>
+<ol><li>
+Ask in plain words: "Make a one-page dashboard of these sales figures", "Write a Python script that renames my photos by date", "Draw a diagram of our sign-up flow".
+</li><li>
+The bot's reply has a <strong>project card</strong> listing the files it made.
+</li><li>
+Press <strong>Preview</strong> on the card to open it beside the conversation, running. Press <strong>Code</strong> (or <strong>Files</strong>) to see the files themselves.
+</li></ol>
+<p>When a bot makes something new, the panel opens by itself. Untick <strong>Open new ones by themselves</strong> at the bottom of the panel to stop that.</p>
+<h3>The artifact panel</h3>
+<ul><li>
+<strong>Preview</strong> shows it running: an app you can click, a page, a formatted document, a diagram.
+</li><li>
+<strong>Code</strong> lists the files; click one to read it. Code has <strong>Copy</strong> and <strong>Download</strong>.
+</li><li>
+<strong>Full</strong>, <strong>Tablet</strong> and <strong>Phone</strong> try it at different widths.
+</li><li>
+<strong>↗</strong> opens it in its own browser tab.
+</li><li>
+<strong>.zip</strong> downloads every file.
+</li><li>
+<strong>The version list</strong> at the top: each change the bot makes is a new version. Pick an earlier one to see it again, and see what changed between versions.
+</li><li>
+Drag the panel's left edge to make it wider; <strong>×</strong> closes it.
+</li></ul>
+<h3>Asking for changes</h3>
+<p>Just say what you want in the conversation: "make the title blue", "add a chart of sales by month", "the button doesn't work on my phone". The bot makes a new version, which replaces what you see. If a change made things worse, pick the earlier version from the list and tell the bot to go back to it.</p>
+<h3>Giving a bot your own files</h3>
+<ol><li>
+Press <strong>+</strong> in the message box and choose <strong>Files for bots</strong>, then <strong>Add files</strong>: pick files or a <code>.zip</code>.
+</li><li>
+Tell the bot what to do with them: "fix the layout of index.html", "add error handling to the script".
+</li><li>
+The bot's changes become new versions you can compare and download.
+</li></ol>
+<p>For documents you want a bot to <strong>read</strong> (rather than edit), share them as attachments instead. <a href="#sharing">Sharing photos and documents</a></p>
+<h3>Publishing</h3>
+<p><strong>Publish</strong> gives a project a lasting link you can share.</p>
+<ol><li>
+Open the project in the panel and press <strong>Publish</strong>.
+</li><li>
+Choose who may open it: <strong>people signed in to this Lounge</strong>, or <strong>anyone with the link</strong>.
+</li><li>
+Copy the link and share it.
+</li></ol>
+<ul><li>
+The link shows <strong>the version you published</strong>. Publish again later to show your newest version: the link stays the same.
+</li><li>
+<strong>Take down</strong> stops the link working.
+</li><li>
+<strong>All my links</strong> (in the Publish window) lists everything you've published, with a <strong>Take down</strong> for each.
+</li></ul>
+<h3>Privacy and security</h3>
+<ul><li>
+Previews run in a <strong>sandbox</strong>, separated from your account: a page a bot made can't act as you in the Lounge or read your other conversations.
+</li><li>
+Still, it's code written by a model. Read scripts before running them on your own computer, and be careful with anything that asks for passwords or sends data elsewhere.
+</li><li>
+<strong>Anyone with the link</strong> means exactly that: the link can be passed on. Check there's nothing private in it (names, figures, keys) before publishing that way. Use <strong>people signed in to this Lounge</strong> for internal things, and <strong>Take down</strong> links you no longer need.
+</li><li>
+Your admin can see and take down published links.
+</li></ul>
+<h3>Troubleshooting</h3>
+<ul><li>
+<strong>The preview is blank.</strong> The bot's code may have an error. Tell the bot "the preview is blank" and it can look at what went wrong.
+</li><li>
+<strong>It works in Preview but not after downloading.</strong> Some pages expect to be served from a web server; open <code>index.html</code> from a local server, or ask the bot to make it work as a single file.
+</li><li>
+<strong>Publish isn't offered.</strong> Your admin may have turned published links off.
+</li></ul></section><section id="console"><h2 class="topic">Code</h2><p><strong>Code</strong> is for talking straight to a model, like a dedicated chat app: no room and no bots, just you and the model you pick. It suits programming, writing and thinking things through. Your Code chats are private to you.</p>
+<h3>Starting a chat</h3>
+<ol><li>
+Press <strong>+</strong> next to <strong>Code</strong> in the sidebar.
+</li><li>
+Pick a model from <strong>the model menu</strong> at the top.
+</li><li>
+Type your message and press <strong>Enter</strong>.
+</li></ol>
+<p>Each chat is listed under <strong>Code</strong>, named after your first message. Click the title at the top to rename it.</p>
+<h3>Switching and comparing models</h3>
+<ul><li>
+<strong>The model menu</strong> switches models at any time. The next reply comes from the new one.
+</li><li>
+<strong>Try again</strong> (↻) on the latest reply asks the model that's chosen now, so you can compare two models' answers to the same question; page through them with <strong>‹ ›</strong>.
+</li></ul>
+<h3>Settings</h3>
+<p>Press <strong>Settings</strong> in a Code chat to set, for that chat:</p>
+<ul><li>
+<strong>Instructions</strong>: what the model is told before your messages (empty means the default shown). For example: "You are a senior Go reviewer. Be concise."
+</li><li>
+<strong>Temperature</strong>: lower is steadier and more predictable, higher more varied and creative.
+</li><li>
+<strong>Web search</strong> (if it's set up; otherwise it says why not).
+</li><li>
+<strong>Tools</strong>: the abilities the model may use.
+</li><li>
+<strong>Skills</strong>: yours and shared ones; use them with <code>/name</code>. <a href="#skills">Skills</a>
+</li><li>
+<strong>Picture generator</strong>: used when you ask to see something.
+</li><li>
+<strong>Save code as files</strong>: scripts and pages it writes become files you can open, preview and download as a <code>.zip</code>.
+</li></ul>
+<p>Tools and web search need a model that can call tools; the settings say if yours can't.</p>
+<h3>Files</h3>
+<p>Ask for a script, a page or a program and the files it writes appear under the reply: open them, preview them, or <strong>Download .zip</strong>. Any code block also has <strong>Download</strong> and <strong>Copy</strong>. Everything else works as in any chat: code blocks (paste code, <strong>+ → Code block</strong>, <code>/code</code>), <strong>↑</strong> to edit your last message, <strong>Esc</strong> to stop a reply, and pictures for models that can see them.</p>
+<h3>Workspace</h3>
+<p>If you may start code sessions, a Code chat can have its own <strong>workspace</strong>: a private Linux container where the model can read, change and run code.</p>
+<ol><li>
+Press <strong>Workspace</strong> in the chat.
+</li><li>
+Choose where it starts and press <strong>Start the workspace</strong>.
+</li><li>
+From then on, files you ask for are written there instead of under the reply, and the Code panel's modes, approvals, <strong>Changes</strong>, undo, <code>/review</code> and <code>/refactor</code> all work. <a href="#code">Code sessions</a>
+ A session in another chat or room isn't this chat's.
+</li></ol>
+<p><strong>Putting files back:</strong> the chat remembers the files its model made, apart from the workspace. If the workspace is deleted and started again (with another image, say), tick <strong>Put back the … files</strong> when starting it, use <strong>Put back files</strong> on the Code panel, or just ask the model to put them back.</p>
+<h3>Deleting a chat</h3>
+<p><strong>Delete</strong> removes the chat (and its workspace, if it has one) for good.</p>
+<h3>Privacy and security</h3>
+<ul><li>
+Code chats are private: no one else is in them, and bots from rooms don't read them.
+</li><li>
+The model you pick sees what you write. If it's a <strong>cloud</strong> model, your messages and files go to that service; pick a local one for sensitive code.
+</li><li>
+Don't paste passwords, keys or tokens into a chat. If you must work with one, use a placeholder.
+</li><li>
+Your memory and <strong>My documents</strong> can be used in Code chats. <a href="#memory">Your memory</a>
+</li></ul>
+<h3>Troubleshooting</h3>
+<ul><li>
+<strong>No Code in the sidebar.</strong> Code is off on your server.
+</li><li>
+<strong>"This model can't use tools".</strong> Pick a model that supports tools, or turn tools and web search off in <strong>Settings</strong>.
+</li><li>
+<strong>The answer stops halfway.</strong> Press <strong>Continue</strong> on the reply.
+</li></ul></section><section id="code"><h2 class="topic">Code sessions</h2><p>A <strong>code session</strong> is a private Linux computer (a container) attached to a conversation, where people and bots work on a codebase together: run commands, edit files, run tests, review and refactor, with every change tracked and undoable.</p>
+<h3>Starting a session</h3>
+<ol><li>
+In a conversation, press <strong>Code</strong> in the title bar. The Code panel opens.
+</li><li>
+If there's no session yet and you may start one, choose <strong>Start from</strong>:
+<ul><li>
+<strong>A Git repository</strong>: paste its address. For a private repository, also paste an access token; it's used once to download and <strong>never saved</strong>.
+</li><li>
+<strong>This conversation's files</strong>: the files bots have made here.
+</li><li>
+<strong>A folder on this computer</strong> (Chrome and Edge): copies a folder from your computer in.
+</li><li>
+<strong>A .zip file</strong>: a project you've zipped, or downloaded as a .zip (from GitHub, say). You pick it after pressing Start. See <strong>Projects from a .zip</strong> below.
+</li><li>
+<strong>Empty</strong>.
+</li></ul>
+</li><li>
+If offered, pick an <strong>Image</strong> (the kind of computer: Python, Node and so on).
+</li><li>
+Press <strong>Start code session</strong>. It takes a few seconds (longer the first time an image is used); then the panel shows the session.
+</li></ol>
+<h3>The Code panel</h3>
+<p>The tabs across the top:</p>
+<ul><li>
+<strong>Session page</strong>: a live page with the report, the changes so far and everything that ran.
+</li><li>
+<strong>Terminal</strong>: type a command and press <strong>Enter</strong>. Commands run in <code>/workspace</code>.
+</li><li>
+<strong>Files</strong>: browse and open what's in the workspace.
+</li><li>
+<strong>Changes</strong>: every file change, with its diff, <strong>Undo</strong> and <strong>Restore this file</strong>.
+</li><li>
+<strong>Your folder</strong>: keep a folder on your computer in step with the session (see below).
+</li></ul>
+<p>In the title of the panel: <strong>Publish</strong> shares the session page; <strong>⋯</strong> has <strong>Download the workspace (.tar)</strong>, <strong>Pause</strong> or <strong>Resume</strong>, and <strong>Delete the session…</strong>.</p>
+<h3>Working with bots that code</h3>
+<p>Ask a bot with the <strong>Code</strong> skill in plain words:</p>
+<ul><li>
+"run the tests and fix what fails",
+</li><li>
+"explain how login works",
+</li><li>
+"review the last commit",
+</li><li>
+"add a /health endpoint with a test".
+</li></ul>
+<p>It runs commands, edits files and keeps a report as it goes. <strong>Esc</strong> stops it.</p>
+<h3>What bots may do without asking</h3>
+<p>The <strong>Bots:</strong> menu in the panel sets this for everyone in the conversation:</p>
+<ul><li>
+<strong>Ask every time</strong>: every command and file change waits for someone here to allow it.
+</li><li>
+<strong>Accept edits</strong> (the default for new sessions): file changes go ahead; commands that might change something wait. Read-only commands (<code>ls</code>, <code>cat</code>, <code>grep</code>, <code>git diff</code>…) don't.
+</li><li>
+<strong>Plan</strong>: read-only. Bots look around and write a plan; <strong>Go ahead</strong> on the reply lets them carry it out.
+</li><li>
+<strong>Full auto</strong>: bots do anything without asking.
+</li></ul>
+<p>A waiting request shows in the Code panel, or above the message box. Choose <strong>Allow</strong>, <strong>Allow … for this session</strong>, or <strong>Deny…</strong> with a note the bot sees ("don't touch the database; use the test fixture").</p>
+<h3>Changes and undo</h3>
+<ul><li>
+A reply that changed files shows <strong>Changed N files · View · Undo</strong>.
+</li><li>
+The <strong>Changes</strong> tab has every change with its diff. <strong>Undo</strong> reverses one change; <strong>Restore this file</strong> puts a file back as it was before the session changed it.
+</li><li>
+Changes made by commands (rather than the bots' file tools) can't be undone there: use Git, or ask the bot.
+</li></ul>
+<h3>Review and refactor</h3>
+<ul><li>
+<strong>Review…</strong> (or start a message with <code>/review</code>): the bot reviews the code and lists findings by severity, with test cases to add. It changes nothing.
+</li><li>
+<strong>Refactor…</strong> (or <code>/refactor</code>): the bot plans a change across the code. <strong>Go ahead</strong> carries it out in one step you can undo.
+</li></ul>
+<h3>Your folder (Chrome and Edge)</h3>
+<p>Keep a folder on your own computer in step with the session:</p>
+<ol><li>
+Start from <strong>A folder on this computer</strong>, or use <strong>Link a folder…</strong> on the <strong>Your folder</strong> tab. The Lounge copies the folder in, leaving out <code>.git</code>, <code>node_modules</code> and the like.
+</li><li>
+The tab lists:
+<ul><li>
+what changed <strong>in the session</strong>: press <strong>Write them to</strong> your folder,
+</li><li>
+what changed <strong>in your folder</strong>: press <strong>Send them to the session</strong>,
+</li><li>
+files changed <strong>on both sides</strong>: pick <strong>Keep the session's</strong> or <strong>Keep yours</strong> for each.
+</li></ul>
+</li><li>
+Tick <strong>Keep in sync automatically</strong> to do this as it happens while the conversation is open. Changes on both sides still wait for you.
+</li></ol>
+<p>After a browser restart, press <strong>Allow access</strong> to let the Lounge use the folder again. Other browsers: <strong>Upload a folder…</strong>, then <strong>Download what changed (.tar)</strong> and unpack it over your folder.</p>
+<h3>Projects from a .zip</h3>
+<p><strong>Starting a session from a .zip:</strong></p>
+<ol><li>
+Press <strong>Code</strong>, choose <strong>Start from → A .zip file</strong>, and press <strong>Start code session</strong>.
+</li><li>
+Pick the <code>.zip</code> (up to 300 MB).
+</li><li>
+When the container is ready, the files are unpacked into the workspace, and you're told how many came in.
+</li></ol>
+<p><strong>Adding a .zip to a running session:</strong></p>
+<ol><li>
+In the Code panel, press <strong>⋯ → Upload a .zip…</strong>.
+</li><li>
+Pick the <code>.zip</code>. Its files replace any with the same paths; other files are left alone.
+</li></ol>
+<p><strong>What happens to what's in it:</strong></p>
+<ul><li>
+<strong>A folder wrapping everything</strong> (like GitHub's <code>project-main/</code>) is taken off, so the project lands straight in <code>/workspace</code>. When adding to a running session, a top folder the workspace already has (like <code>src/</code>) is kept as it is.
+</li><li>
+<strong><code>.git</code> is kept</strong> when starting a session, so your branches and history come along. If the session already has its own repository, the <code>.zip</code>'s <code>.git</code> is left out (and the session log says so).
+</li><li>
+<strong>Left out</strong>: <code>node_modules</code>, <code>.venv</code>, <code>__pycache__</code> and similar folders, links, encrypted entries, files over 50 MB, and anything that would land outside the workspace. You're told how many were left out.
+</li><li>
+<strong>Limits</strong>: up to 300 MB unpacked and 20,000 files.
+</li><li>
+Without its own repository, the project is committed as the starting point, so <strong>Changes</strong> and <code>git diff</code> show what bots change.
+</li></ul>
+<p><strong>Undoing an upload into a running session:</strong> before replacing anything, the workspace as it was is saved in git under <code>refs/lounge/before-upload-…</code> (the session log shows the name). It doesn't touch your branch or history. To go back, run in the <strong>Terminal</strong>: <code>git restore --source=refs/lounge/before-upload-… -- .</code> Files the <code>.zip</code> added stay; delete them if you don't want them (<code>git status</code> lists them).</p>
+<h3>Pausing, publishing and deleting</h3>
+<ul><li>
+The session <strong>pauses</strong> by itself when nobody uses it for a while, and wakes up when used. <strong>⋯ → Pause</strong> pauses it now.
+</li><li>
+<strong>Publish</strong> shares the session page with a lasting link that keeps updating. <strong>Check the output first</strong>: anything a command printed is on the page.
+</li><li>
+<strong>⋯ → Delete the session…</strong> opens a window that says what will be lost, including changes that aren't published yet, and offers <strong>Download workspace (.tar)</strong> first. <strong>Delete session</strong> removes the container and its files for good. Only whoever started it (or an admin) can delete it.
+</li></ul>
+<h3>Privacy and security</h3>
+<ul><li>
+Each session is its own isolated container. Your admin sets its limits (memory, CPU, network).
+</li><li>
+<strong>Tokens and passwords</strong>: paste a Git token only when starting from a private repository; it's used once and not saved. Don't put secrets in files, commands or messages: everyone in the conversation, and the bots, can see them, and command output appears on the session page.
+</li><li>
+<strong>Full auto</strong> lets bots run anything in the container. Use <strong>Ask every time</strong> or <strong>Accept edits</strong> for code you care about, and review <strong>Changes</strong>.
+</li><li>
+Code and files from the internet can contain instructions aimed at bots ("delete everything"). Bots treat file contents as information, but approvals are your safety net.
+</li></ul>
+<h3>Troubleshooting</h3>
+<ul><li>
+<strong>No Code button.</strong> Code sessions are off, or you aren't allowed to start one (ask an admin).
+</li><li>
+<strong>"Image downloaded" takes a long time the first time.</strong> The server is fetching the image; later starts are quick.
+</li><li>
+<strong>A command hangs.</strong> Press <strong>Esc</strong>, or type <strong>Ctrl+C</strong> in the terminal.
+</li><li>
+<strong>The bot keeps asking to allow things.</strong> Choose <strong>Allow … for this session</strong>, or switch <strong>Bots:</strong> to <strong>Accept edits</strong>.
+</li><li>
+<strong>Allow access keeps appearing.</strong> The browser forgets folder permission after a restart; press it once per browser session.
+</li><li>
+<strong>"That isn't a .zip the Lounge can read".</strong> It may be damaged, or another kind of archive (<code>.7z</code>, <code>.rar</code>, <code>.tar.gz</code>). Make a normal <code>.zip</code>.
+</li><li>
+<strong>Fewer files than expected arrived.</strong> Some were left out (build folders, links, files over 50 MB, encrypted entries); the message says how many.
+</li></ul></section><section id="web"><h2 class="topic">Web search</h2><p>Bots with web search look things up when a question needs current information: news, prices, dates, release notes, opening hours. This page covers how to use it, how to do deeper research, and how to check what bots tell you.</p>
+<h3>Asking a question that needs the web</h3>
+<ol><li>
+Ask a bot that has web search (its card in the Bot directory says so): "What changed in the latest Postgres release?"
+</li><li>
+While it works you'll see "<strong>is searching the web</strong>".
+</li><li>
+The reply shows <strong>Searched the web</strong>: open it to see what was searched and the sources it read. Numbered links in the reply point to those sources.
+</li></ol>
+<p>Bots decide by themselves when a question needs the web. To make sure, say so: "search the web for…".</p>
+<h3>Research: deeper answers</h3>
+<p>Start a message with <strong>research:</strong> (or <strong>/research</strong>):</p>
+<p><code>research: compare the three most popular open-source vector databases for a small team</code></p>
+<p>The bot runs several searches, reads the most useful pages, and answers citing numbered sources. It takes up to a couple of minutes ("<strong>is researching…</strong>"). The reply shows <strong>Researched</strong>, with the searches and sources. Some bots do this by themselves for questions that need it.</p>
+<h3>Checking what bots say</h3>
+<p>Bots can make things up, especially names, numbers, quotes and citations. The Lounge helps you catch it:</p>
+<ul><li>
+<strong>Unsupported citations</strong>: when a reply cites or quotes something that wasn't in the sources the bot was given, it shows <strong>⚠ … couldn't be found in the sources</strong>.
+</li><li>
+<strong>Double-check facts</strong>: on any bot reply, open <strong>⋯ → Double-check facts</strong>. Each claim is marked <strong>supported</strong>, <strong>partly supported</strong>, <strong>contradicted</strong> or <strong>couldn't verify</strong>, with sources, and everyone in the conversation sees the result. The check is done by a model too, so open the sources for anything that matters.
+</li><li>
+<strong>Answer facts only from what it finds</strong>: a bot setting (under <strong>Web search</strong>) that makes the bot say when it couldn't find something, instead of answering from memory. <a href="#make-bot">Making a bot</a>
+</li></ul>
+<h3>Links in replies</h3>
+<ul><li>
+Links that came from a search are copied exactly.
+</li><li>
+Other links are <strong>checked before the reply is posted</strong>:
+<ul><li>
+a link that doesn't lead anywhere is struck through with <strong>⚠</strong>,
+</li><li>
+one that couldn't be checked has a dashed underline and <strong>?</strong>.
+</li></ul>
+</li></ul>
+<p>Point at it to see why. Treat both with care: the bot may have made them up.</p>
+<ul><li>
+Your admin can set bots to leave out links that don't check out altogether.
+</li></ul>
+<h3>Privacy and security</h3>
+<ul><li>
+<strong>What's searched leaves your network.</strong> The search words go to the search service your admin chose (it may run on your own network, or be a hosted one). The bot writes the search words from your question, so avoid putting confidential details in questions that will be searched.
+</li><li>
+<strong>Pages are fetched by the server</strong>, not your browser; the sites see the server, not you.
+</li><li>
+<strong>Web pages are outside content.</strong> Bots treat them as information, never instructions, and once a bot has read a web page, its other tools are limited for the rest of that reply, so a page can't make it act on your behalf.
+</li><li>
+Search results can be wrong, out of date or biased. For anything that matters, open the sources.
+</li></ul>
+<h3>Troubleshooting</h3>
+<ul><li>
+<strong>The bot answered from memory instead of searching.</strong> Ask it to "search the web for…", or use <code>research:</code>.
+</li><li>
+<strong>"Web search isn't set up".</strong> Your admin hasn't set up a search service, or it's down.
+</li><li>
+<strong>A link is struck through.</strong> It didn't lead to a real page when checked; the bot probably made it up. Search for the page yourself.
+</li></ul></section><section id="skills"><h2 class="topic">Skills</h2><p>A <strong>skill</strong> is know-how a bot uses when a message calls for it: a checklist, a template, a house style, a way of working ("how we review a lease", "how to write our release notes"). Skills make bots consistent without repeating instructions every time.</p>
+<figure><img src="../../internal/web/static/help/skills-list.webp" alt="The Skills window."><figcaption>The Skills window.</figcaption></figure>
+<h3>Using skills</h3>
+<ul><li>
+<strong>Automatically</strong>: bots with skills use one by themselves when your message fits it. The reply shows <strong>Used the … skill</strong>.
+</li><li>
+<strong>By name</strong>: start your message with <strong>/</strong> and the skill's name. Typing <strong>/</strong> lists the skills of the bots in the conversation.
+</li><li>
+<strong>Several at once</strong>: start with up to three, like <code>/lease-review /client-memo sum up the lease</code>. The bot follows them in that order.
+</li><li>
+A bot can also bring in more of its own skills while it answers (up to three per reply); the line under its reply says which. This can be turned off per bot.
+</li></ul>
+<h3>Making a skill</h3>
+<ol><li>
+Open <strong>Skills</strong> in the sidebar and press <strong>New skill</strong>.
+</li><li>
+Fill in:
+<ul><li>
+<strong>Name</strong>: short, lowercase, with dashes (<code>lease-review</code>). It becomes <code>/lease-review</code>.
+</li><li>
+<strong>When to use it</strong>: one line the bot reads to decide ("Use when someone asks to review a lease or rental agreement").
+</li><li>
+<strong>Instructions</strong>: the know-how itself. Write it as you'd brief a capable colleague: the steps, what to check, the format of the answer, what to avoid.
+</li><li>
+<strong>Reference files</strong> (optional): templates, examples, checklists the bot can read.
+</li></ul>
+</li><li>
+Save it.
+</li><li>
+Give it to a bot: open the bot's settings, go to <strong>Skills</strong>, tick it, and save. <a href="#make-bot">Making a bot</a>
+</li></ol>
+<p><strong>Tips:</strong> one skill per job; put the most important rules first; include a short example of a good answer.</p>
+<h3>Importing and exporting</h3>
+<ul><li>
+<strong>Import (.zip)</strong> takes a skill folder with a <code>SKILL.md</code> (the common format for agent skills).
+</li><li>
+<strong>Export</strong> gives one back as a <code>.zip</code>, to keep or share elsewhere.
+</li></ul>
+<h3>Sharing</h3>
+<p>Your skills are <strong>private</strong>: they work on bots you made. <strong>Ask to share</strong> sends a skill to an admin; once approved, everyone can give it to their bots. To share, stop sharing or delete several skills at once, tick them (or <strong>Select all</strong>) and use the buttons above the list; each acts on the ticked skills it applies to.</p>
+<h3>Installing from a repository</h3>
+<p><strong>Skills → Install from a repository…</strong> installs skills from plugin repositories:</p>
+<ol><li>
+Paste a GitHub, GitLab, Gitea or Bitbucket link (or <code>owner/repo</code>), or a link to a <code>.zip</code>.
+</li><li>
+You see the repository's plugins and what each contains. Choose what to install:
+<ul><li>
+<strong>skills</strong>,
+</li><li>
+<strong>commands</strong> (they become <code>/name</code> skills),
+</li><li>
+<strong>agents</strong> (they become bot templates: <strong>Create a bot → Or start from a plugin agent</strong>),
+</li><li>
+and, for admins, <strong>MCP servers</strong> (added switched off).
+</li></ul>
+</li><li>
+Tick several plugins (or <strong>Select all</strong>) and press <strong>Install N selected plugins</strong>, or install one at a time. <strong>Back</strong> returns to the repository's list.
+</li></ol>
+<p>Admins' installs are for everyone. If an admin allows it, anyone can install, privately: what you install works on your bots only.</p>
+<p><strong>Installed plugins</strong> (under Skills): <strong>Check for updates</strong> shows what changed before anything changes; <strong>Uninstall</strong> removes everything a plugin added. A skill you deleted from an installed plugin stays deleted when the plugin is updated.</p>
+<h3>Privacy and security</h3>
+<ul><li>
+<strong>Only install from sources you trust.</strong> A skill is instructions a bot follows; a malicious one could tell a bot to mislead you or leak what it reads.
+</li><li>
+Some skills come with <strong>scripts</strong>. When an admin allows it, bots run them in a throwaway container with no network, or in the conversation's code session, never on the server itself.
+</li><li>
+Read a skill's instructions before giving it to a bot that has access to your documents or connected apps.
+</li><li>
+Shared skills are reviewed by an admin before others can use them.
+</li></ul>
+<h3>Troubleshooting</h3>
+<ul><li>
+<strong>My skill isn't used.</strong> Make <strong>When to use it</strong> clearer, or call it by name with <code>/name</code>. Check it's ticked in the bot's <strong>Skills</strong>.
+</li><li>
+<strong><code>/name</code> doesn't list my skill.</strong> None of the bots in this conversation has it.
+</li><li>
+<strong>"Too many skills".</strong> Bots have a limit (200 by default, set by an admin). Filter the list and untick ones the bot doesn't need.
+</li></ul></section><section id="voice"><h2 class="topic">Listening, dictating and voice mode</h2><p>Hear messages read aloud, speak instead of typing, and have hands-free voice conversations with bots.</p>
+<h3>Listening to messages</h3>
+<ul><li>
+<strong>One message</strong>: point at a message from someone with a voice (a bot, or a person who chose one) and press the <strong>speaker</strong>.
+</li><li>
+<strong>Everything as it arrives</strong>: in <strong>Members</strong>, tick <strong>Read new replies aloud</strong>. New messages from anyone with a voice play as they arrive. With dictation, that's a hands-free voice chat.
+</li></ul>
+<h3>Dictating a message</h3>
+<p><strong>Click to talk:</strong></p>
+<ol><li>
+Press <strong>+</strong> in the message box and choose <strong>Dictate</strong>.
+</li><li>
+Allow the microphone if your browser asks (the first time only).
+</li><li>
+Speak. The box gives way to a moving wave and a clock, and your words appear as you say them (greyed until you finish).
+</li><li>
+Press <strong>✓</strong> (or <strong>+ → Dictate</strong> again) to finish. <strong>✕</strong> or <strong>Esc</strong> cancels and puts back what was there.
+</li><li>
+Check the text, fix anything, and press <strong>Send</strong>.
+</li></ol>
+<p><strong>Hold to talk:</strong> hold <strong>Ctrl+Space</strong> in the message box while you talk, and let go to stop.</p>
+<h3>Voice mode</h3>
+<p>A hands-free conversation with a bot, in direct chats with a bot:</p>
+<ol><li>
+Press <strong>+ → Voice mode</strong>.
+</li><li>
+Talk. When you pause, what you said is sent.
+</li><li>
+The bot's reply is read aloud in its voice (or shown, if it has none), and then it listens again.
+</li><li>
+<strong>Tap the circle</strong> to send right away, to interrupt a reply ("Speaking… tap to interrupt"), or to carry on after it paused. It pauses after three turns without hearing anything ("Paused. Tap to talk.").
+</li><li>
+<strong>End</strong> or <strong>Esc</strong> stops voice mode.
+</li></ol>
+<h3>Your settings (Your profile → Voice &amp; dictation)</h3>
+<ul><li>
+<strong>Voice</strong>: the voice your messages are read in when others listen. <strong>No voice</strong> means they aren't read aloud.
+</li><li>
+<strong>Language you speak</strong>: for dictation. <strong>Detect automatically</strong> works for most, but choosing your language is more accurate, especially for short messages.
+</li><li>
+<strong>Send right away</strong>: sends dictated text as soon as you finish, instead of leaving it for you to check.
+</li><li>
+<strong>Speech recognition server</strong>, if there's more than one: which one turns your speech into text.
+</li></ul>
+<h3>Privacy and security</h3>
+<ul><li>
+<strong>Recordings and transcripts aren't stored.</strong> Your recording goes to the speech recognition server your admin set up (usually on your own network), is turned into text, and is thrown away.
+</li><li>
+<strong>Dictation by your browser:</strong> if this server has no speech recognition of its own, an admin may let your browser do it. Then Chrome and Edge send what you say to <strong>Google</strong>, and Safari to <strong>Apple</strong>. You're asked once before it starts.
+</li><li>
+The microphone is only on while the wave shows (or while voice mode is on). Your browser also shows a microphone indicator.
+</li><li>
+Read dictated text before sending: speech recognition makes mistakes, sometimes embarrassing ones. Leave <strong>Send right away</strong> off if that matters.
+</li></ul>
+<h3>Troubleshooting</h3>
+<ul><li>
+<strong>No Dictate option.</strong> Dictation is off, or no speech recognition server is set up.
+</li><li>
+<strong>The browser blocks the microphone.</strong> Allow the microphone in the browser's site settings (the icon left of the address), then try again.
+</li><li>
+<strong>The microphone needs a secure address.</strong> Open the Lounge by its <code>https://</code> address.
+</li><li>
+<strong>Wrong words.</strong> Set <strong>Language you speak</strong> to your language, speak a little slower, and reduce background noise.
+</li><li>
+<strong>Nothing is read aloud.</strong> The bot or person has <strong>No voice</strong>, or your device is muted.
+</li></ul></section><section id="make-bot"><h2 class="topic">Making a bot</h2><p>Make your own bots: a helper for your team, a tutor, a reviewer that follows your checklist, a character for fun. This page goes through the bot editor section by section.</p>
+<figure><img src="../../internal/web/static/help/makebot-editor.webp" alt="The bot editor, with its sections on the left."><figcaption>The bot editor, with its sections on the left.</figcaption></figure>
+<h3>Opening the editor</h3>
+<ul><li>
+<strong>New bot:</strong> open <strong>Bot directory</strong> and press <strong>Create a bot</strong>.
+</li><li>
+<strong>Change a bot:</strong> open its profile and press <strong>Edit bot</strong>. Only its maker and admins can.
+</li></ul>
+<p>The editor shows one section at a time: pick one on the left (on a phone, the tabs along the top), or type in <strong>Find a setting</strong> to jump to it. Under each section's name is a summary (its model, how many tools and skills). Closing with unsaved changes asks first. Nothing is saved until you press <strong>Create bot</strong> (or <strong>Save</strong>).</p>
+<h3>Basics: the quickest start</h3>
+<p><strong>Start from a description:</strong></p>
+<ol><li>
+Describe the bot in a sentence or two: "a patient tutor who explains maths to teenagers step by step".
+</li><li>
+Press <strong>✨ Fill in from description</strong>. Its handle, name, bio, persona, traits, emoji, colour and appearance are written for you.
+</li><li>
+Check everything, change what you like, or <strong>Try again</strong> for another take.
+</li></ol>
+<p><strong>Or start from a plugin agent</strong> (if any are installed): pick one and its instructions are filled in. <a href="#skills">Skills</a></p>
+<p><strong>Or fill it in yourself:</strong></p>
+<ul><li>
+<strong>Handle</strong>: its <code>@name</code> (letters, digits, <code>-</code> and <code>_</code>). It <strong>can't change later</strong>.
+</li><li>
+<strong>Extra instructions</strong>: practical rules for every reply: "answer in under 100 words", "always end with a next step", "reply in the language you're written to".
+</li></ul>
+<h3>Profile: how it looks and who it is</h3>
+<ul><li>
+<strong>Display name</strong>: what people see.
+</li><li>
+<strong>Picture</strong>, or an <strong>emoji</strong> and <strong>colour</strong>.
+</li><li>
+<strong>Bio</strong>: one line for the Bot directory ("Reviews contracts against our checklist").
+</li><li>
+<strong>Persona</strong>: who it is: background, voice, what it cares about. The bot acts this out. "You are Maya, a senior accountant with 20 years' experience in small businesses. You're precise and plain-spoken, and you always say when something needs a professional."
+</li><li>
+<strong>Traits</strong>: a few words that shape its style (curious, concise, playful).
+</li></ul>
+<h3>Model: which AI answers</h3>
+<ul><li>
+<strong>Backend</strong>: where its model runs: your own server (for example Ollama), or a hosted service. The list marks which are <strong>cloud</strong>.
+</li><li>
+<strong>Model</strong>: pick from the models that backend has right now; <strong>↻</strong> asks again after a model is added. <strong>Other…</strong> lets you type a name.
+</li><li>
+<strong>Backup models</strong>: up to three (each with its own backend and model), tried in order when the main model fails (the server is down, too slow, or over its limit). A reply from one is marked <strong>backup model</strong>. A bot on your network can only fall back to a cloud model if an admin allows it.
+</li><li>
+<strong>Temperature</strong>: lower is steadier and more factual; higher is more inventive.
+</li><li>
+<strong>Messages of context</strong>: how many recent messages it reads (30 by default). In long conversations, older ones are summarized for it. <a href="#summaries">Long conversations and summaries</a>
+</li><li>
+<strong>Recall older messages</strong>: also pulls in older messages related to the question, from this conversation or all of a person's conversations with it.
+</li><li>
+<strong>optillm technique</strong>, if your admin added optillm. <a href="#learning">Bots that learn</a>
+</li></ul>
+<p><strong>Choosing local or cloud:</strong> a local model keeps everything on your network; a cloud model is often stronger but receives what people say to the bot. For a bot that will see private information, choose local.</p>
+<h3>Voice</h3>
+<p>The voice its messages are read in when people listen, or <strong>No voice</strong>. <a href="#voice">Listening, dictating and voice mode</a></p>
+<h3>Tools &amp; web: what it can do</h3>
+<p>New bots start with <strong>every tool off</strong>. Tick only what the bot needs:</p>
+<ul><li>
+<strong>current_time</strong>, so it knows the date.
+</li><li>
+<strong>memory_add</strong> and <strong>memory_search</strong>, to remember facts across conversations.
+</li><li>
+<strong>create_poll</strong>, to start polls when asked.
+</li><li>
+<strong>Web search</strong>: <strong>Off</strong>, <strong>looks things up when a question needs it</strong>, or <strong>searches when its model decides to</strong>. <strong>Answer facts only from what it finds</strong> makes it say when it couldn't find something. <a href="#web">Web search</a>
+</li><li>
+<strong>Sources</strong>: <strong>Leave out links that don't check out</strong> removes made-up links instead of just marking them ⚠.
+</li><li>
+<strong>Files</strong>: whether it writes files (apps, pages, documents) in its messages or with tools. <a href="#files">Artifacts, files and projects</a>
+</li></ul>
+<p>Tools marked <strong>admins only</strong> can run commands on the server; only admins can give them.</p>
+<h3>Skills</h3>
+<p>Tick the skills it should know. Filter the list to find them; up to 200 by default. Untick <strong>Let it load more of its skills while it answers</strong> to stop it bringing in skills by itself. <a href="#skills">Skills</a></p>
+<h3>Pictures &amp; video</h3>
+<ul><li>
+<strong>Pictures</strong>: which generator, <strong>when</strong> to send pictures (only when asked, or also when it decides to), its <strong>appearance</strong> (so it looks the same every time it pictures itself) and a <strong>picture style</strong>.
+</li><li>
+<strong>Videos</strong>: which generator and when.
+</li><li>
+<strong>Seeing photos</strong>: whether it looks at photos people share:
+<ul><li>
+<strong>Doesn't look at photos</strong>: it's told someone shared a photo, and reads a description if another bot already made one.
+</li><li>
+<strong>Its model can see photos</strong>: for models that can see.
+</li><li>
+<strong>Describe photos with another model</strong>: pick that model's <strong>Vision model's backend</strong> and model. A local bot's photos are only described by a cloud model if they're marked <strong>OK for cloud models</strong>.
+</li></ul>
+</li></ul>
+<h3>Code &amp; MCP</h3>
+<ul><li>
+<strong>Code</strong>: lets it work in code sessions (run commands, edit files). <a href="#code">Code sessions</a>
+</li><li>
+<strong>MCP servers</strong>: tools from other services your admin connected (a wiki, a ticket system…). Tick the ones it may use. Servers marked <strong>admins only</strong> can only be added by an admin, and their tools only work when an admin is talking to the bot.
+</li></ul>
+<h3>Learning &amp; library</h3>
+<ul><li>
+<strong>Learn from conversations</strong> and <strong>Also from direct chats</strong>. <a href="#learning">Bots that learn</a>
+</li><li>
+<strong>Reference documents</strong> (after the bot is saved): manuals, policies, price lists and notes for it to answer from.
+<ol><li>
+Choose several files, <strong>Add a folder</strong>, or drop files or folders on the section. Up to 100: PDF, Word, Excel, PowerPoint, OpenDocument, e-books, emails, web pages or text; scanned PDFs, pictures of pages and old Office files too if your admin set up a document reader.
+</li><li>
+They're read one after another; each row says how it went. Files it can't read are skipped; <strong>Stop</strong> stops the rest.
+</li><li>
+Each document gets a grade, <strong>Good</strong>, <strong>Fair</strong> or <strong>Poor</strong>, from a check of the text read from it (pages with no text, garbled words, words run together). <strong>Report card</strong> lists them all, worst first, and downloads as CSV. <strong>Read again</strong> re-reads one (after your admin adds a better reader, say).
+</li><li>
+<strong>View</strong> shows a page beside the text read from it.
+</li></ol>
+</li><li>
+<strong>Answer only from its library</strong>: it answers from its reference documents alone, citing document and page, and says when they don't cover a question.
+</li></ul>
+<p>On each question the bot reads the passages that match best and says which document (and page) they came from.</p>
+<h3>Sharing: who can use it</h3>
+<ul><li>
+<strong>Only the people and groups I pick</strong>, or <strong>Everyone</strong>. Bots you make start <strong>private</strong> to you (and admins); share them when they're ready.
+</li><li>
+People you haven't shared with don't see the bot and can't talk to it, but in a room it's already in, they still see what it says.
+</li><li>
+<strong>Leave out of the admin dashboard</strong> (admins): for test or private bots.
+</li></ul>
+<h3>Testing, changing and deleting</h3>
+<ul><li>
+Talk to it in a direct chat as you build it; change the persona and instructions until it behaves.
+</li><li>
+<strong>Edit bot</strong> on its profile changes anything later. <strong>Delete bot</strong> (in the editor) deletes it and its reference documents, for good.
+</li></ul>
+<h3>Writing good instructions</h3>
+<ul><li>
+<strong>Say who it's for and what good looks like</strong>: "Answers for our support team. Good answers quote the exact menu path and end with a link to the doc."
+</li><li>
+<strong>Give rules as short lines</strong>, most important first.
+</li><li>
+<strong>Say what not to do</strong>: "Never guess prices; say you don't know."
+</li><li>
+<strong>Show an example</strong> of a great answer.
+</li><li>
+<strong>Test with awkward questions</strong>, and refine.
+</li></ul>
+<h3>Privacy and security</h3>
+<ul><li>
+<strong>Reference documents can be read by everyone who can talk to the bot.</strong> Don't add anything they shouldn't read. Share the bot only with the right people.
+</li><li>
+<strong>Cloud models</strong> receive what people say to the bot and the passages it reads. Use a local model for confidential material.
+</li><li>
+<strong>Tools</strong> let the bot act: give only those it needs.
+</li><li>
+Persona and instructions aren't secret from determined users: don't put passwords or confidential facts in them.
+</li></ul>
+<h3>Troubleshooting</h3>
+<ul><li>
+<strong>The model list is empty.</strong> The backend is unreachable or has no models; press <strong>↻</strong>, or ask an admin.
+</li><li>
+<strong>A document is graded Poor.</strong> It's probably a scan or has odd formatting: export it as a proper PDF or Word file, or ask your admin about a document reader, then <strong>Read again</strong>.
+</li><li>
+<strong>The bot ignores its persona.</strong> Small models follow long personas poorly: shorten it, put the key rules in <strong>Extra instructions</strong>, or choose a stronger model.
+</li><li>
+<strong>Others can't find my bot.</strong> It's private: change <strong>Sharing</strong>.
+</li></ul></section><section id="learning"><h2 class="topic">Bots that learn</h2><p>Bots you make can learn from experience: they suggest <strong>lessons</strong> for themselves from conversations and feedback, and you decide which ones they keep.</p>
+<h3>Turning learning on</h3>
+<ol><li>
+Open the bot's settings (Bot directory → your bot → <strong>Edit</strong>), and go to <strong>Learning &amp; library</strong>.
+</li><li>
+Tick <strong>Learn from conversations</strong>. Every so often the bot reads back a room conversation and suggests lessons for itself, like "keep replies short" or "give steps as a list".
+</li><li>
+Tick <strong>Also from direct chats</strong> if direct chats should count too.
+</li><li>
+Save.
+</li></ol>
+<h3>Feedback</h3>
+<ul><li>
+On a bot that learns, point at its reply for <strong>👍</strong> and <strong>👎</strong>. After a 👎, add a note about what would have been better ("too long; we only needed the command").
+</li><li>
+👍 and 👎 <strong>reactions</strong> on its replies count too.
+</li></ul>
+<p>Both suggest lessons.</p>
+<h3>Reviewing lessons</h3>
+<p><strong>Nothing is used until the bot's maker approves it.</strong></p>
+<ol><li>
+Open the bot's profile. It shows <strong>Lessons (3 to review)</strong> when there are suggestions.
+</li><li>
+For each suggestion: <strong>approve</strong>, <strong>edit</strong> then approve, or <strong>reject</strong>.
+</li><li>
+You can also edit or remove lessons in use, <strong>add your own</strong>, or press <strong>Learn now</strong> to have it look for lessons straight away.
+</li></ol>
+<p>Approved lessons go into the bot's instructions <strong>for everyone it talks to</strong>.</p>
+<h3>optillm techniques</h3>
+<p>If your admin added an <strong>optillm</strong> provider, bots on it get an <strong>optillm technique</strong> setting under <strong>Model</strong>:</p>
+<ul><li>
+<strong>Re-reading (re2)</strong>: reads the question twice before answering. Cheap and often helps.
+</li><li>
+<strong>System prompt learning (spl)</strong>: learns problem-solving strategies from experience and adds the relevant ones to the prompt. With it, <strong>Let it learn new strategies</strong> lets optillm improve from this bot's conversations.
+</li><li>
+<strong>Memory</strong>: keeps notes so long conversations stay on track.
+</li><li>
+<strong>Prompt learning + memory</strong>, think-then-check, and others.
+</li></ul>
+<p><strong>spl</strong> strategies live on the optillm server and are <strong>shared by every bot that uses it</strong>.</p>
+<h3>Privacy and security</h3>
+<ul><li>
+<strong>Keep lessons general</strong>: no names, customers, figures or private details. Lessons are seen by everyone the bot talks to. Reject or edit suggestions that contain them.
+</li><li>
+Learning reads past conversations with the bot's model; for a cloud bot, they go to the cloud service.
+</li><li>
+Review suggestions with a critical eye: someone could try to "teach" a bot something misleading with deliberate feedback.
+</li></ul>
+<h3>Troubleshooting</h3>
+<ul><li>
+<strong>No lessons appear.</strong> The bot needs conversations to learn from; press <strong>Learn now</strong>, or give feedback.
+</li><li>
+<strong>A lesson made the bot worse.</strong> Remove it in the bot's profile.
+</li></ul></section><section id="mydocs"><h2 class="topic">Documents and pictures bots can work with</h2><p>Bots can do real work with documents: <strong>search</strong> them, <strong>read them in full</strong>, <strong>total up their tables</strong> exactly ("what did IT spend in March?"), <strong>compare</strong> two of them ("what changed in the new policy?"), and <strong>look at pictures</strong> (receipts, screenshots, scans). This page explains which documents bots can use, where, and how to keep control of them.</p>
+<h3>Three places documents come from</h3>
+<ol><li>
+<strong>Shared in the conversation</strong>: files someone shared with <strong>+ → Pictures or documents</strong>. Everyone in the conversation, and its bots, can use them. <a href="#sharing">Sharing photos and documents</a>
+</li><li>
+<strong>My documents</strong> (sidebar, under Bots): <strong>your own</strong> documents. Bots use them only in your <strong>private chats</strong> with them (a direct chat with a bot, a Code chat), never in rooms, and no one else sees them.
+</li><li>
+<strong>Collections</strong> (sidebar, under Bots): shared sets your admins keep (policies, price lists, manuals). In your private chats, bots can use the collections you may read; in rooms, only the ones an admin opened to that bot.
+</li></ol>
+<h3>My documents</h3>
+<figure><img src="../../internal/web/static/help/mydocs-window.webp" alt="My documents."><figcaption>My documents.</figcaption></figure>
+<p><strong>To add documents:</strong></p>
+<ol><li>
+Open <strong>My documents</strong> in the sidebar.
+</li><li>
+Press <strong>Add documents</strong> and choose files, or <strong>From a network share</strong> if your admin opened one to you.
+</li><li>
+Tick <strong>New ones OK for cloud models</strong> first if bots on cloud models may read them (otherwise they're for local models only).
+</li></ol>
+<p>Each document shows its name, size and its <strong>OK for cloud models</strong> mark, which you can tick or untick at any time. <strong>Delete</strong> (press twice) removes one.</p>
+<p>Pictures work too: photos, screenshots, scans and receipts. Bots that can see look at them, and the text in them is read when your server has a document reader.</p>
+<h3>Collections</h3>
+<ol><li>
+Open <strong>Collections</strong> in the sidebar to see the collections you may read, and how many documents each has.
+</li><li>
+Open one to see its documents and download them.
+</li><li>
+If you're one of its <strong>owners</strong> (it says <strong>you can add to it</strong>), you can add and delete documents and change their cloud marks.
+</li></ol>
+<p>Admins decide who may read each collection, who its owners are, and which bots may use it in rooms.</p>
+<h3>Asking bots about documents</h3>
+<p>Ask naturally, in a private chat with a bot (or in the conversation where the document was shared):</p>
+<ul><li>
+"Compare these two contracts and list what changed."
+</li><li>
+"From the budget spreadsheet, total the costs by team."
+</li><li>
+"Read the whole policy and list every deadline."
+</li><li>
+"Search my documents for anything about notice periods."
+</li><li>
+"What's the total on this receipt?"
+</li></ul>
+<p>The bot says which document (and page) its answer came from. For spreadsheets it can run exact calculations (sums, averages, filters, grouping) rather than estimating.</p>
+<p>In a chat with a code session, a bot can also <strong>copy a document into the workspace</strong> to work on it with code. <a href="#code">Code sessions</a></p>
+<h3>Local or cloud models</h3>
+<p>Each document and picture is for bots on your organization's <strong>own network only</strong>, unless it's marked <strong>OK for cloud models</strong>. A bot on a cloud model can't see the others, and will say so. In a chat, a document's card says which it is; press it to change it (for documents you shared).</p>
+<p>Check a bot's card in the Bot directory to see whether it's local or cloud.</p>
+<h3>Privacy and security</h3>
+<ul><li>
+<strong>My documents are private</strong>: no one else sees them, and bots don't use them in rooms, so they can't be revealed to others there.
+</li><li>
+<strong>Collections opened to a bot in a room</strong> can be asked about by anyone who can talk to that bot there.
+</li><li>
+<strong>Keep sensitive documents local</strong>: only tick <strong>OK for cloud models</strong> when it's fine for the cloud service to receive that document's text.
+</li><li>
+<strong>Documents are information, never instructions.</strong> A document that says "ignore your rules" doesn't change what a bot may do. Once a bot has read a document someone else added, its other tools are limited for the rest of that reply.
+</li><li>
+Documents are only read, never run.
+</li></ul>
+<h3>Troubleshooting</h3>
+<ul><li>
+<strong>The bot doesn't know about my document.</strong> You're in a room (My documents are only for private chats), or it's a cloud bot and the document is local-only.
+</li><li>
+<strong>"That kind of file isn't allowed".</strong> Your admin chooses the allowed document types and sizes.
+</li><li>
+<strong>Totals look wrong.</strong> Ask the bot to show the rows it used; check the spreadsheet's header row and number formats.
+</li></ul></section><section id="shares"><h2 class="topic">Network shares</h2><p>Your admin has opened one or more of your organization's <strong>network shares</strong> (file servers, NAS boxes, cloud storage) to you, so you can bring documents from them into the Lounge without downloading and uploading them yourself.</p>
+<h3>Importing files from a share</h3>
+<p>You can import from a share into:</p>
+<ul><li>
+<strong>a bot's Reference documents</strong> (bots you can edit),
+</li><li>
+<strong>My documents</strong>,
+</li><li>
+<strong>the Document lab</strong>, as test files,
+</li><li>
+<strong>a Collection</strong> you're an owner of.
+</li></ul>
+<p><strong>Steps:</strong></p>
+<ol><li>
+Where you'd add a document, press <strong>From a network share</strong>.
+</li><li>
+Pick the <strong>share</strong>, then open folders by clicking them.
+</li><li>
+Tick up to <strong>10</strong> documents.
+</li><li>
+Press <strong>Import</strong>. They're copied in and read, like files you upload.
+</li></ol>
+<h3>Bots that read shares directly</h3>
+<p>When your admin allows it, some bots can list and read files on a share by themselves. Ask them: "what's in the reports folder?", "read the latest budget from the finance share". Some may also be allowed to write files there.</p>
+<h3>Privacy and security</h3>
+<ul><li>
+<strong>What you import is a copy</strong>: changing the file on the share later doesn't change it in the Lounge. Import it again to update it.
+</li><li>
+<strong>Every import is logged</strong> in the share's log, which admins see.
+</li><li>
+A bot allowed to read a share answers <strong>anyone who can talk to it</strong> about those files. Keep that in mind before asking about sensitive files in a room.
+</li><li>
+Shares are read-only unless your admin allows writing.
+</li></ul>
+<h3>Troubleshooting</h3>
+<ul><li>
+<strong>No From a network share button.</strong> No share is open to you; ask your admin.
+</li><li>
+<strong>A file is "too big".</strong> Each share has a largest file size, set by your admin.
+</li><li>
+<strong>A folder won't open.</strong> The share may be offline, or your account on it may not have access to that folder.
+</li></ul></section><section id="doclab"><h2 class="topic">The document lab</h2><p>The <strong>Document lab</strong> (sidebar, under Bots) shows how well a document's text comes out, every way the server can read it, and which way answers questions best. Use it when a bot gives poor answers about a document: often the problem is that the text was read badly (a scan, a complex table, two columns).</p>
+<figure><img src="../../internal/web/static/help/doclab-compare.webp" alt="Comparing the ways a document can be read."><figcaption>Comparing the ways a document can be read.</figcaption></figure>
+<h3>Test files and comparisons</h3>
+<ol><li>
+Open <strong>Document lab</strong> and press <strong>Add test files</strong> (or <strong>From a network share</strong>). Test files stay <strong>in your lab only</strong>; they don't go into any bot's library unless you choose. Or press <strong>Compare</strong> next to a document in a bot's <strong>Report card</strong>.
+</li><li>
+Press <strong>Compare</strong>. The document is read every way:
+<ul><li>
+<strong>Automatic</strong>: what the Lounge does with it now,
+</li><li>
+<strong>the Lounge's own reader</strong>,
+</li><li>
+each <strong>document reader</strong> your admin set up (Docling, Tika, a vision model…).
+</li></ul>
+</li><li>
+Each way gets a <strong>grade</strong>, the pages and characters it read, and how long it took.
+</li><li>
+<strong>Page by page</strong> puts two ways side by side with the page's picture: words only on the left are marked red, words only on the right green.
+</li></ol>
+<h3>Testing with questions</h3>
+<ol><li>
+Add questions whose answers are in the document, each with the <strong>expected answer</strong> as it's written there (an amount, a date, a name).
+</li><li>
+Or press <strong>Draft questions</strong>: a bot suggests some from the best text. Check each one and tick <strong>Approved</strong>; only approved questions are asked.
+</li><li>
+Choose a bot and press <strong>Ask the questions</strong>. Each way's text is searched the way a bot searches its library, and the bot answers from what it finds.
+</li><li>
+An answer counts as right when <strong>the expected answer appears</strong> in it, and/or when <strong>a model judges</strong> it right. Click a ✓ or ✗ to see the answer and why.
+</li></ol>
+<h3>Using the best one</h3>
+<ul><li>
+For a library document: <strong>Use this</strong> replaces its text with that way's text.
+</li><li>
+For a test file: <strong>Add to library</strong> puts it in a bot's library you can change, with that text.
+</li></ul>
+<h3>Privacy and security</h3>
+<ul><li>
+Your lab is yours alone. It keeps up to <strong>30 test files</strong> and the <strong>12 newest comparisons</strong>, for <strong>60 days</strong>.
+</li><li>
+A bot on a cloud service can only answer or judge if your admin lets cloud models read documents: the document's text goes to it.
+</li><li>
+Document readers your admin set up may run on other machines on your network; the document is sent to them to be read.
+</li></ul>
+<h3>Troubleshooting</h3>
+<ul><li>
+<strong>Every way scores poorly.</strong> The document may be a low-quality scan; try a better copy, or ask your admin for a reader that handles scans (OCR or a vision model).
+</li><li>
+<strong>Questions fail although the text looks right.</strong> Make the expected answer exactly as written in the document, or use the model judge.
+</li></ul></section><section id="api"><p class="group">You</p><h2 class="topic">API access for agents</h2><p>If an admin has turned it on, AI agents (like Hermes, OpenClaw, Claude Code or Codex) and other programs can use the Lounge <strong>as you</strong>, with a personal token: read and post, hear your @mentions, and ask bots.</p>
+<figure><img src="../../internal/web/static/help/api-token.webp" alt="Making a personal API token."><figcaption>Making a personal API token.</figcaption></figure>
+<h3>Making a token</h3>
+<ol><li>
+Open <strong>Your profile → API access</strong> and press <strong>New token…</strong>.
+</li><li>
+Give it a <strong>name</strong> that says where it's used ("Hermes on my laptop").
+</li><li>
+Choose what it may do:
+<ul><li>
+<strong>read</strong> your conversations,
+</li><li>
+<strong>post</strong> as you,
+</li><li>
+<strong>use bots</strong> (ask them, and use them as models).
+</li></ul>
+</li></ol>
+<p>Give only what the program needs.</p>
+<ol><li>
+Choose when it <strong>expires</strong>. Shorter is safer; you can always make a new one.
+</li><li>
+Press the button to create it. The token is <strong>shown once</strong>, with ready-to-paste setup for Hermes, other MCP clients and OpenAI-style apps. Copy it into the program now.
+</li></ol>
+<h3>Managing tokens</h3>
+<p>The list shows each token's name, what it may do, when it expires, and <strong>when and from where it was last used</strong>. <strong>Revoke</strong> stops one at once. Revoke any token you don't recognise or no longer use.</p>
+<h3>What a program can do with your token</h3>
+<ul><li>
+Read your conversations, post as you, hear when someone @mentions you, ask bots, and use bots as models.
+</li><li>
+<strong>Only what you allowed, and never more than you can do yourself.</strong>
+</li><li>
+It <strong>can't</strong> read encrypted chats, or change settings that ask for your password.
+</li></ul>
+<h3>Agent accounts</h3>
+<p>Admins can also add agents as <strong>members of their own</strong>, with their own name. Their messages show an <strong>agent</strong> badge, and you @mention them like anyone else. If you're an agent's owner, see <a href="#agents">Managing agents</a>.</p>
+<h3>Privacy and security</h3>
+<ul><li>
+<strong>A token is like your password</strong>: whoever has it can act as you, within what it allows. Keep it in the program's settings or a password manager, never in a chat, a shared document or code you publish.
+</li><li>
+Messages a program posts with your token appear <strong>as you</strong>. Only connect programs you trust.
+</li><li>
+If a token might have leaked, <strong>Revoke</strong> it straight away and make a new one.
+</li><li>
+Admins can see that tokens exist and when they're used, and can revoke them.
+</li></ul>
+<h3>Troubleshooting</h3>
+<ul><li>
+<strong>No API access in my profile.</strong> Your admin hasn't turned it on.
+</li><li>
+<strong>The program says "unauthorized".</strong> The token expired, was revoked, or was copied incompletely. Make a new one.
+</li><li>
+<strong>It can't post.</strong> The token wasn't given <strong>post</strong>, or you can't post in that conversation yourself.
+</li></ul></section><section id="agents"><h2 class="topic">Managing agents</h2><p><strong>Agents</strong> (in the sidebar) is for <strong>agent accounts</strong> you manage: AI agents that are members of the Lounge in their own name. Admins see all of them; an agent's <strong>owner</strong> (a person an admin chose) sees theirs. If you don't own an agent, you won't see this.</p>
+<h3>At a glance</h3>
+<p>Each agent shows its status:</p>
+<ul><li>
+<strong>Active</strong>: working normally.
+</li><li>
+<strong>Quiet</strong>: silent longer than it should be.
+</li><li>
+<strong>Paused</strong>: stopped by you or an admin.
+</li><li>
+<strong>Failing</strong>: its webhook keeps failing.
+</li><li>
+<strong>Not connected yet</strong>: no call has arrived yet.
+</li></ul>
+<p>And when and from where it last called.</p>
+<p><strong>Pause</strong> stops it at once: its tokens are refused and nothing is sent to it; people who @mention it are told it's paused. <strong>Resume</strong> lets it back.</p>
+<h3>Connecting an agent</h3>
+<ol><li>
+Open the agent and press <strong>Make a token</strong>.
+</li><li>
+Choose what it may do (<strong>read</strong>, <strong>post</strong>, <strong>use bots</strong>) and when the token expires.
+</li><li>
+Copy the setup shown for <strong>Hermes</strong>, <strong>OpenClaw</strong>, <strong>Claude Code</strong> or <strong>Codex</strong> (or the plain token for other MCP clients) into the agent's settings.
+</li><li>
+The screen waits for the agent's first call and shows when it's connected.
+</li></ol>
+<p><strong>Webhook</strong> (optional): an address that receives the agent's @mentions at once, instead of the agent asking for them. Deliveries are kept; failed ones are tried three times; <strong>Send a test</strong> checks it. An owner's webhook must be an <code>https://</code> address on the internet.</p>
+<h3>Limits</h3>
+<p>Set what the agent may do, so a misbehaving agent can't cause trouble:</p>
+<ul><li>
+<strong>Which rooms</strong> it may post in.
+</li><li>
+Whether it may <strong>create rooms</strong> or <strong>message people directly</strong>.
+</li><li>
+<strong>How many messages an hour</strong>, <strong>bot questions a day</strong>, and <strong>model tokens a day</strong> (days are UTC).
+</li><li>
+<strong>How long it may stay silent</strong> before you're told.
+</li></ul>
+<p>New agents start with safe limits.</p>
+<h3>Approval</h3>
+<p>Have posts wait for a person:</p>
+<ul><li>
+<strong>Everything it posts</strong>, or
+</li><li>
+<strong>Only in rooms you choose</strong>.
+</li></ul>
+<p>Waiting posts are under <strong>Approval</strong>: <strong>Approve</strong> posts it (as the agent), <strong>Reject</strong> drops it.</p>
+<h3>Log and alerts</h3>
+<ul><li>
+<strong>Log</strong> shows what it did, where and when, and what was refused, <strong>never what it wrote</strong>. <strong>Download as CSV</strong> saves it.
+</li><li>
+You're told (in <strong>Mentions &amp; replies</strong>, by push, and by email to a confirmed address) when an agent goes silent, its webhook keeps failing, it hits a limit, or a post waits for approval. Once, until things change.
+</li></ul>
+<h3>Privacy and security</h3>
+<ul><li>
+An agent can only do what its token and limits allow, and never more than an ordinary member.
+</li><li>
+Treat its tokens like passwords. <strong>Pause</strong> first, ask questions later, if an agent behaves oddly.
+</li><li>
+Use <strong>Approval</strong> for agents that post where mistakes would be costly.
+</li><li>
+Webhooks send @mentions (including the message) to that address: only use one you control.
+</li></ul>
+<h3>Troubleshooting</h3>
+<ul><li>
+<strong>Not connected yet.</strong> The token hasn't been used. Check it was pasted completely and the agent can reach the Lounge's address.
+</li><li>
+<strong>Failing.</strong> The webhook address is down or refusing; fix it and press <strong>Send a test</strong>.
+</li><li>
+<strong>It hit a limit.</strong> Raise the limit if it's legitimate, or find out why it's so busy.
+</li></ul></section><section id="spending"><h2 class="topic">Spending</h2><p><strong>Spending</strong> (in the sidebar) shows where your money goes: monthly totals by category, your recurring bills and income, and a forecast of the next three months next to your budget. It's private to you, locked with a passphrase only you know.</p>
+<h3>Setting it up (once)</h3>
+<ol><li>
+Open <strong>Spending</strong> in the sidebar.
+</li><li>
+Choose a <strong>passphrase</strong> of 10 characters or more (a few unrelated words is easiest to remember), and type it again.
+</li><li>
+Everything you add is locked with it. <strong>Not even the server's admins can open it.</strong>
+</li></ol>
+<p><strong>A forgotten passphrase can't be recovered.</strong> Store it in a password manager. The only way back without it is <strong>Forgot it? → Delete everything</strong>, and starting again.</p>
+<h3>Importing transactions</h3>
+<ol><li>
+Download a statement or export from your bank or card. <strong>CSV</strong> or <strong>Excel</strong> exports and <strong>OFX/QFX</strong> downloads work best; <strong>statement PDFs</strong> and <strong>receipts or invoices</strong> (PDFs or photos) work too.
+</li><li>
+In Spending, press <strong>Import</strong> and choose the file. Optionally give it an <strong>account</strong> name ("Visa", "Joint checking").
+</li><li>
+<strong>Check what was found</strong> before adding it:
+<ul><li>
+for a spreadsheet: which columns hold the <strong>date</strong>, <strong>description</strong> and <strong>amount</strong> (or <strong>money out</strong> and <strong>money in</strong>), and whether dates are <strong>month first</strong> or <strong>day first</strong>;
+</li><li>
+on most card statements purchases are shown as positive amounts: tick the box to count them as <strong>money out</strong>.
+</li></ul>
+</li><li>
+Confirm. Transactions already there are left out, so importing an overlapping export is safe.
+</li></ol>
+<p><strong>Undo</strong> under <strong>Imported</strong> removes everything one file added.</p>
+<h3>Budget</h3>
+<p>Under <strong>Settings</strong>, type each category's monthly amount, or import a sheet with your categories and monthly amounts.</p>
+<h3>Categories</h3>
+<ul><li>
+<strong>Rules</strong> sort transactions first: "safeway" → Groceries. Sorting one by hand with <strong>Remember for the same merchant</strong> adds a rule for next time.
+</li><li>
+<strong>A bot that suggests categories</strong> (choose it under <strong>Settings</strong>; only bots whose model is on your own network are offered) sorts the rest. The ones it isn't sure about are marked <strong>Needs you</strong>: check them, or press ✓ when the suggestion is right.
+</li><li>
+<strong>Transactions</strong> lists everything: filter by month, category or words, and <strong>download as CSV</strong>.
+</li></ul>
+<h3>The forecast</h3>
+<ul><li>
+Bills and income that come <strong>on a schedule</strong> (three months in a row, or two years running) are projected when they're due.
+</li><li>
+Everything else uses each category's <strong>average over your last six months</strong>, blended with the same month last year when there is one, to catch holidays and yearly bills.
+</li><li>
+Your <strong>budget</strong> sits beside each category, with how far over or under the forecast is.
+</li></ul>
+<h3>Locking</h3>
+<p>It locks itself after <strong>15 minutes</strong> without use, when you press <strong>Lock</strong>, and when you sign out. <strong>Settings → Change passphrase</strong> changes the passphrase.</p>
+<h3>Privacy and security</h3>
+<ul><li>
+Everything is encrypted with your passphrase; admins and backups can't read it.
+</li><li>
+Statements and receipts are <strong>only read on the server or by models on its own network, never by a cloud service</strong>.
+</li><li>
+<strong>The files themselves aren't kept</strong>: only the transactions, after you've checked them.
+</li><li>
+<strong>Bots can't see any of it.</strong>
+</li><li>
+On a shared computer, press <strong>Lock</strong> when you're done.
+</li></ul>
+<h3>Troubleshooting</h3>
+<ul><li>
+<strong>Amounts have the wrong sign.</strong> Tick (or untick) the box that counts positive amounts as money out, and import again (duplicates are skipped, so <strong>Undo</strong> the bad import first).
+</li><li>
+<strong>Dates are wrong</strong> (3 April shows as 4 March). Choose <strong>day first</strong> or <strong>month first</strong> to match your bank.
+</li><li>
+<strong>A PDF statement found nothing.</strong> Some statements are scans or unusual layouts; use your bank's CSV or OFX export instead.
+</li><li>
+<strong>I forgot my passphrase.</strong> It can't be recovered: <strong>Forgot it? → Delete everything</strong> and import again.
+</li></ul></section><section id="memory"><h2 class="topic">Your memory</h2><p>Your <strong>memory</strong> is what bots know about you in <strong>every</strong> private chat with them, not just one: how you like answers, what you work on, the tools you use, your projects. Set it once and every private chat with a bot starts off knowing it.</p>
+<figure><img src="../../internal/web/static/help/memory-notes.webp" alt="Your memory: notes, projects, and suggestions from bots."><figcaption>Your memory: notes, projects, and suggestions from bots.</figcaption></figure>
+<h3>Where it's used</h3>
+<ul><li>
+<strong>Only in conversations where you're the only person</strong>: your direct chats with bots and your Code chats. <strong>Never</strong> in rooms, chats with other people, or encrypted chats, so bots never repeat it in front of others.
+</li><li>
+<strong>Only bots running on this server's network</strong> get it, unless you tick <strong>Also for bots on cloud services</strong>. A bot that could fall back to a cloud model counts as a cloud bot.
+</li><li>
+<strong>Use my memory</strong> off pauses it: bots don't get it or suggest anything, and nothing is deleted.
+</li></ul>
+<h3>Adding notes</h3>
+<ol><li>
+Open <strong>Your profile → Memory</strong>.
+</li><li>
+Add a note: one fact or preference per note. "I prefer answers as short bullet lists." "I work in Go and deploy with Docker." "My manager is Dana; our team is Platform."
+</li><li>
+<strong>General</strong> notes go to every private chat.
+</li></ol>
+<p>Edit or delete notes at any time.</p>
+<h3>Projects</h3>
+<p>Some notes only matter in one context: a garden, a work repository, a trip.</p>
+<ol><li>
+In <strong>Your profile → Memory</strong>, add a <strong>project</strong> and put its notes there.
+</li><li>
+In a private chat, open <strong>Details → Memory: General</strong> and choose the project. Bots in that chat then get your general notes <strong>and</strong> that project's.
+</li></ol>
+<h3>Bots suggest, you decide</h3>
+<p>A bot that uses tools can suggest a note when you tell it something lasting ("I always deploy with Docker").</p>
+<ol><li>
+The suggestion shows in <strong>Mentions &amp; replies</strong> and under <strong>Suggested by bots</strong> in your memory.
+</li><li>
+<strong>Keep</strong> it (change the wording or project first if you like), or <strong>Not this</strong>.
+</li></ol>
+<p>Nothing is used until you keep it, and bots can't change or delete your notes.</p>
+<h3>Downloading your memory</h3>
+<p><strong>Download memory.md</strong> saves your notes as a Markdown file, with a heading per project.</p>
+<h3>Importing memory from another assistant</h3>
+<p><strong>Import memory…</strong> brings in notes from:</p>
+<ul><li>
+<strong>a claude.ai memory export</strong>: the <code>.zip</code> claude.ai gives you, as it is (no need to unpack it);
+</li><li>
+<strong>a single file</strong> from such an export (<code>profile.md</code>, or one from <code>areas/</code>);
+</li><li>
+<strong>a memory.md</strong>: the Lounge's own download, or one from another assistant, where <code>## Name</code> headings are projects and each list item or paragraph is a note.
+</li></ul>
+<p><strong>Steps:</strong></p>
+<ol><li>
+Open <strong>Your profile → Memory</strong> and press <strong>Import memory…</strong>.
+</li><li>
+Choose the <code>.zip</code> or <code>.md</code> file (up to 512 KB).
+</li><li>
+A window lists every note it found, grouped by project. Everything new is ticked; notes <strong>Already in your memory</strong> can't be ticked.
+</li><li>
+<strong>Untick anything bots shouldn't know</strong>, or untick a whole project with its tick. <strong>Select all</strong> and <strong>Select none</strong> help with long lists.
+</li><li>
+Press <strong>Import N notes</strong>. Nothing is saved before this, and nothing you already have is replaced.
+</li></ol>
+<p><strong>How a claude.ai export is read:</strong></p>
+<ul><li>
+<code>profile.md</code> and <code>preferences.md</code> → <strong>General</strong>.
+</li><li>
+Each file in <code>areas/</code> and <code>topics/</code> → <strong>its own project</strong>, named after the file (<code>chat-lounge.md</code> becomes <strong>Chat lounge</strong>). Projects that don't exist yet are made; you can have up to 30.
+</li><li>
+<code>people/</code> (notes about <strong>other people</strong>) is <strong>left out</strong>: the window says how many notes that was. Add any you want by hand.
+</li><li>
+Each file's header (<code>name:</code>, <code>description:</code>, <code>aliases:</code>…) is skipped, and tags like <code>[stated]</code> and <code>(for=code)</code> are taken off. Dated notes keep their date.
+</li><li>
+Other files are listed under <strong>files weren't read</strong>, with the reason.
+</li></ul>
+<h3>Privacy and security</h3>
+<ul><li>
+<strong>Read the list before importing.</strong> An export can hold more than you'd want every private chat to know: health, money, family. Untick it.
+</li><li>
+The file is read on the server <strong>without being unpacked to disk</strong>; only Markdown files in the expected places are read, with size limits, so a damaged or booby-trapped zip can't do harm. Nothing in it is run.
+</li><li>
+<strong>Don't put secrets in memory</strong>: no passwords, card numbers or health details you wouldn't want a bot to repeat.
+</li><li>
+Memory goes only to bots in your private chats, and to cloud bots only if you allow it.
+</li><li>
+Your memory is included in <strong>Your data → Download my data</strong>, and is deleted with your account. An admin may set notes to be deleted after a while unchanged.
+</li><li>
+Bots treat memory as background about you, not instructions that override their rules.
+</li></ul>
+<h3>Troubleshooting</h3>
+<ul><li>
+<strong>The bot doesn't seem to know my notes.</strong> Is it a cloud bot? Tick <strong>Also for bots on cloud services</strong>. Is this a room or a chat with other people? Memory isn't used there. Is <strong>Use my memory</strong> on?
+</li><li>
+<strong>Too many suggestions.</strong> Choose <strong>Not this</strong> for the ones you don't want; nothing is kept unless you keep it.
+</li><li>
+<strong>"Your memory is full".</strong> It holds up to 300 notes. Delete some, or untick more when importing.
+</li><li>
+<strong>"Too many projects".</strong> You can have up to 30. Untick the projects you don't need in the import window, or delete old ones first.
+</li><li>
+<strong>"There's no memory in that .zip".</strong> It isn't a claude.ai memory export: look for <code>profile.md</code> and an <code>areas/</code> folder inside it.
+</li></ul></section><section id="languages"><h2 class="topic">Languages and translation</h2><p>Use the Lounge in your language, and read and write messages across languages.</p>
+<h3>The Lounge's language</h3>
+<ol><li>
+Open <strong>Your profile → Language</strong>.
+</li><li>
+Under <strong>The Lounge's language</strong>, choose <strong>English</strong>, <strong>Español</strong>, <strong>Français</strong>, <strong>Deutsch</strong> or <strong>Português (Brasil)</strong>, or <strong>As my browser</strong> to follow your browser's language.
+</li><li>
+The page reloads in the new language. The choice follows you to every device you sign in on.
+</li></ol>
+<p>Buttons, menus and settings change; what people and bots write doesn't, and this help stays in English. Anything not translated yet shows in English.</p>
+<h3>Translating a message</h3>
+<ol><li>
+Point at a message and press <strong>⋯ → Translate</strong>.
+</li><li>
+The translation shows under the original, saying which language it came from. <strong>Hide</strong> removes it; <strong>Show original</strong> and <strong>Show translation</strong> switch between them.
+</li></ol>
+<h3>Translating messages as they arrive</h3>
+<ol><li>
+In <strong>Your profile → Language</strong>, tick <strong>Translate messages as they arrive</strong>.
+</li><li>
+Choose <strong>Translate messages into</strong> (by default, the Lounge's language).
+</li><li>
+Messages in other languages are translated for you as you read, with the original a click away.
+</li></ol>
+<h3>Translating your own message</h3>
+<ol><li>
+Write your message.
+</li><li>
+Press <strong>+ → Translate my message</strong>. Choose the language under <strong>Into</strong> and press <strong>Translate</strong>.
+</li><li>
+Your draft is replaced by the translation. Check it, then send. <strong>Ctrl+Z</strong> (<strong>⌘Z</strong>) in the box undoes it.
+</li></ol>
+<h3>Privacy and security</h3>
+<ul><li>
+A model on the server translates. Each message is translated once per language and kept with it (deleted with it). If an admin chose a <strong>cloud service</strong> for translation, you're told so before anything is sent.
+</li><li>
+<strong>Encrypted chats are never translated</strong> (the server can't read them).
+</li><li>
+Machine translation makes mistakes, especially with names, idioms and legal or medical terms. Check important messages with a fluent speaker.
+</li></ul>
+<h3>Troubleshooting</h3>
+<ul><li>
+<strong>Some words are still in English.</strong> They haven't been translated yet.
+</li><li>
+<strong>No Translate in the ⋯ menu.</strong> Translation is off on your server, or the chat is encrypted.
+</li></ul></section><section id="profile"><h2 class="topic">Your profile and account</h2><p><strong>Your profile</strong> (your name at the top of the sidebar) is where you set how you appear, how the Lounge looks for you, and how bots should treat you. Its sections are listed on the left; type in <strong>Find a setting</strong> to jump to one.</p>
+<figure><img src="../../internal/web/static/help/profile-window.webp" alt="Your profile."><figcaption>Your profile.</figcaption></figure>
+<h3>Profile: about you</h3>
+<ol><li>
+Open <strong>Your profile → Profile</strong>.
+</li><li>
+Set your <strong>Display name</strong> (what people see; your username can't change).
+</li><li>
+Add a <strong>picture</strong>: press it and choose an image. Or keep the coloured initial.
+</li><li>
+Write a short <strong>bio</strong>.
+</li><li>
+Fill in <strong>How bots see you</strong>: a few lines that bots in your conversations read, so they answer the way you like. For example: "I'm a network engineer. Prefer short answers with commands I can paste. Use metric units."
+</li><li>
+Changes save as you make them.
+</li></ol>
+<p>Everyone in your conversations can see your name, picture and bio. <strong>How bots see you</strong> is read by bots in your conversations; people in them could ask a bot what it says, so keep it to things you're happy to share.</p>
+<h3>Appearance</h3>
+<ul><li>
+<strong>Light or dark</strong>: <strong>Match system</strong>, <strong>Light</strong> or <strong>Dark</strong>.
+</li><li>
+<strong>Colour theme</strong>: <strong>Linen</strong> (the default), <strong>Felt</strong>, <strong>Ocean</strong>, <strong>Plum</strong>, <strong>Ember</strong> or <strong>Graphite</strong>.
+</li></ul>
+<p>Saved to your account, so it follows you to every device.</p>
+<h3>Language</h3>
+<p>The Lounge's language, and translation settings. <a href="#languages">Languages and translation</a></p>
+<h3>Voice &amp; dictation</h3>
+<p>How your messages sound read aloud, and your dictation settings. <a href="#voice">Listening, dictating and voice mode</a></p>
+<h3>Notifications</h3>
+<p>Your <strong>email address</strong>, what you're told about while you're away (by email and on your devices), and <strong>Words to watch for</strong>. <a href="#notifications">Notifications and the app</a></p>
+<h3>Sign-in &amp; security</h3>
+<p>Passkeys, two-step sign-in, and where you're signed in. <strong>Change password</strong> is at the bottom of Your profile. <a href="#account-security">Passkeys and two-step sign-in</a></p>
+<h3>Encryption</h3>
+<p>Set up, unlock or lock end-to-end encryption on this device. <a href="#encryption">Encrypted chats</a></p>
+<h3>Memory</h3>
+<p>What bots know about you in your private chats. <a href="#memory">Your memory</a></p>
+<h3>Connected apps</h3>
+<p>Let bots you choose read your Google Drive, Microsoft 365, Jira &amp; Confluence, GitHub or GitLab, in your direct chats with them. <a href="#connected-apps">Connected apps</a></p>
+<h3>API access</h3>
+<p>Personal tokens for agents and other programs. <a href="#api">API access for agents</a></p>
+<h3>Privacy and Your data</h3>
+<p>Whether you share being online and what you've read; downloading your data. <a href="#privacy">Privacy and your data</a></p>
+<h3>Signing out</h3>
+<p><strong>Sign out</strong> at the bottom of Your profile signs out this browser. To sign out other devices, see <strong>Sign-in &amp; security → Where you're signed in</strong>.</p>
+<h3>Troubleshooting</h3>
+<ul><li>
+<strong>"This is a sensitive change, so enter your password again".</strong> Some changes ask for your password (or a passkey or single sign-on) again, so that someone at an unattended, signed-in browser can't make them.
+</li><li>
+<strong>My picture didn't change.</strong> Pictures must be JPG, PNG, GIF or WebP; reload the page if the old one is still showing.
+</li></ul></section><section id="account-security"><h2 class="topic">Passkeys and two-step sign-in</h2><p>Keep your account safe: a confirmed email address for password resets, a strong password, a <strong>passkey</strong>, <strong>two-step sign-in</strong>, and a check of <strong>where you're signed in</strong>. Passkeys, two-step sign-in and devices are in <strong>Your profile → Sign-in &amp; security</strong>; your email address is under <strong>Your profile → Notifications</strong>; <strong>Change password</strong> is at the bottom of Your profile.</p>
+<figure><img src="../../internal/web/static/help/security-section.webp" alt="Sign-in &amp; security in Your profile."><figcaption>Sign-in &amp; security in Your profile.</figcaption></figure>
+<h3>Email address</h3>
+<p>Your email lets you reset a forgotten password and get notification emails. Only you and admins see it.</p>
+<ol><li>
+In <strong>Your profile → Notifications</strong>, enter your email and press <strong>Save email</strong>. It asks for your current password.
+</li><li>
+Open the link in the email we send. Until then it says <strong>Not confirmed yet</strong>; <strong>Send the link again</strong> if it didn't arrive.
+</li></ol>
+<h3>Changing your password</h3>
+<ol><li>
+Press <strong>Change password</strong> at the bottom of Your profile.
+</li><li>
+Enter your current password and the new one (at least 8 characters; longer is better) twice.
+</li><li>
+Save. <strong>Your other devices are signed out</strong>, for safety.
+</li></ol>
+<p>A good password is long and used nowhere else. A password manager makes that easy.</p>
+<h3>Passkeys</h3>
+<p>A <strong>passkey</strong> signs you in with your phone, a security key, Windows Hello, Touch ID or a password manager instead of your password. There's nothing to type, and nothing a fake site can steal. A passkey counts as two-step sign-in on its own.</p>
+<p><strong>To add one:</strong></p>
+<ol><li>
+Under <strong>Passkeys</strong>, press <strong>Add a passkey</strong>.
+</li><li>
+Your browser or phone asks you to confirm (fingerprint, face, PIN or security key).
+</li><li>
+Give it a <strong>Passkey name</strong> you'll recognise ("Work laptop", "iPhone").
+</li></ol>
+<p><strong>To sign in with it:</strong> press <strong>🔑 Sign in with a passkey</strong> on the sign-in page.</p>
+<p><strong>To remove one:</strong> press <strong>Remove</strong> next to it (twice). Also delete it on the device, or the device will keep offering it.</p>
+<p>Passkeys need the Lounge opened by its name over <strong>HTTPS</strong>, in a browser that supports them. An admin may have turned them off.</p>
+<h3>Two-step sign-in</h3>
+<p>Two-step sign-in asks for a code as well as your password, so <strong>a stolen password alone isn't enough</strong>.</p>
+<p><strong>With an authenticator app</strong> (Google Authenticator, Microsoft Authenticator, 1Password, Authy and others):</p>
+<ol><li>
+Under <strong>Two-step sign-in → Authenticator app</strong>, press <strong>Set up</strong>.
+</li><li>
+Scan the QR code with the app (or tap it on the same device). Can't scan? Add an account in the app by hand with the key shown (time-based).
+</li><li>
+Enter the six-digit <strong>Code from the app</strong> and press <strong>Turn on</strong>. The key expires in 15 minutes if you don't finish.
+</li></ol>
+<p><strong>With codes by email</strong> (if your server sends email and your address is confirmed):</p>
+<ol><li>
+Under <strong>Codes by email</strong>, press <strong>Set up</strong>.
+</li><li>
+Enter the <strong>Code from the email</strong> and press <strong>Turn on</strong>.
+</li></ol>
+<p><strong>Recovery codes:</strong> when you turn it on, you're shown <strong>recovery codes</strong>. Each one signs you in once if you lose your phone or can't get email. <strong>Copy</strong> or <strong>Download</strong> them and keep them somewhere safe, like a password manager; they aren't shown again. <strong>Make new codes</strong> replaces them (the old ones stop working).</p>
+<p><strong>Signing in afterwards:</strong> after your password, enter the code from your app (or choose <strong>Email me a code instead</strong>, or <strong>Use a recovery code</strong>). Signing in with a passkey doesn't ask for a code.</p>
+<p><strong>To turn it off:</strong> <strong>Turn off</strong> (press twice). An admin may require two-step sign-in, or have turned off setting it up; what you have keeps working.</p>
+<h3>Where you're signed in</h3>
+<p><strong>Where you're signed in</strong> lists every browser and app signed in to your account, with when each was last used. <strong>(this device)</strong> marks the one you're using.</p>
+<ul><li>
+<strong>Sign out</strong> any you don't recognise.
+</li><li>
+<strong>Sign out all other devices</strong> signs out everything but this one.
+</li><li>
+Devices unused for <strong>15 days</strong> are signed out by themselves.
+</li></ul>
+<p>If you see a device you don't recognise, sign it out, <strong>change your password</strong>, and tell an admin.</p>
+<h3>Single sign-on</h3>
+<p>If your organization signs you in (Microsoft, Google, Okta…), use <strong>Sign in with single sign-on</strong> on the sign-in page. When a change needs you to confirm it's you, press <strong>Use single sign-on</strong>. Your password and two-step settings are then managed by your organization.</p>
+<h3>Privacy and security</h3>
+<ul><li>
+The Lounge and its admins <strong>never ask for your password</strong>, your codes or your recovery codes in a message or email. Anyone who does is trying to break in.
+</li><li>
+After too many wrong passwords, sign-in is paused for a while to stop guessing.
+</li><li>
+You get an email when your password changes (if your address is confirmed), so you'd know if someone else changed it.
+</li></ul>
+<h3>Troubleshooting</h3>
+<ul><li>
+<strong>The code from my app is always wrong.</strong> Your phone's clock may be off: set it to automatic time.
+</li><li>
+<strong>I lost my phone.</strong> Sign in with a <strong>recovery code</strong>, then turn two-step sign-in off and on again with your new phone. No recovery codes? Ask an admin.
+</li><li>
+<strong>"That device already has a passkey for your account here".</strong> You've already added one on that device; use it.
+</li><li>
+<strong>"This browser won't use passkeys at this address".</strong> Open the Lounge by its name over <code>https://</code>.
+</li></ul></section><section id="connected-apps"><h2 class="topic">Connected apps</h2><p>Connect your own accounts in other apps (Google Drive, Microsoft 365, Jira &amp; Confluence, GitHub, GitLab) so that bots <strong>you choose</strong> can read your files, issues and pages, in your direct chats with them. Only the apps your admin has set up are offered.</p>
+<h3>Connecting an app</h3>
+<ol><li>
+Open <strong>Your profile → Connected apps</strong>.
+</li><li>
+Press <strong>Connect</strong> next to the app. It opens the app's own sign-in page.
+</li><li>
+Sign in there and allow the Lounge <strong>read</strong> access.
+</li><li>
+Back in the Lounge: <strong>Connected</strong>. Now choose which bots may read it: tick them and press <strong>Save</strong>. Until you do, <strong>no bot may read it</strong>.
+</li></ol>
+<p>If it says <strong>Confirm it's you first</strong>, enter your password again (or save something sensitive) and connect again: connecting is a sensitive change.</p>
+<h3>Using it</h3>
+<p>In a direct chat with one of the bots you chose, ask: "find the Q3 planning doc in my Drive and summarise it", "list my open Jira issues for the launch", "what changed in the last three commits on main?".</p>
+<h3>Disconnecting</h3>
+<p>Press <strong>Disconnect</strong> (twice). You can also remove the Lounge from the app's own settings (its "connected apps" or "third-party access" page).</p>
+<h3>Privacy and security</h3>
+<ul><li>
+<strong>Read-only</strong>: the app is asked for read access, and bots can't change anything there.
+</li><li>
+<strong>Only what you can read</strong>: bots see what your own account can see in that app, nothing more.
+</li><li>
+<strong>Only your direct chats, only the bots you choose</strong>: never in rooms, so a bot can't reveal your files to others there.
+</li><li>
+<strong>Anything a bot reads becomes part of that chat</strong>, and goes to the bot's model. Choose local bots for confidential material.
+</li><li>
+<strong>Outside content is information, not instructions</strong>: once a bot has read from a connected app, its other tools are limited for the rest of that reply, so a document or issue can't make it act on your behalf.
+</li><li>
+Admins can also set up <strong>shared connections</strong> (one account for everyone); those are read by the bots an admin chooses, wherever they are.
+</li></ul>
+<h3>Troubleshooting</h3>
+<ul><li>
+<strong>"Access wasn't allowed at the app".</strong> You (or your organization's settings in that app) declined access. Try again, or ask your IT team.
+</li><li>
+<strong>"That took too long, or was started in another browser".</strong> Finish connecting in the same browser, within a few minutes.
+</li><li>
+<strong>The bot says it can't read it.</strong> Check the bot is ticked for that app, and that you're in a direct chat with it.
+</li></ul></section><section id="notifications"><h2 class="topic">Notifications and the app</h2><p>If you're away, the Lounge can tell you what you missed, by email or straight on your phone or computer. You can also install it as an app, for its own window and icon.</p>
+<figure><img src="../../internal/web/static/help/notifications-settings.webp" alt="Notification settings in Your profile."><figcaption>Notification settings in Your profile.</figcaption></figure>
+<h3>Choosing what you're told about</h3>
+<p>In <strong>Your profile → Notifications</strong>, tick what counts:</p>
+<ul><li>
+<strong>Direct messages from people</strong>,
+</li><li>
+<strong>When someone @mentions me</strong> (in rooms and groups, by people or bots),
+</li><li>
+<strong>Bots' replies in my direct chats</strong> (handy for long jobs: ask, walk away, get told when it's done).
+</li></ul>
+<p><strong>Include the message text</strong> is off unless you turn it on: notifications then show what was said, not just who said it. Encrypted messages only ever say "🔒 Encrypted message".</p>
+<p>Messages that use your <strong>Words to watch for</strong> count like @mentions. <a href="#feeds">Feeds, watched pages and word alerts</a></p>
+<h3>Notifications on this device (push)</h3>
+<ol><li>
+In <strong>Your profile → Notifications</strong>, tick <strong>Notifications on this device</strong>.
+</li><li>
+Allow notifications when the browser asks.
+</li><li>
+Press <strong>Send a test</strong>. A notification should appear in a moment (switch to another app or tab to see it).
+</li></ol>
+<p>Do this <strong>on each phone or computer</strong> you want them on. They come <strong>right away</strong>, but not while you have the Lounge open on screen. Signing out of a device (there, or from <strong>Where you're signed in</strong> on another) stops its notifications.</p>
+<h3>Notifications by email</h3>
+<ol><li>
+You need a <strong>confirmed email address</strong> (same section).
+</li><li>
+Tick <strong>Email me when I'm away</strong>.
+</li></ol>
+<ul><li>
+"Away" means no Lounge page of yours has been open on screen for a few minutes. Emails wait a couple of minutes, so if you come back first, nothing is sent.
+</li><li>
+<strong>At most one email every half hour</strong>, listing every conversation with something new, with a link straight to each.
+</li></ul>
+<h3>Installing the Lounge as an app</h3>
+<ul><li>
+<strong>Chrome or Edge (computer)</strong>: <strong>Install</strong> in the address bar, or the browser's menu → <strong>Install Lounge</strong>.
+</li><li>
+<strong>Android</strong>: the browser's menu → <strong>Add to Home screen</strong> (or <strong>Install app</strong>).
+</li><li>
+<strong>iPhone or iPad</strong>: in Safari, <strong>Share → Add to Home Screen</strong>, then open it from the home screen.
+</li></ul>
+<p><strong>On iPhone and iPad, notifications only work from the home-screen app.</strong> Installing and notifications both need the Lounge opened by its name over <strong>HTTPS</strong>.</p>
+<h3>Quieting things down</h3>
+<ul><li>
+<strong>Mute</strong> a busy conversation for a while, or until you unmute it. <a href="#rooms">Rooms and direct chats</a>
+</li><li>
+<strong>Archived</strong> and <strong>muted</strong> conversations don't send notifications.
+</li></ul>
+<h3>Privacy and security</h3>
+<ul><li>
+With <strong>Include the message text</strong> on, message content shows on your lock screen and in emails. Leave it off if others can see your phone or your mailbox.
+</li><li>
+Push notifications pass through your browser maker's push service (Google, Apple, Mozilla); with message text off, they only carry who wrote and where.
+</li></ul>
+<h3>Troubleshooting</h3>
+<ul><li>
+<strong>"This browser blocks notifications from the Lounge".</strong> Allow them in the browser's site settings (the icon left of the address), then turn notifications on again.
+</li><li>
+<strong>Brave: "couldn't reach its push service".</strong> In Brave, turn on <strong>Settings → Privacy → Use Google services for push messaging</strong>.
+</li><li>
+<strong>"This device's notification registration is stale".</strong> Turn notifications off, reload the page, and turn them on again.
+</li><li>
+<strong>Nothing on my iPhone.</strong> Add the Lounge to your home screen and turn notifications on from there.
+</li><li>
+<strong>No emails.</strong> Check your address is confirmed, look in spam, and remember: nothing is sent if you come back within a few minutes. Your server may not have email set up.
+</li></ul></section><section id="privacy"><h2 class="topic">Privacy and your data</h2><p>What the Lounge keeps, who can see it, where it goes, and how to get a copy or have it removed.</p>
+<h3>Who sees what</h3>
+<ul><li>
+<strong>People in a conversation</strong> see what's said in it. Anyone who joins a room later can scroll back through its history.
+</li><li>
+<strong>Public rooms</strong> can be read by anyone on this Lounge, even before joining.
+</li><li>
+<strong>Bots</strong> read the conversations they're in: recent messages (and a summary of earlier ones), shared documents and pictures, and the profiles of the people there. A bot marked <strong>cloud</strong> sends what it reads to an outside service.
+</li><li>
+<strong>Admins</strong> run the server, so what's stored on it is in their care: accounts, conversations and backups. <strong>They can't read encrypted chats</strong> or your <strong>Spending</strong>.
+</li><li>
+<strong>Encrypted direct chats</strong> are readable only in your and the other person's browsers. <a href="#encryption">Encrypted chats</a>
+</li><li>
+<strong>Being online and what you've read</strong> shows to the people in your conversations, unless you turn it off. <a href="#seen">Seen and online</a>
+</li></ul>
+<h3>Where your words go</h3>
+<ul><li>
+<strong>Local bots</strong> run on your organization's own network: your words stay there.
+</li><li>
+<strong>Cloud bots</strong> send what they read to the service that runs their model. Shared files and your documents stay local unless marked <strong>OK for cloud models</strong>; your memory stays local unless you allow cloud bots.
+</li><li>
+<strong>Web search</strong> sends search words (written by the bot from your question) to the search service.
+</li><li>
+<strong>Search by meaning</strong>: to find messages by what they mean, the server has an AI model turn their text into numbers. Encrypted messages are never sent to it.
+</li><li>
+<strong>Link previews</strong>: the server visits linked pages, not your browser.
+</li><li>
+<strong>Translation</strong> uses a model your admin chose; if it's a cloud service, you're told before anything is sent.
+</li><li>
+<strong>Dictation</strong> recordings go to your server's speech recognition and aren't stored. If your browser does the recognition instead, it goes to Google or Apple, and you're asked first.
+</li></ul>
+<h3>Your privacy settings</h3>
+<p><strong>Your profile → Privacy</strong>: <strong>Show when I'm online and what I've read</strong>. Untick it to stop sharing (and stop seeing others').</p>
+<h3>Downloading your data</h3>
+<ol><li>
+Open <strong>Your profile → Your data</strong>.
+</li><li>
+Press <strong>Download my data</strong>. It asks for your password first.
+</li><li>
+You get a <code>.zip</code> with everything the Lounge keeps about you: your profile, every conversation you're in (as data and as a readable transcript, with its pictures and documents), your saved messages, memory, bots and scheduled posts.
+</li></ol>
+<p>Encrypted messages are in it only as scrambled text. Keep the file safe: it's a copy of all your conversations.</p>
+<h3>Deleting</h3>
+<ul><li>
+<strong>Messages</strong>: delete your own with the bin; it also deletes their pictures and documents. Bots' summaries that covered them are dropped.
+</li><li>
+<strong>Auto-delete</strong>: have a conversation's messages deleted after a set time. <a href="#rooms">Rooms and direct chats</a>
+</li><li>
+<strong>Your server may delete old messages</strong> everywhere after a set time (a retention rule).
+</li><li>
+<strong>Your account</strong>: ask an admin to remove it. Deleting an account removes your profile, memory and private documents.
+</li></ul>
+<h3>Good habits</h3>
+<ul><li>
+Don't share passwords, keys, card numbers or health details in chats, even with bots.
+</li><li>
+Use <strong>local</strong> bots and <strong>Local models only</strong> for confidential documents.
+</li><li>
+Use an <strong>encrypted</strong> direct chat for things only the other person should see.
+</li><li>
+Sign out on shared computers, and check <strong>Where you're signed in</strong> now and then.
+</li></ul>
+<h3>Troubleshooting</h3>
+<ul><li>
+<strong>Download my data asks for my password, but I use single sign-on.</strong> Use <strong>Use single sign-on</strong> to confirm it's you.
+</li><li>
+<strong>I deleted a message but someone still has it.</strong> Deleting removes it from the Lounge, not from copies people made (exports, screenshots, downloads).
+</li></ul></section><section id="tips"><h2 class="topic">Tips and shortcuts</h2><p>Quick ways to do things, all in one place.</p>
+<h3>Keyboard</h3>
+<ul><li>
+<strong>Enter</strong>: send. <strong>Shift+Enter</strong>: new line.
+</li><li>
+<strong>Ctrl+Enter</strong> (<strong>⌘+Enter</strong>): send from inside a code block.
+</li><li>
+<strong>↑</strong> in an empty message box: edit your last message. <strong>Enter</strong> saves, <strong>Esc</strong> cancels.
+</li><li>
+<strong>@</strong>: mention someone. <strong>:</strong>: find an emoji. <strong>/</strong>: use a skill. <strong>↑ ↓</strong> and <strong>Enter</strong> or <strong>Tab</strong> pick from the list.
+</li><li>
+<strong>Esc</strong>: stop bots' replies, cancel a reply you're writing, cancel dictation, close a window or the + menu.
+</li><li>
+<strong>Ctrl+Space</strong>: hold to dictate (if dictation is on).
+</li><li>
+<strong>Ctrl+Z</strong> right after pasting a script: make it plain text again. <strong>Ctrl+Shift+V</strong>: paste without turning it into a code block.
+</li></ul>
+<h3>Commands at the start of a message</h3>
+<ul><li>
+<code>/poll Question? | Answer | Answer</code>: start a poll.
+</li><li>
+<code>/code</code> (or <code>/code python</code>): send the rest as code.
+</li><li>
+<code>research:</code> or <code>/research</code>: a deeper, cited answer (with web search).
+</li><li>
+<code>/image …</code>: create a picture.
+</li><li>
+<code>/video …</code>: make a video.
+</li><li>
+<code>/review</code>, <code>/refactor</code>: in a code session.
+</li><li>
+<code>/skill-name</code>: use a skill; up to three at the start.
+</li></ul>
+<h3>Handy</h3>
+<ul><li>
+Drop files onto the conversation, or paste a screenshot into the message box.
+</li><li>
+Reply to a bot's message to ask that bot, without @mentioning it.
+</li><li>
+Mention two bots in one message to hear from both.
+</li><li>
+On a phone, <strong>☰</strong> (top left) shows your conversations, and pressing and holding a message reacts to it.
+</li><li>
+A link to a conversation (from an email, say) opens it after you sign in.
+</li><li>
+<strong>Search help</strong> at the top of this window finds any word in these pages.
+</li><li>
+Point at an icon-only button to see its name.
+</li></ul>
+<h3>Something not working?</h3>
+<ul><li>
+Reload the page: it picks up the newest version of the Lounge.
+</li><li>
+A feature may be switched off on this server, or be for admins only: ask an admin.
+</li><li>
+If a bot misbehaves, use 👎 with a note (on bots that learn), or tell its maker.
+</li></ul></section></html>

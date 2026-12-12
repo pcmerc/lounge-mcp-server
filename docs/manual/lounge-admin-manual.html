@@ -1,0 +1,2053 @@
+<!doctype html><html lang=en><meta charset=utf-8><title>Lounge admin guide</title><style>
+@page { size: Letter; margin: 18mm 16mm 20mm; }
+body { font: 10.5pt/1.5 "DejaVu Sans", "Helvetica Neue", Arial, sans-serif; color: #1d2421; }
+h1 { font-size: 26pt; margin: 0 0 4mm; }
+section { break-before: page; }
+h2.topic { font-size: 17pt; border-bottom: 2px solid #2f6b55; padding-bottom: 2mm; margin-top: 0; }
+p.group { font-size: 10pt; font-weight: 700; color: #2f6b55; text-transform: uppercase; letter-spacing: .1em; margin: 0 0 1mm; }
+h3 { font-size: 12.5pt; margin: 6mm 0 2mm; color: #23463a; break-after: avoid; }
+h4 { font-size: 11pt; margin: 4mm 0 1mm; break-after: avoid; }
+p, li { orphans: 3; widows: 3; }
+code { font: 9.5pt "DejaVu Sans Mono", monospace; background: #eef2ef; padding: 0 3px; border-radius: 3px; }
+blockquote { margin: 3mm 0; padding: 2mm 4mm; border-left: 3px solid #2f6b55; background: #f3f7f4; }
+figure { margin: 4mm 0; break-inside: avoid; text-align: center; }
+figure img { max-width: 100%; max-height: 120mm; border: 1px solid #cfdad4; border-radius: 6px; }
+figcaption { font-size: 9pt; color: #5b6863; margin-top: 1.5mm; }
+.cover { height: 230mm; display: flex; flex-direction: column; justify-content: center; }
+.cover p { font-size: 12pt; color: #5b6863; }
+.toc { break-before: page; }
+.toc ul { columns: 2; column-gap: 10mm; padding-left: 0; list-style: none; }
+.toc li { break-inside: avoid; margin-bottom: 1mm; }
+.toc .g { font-weight: 700; margin: 3mm 0 1mm; color: #2f6b55; }
+a { color: #23463a; text-decoration: none; }
+.note { font-size: 9.5pt; color: #5b6863; }
+</style><div class="cover"><h1>Lounge admin guide</h1><p>How to set up, run and secure a Lounge server.</p><p class="note">Lounge 0.69.0. Some features appear only when your server has them turned on.</p></div><nav class="toc"><h2>Contents</h2><p class="note">Click a title to go to it.</p><ul><li class="g">Getting started</li><li><a href="#admin-start">Getting started as an admin</a></li><li><a href="#admin-settings">Settings: switching features on and off</a></li><li class="g">People and access</li><li><a href="#admin-users">Users</a></li><li><a href="#admin-groups">Groups</a></li><li><a href="#admin-email">Email</a></li><li><a href="#admin-activity">Activity, devices and push</a></li><li><a href="#admin-sso">Single sign-on</a></li><li><a href="#admin-lockout">Locked out: resetting from the server</a></li><li><a href="#admin-agents">Agents</a></li><li><a href="#admin-api">API access</a></li><li class="g">Bots and models</li><li><a href="#admin-providers">Model providers</a></li><li><a href="#admin-bots">Managing bots</a></li><li><a href="#admin-skills">Skills and plugins</a></li><li><a href="#admin-mcp">MCP servers</a></li><li><a href="#admin-web">Web search</a></li><li><a href="#admin-artifacts">Artifacts and published links</a></li><li><a href="#admin-code">Code sessions</a></li><li><a href="#admin-console">Code (chats with a model)</a></li><li><a href="#admin-evals">Evaluations</a></li><li><a href="#admin-connectors">Connected apps</a></li><li><a href="#admin-translation">Translation</a></li><li class="g">Media and documents</li><li><a href="#admin-pictures">Image generators</a></li><li><a href="#admin-videos">Video generators</a></li><li><a href="#admin-voices">Voices</a></li><li><a href="#admin-speech">Speech recognition</a></li><li><a href="#admin-docs">Shared documents, pictures and link previews</a></li><li><a href="#admin-docreaders">Document readers</a></li><li><a href="#admin-documents">Document types and collections</a></li><li><a href="#admin-netshares">Network shares</a></li><li><a href="#admin-spending">Spending and the document lab</a></li><li class="g">Conversations</li><li><a href="#admin-schedules">Scheduled posts, polls and pins</a></li><li><a href="#admin-feeds">Feeds, watched pages and word alerts</a></li><li><a href="#admin-memory">People&#x27;s memory</a></li><li><a href="#admin-summaries">Summaries of long conversations</a></li><li class="g">Privacy and security</li><li><a href="#admin-monitoring">Monitoring</a></li><li><a href="#admin-data">Data controls: retention, legal holds and exports</a></li><li><a href="#admin-proxy">Outbound proxy</a></li><li><a href="#admin-security">Security</a></li><li><a href="#admin-privacy">Privacy</a></li><li><a href="#admin-backups">Backups, off-site copies and restoring</a></li><li><a href="#admin-storage">Storage</a></li></ul></nav><section id="admin-start"><p class="group">Getting started</p><h2 class="topic">Getting started as an admin</h2><p>Admins run the Lounge for everyone: who can sign in, which features are on, which models and servers bots use, what people may share, and how the server is protected and backed up. This guide explains every admin screen step by step, with the security consequences of each choice.</p>
+<p>This guide is only shown to admins, and its pictures are only served to signed-in admins. The <strong>Help for everyone</strong> guide (the button at the bottom of this window) explains what people can do; it's worth reading too, since people will ask you.</p>
+<h3>Where things are</h3>
+<p>The <strong>Admin</strong> section of the sidebar groups its screens in drop-downs. Click a heading to open it; the Lounge remembers which are open on each device. Items are listed A to Z:</p>
+<ul><li>
+<strong>Overview</strong>: Activity, Admin help, Dashboard.
+</li><li>
+<strong>People &amp; access</strong>: API access, Data controls, Groups, Published links, Single sign-on, Users.
+</li><li>
+<strong>Server</strong>: Backups, Email, Monitoring, Network shares, Outbound proxy, Settings, Storage.
+</li><li>
+<strong>Bots &amp; models</strong>: Code, Code sessions, Collections, Connected apps, Document readers, Document types, Evaluations, MCP servers, Model providers, Translation, Web search.
+</li><li>
+<strong>Media &amp; speech</strong> (when the server has a media folder): Image generators, Speech recognition, Video generators, Voices.
+</li></ul>
+<figure><img src="../../internal/web/adminhelp-img/admin-sidebar.webp" alt="The Admin section of the sidebar."><figcaption>The Admin section of the sidebar.</figcaption></figure>
+<h3>Setting up a new server: a checklist</h3>
+<p>Work through these in order on a fresh Lounge:</p>
+<ol><li>
+<strong>Create the first admin account</strong> with the setup link the server prints when it first starts. <a href="#admin-users">Users</a>
+</li><li>
+<strong>Serve it over HTTPS</strong> with a host name (not an IP address). Passkeys, encryption, notifications, the microphone and installing as an app all need it. <a href="#admin-security">Security</a>
+</li><li>
+<strong>Protect your own account</strong>: add a passkey or two-step sign-in (Your profile → Sign-in &amp; security).
+</li><li>
+<strong>Set up email</strong>, so people can reset passwords and be invited. <a href="#admin-email">Email</a>
+</li><li>
+<strong>Add model providers</strong>: at least one place bots' models run. <a href="#admin-providers">Model providers</a>
+</li><li>
+<strong>Create a first bot</strong> and try it. <a href="#admin-bots">Managing bots</a>
+</li><li>
+<strong>Decide who may join</strong>: invitations only, or open sign-up; and whether email must be confirmed. <a href="#admin-settings">Settings</a>
+</li><li>
+<strong>Turn on backups</strong>, and copy them somewhere else. <a href="#admin-backups">Backups</a>
+</li><li>
+<strong>Review the feature switches</strong> and turn off what you don't want. <a href="#admin-settings">Settings</a>
+</li><li>
+<strong>Check privacy settings</strong>: cloud models, retention, documents. <a href="#admin-privacy">Privacy</a>
+</li><li>
+<strong>Look at the Dashboard's Server checks</strong> for anything marked ⚠. <a href="#admin-monitoring">Monitoring</a>
+</li></ol>
+<h3>The Dashboard</h3>
+<p><strong>Admin → Dashboard</strong> shows the Lounge at a glance and refreshes every 15 seconds while it's open:</p>
+<ul><li>
+who's <strong>online now</strong>; how many people were <strong>active</strong> today, this week and in 30 days;
+</li><li>
+<strong>messages</strong> and <strong>bot replies</strong> today and this week; the number of <strong>rooms</strong>, <strong>direct chats</strong> and <strong>bots</strong>; <strong>model tokens</strong> used;
+</li><li>
+a chart of <strong>messages per day</strong> for the last 30 days (people and bots), and the week's <strong>busiest rooms</strong> and <strong>busiest bots</strong>.
+</li></ul>
+<p>Details:</p>
+<ul><li>
+Direct chats are counted but <strong>never named</strong>. People who keep being online private are counted but not named.
+</li><li>
+"Active" means they posted or had the Lounge open that day. Days follow the server's time zone (set <code>TZ</code> for the server, e.g. <code>TZ=America/Los_Angeles</code>). Counts are kept for 90 days.
+</li><li>
+<strong>Leave out</strong> next to a bot under the busiest bots (or <strong>Leave out of the admin dashboard</strong> in its settings) hides a test or private bot: its replies, tokens and the rooms' counts of it. <strong>Show again</strong> puts it back.
+</li><li>
+With API access on, an <strong>API</strong> tile shows requests, the busiest tokens and each agent's messages and webhook. Agents' messages are counted apart from people's.
+</li><li>
+<strong>Server</strong> checks the health of things: the last backup, free disk space, models that wrote past their replies, model providers, email, web search and search by meaning. <strong>⚠</strong> marks what needs a look.
+</li></ul>
+<figure><img src="../../internal/web/adminhelp-img/admin-dashboard.webp" alt="The Dashboard."><figcaption>The Dashboard.</figcaption></figure>
+<h3>Who is an admin</h3>
+<ul><li>
+The first account (made with the setup link) is an admin.
+</li><li>
+Admins can make others admins under <strong>Users</strong>. There's always at least one, and you <strong>can't remove your own admin rights</strong> (ask another admin).
+</li><li>
+Accounts named with the server's <code>-admins</code> option are always admins.
+</li></ul>
+<p>Keep the number of admins small: each one can change everything.</p>
+<h3>What admins can do that others can't</h3>
+<ul><li>
+Edit or delete any bot, delete any message, moderate any room, and review any bot's lessons.
+</li><li>
+See and manage everyone's published links, code sessions and agents.
+</li><li>
+Everything under <strong>Admin</strong>.
+</li></ul>
+<p><strong>What admins can't do:</strong> read <strong>encrypted chats</strong>, open anyone's <strong>Spending</strong>, or see anyone's <strong>password</strong> or <strong>passkeys</strong>.</p>
+<h3>Confirming it's you</h3>
+<p>The Lounge asks for your password again (or a passkey, or single sign-on) before admin changes that could take over the server: saving providers, generators, servers, email, network shares, backups or code session settings, and creating or changing accounts. So an unattended signed-in browser isn't enough to make them. It's asked at most once every few minutes.</p>
+<h3>Security habits for admins</h3>
+<ul><li>
+Use a <strong>separate, ordinary account</strong> for everyday chatting if you can, and keep the admin account for admin work.
+</li><li>
+Turn on a <strong>passkey</strong> or <strong>two-step sign-in</strong> for every admin account.
+</li><li>
+<strong>Never share</strong> setup links, invitation links, API tokens or backup passphrases in chats.
+</li><li>
+Review <strong>Activity</strong> and the <strong>Dashboard</strong> regularly.
+</li><li>
+Keep the server and its images <strong>updated</strong>.
+</li></ul></section><section id="admin-settings"><h2 class="topic">Settings: switching features on and off</h2><p><strong>Admin → Settings</strong> switches features on or off for everyone, right away. The <strong>server enforces them</strong> (not just the screens), so they also apply to bots and API calls. Turning something off keeps people's choices for when it's back on.</p>
+<figure><img src="../../internal/web/adminhelp-img/admin-settings.webp" alt="Admin → Settings."><figcaption>Admin → Settings.</figcaption></figure>
+<h3>Changing a setting</h3>
+<ol><li>
+Open <strong>Admin → Settings</strong>.
+</li><li>
+Find the switch (the sections are listed on the left; or type in <strong>Find a setting</strong>).
+</li><li>
+Tick or untick it. It takes effect at once; people may need to reload to see screens change.
+</li></ol>
+<h3>Accounts</h3>
+<p>Defaults are shown in brackets.</p>
+<ul><li>
+<strong>Anyone can sign up</strong> (on): the <em>Create account</em> tab on the sign-in page. <strong>Off: only admins add people</strong> (Users → Add person or Invite by email). Turn it off for a private Lounge.
+</li><li>
+<strong>Require a verified email</strong> (off): new and existing accounts must confirm an email address before using the Lounge. Admins are exempt. Needs email set up.
+</li><li>
+<strong>People can create bots</strong> (on): off means only admins create bots; people can still talk to existing ones.
+</li><li>
+<strong>People can create rooms</strong> (on): off means only admins create rooms; direct chats still work.
+</li><li>
+<strong>Passkeys</strong> (on): signing in with a phone, security key, Windows Hello, Touch ID or password manager. Needs HTTPS and a host name. Off: nobody can add one or sign in with one; passwords keep working.
+</li><li>
+<strong>Two-step sign-in</strong> (on): people can add an authenticator or email code. Off: nobody new can set it up; anyone who has it keeps it.
+</li><li>
+<strong>API access for agents</strong> (off): personal API tokens and agent accounts. <a href="#admin-api">API access</a>
+</li><li>
+<strong>Spending</strong> (on): people's private budget tool, locked with their own passphrase.
+</li></ul>
+<h3>Media</h3>
+<ul><li>
+<strong>Pictures</strong> (on): <code>/image</code>, and bots making pictures (needs an image generator).
+</li><li>
+<strong>Videos</strong> (on): <code>/video</code> and Animate (needs a video generator).
+</li><li>
+<strong>Sharing photos</strong> (on): people attaching their own pictures and documents.
+</li><li>
+<strong>Link previews</strong> (on): a card for the first link in a message. The server fetches the page (public addresses only) and keeps the picture, so people's browsers never contact the linked site.
+</li><li>
+<strong>Show picture markers (troubleshooting)</strong> (off): keeps bots' <code>[image: …]</code> lines in replies.
+</li><li>
+<strong>Document lab</strong> (on): people can compare ways of reading documents.
+</li><li>
+<strong>Documents may be marked for cloud models</strong> (on): each document is local-only unless the person who added it marks it <strong>OK for cloud models</strong>. <strong>Off: no document goes to a cloud model</strong>, marked or not.
+</li><li>
+<strong>Cloud models may read documents</strong> (off): a cloud vision model listed under Document readers may read scanned pages and pictures (they're sent to it).
+</li></ul>
+<h3>Speech</h3>
+<ul><li>
+<strong>Reading aloud</strong> (on): listen buttons and reading replies aloud (needs a voice server).
+</li><li>
+<strong>Dictation</strong> (on): the microphone and voice mode (needs a speech recognition server, or the next switch).
+</li><li>
+<strong>Dictation by the browser</strong> (off): with no speech server, the browser's own recognition: <strong>Chrome and Edge send audio to Google, Safari to Apple</strong> (people are told first). Keep off unless that's acceptable.
+</li></ul>
+<h3>Replies</h3>
+<ul><li>
+<strong>Show replies as they're written</strong> (on): word by word, rather than all at once.
+</li><li>
+<strong>Auto replies</strong> (on), <strong>Replying for people</strong> (on), <strong>Suggested replies</strong> (on).
+</li><li>
+<strong>Web search</strong> (on): needs a search service (Admin → Web search) and each bot's own setting.
+</li><li>
+<strong>Files and projects</strong> (on): bots writing files and artifacts.
+</li><li>
+<strong>Public artifact links</strong> (on): links anyone can open without an account. Off: published links only open for signed-in people; public ones stop working until it's back on.
+</li><li>
+<strong>Plugins from repositories</strong> (on): admins installing skills, agents and MCP servers from Git repositories.
+</li><li>
+<strong>People install plugins</strong> (off): everyone may install privately.
+</li><li>
+<strong>Skill scripts</strong> (off): bots may run scripts that come with skills, in a throwaway container with no network. Needs Docker.
+</li><li>
+<strong>Code sessions</strong> (off) and <strong>Code</strong> (off): set up under Admin → Code sessions and Admin → Code first.
+</li><li>
+<strong>Translation</strong> (on): needs a model under Admin → Translation.
+</li><li>
+<strong>Feeds and watchers</strong> (on), <strong>Feeds may read your network</strong> (off).
+</li><li>
+<strong>Memory</strong> (on).
+</li><li>
+<strong>Summaries of long conversations</strong> (on). <a href="#admin-summaries">Summaries</a>
+</li><li>
+<strong>Local bots may fall back to cloud models</strong> (off): a local bot may list a cloud model as a backup; then its conversations can be sent to that cloud service when its own model fails.
+</li></ul>
+<h3>Recommended for a privacy-focused Lounge</h3>
+<ul><li>
+<strong>Anyone can sign up</strong>: off. Invite people.
+</li><li>
+<strong>Require a verified email</strong>: on (with email set up).
+</li><li>
+<strong>Dictation by the browser</strong>: off.
+</li><li>
+<strong>Local bots may fall back to cloud models</strong>: off.
+</li><li>
+<strong>Cloud models may read documents</strong>: off.
+</li><li>
+<strong>Public artifact links</strong>: off, unless people need to share pages outside.
+</li><li>
+<strong>Feeds may read your network</strong>: off.
+</li><li>
+<strong>Skill scripts</strong>, <strong>People install plugins</strong>: off unless needed.
+</li></ul>
+<h3>Troubleshooting</h3>
+<ul><li>
+<strong>People still see a feature I turned off.</strong> They need to reload. The server already refuses it.
+</li><li>
+<strong>A feature is on but doesn't work.</strong> Most need something set up too (a generator, a search service, Docker); the switch's description says what. The Dashboard's <strong>Server</strong> checks show what's missing.
+</li></ul></section><section id="admin-users"><p class="group">People and access</p><h2 class="topic">Users</h2><p><strong>Admin → Users</strong> lists everyone with an account, with badges for <strong>admins</strong>, <strong>two-step sign-in</strong>, <strong>passkeys</strong> and <strong>confirmed email</strong>. From here you add people, reset passwords and sign-in methods, make admins, and delete accounts.</p>
+<figure><img src="../../internal/web/adminhelp-img/admin-users.webp" alt="Admin → Users."><figcaption>Admin → Users.</figcaption></figure>
+<h3>Adding people</h3>
+<p><strong>Invite by email</strong> (recommended):</p>
+<ol><li>
+Press <strong>Invite by email</strong>.
+</li><li>
+Enter their <strong>Email address</strong>. Tick <strong>Make them an admin</strong> only if they should be.
+</li><li>
+Press <strong>Email the invitation</strong> (or <strong>Copy link</strong> to send it yourself through a channel you trust).
+</li><li>
+They open the link and choose their username, display name and password. Their address counts as already confirmed.
+</li></ol>
+<p>The link works <strong>once</strong>, for <strong>7 days</strong> (<strong>24 hours</strong> if it makes them an admin). It works even when sign-ups are closed. Needs email set up to send; copying works without.</p>
+<p><strong>Add person</strong> (when email isn't available):</p>
+<ol><li>
+Press <strong>Add person</strong>.
+</li><li>
+Enter a <strong>username</strong> (lowercase letters, numbers, <code>.</code>, <code>-</code>, <code>_</code>; can't change later), a <strong>display name</strong> and a <strong>password</strong>. A strong one is suggested.
+</li><li>
+Tick <strong>admin</strong> only if needed, and save.
+</li><li>
+<strong>Pass the password on privately</strong> (in person, or a password manager's sharing), never in a chat or email, and ask them to change it.
+</li></ol>
+<p><strong>Anyone can sign up</strong> (Settings) decides whether the sign-in page also has a <em>Create account</em> tab.</p>
+<h3>Managing a person</h3>
+<p>Press a person's row to see their actions:</p>
+<ul><li>
+<strong>Make admin</strong> / <strong>Remove admin</strong>. You can't remove your own admin rights; there's always at least one admin.
+</li><li>
+<strong>New password</strong>: sets one, shows it once to pass on, and <strong>signs them out everywhere</strong>.
+</li><li>
+<strong>Email…</strong>: set their address, and either <strong>Mark it confirmed</strong> (only if you know it's theirs) or send them the link to confirm it.
+</li><li>
+<strong>Reset two-step</strong>: turns off two-step sign-in for someone who lost their phone, and signs them out. They set it up again after signing in.
+</li><li>
+<strong>Remove passkeys</strong>: removes all their passkeys (a lost or stolen phone or key) and signs them out everywhere. They sign in with their password and can add new ones.
+</li><li>
+<strong>Sign out</strong>: ends their sessions on every device (for a lost laptop, say).
+</li><li>
+<strong>Download their data</strong>: a <code>.zip</code> of what the Lounge keeps about them (for a data request). It asks for your password.
+</li><li>
+<strong>Delete</strong> (click twice).
+</li></ul>
+<h3>What deleting an account does</h3>
+<ul><li>
+Their account, their direct chats with bots, their memory, private documents and their place in rooms go.
+</li><li>
+<strong>Their messages stay</strong> under their name, so conversations still make sense. Delete messages separately if needed.
+</li><li>
+<strong>Bots they made</strong> become admin-managed.
+</li><li>
+<strong>The username can't be taken again</strong>, so nobody can pose as them later.
+</li></ul>
+<h3>When someone is locked out</h3>
+<ol><li>
+<strong>Forgot password</strong>, with a confirmed email: they use <strong>Forgot password?</strong> on the sign-in page.
+</li><li>
+<strong>Forgot password</strong>, no email: <strong>New password</strong>, and pass it on privately.
+</li><li>
+<strong>Lost phone</strong> (two-step sign-in): they can use a recovery code; if they have none, <strong>Reset two-step</strong>.
+</li><li>
+<strong>Lost passkey device</strong>: <strong>Remove passkeys</strong>.
+</li><li>
+<strong>Too many wrong passwords</strong>: sign-in is paused for a while, by itself. <a href="#admin-lockout">Sign-in lockout</a>
+</li></ol>
+<p><strong>Before resetting anything, confirm it's really them</strong>: call them, or ask in person. Resetting sign-in for an impostor hands them the account.</p>
+<h3>Privacy and security</h3>
+<ul><li>
+Admin accounts are the most valuable to an attacker: keep their number small and require passkeys or two-step sign-in for them.
+</li><li>
+Removing someone from your organization: <strong>Sign out</strong> first, then <strong>Delete</strong> (or change their password if you need to keep the account for a while).
+</li><li>
+Email addresses are seen only by the person and admins.
+</li></ul>
+<h3>Troubleshooting</h3>
+<ul><li>
+<strong>The invitation email didn't arrive.</strong> Check Admin → Email with <strong>Send test</strong>; ask them to check spam; or <strong>Copy link</strong> and send it yourself.
+</li><li>
+<strong>"That username is taken".</strong> Usernames of deleted accounts can't be reused; choose another.
+</li></ul></section><section id="admin-groups"><h2 class="topic">Groups</h2><p><strong>Admin → Groups</strong>: named lists of people, like "Design team" or "Developers". Groups make access easy to manage: give a group a bot or a collection once, then add and remove people from the group.</p>
+<h3>What groups are used for</h3>
+<ul><li>
+<strong>Who can use a bot</strong>: in a bot's <strong>Sharing</strong> section, <strong>Only the people and groups I pick</strong>.
+</li><li>
+<strong>Who may read a collection</strong>. <a href="#admin-documents">Document types and collections</a>
+</li><li>
+<strong>Who can start code sessions</strong> (Admin → Code sessions → <em>Admins and these groups</em>).
+</li><li>
+<strong>Who can use Code</strong> and which models. <a href="#admin-console">Code</a>
+</li><li>
+<strong>Single sign-on</strong>: your identity provider's groups can be mapped to Lounge groups. <a href="#admin-sso">Single sign-on</a>
+</li></ul>
+<h3>Creating a group</h3>
+<ol><li>
+Open <strong>Admin → Groups</strong> and press <strong>New group</strong>.
+</li><li>
+Give it a <strong>name</strong> ("Finance").
+</li><li>
+Pick its <strong>members</strong>.
+</li><li>
+Save.
+</li></ol>
+<h3>Changing and deleting</h3>
+<ul><li>
+Changing a group's members <strong>changes their access straight away</strong>.
+</li><li>
+<strong>Delete</strong> (click twice) removes the group and takes it off every bot, collection and setting that used it. People keep any access given to them by name.
+</li></ul>
+<h3>Privacy and security</h3>
+<ul><li>
+Before adding someone to a group, check what the group gives access to: a bot's reference documents, a collection, code sessions.
+</li><li>
+Review groups when people change roles or leave.
+</li></ul></section><section id="admin-email"><h2 class="topic">Email</h2><p><strong>Admin → Email</strong> connects the Lounge to an SMTP server, so it can send:</p>
+<ul><li>
+<strong>invitations</strong> and <strong>email confirmation</strong> links,
+</li><li>
+<strong>password resets</strong> and <strong>two-step sign-in codes</strong>,
+</li><li>
+<strong>"you have new messages"</strong> notifications,
+</li><li>
+a note when someone's <strong>password changes</strong>,
+</li><li>
+alerts to agents' owners.
+</li></ul>
+<p>Without email, people can't reset forgotten passwords themselves, and you invite them by copying links.</p>
+<figure><img src="../../internal/web/adminhelp-img/admin-email.webp" alt="Admin → Email."><figcaption>Admin → Email.</figcaption></figure>
+<h3>Setting it up</h3>
+<ol><li>
+Find your email provider's SMTP settings (their help pages list them). For Microsoft 365, Google Workspace and most hosted mail, you'll need an <strong>app password</strong> or an SMTP relay.
+</li><li>
+Open <strong>Admin → Email</strong>.
+</li><li>
+<strong>Server</strong>:
+<ul><li>
+<strong>SMTP server</strong> (e.g. <code>smtp.office365.com</code>) and <strong>Port</strong>.
+</li><li>
+<strong>Security</strong>: <strong>STARTTLS (usually port 587)</strong>, <strong>TLS (usually port 465)</strong>, or <strong>None (a relay on your own network, usually port 25)</strong>.
+</li><li>
+The <strong>login</strong> and <strong>password</strong> (for many providers, an app password).
+</li><li>
+<strong>Don't check the server's certificate</strong>: only for a relay on your own network with a self-made certificate. Never for a server on the internet.
+</li></ul>
+</li><li>
+<strong>Sender</strong>:
+<ul><li>
+<strong>Send from</strong>: the address emails come from (your provider must allow it).
+</li><li>
+<strong>Sender name</strong>: e.g. "Lounge".
+</li><li>
+<strong>The Lounge's address</strong>: as people open it (e.g. <code>https://lounge.example.com</code>). Links in emails always use it.
+</li></ul>
+</li><li>
+<strong>Test</strong>: enter an address in <strong>Send a test to</strong> and press <strong>Send test</strong>. This tries the settings <strong>before</strong> you save.
+</li><li>
+Press <strong>Save</strong>. It asks for your password again. The SMTP password is never shown again; leave the box empty to keep it.
+</li></ol>
+<p><strong>Turn off email</strong> stops all sending.</p>
+<h3>Rate limits</h3>
+<p>To stop abuse, the Lounge limits:</p>
+<ul><li>
+<strong>Confirmation emails</strong>: at most 6 an hour per person.
+</li><li>
+<strong>Password resets</strong>: 5 an hour per address and per account.
+</li><li>
+<strong>Notification emails</strong>: at most one every 30 minutes per person.
+</li></ul>
+<h3>Privacy and security</h3>
+<ul><li>
+Use <strong>STARTTLS</strong> or <strong>TLS</strong> for any server outside your own network, so the login and emails are encrypted in transit.
+</li><li>
+Use a <strong>dedicated mailbox or app password</strong> for the Lounge, with only the right to send. If it leaks, revoke just that.
+</li><li>
+Set <strong>The Lounge's address</strong> to your real HTTPS address: links in emails then point to the right place, and people learn to expect it (which helps them spot phishing).
+</li><li>
+Set up <strong>SPF</strong>, <strong>DKIM</strong> and <strong>DMARC</strong> for the sending domain (your provider's help explains how), so the Lounge's emails aren't marked as spam or easily faked.
+</li><li>
+Notification emails include message text only for people who chose <strong>Include the message text</strong>.
+</li></ul>
+<h3>Troubleshooting</h3>
+<ul><li>
+<strong>"Authentication failed".</strong> Wrong login, or the provider needs an app password (or has SMTP turned off for the mailbox).
+</li><li>
+<strong>"Connection refused" or a timeout.</strong> Wrong port or security; or your network blocks outgoing SMTP. Check the <strong>Outbound proxy</strong> and firewall. <a href="#admin-proxy">Outbound proxy</a>
+</li><li>
+<strong>Certificate errors.</strong> The server name doesn't match its certificate; use the name on the certificate.
+</li><li>
+<strong>Emails land in spam.</strong> Set up SPF, DKIM and DMARC, and send from your own domain.
+</li></ul></section><section id="admin-activity"><h2 class="topic">Activity, devices and push</h2><p><strong>Admin → Activity</strong> is the Lounge's security log: who signed in (and who failed to, and lockouts), signed out, changed passwords or email, and every change to accounts, settings, providers, MCP servers, bots, publications and backups, with the time, address, browser and whether it worked. <strong>Messages, passwords and keys are never in it.</strong></p>
+<figure><img src="../../internal/web/adminhelp-img/admin-activity.webp" alt="Admin → Activity, showing only what failed."><figcaption>Admin → Activity, showing only what failed.</figcaption></figure>
+<h3>Using it</h3>
+<ol><li>
+Open <strong>Admin → Activity</strong>. It asks for your password again (it shows where people sign in from).
+</li><li>
+<strong>Search</strong> for a word (a username, an address, a setting).
+</li><li>
+<strong>Filter by person</strong>.
+</li><li>
+Tick <strong>Only what failed</strong> to spot password guessing, refused sign-ins and failed changes.
+</li></ol>
+<h3>What to look for</h3>
+<ul><li>
+<strong>Many failed sign-ins</strong> for one account, or from one address: someone guessing passwords. The lockout slows them down; consider blocking the address at your firewall.
+</li><li>
+<strong>Sign-ins from unusual places</strong> for an account: ask the person.
+</li><li>
+<strong>Changes to providers, MCP servers, admins or backups</strong> you didn't make.
+</li><li>
+<strong>Single sign-on refusals</strong>: misconfigured groups or domains.
+</li></ul>
+<h3>Where it's kept</h3>
+<p>It's the file <code>activity.jsonl</code> in the data folder. <code>-activity-log</code> moves it; <code>-activity-log off</code> turns it off (not recommended). It's rotated at 10 MB, with three old files kept. Back up or forward it to your log system if you need to keep it longer.</p>
+<h3>Devices</h3>
+<ul><li>
+Each person sees <strong>Where you're signed in</strong> in their profile and can sign any device out.
+</li><li>
+Under <strong>Users</strong>, admins can sign out all of a person's devices.
+</li><li>
+Unused devices drop off after <strong>15 days</strong>; a password change signs out all others.
+</li></ul>
+<h3>Push notifications</h3>
+<p>Push needs HTTPS. People turn it on per device in their profile (on iPhone, only from the home-screen app). <code>-push-contact</code> sets the contact address that push services (Google, Apple, Mozilla) receive with each message; set it to an address you read.</p>
+<h3>Privacy and security</h3>
+<ul><li>
+The log holds IP addresses and browser details: personal data in many places. Keep it only as long as you need, and limit who can read the data folder.
+</li><li>
+Don't turn the log off: it's how you find out about attacks after the fact.
+</li></ul></section><section id="admin-sso"><h2 class="topic">Single sign-on</h2><p>Let people sign in with your organization's accounts (Microsoft Entra ID, Google Workspace, Okta, Keycloak, and any OpenID Connect provider): <strong>Admin → Single sign-on</strong>. People then use one account, your organization's password rules and two-step sign-in apply, and leavers lose access when you disable them there.</p>
+<figure><img src="../../internal/web/adminhelp-img/admin-sso.webp" alt="Admin → Single sign-on."><figcaption>Admin → Single sign-on.</figcaption></figure>
+<h3>Setting it up</h3>
+<p><strong>At your provider:</strong></p>
+<ol><li>
+Register the Lounge as a <strong>web app</strong> (OpenID Connect).
+</li><li>
+Give it the <strong>Redirect address</strong> shown in the Lounge's window.
+</li><li>
+Copy its <strong>client ID</strong> and <strong>client secret</strong>.
+</li></ol>
+<p><strong>In the Lounge, Provider:</strong></p>
+<ol><li>
+Tick <strong>Turn on single sign-on</strong>.
+</li><li>
+Fill in the button's text ("Sign in with Contoso").
+</li><li>
+Enter the <strong>Issuer</strong>:
+<ul><li>
+Entra ID: <code>https://login.microsoftonline.com/&lt;tenant id&gt;/v2.0</code>
+</li><li>
+Google: <code>https://accounts.google.com</code>
+</li><li>
+Others: your provider's issuer URL.
+</li></ul>
+</li><li>
+Enter the <strong>client ID</strong> and <strong>secret</strong>.
+</li><li>
+Press <strong>Check the provider</strong> to make sure the Lounge can read its settings.
+</li><li>
+Tick <strong>The provider is on this network</strong> only for a provider on your own network (Keycloak in your office, say).
+</li></ol>
+<p><strong>Accounts:</strong></p>
+<ul><li>
+The <strong>email domains</strong> whose people may sign in (e.g. <code>contoso.com</code>). The first time someone does, they get a new account, or the one that already has their <strong>confirmed</strong> address.
+</li><li>
+<strong>Admin accounts are never linked automatically</strong>, so a provider account can't take over an admin.
+</li><li>
+<strong>Trust the provider's addresses</strong> is for Entra ID, which doesn't say whether an address is confirmed. Such addresses can make new accounts but never take over an existing one.
+</li></ul>
+<p><strong>Groups:</strong></p>
+<ul><li>
+Map groups at the provider to Lounge groups. People join and leave the mapped Lounge groups at each sign-in; other groups aren't touched.
+</li><li>
+<strong>The provider never makes anyone an admin.</strong>
+</li></ul>
+<p><strong>Sign-in rules:</strong></p>
+<ul><li>
+<strong>Require single sign-on</strong>, once everyone has signed in with it. Then only admins can sign in with a password or passkey (so you can get in if the provider is down), and sign-ups, password resets and invitations stop.
+</li></ul>
+<p>Save. It asks for your password again. The client secret is never shown again; leave the box empty to keep it.</p>
+<h3>Rolling it out</h3>
+<ol><li>
+Set it up, but don't require it.
+</li><li>
+Ask a few people to try <strong>Sign in with single sign-on</strong>. Their existing account is linked if its email is confirmed and in your domains.
+</li><li>
+Check <strong>Activity</strong> for refusals.
+</li><li>
+When everyone has signed in that way, tick <strong>Require single sign-on</strong>.
+</li></ol>
+<h3>Privacy and security</h3>
+<ul><li>
+Every sign-in, and every refusal, is in <strong>Activity</strong>.
+</li><li>
+<strong>Leavers</strong>: someone disabled at your provider can't sign in again, but browsers already signed in stay signed in until you <strong>Sign out</strong> their devices under <strong>Users</strong>. Do both when someone leaves.
+</li><li>
+Keep <strong>at least one admin with a password and passkey</strong> so you can get in if the provider fails.
+</li><li>
+Limit <strong>email domains</strong> to your own; never add public domains like gmail.com.
+</li></ul>
+<h3>Troubleshooting</h3>
+<ul><li>
+<strong>"Check the provider" fails.</strong> Wrong issuer, or the Lounge can't reach it (check the <strong>Outbound proxy</strong>).
+</li><li>
+<strong>"Redirect URI mismatch" at the provider.</strong> Copy the redirect address exactly, including <code>https://</code>.
+</li><li>
+<strong>Someone gets a new, empty account instead of theirs.</strong> Their existing account's email wasn't confirmed, or was different. Delete the new one, confirm their address under <strong>Users</strong>, and sign in again.
+</li></ul></section><section id="admin-lockout"><h2 class="topic">Locked out: resetting from the server</h2><p>If <strong>no admin can sign in</strong> (a forgotten password, a lost authenticator, single sign-on broken), reset a password from the server's machine. The command talks to the database directly, so the server can keep running.</p>
+<h3>Resetting an admin's password</h3>
+<ol><li>
+Sign in to the machine (or container) that runs the Lounge.
+</li><li>
+List usernames if you need to:
+ <code>./bin/mcp-server reset-password -memory-dsn "$DSN" -list</code>
+</li><li>
+Reset one:
+ <code>./bin/mcp-server reset-password -memory-dsn "$DSN" ann</code>
+ It prints a <strong>new random password once</strong> and <strong>signs that account out everywhere</strong>.
+</li><li>
+Sign in with it, then choose your own under <strong>Your profile → Change password</strong>.
+</li></ol>
+<p>In Docker, run it inside the Lounge's container (<code>docker compose exec lounge …</code>), where the database settings are already set.</p>
+<h3>Options</h3>
+<ul><li>
+<code>-password-stdin</code>: reads the new password from standard input, so it stays out of your shell history.
+</li><li>
+<code>-turn-off-two-step</code>: also turns off two-step sign-in, if you can't get a code.
+</li><li>
+<code>-list</code>: shows the usernames.
+</li></ul>
+<h3>Still "too many attempts"?</h3>
+<p>Sign-in is paused for a while after repeated failures. Wait <strong>15 minutes</strong>, or restart the server.</p>
+<h3>Privacy and security</h3>
+<ul><li>
+Anyone who can run this already holds the database password, so <strong>keep the connection details (<code>$DSN</code>, <code>.env</code>) as private as the database</strong>.
+</li><li>
+After regaining access, find out why you were locked out. If you didn't change anything, check <strong>Activity</strong> for attacks, and change the passwords of other admins.
+</li></ul></section><section id="admin-agents"><h2 class="topic">Agents</h2><p><strong>Agents</strong> in the sidebar (or <strong>Admin → API access → Agents screen</strong>) manages <strong>agent accounts</strong>: Hermes, OpenClaw and other AI agents that are members of the Lounge in their own name and use it through tokens. API access must be on. <a href="#admin-api">API access</a></p>
+<h3>Making an agent</h3>
+<ol><li>
+Press <strong>New agent…</strong>.
+</li><li>
+Give it a <strong>name</strong> and <strong>handle</strong> (how people @mention it).
+</li><li>
+Choose an <strong>Owner</strong>: that person manages it too (pause, tokens, webhook, limits, approval, log), but only admins change owners or make agents.
+</li><li>
+It starts with <strong>safe limits</strong>: no new rooms, no direct chats with people, 60 messages an hour, 200 bot questions a day, and an alert after a day of silence.
+</li><li>
+<strong>Make a token</strong> and paste the setup shown into the agent (Hermes, OpenClaw, Claude Code, Codex). The screen waits for its first call.
+</li><li>
+Add it to the rooms it should work in (<strong>Members → Invite</strong>).
+</li></ol>
+<h3>Managing agents</h3>
+<ul><li>
+<strong>Pause</strong> refuses all its tokens at once without revoking them; <strong>Resume</strong> lets it back.
+</li><li>
+<strong>Limits</strong>: rooms it may post in, rooms and direct chats it may start, messages an hour, bot questions and model tokens a day.
+</li><li>
+<strong>Approval</strong>: its posts wait for its owner or an admin, everywhere or in chosen rooms.
+</li><li>
+<strong>Webhook</strong>: each @mention is POSTed there, signed. Webhooks set by an owner must be https on the internet; yours may be on your own network. <strong>Send a test</strong> checks it.
+</li><li>
+<strong>Log</strong>: tools called, where, when, from where, and what was refused (<strong>never message contents</strong>); kept 90 days unless you change it on the Agents screen (7 to 730).
+</li><li>
+<strong>Alerts</strong> go to the owner and every admin (Mentions &amp; replies, push, and email to confirmed addresses) when an agent goes silent, its webhook keeps failing, it hits a limit, or a post waits.
+</li></ul>
+<p>Agents made before limits existed keep their old behavior (no limits) until you save their limits.</p>
+<h3>OpenClaw's channels</h3>
+<p>Under <strong>MCP servers</strong>, <strong>OpenClaw's channels…</strong> sets up OpenClaw's own MCP server (<code>openclaw mcp serve</code>, needs <code>-mcp-stdio</code>) so a bot can read and answer OpenClaw's channels. <strong>Its tools send messages to real people on those channels: keep it Admins only</strong>, give it only to bots you trust, and turn on approval if a person should check first.</p>
+<h3>Privacy and security</h3>
+<ul><li>
+An agent is as trustworthy as the program running it and whoever controls that machine. Start with <strong>Approval</strong> on and narrow limits; widen them as you gain confidence.
+</li><li>
+<strong>Pause</strong> at once if an agent misbehaves; check its <strong>Log</strong>.
+</li><li>
+An agent never sees encrypted chats and can't change admin settings.
+</li></ul></section><section id="admin-api"><h2 class="topic">API access</h2><p>Agents (like Hermes) and other programs can use the Lounge through <strong>personal API tokens</strong>. It's off until you turn on <strong>Settings → API access for agents</strong>.</p>
+<h3>What people can do</h3>
+<ul><li>
+Make tokens under <strong>Your profile → API access</strong>: each acts as them, limited to what they allow (<strong>read</strong>, <strong>post</strong>, <strong>use bots</strong>) and until it expires.
+</li><li>
+Agents connect to <code>/lounge/mcp</code> (MCP: read, post, @mentions, ask bots) or <code>/v1</code> (OpenAI-style: bots as models).
+</li></ul>
+<h3>Admin → API access</h3>
+<figure><img src="../../internal/web/adminhelp-img/admin-api.webp" alt="Admin → API access."><figcaption>Admin → API access.</figcaption></figure>
+<ul><li>
+Lists <strong>every token</strong>: whose, what it may do, when it expires, when and from where it was last used. <strong>Revoke</strong> stops any of them.
+</li><li>
+<strong>New agent account…</strong> makes a member with no password that works only through its token. Add it to rooms, and people @mention it. Manage it on the <strong>Agents screen</strong>. <a href="#admin-agents">Agents</a>
+</li><li>
+<strong>Webhooks</strong>: each mention is POSTed to the agent's address, signed with <code>X-Lounge-Signature</code> (HMAC-SHA256 with its signing secret). <strong>Send a test</strong> checks the address.
+</li></ul>
+<p>Turning the setting off <strong>stops every token</strong> until it's back on.</p>
+<h3>Safety</h3>
+<ul><li>
+Tokens work <strong>only over HTTPS</strong>. They're <strong>stored hashed</strong>, limited to <strong>240 requests a minute</strong>, and can't do anything that asks for a password again.
+</li><li>
+An admin's token reaches admin methods <strong>only with the Admin permission</strong>. Avoid giving that permission at all if you can.
+</li><li>
+Posts and new rooms made through a token go in <strong>Activity</strong>, marked with the token's name.
+</li><li>
+Webhook receivers should verify the signature, and reject anything unsigned.
+</li></ul>
+<h3>On the dashboard</h3>
+<p>API requests, the busiest tokens and agents, and warnings when a webhook fails, wrong tokens keep arriving, or requests go too fast.</p>
+<h3>Troubleshooting</h3>
+<ul><li>
+<strong>"Unauthorized".</strong> The token expired, was revoked, or the setting is off.
+</li><li>
+<strong>"Too many requests".</strong> Over 240 a minute; slow the program down.
+</li><li>
+<strong>Webhook failures.</strong> The address must answer quickly with a 2xx status; check <strong>Send a test</strong>.
+</li></ul></section><section id="admin-providers"><p class="group">Bots and models</p><h2 class="topic">Model providers</h2><p><strong>Admin → Model providers</strong> connects bots to models: <strong>hosted services</strong> (Anthropic, OpenAI, OpenRouter, Groq, Mistral…) or <strong>servers on your network</strong> (Ollama, text-generation-webui, LM Studio, vLLM, llama.cpp, optillm). Each provider's <strong>name</strong> is the <em>Backend</em> bots choose. This is also where you set spending limits, see token use, fix Ollama models, and turn on search by meaning.</p>
+<figure><img src="../../internal/web/adminhelp-img/admin-providers.webp" alt="Admin → Model providers."><figcaption>Admin → Model providers.</figcaption></figure>
+<h3>Adding a provider</h3>
+<ol><li>
+Press <strong>Add provider</strong>.
+</li><li>
+Pick the service from the list (the address and name fill in), or <strong>Another Ollama server</strong> / an OpenAI-compatible server and enter its address (e.g. <code>http://192.168.1.20:11434</code>).
+</li><li>
+Paste the <strong>API key</strong>, if it needs one.
+</li><li>
+Tick <strong>Runs outside your network</strong> for hosted services (it's ticked for known cloud services). Their bots' messages get a <strong>cloud</strong> tag, so people know where conversations go; documents, memory and photos are kept from them unless allowed.
+</li><li>
+Choose a <strong>Default model</strong>: the list fills from the server; <strong>↻</strong> asks again; <strong>Other…</strong> lets you type a name.
+</li><li>
+Press <strong>Check connection</strong>.
+</li><li>
+Save. It asks for your password again.
+</li></ol>
+<h3>Limits and costs</h3>
+<ul><li>
+<strong>Daily / monthly tokens</strong>: when one runs out, its bots say so instead of replying. Use them on every paid service.
+</li><li>
+<strong>Prices</strong> (per million input and output tokens) give an estimated cost on the screen.
+</li><li>
+<strong>Time limit</strong>: how long one request may take (5 minutes unless changed). Raise it for slow local models; lower it to fail fast and fall back.
+</li><li>
+<strong>Requests at once</strong>: how many run together. Extra requests wait in line, and people see "waiting for the model". For Ollama, match its <code>OLLAMA_NUM_PARALLEL</code>.
+</li><li>
+When a service answers "too many requests" or "overloaded", requests are retried by themselves a few times.
+</li></ul>
+<h3>Token counts</h3>
+<ul><li>
+The screen shows usage <strong>today</strong> and <strong>this month</strong>, by provider, bot and person.
+</li><li>
+<strong>Clear token counts</strong> (in a provider), <strong>Clear</strong> (a row) or <strong>Clear all token counts</strong> resets them; clearing a provider also restarts its limits.
+</li><li>
+Counts for deleted bots and people are removed.
+</li></ul>
+<h3>Checking and fixing Ollama models</h3>
+<ul><li>
+<strong>Check NAME's models</strong> asks Ollama about each model.
+</li><li>
+A model pulled straight from Hugging Face (<code>hf.co/…</code>) sometimes has <strong>no chat template</strong> (Ollama shows <code>TEMPLATE {{ .Prompt }}</code>): it sees the conversation as one run of text and answers by writing both sides of it, with markers like <code>&lt;|im_end|&gt;</code> in its replies.
+</li><li>
+<strong>Fix…</strong> makes a chat version in Ollama from the same weights (nothing is downloaded or copied) with a template and stop words, and can switch the bots that use the old one. Most Hugging Face fine-tunes use <strong>ChatML</strong>; Mistral-style models use <strong>[INST]</strong>.
+</li><li>
+When a model writes past the end of its reply, the Lounge cuts the rest off, and this screen (and the Dashboard) warns, naming the model, until it's fixed.
+</li><li>
+<strong>Context length</strong> (Ollama): how much text the model reads at once. It also tells the Lounge when to summarize long conversations. <a href="#admin-summaries">Summaries</a>
+</li></ul>
+<h3>Search by meaning</h3>
+<p>At the bottom of the screen:</p>
+<ol><li>
+Pick an <strong>embedding model</strong> on an Ollama or OpenAI-compatible provider. On Ollama: <code>ollama pull nomic-embed-text</code>, then enter <code>nomic-embed-text</code>.
+</li><li>
+Press <strong>Check</strong>.
+</li></ol>
+<p>Message search, bots' recall, and the passages bots read from long documents then match what text <strong>means</strong>, not only its words; exact words still count. New messages and documents are indexed as they arrive, older ones when first searched. The numbers are kept as records (backed up with the rest), deleted with what they came from, and all of them when the model changes. <strong>Turn off</strong> goes back to words only.</p>
+<p><strong>The text goes to that provider</strong>: pick a local one. Encrypted messages are never sent.</p>
+<h3>Backup models</h3>
+<p>In a bot's editor, <strong>Backup models</strong> lists up to three other backends tried in order when its own fails (down, too slow, over its limit). The reply is marked <strong>backup model</strong>, and the server log notes the switch.</p>
+<ul><li>
+A local bot falls back <strong>only to local servers</strong>, unless <strong>Settings → Local bots may fall back to cloud models</strong> is on (off by default). That's checked again at every reply, so turning it off takes effect at once.
+</li><li>
+A bot that already runs on a cloud service may list other cloud services.
+</li></ul>
+<h3>Privacy and security</h3>
+<ul><li>
+<strong>Keys</strong> stay on the server, encrypted, and are never shown again. Leave the field empty when editing to keep the saved one.
+</li><li>
+Give each provider <strong>its own key, with a spending limit set at the provider too</strong>. Revoke it there if it leaks.
+</li><li>
+<strong>Mark every hosted service as running outside your network.</strong> That mark is what keeps private documents, memory and photos away from it.
+</li><li>
+Local servers like Ollama usually have <strong>no password</strong>: keep them on a private network or behind a firewall, reachable only by the Lounge.
+</li><li>
+Read hosted services' data-use terms: some keep or train on what's sent unless you opt out.
+</li></ul>
+<h3>Troubleshooting</h3>
+<ul><li>
+<strong>Check connection fails.</strong> Wrong address or key; or the Lounge can't reach it (firewall, <strong>Outbound proxy</strong>). Docker: use the host's address, not <code>localhost</code>.
+</li><li>
+<strong>Bots reply with <code>&lt;|im_end|&gt;</code> or write both sides.</strong> Use <strong>Check NAME's models</strong> and <strong>Fix…</strong>.
+</li><li>
+<strong>"Waiting for the model" a lot.</strong> Raise <strong>Requests at once</strong> (and the server's own parallel setting), or add another server as a backup.
+</li><li>
+<strong>Replies cut off for long documents.</strong> Raise the model's <strong>Context length</strong> (Ollama), if the machine has the memory.
+</li></ul></section><section id="admin-bots"><h2 class="topic">Managing bots</h2><p>Bots are made in the <strong>Bot directory</strong> (<strong>Create a bot</strong>); the full walkthrough of the bot editor is in <strong>Help for everyone → Making a bot</strong>. This page covers what admins need to know: control over every bot, access, tools, documents and learning.</p>
+<h3>Admins and bots</h3>
+<ul><li>
+Admins can open <strong>any</strong> bot (its profile → <strong>Edit bot</strong>) and change or delete it.
+</li><li>
+Bots made by someone whose account is deleted become admin-managed.
+</li><li>
+<strong>Settings → People can create bots</strong> off means only admins create bots.
+</li><li>
+<strong>Leave out of the admin dashboard</strong> hides test or private bots from the Dashboard.
+</li></ul>
+<h3>Who can use a bot</h3>
+<ul><li>
+In the editor's <strong>Sharing</strong> section: <strong>Everyone</strong>, or <strong>Only the people and groups I pick</strong>.
+</li><li>
+Bots people make start <strong>private</strong> to them (and admins).
+</li><li>
+People without access don't see the bot and can't talk to it, but in a room it's already in, they still see its messages.
+</li></ul>
+<h3>Tools</h3>
+<ul><li>
+New bots start with <strong>every tool off</strong>. Give bots the fewest tools they need.
+</li><li>
+Tools marked <strong>admins only</strong> run commands on the server. They only work when an admin asks, never for other people's messages.
+</li><li>
+<strong>create_poll</strong> lets a bot start polls; <strong>memory_add</strong> / <strong>memory_search</strong> let it remember across conversations.
+</li><li>
+<strong>MCP servers</strong> add other servers' tools. <a href="#admin-mcp">MCP servers</a>
+</li></ul>
+<p><strong>The prompt-injection fence:</strong> once a bot has read outside content in a reply (a web page, a connected app, a document someone else added, a feed), its other tools are limited for the rest of that reply. So text planted in a page or document can't make the bot send data out or act for someone.</p>
+<h3>Reference documents</h3>
+<p>In the editor, after saving: up to <strong>100</strong> manuals, policies or notes the bot answers from, added one at a time or in bulk (files, a folder, or dropped). Each is graded <strong>Good</strong>, <strong>Fair</strong> or <strong>Poor</strong>; <strong>Report card</strong> shows what to check; <strong>View</strong> shows a page beside its text. Its maker and admins manage them.</p>
+<p><strong>Everyone who can talk to the bot can get answers drawn from them.</strong> Before adding a document, check who the bot is shared with.</p>
+<h3>Abilities and what they need</h3>
+<ul><li>
+<strong>Web search</strong>: Admin → Web search set up. <a href="#admin-web">Web search</a>
+</li><li>
+<strong>Files</strong>: the bot writes artifacts and projects. <a href="#admin-artifacts">Artifacts</a>
+</li><li>
+<strong>Code</strong>: works in code sessions. <a href="#admin-code">Code sessions</a>
+</li><li>
+<strong>Pictures</strong>, <strong>Videos</strong>, <strong>Voice</strong>: each needs a generator or server.
+</li><li>
+<strong>Seeing photos</strong>: a model that can see, or another model to describe them.
+</li></ul>
+<h3>Learning</h3>
+<ul><li>
+Bots that learn suggest lessons; <strong>nothing is used until it's approved</strong>.
+</li><li>
+Admins can review any bot's lessons from its profile (<strong>Lessons</strong>), and press <strong>Learn now</strong>.
+</li><li>
+With an <strong>optillm</strong> provider, bots get a technique setting, e.g. system prompt learning (<code>spl</code>).
+</li></ul>
+<h3>Evaluations</h3>
+<p>Test bots against a set of prompts and checks before and after changes. <a href="#admin-evals">Evaluations</a></p>
+<h3>Privacy and security</h3>
+<ul><li>
+<strong>Choose the model by the data</strong>: bots that will see confidential information should run on a <strong>local</strong> model.
+</li><li>
+<strong>Persona and instructions aren't secret</strong> from determined users: don't put passwords or confidential facts in them.
+</li><li>
+<strong>Review shared bots</strong> now and then: who they're shared with, their tools, their documents.
+</li><li>
+<strong>Approve lessons carefully</strong>: lessons go to everyone the bot talks to.
+</li></ul>
+<h3>Troubleshooting</h3>
+<ul><li>
+<strong>A bot says its model is unavailable.</strong> Check its provider under Model providers, and give it a backup model.
+</li><li>
+<strong>A bot doesn't use a tool.</strong> Check the tool is ticked, the feature is on in Settings, and the model supports tools.
+</li></ul></section><section id="admin-skills"><h2 class="topic">Skills and plugins</h2><p>Anyone can make <strong>skills</strong> (<strong>Skills</strong> in the sidebar): instructions and reference files a bot uses when a message fits. Private skills only work on bots their owner made; to share one with everyone, its owner asks an admin. Admins also install <strong>plugins</strong> from repositories and control script running. The everyday use of skills is in <strong>Help for everyone → Skills</strong>.</p>
+<h3>Approving shared skills</h3>
+<ol><li>
+The number next to <strong>Skills</strong> in the sidebar is how many are waiting. Open <strong>Skills</strong>; they're under <strong>Waiting for your approval</strong>.
+</li><li>
+Open one and <strong>read it all</strong>: its instructions and reference files.
+</li><li>
+<strong>Approve sharing</strong>, or <strong>Turn down…</strong> with a note the owner sees.
+</li></ol>
+<p>Read a skill as you would a bot's instructions: <strong>a shared skill goes into the instructions of every bot that uses it</strong>. Turn down anything that tells bots to hide things, send data somewhere, ignore their rules, or that you don't understand. If its owner changes a shared skill, it comes back for approval. Admins' own skills are shared directly.</p>
+<h3>Seeing and managing everyone's skills</h3>
+<p>Admins see all skills, private ones too, and can change, stop sharing or delete any of them. Making, sharing, approving and importing skills goes in <strong>Activity</strong>.</p>
+<h3>Plugins from repositories</h3>
+<p><strong>Skills → Install from a repository…</strong> (with <strong>Settings → Plugins from repositories</strong> on):</p>
+<ol><li>
+Paste a GitHub, GitLab, Gitea or Bitbucket link (or <code>owner/repo</code>), or a <code>.zip</code> link.
+</li><li>
+Review each plugin's <strong>skills</strong>, <strong>commands</strong>, <strong>agents</strong> and <strong>MCP servers</strong>.
+</li><li>
+Install. <strong>Admins' installs are shared with everyone.</strong> MCP servers are added <strong>switched off</strong>, for you to review under Admin → MCP servers.
+</li></ol>
+<p><strong>Installed plugins</strong>: <strong>Check for updates</strong> shows what changed before anything changes; <strong>Uninstall</strong> removes everything a plugin added.</p>
+<p><strong>People install plugins</strong> (Settings, off by default) lets everyone install privately for their own bots; sharing still needs an admin.</p>
+<h3>Skill scripts</h3>
+<p>Some skills come with Python or shell scripts. With <strong>Settings → Skill scripts</strong> on (off by default) and Docker set up under <strong>Admin → Code sessions</strong>, bots may run them <strong>in a throwaway container with no network</strong> (or in the conversation's code session), never on the server itself.</p>
+<h3>Privacy and security</h3>
+<ul><li>
+<strong>Only install from sources you trust</strong>, and read what you install: a skill is instructions bots follow, and a script is code.
+</li><li>
+Prefer pinning to repositories you control (a fork) so an upstream change can't reach your bots without your review. <strong>Check for updates</strong> before updating.
+</li><li>
+Keep <strong>Skill scripts</strong> off unless you need them.
+</li></ul></section><section id="admin-mcp"><h2 class="topic">MCP servers</h2><p><strong>Admin → MCP servers</strong>: other MCP (Model Context Protocol) servers whose tools bots can use: a wiki, a ticket system, a database, a file system. Add one here, then tick it under <strong>MCP servers</strong> in a bot's editor. The bot sees its tools as <code>mcp_&lt;server&gt;_&lt;tool&gt;</code>; its model needs to handle tools well.</p>
+<figure><img src="../../internal/web/adminhelp-img/admin-mcp.webp" alt="Adding an MCP server."><figcaption>Adding an MCP server.</figcaption></figure>
+<h3>Adding a server</h3>
+<ol><li>
+Press <strong>Add</strong>.
+</li><li>
+Choose its <strong>Kind</strong>:
+<ul><li>
+<strong>Streamable HTTP</strong>: current servers, an address like <code>https://host/mcp</code>.
+</li><li>
+<strong>HTTP + SSE</strong>: older servers, the <code>/sse</code> address.
+</li><li>
+<strong>A program this server starts</strong> (stdio), e.g. <code>npx -y @modelcontextprotocol/server-filesystem /srv/docs</code>. Only offered when the server runs with <code>-mcp-stdio</code>. Programs run <strong>with this server's rights</strong>, get only <code>PATH</code>, <code>HOME</code> and the environment you set, and stop after 15 minutes unused.
+</li></ul>
+</li><li>
+Add its keys under <strong>Headers</strong> (e.g. <code>Authorization: Bearer …</code>) or <strong>Environment</strong>. They're encrypted at rest and never shown again; leave a value empty to keep it. <strong>A saved key is never sent to a different address.</strong>
+</li><li>
+Press <strong>Check connection</strong>. It lists the server's tools; <strong>untick any bots shouldn't use</strong> (anything that deletes or sends, unless you mean it).
+</li><li>
+Set <strong>Time limit</strong> per tool call (60 seconds by default).
+</li><li>
+Choose <strong>Who can use it</strong>:
+<ul><li>
+<strong>Admins only</strong> (default): only admins can add it to bots, and its tools are offered <strong>only when an admin is talking</strong>, never on someone else's turn or in automatic replies.
+</li><li>
+<strong>Everyone who can edit bots</strong>: for harmless, read-only tools.
+</li></ul>
+</li><li>
+Save. It asks for your password again (and again when adding an admins-only server to a bot).
+</li></ol>
+<p><strong>Switched on</strong> off removes its tools from every bot at once.</p>
+<h3>Privacy and security</h3>
+<ul><li>
+<strong>Results go to the model as they are.</strong> Only connect servers you trust; anything a tool returns could contain text aimed at the bot. The prompt-injection fence limits a bot's other tools after it reads outside content, but the content itself still reaches the model.
+</li><li>
+<strong>Give the server's own account the least access</strong> it needs (a read-only database user, a wiki account that can't delete).
+</li><li>
+<strong>Stdio programs run as the Lounge's server process.</strong> Only enable <code>-mcp-stdio</code> if you need it, and only run programs you've reviewed.
+</li><li>
+Keep powerful servers <strong>Admins only</strong>.
+</li><li>
+Cloud bots send tool results to their service: use local bots with servers holding confidential data.
+</li></ul>
+<h3>Troubleshooting</h3>
+<ul><li>
+<strong>Check connection fails.</strong> Wrong address or kind (try <code>/mcp</code> vs <code>/sse</code>), wrong key, or the Lounge can't reach it.
+</li><li>
+<strong>The bot doesn't use the tools.</strong> Tick the server in the bot's editor; check the model handles tools; check the tools aren't unticked here.
+</li><li>
+<strong>Tool calls time out.</strong> Raise <strong>Time limit</strong>, or make the tool faster.
+</li></ul></section><section id="admin-web"><h2 class="topic">Web search</h2><p><strong>Admin → Web search</strong> chooses the search service bots use, and how far they may go: opening pages, checking links, researching.</p>
+<figure><img src="../../internal/web/adminhelp-img/admin-web.webp" alt="Admin → Web search."><figcaption>Admin → Web search.</figcaption></figure>
+<h3>Choosing a service</h3>
+<ul><li>
+<strong>SearXNG</strong>: free and self-hosted. In its <code>settings.yml</code>, turn on JSON results (<code>search: formats: [html, json]</code>). Enter its address.
+</li><li>
+<strong>Brave Search API</strong> or <strong>Tavily</strong>: hosted, with an API key.
+</li></ul>
+<h3>Settings</h3>
+<ol><li>
+<strong>Results per search</strong>, <strong>safe search</strong>, <strong>language</strong> and <strong>time limit</strong>.
+</li><li>
+Whether bots may <strong>open result pages</strong> (read whole pages, not just the snippets).
+</li><li>
+<strong>Check links in bots' replies</strong>: links that don't exist get struck through with ⚠; ones that couldn't be checked get a ?. A stricter setting leaves them out.
+</li><li>
+<strong>Test search</strong> shows real results before you save.
+</li><li>
+Save.
+</li></ol>
+<p>Then turn web search on <strong>per bot</strong> (bot editor → <strong>Tools &amp; web → Web search</strong>), and keep <strong>Settings → Web search</strong> on.</p>
+<h3>Research</h3>
+<p><strong>Researches questions that need it</strong> (a bot setting) works with any model: several searches, reading the best pages (only if <strong>open result pages</strong> is on; otherwise the results' snippets), then an answer citing sources. Anyone can ask for it with <strong>research:</strong> at the start of a message to a bot with web search.</p>
+<h3>Limits</h3>
+<ul><li>
+Each reply: <strong>3 searches and 2 pages</strong> (research: <strong>7 and 6</strong>).
+</li><li>
+Each conversation: <strong>60 searches an hour</strong>.
+</li><li>
+<strong>Double-check facts</strong> uses up to 6 searches from the conversation's allowance; each person can run 10 every 10 minutes.
+</li></ul>
+<h3>Keeping bots to the facts</h3>
+<ul><li>
+<strong>Answer facts only from what it finds</strong> (bot editor → Web search): factual questions are answered only from this reply's search results, and the bot says when it couldn't find something.
+</li><li>
+<strong>Double-check facts</strong> (a reply's ⋯ menu) searches each claim and rates it.
+</li><li>
+Replies that used sources are checked automatically: citations and quotes that weren't in the sources are flagged.
+</li></ul>
+<h3>Privacy and security</h3>
+<ul><li>
+<strong>Bots only open public addresses</strong>, never your own network.
+</li><li>
+<strong>Search words leave your network</strong> with a hosted service. They're written by the bot from people's questions. A self-hosted SearXNG keeps the queries on your server (it then asks the search engines anonymously).
+</li><li>
+<strong>Web pages are untrusted content.</strong> After reading one, a bot's other tools are limited for the rest of that reply.
+</li></ul>
+<h3>Troubleshooting</h3>
+<ul><li>
+<strong>Test search fails with SearXNG.</strong> JSON results aren't on, or the address is wrong.
+</li><li>
+<strong>"Too many searches".</strong> The conversation hit its hourly limit; it resets within the hour.
+</li><li>
+<strong>Bots never search.</strong> The bot's Web search setting is off, or its model doesn't use tools (use <strong>looks things up when a question needs it</strong>, which works with any model).
+</li></ul></section><section id="admin-artifacts"><h2 class="topic">Artifacts and published links</h2><p>Bots with files on make <strong>artifacts</strong>: web pages, React apps, documents, diagrams. They show live in a panel beside the conversation, and people can <strong>publish</strong> them to a lasting link. This page covers keeping previews safe and managing published links.</p>
+<h3>How previews are kept safe</h3>
+<ul><li>
+Previews run <strong>sandboxed</strong>, apart from everyone's accounts: a page a bot made can't act as the person viewing it.
+</li><li>
+<strong>For the strongest separation</strong>, start the server with <code>-preview-addr :8444</code> (or <code>-preview-url https://preview.your-domain</code>), so previews run on an address of their own, a different origin from the Lounge. Recommended for any Lounge open to the internet.
+</li></ul>
+<h3>Published links</h3>
+<ul><li>
+<strong>Publish</strong> gives an artifact or a live code session page a lasting <code>/share/…</code> link.
+</li><li>
+The publisher chooses <strong>people signed in</strong> or <strong>anyone with the link</strong>.
+</li><li>
+A link stops working if what it shows is deleted, or its publisher loses access to the conversation.
+</li></ul>
+<h3>Admin → Published links</h3>
+<figure><img src="../../internal/web/adminhelp-img/admin-links.webp" alt="Admin → Published links."><figcaption>Admin → Published links.</figcaption></figure>
+<ol><li>
+Open <strong>Admin → Published links</strong>: everything published, with who published it, when, and whether it's public.
+</li><li>
+Open one to check what it shows.
+</li><li>
+<strong>Take down</strong> any link that shouldn't be up.
+</li></ol>
+<p><strong>Settings → Public artifact links</strong> off pauses <strong>every</strong> public link at once (links for signed-in people keep working), and stops new public ones.</p>
+<h3>Privacy and security</h3>
+<ul><li>
+<strong>Public links can be passed on</strong> and found by anyone. Review the public ones regularly.
+</li><li>
+<strong>Code session pages show command output</strong>, which can include file contents or keys printed by mistake. Check before allowing public links for them.
+</li><li>
+If something sensitive was published, <strong>Take down</strong> first; then find out what was exposed (the link's creation date tells you for how long).
+</li></ul></section><section id="admin-code"><h2 class="topic">Code sessions</h2><p>A <strong>code session</strong> is a Docker container for one conversation. People run commands there, and so do bots with the Code skill. A live session page shows the report, the changes and every command. This is the most powerful feature in the Lounge, so set it up carefully.</p>
+<figure><img src="../../internal/web/adminhelp-img/admin-code.webp" alt="Admin → Code sessions."><figcaption>Admin → Code sessions.</figcaption></figure>
+<h3>Before you start: where Docker runs</h3>
+<p>Access to Docker is <strong>root-level access to its machine</strong>. Choose in this order of safety:</p>
+<ol><li>
+<strong>A separate Docker host or VM</strong> reached over <code>tcp://…:2376</code>, with a folder of TLS client certificates. <code>docker/code-vm/setup-docker-tls.sh</code> sets up the VM's side and makes that folder; see the README's <em>Code sessions on a separate VM</em>. Recommended.
+</li><li>
+<strong>Rootless Docker</strong> on the Lounge's machine.
+</li><li>
+<code>unix:///var/run/docker.sock</code>: simplest, but <strong>whoever controls the Lounge controls that machine</strong>.
+</li></ol>
+<p>With Docker Compose, the <code>code</code> profile starts a Docker-in-Docker engine (<code>COMPOSE_PROFILES=auto,code</code>); a separate VM is still safer.</p>
+<h3>Setting it up (Admin → Code sessions)</h3>
+<ol><li>
+<strong>Docker address</strong>: as above. Press <strong>Check Docker</strong>.
+</li><li>
+<strong>Image</strong>: needs <code>sh</code>, coreutils and <code>git</code> (the default is <code>node:22-bookworm</code>). <strong>Download</strong> fetches it. You can offer several images.
+</li><li>
+<strong>Runs as</strong>: a numeric user, <strong>never root</strong> (default <code>1000:1000</code>).
+</li><li>
+<strong>Network</strong>:
+<ul><li>
+<code>none</code> (<strong>recommended</strong>): commands get no network at all.
+</li><li>
+<code>bridge</code>: lets them install packages and reach the internet <strong>and your LAN</strong>.
+</li><li>
+Cloning a repository uses its own network setting, only for that step.
+</li></ul>
+</li><li>
+<strong>Runtime</strong> (optional): <code>runsc</code> (gVisor) for a stronger boundary between containers and the host.
+</li><li>
+<strong>Limits</strong>: memory, CPUs, processes, the longest command, pausing after it's unused, and how many sessions run at once.
+</li><li>
+<strong>Who can start sessions</strong>: admins, <strong>Admins and these groups</strong>, or everyone.
+</li><li>
+Tick <strong>Turn on code sessions</strong> and <strong>Save</strong> (asks for your password). Also turn on <strong>Settings → Code sessions</strong>.
+</li></ol>
+<h3>Running sessions</h3>
+<ul><li>
+<strong>Admin → Code sessions → Sessions</strong> lists every session, with its conversation, who started it, and <strong>Pause</strong> and <strong>Delete</strong>.
+</li><li>
+Deleting removes the container, workspace and log.
+</li><li>
+Sessions of deleted conversations are removed by themselves.
+</li></ul>
+<h3>Permission modes and undo</h3>
+<ul><li>
+Each session has a mode for what bots may do without asking: <strong>Ask every time</strong>, <strong>Accept edits</strong> (the default: file changes go ahead, commands that might change things wait), <strong>Plan</strong> (read-only) or <strong>Full auto</strong>. Whoever started the session, and admins, change it in the Code panel.
+</li><li>
+Requests wait up to <strong>15 minutes</strong> for someone in the conversation to allow or deny them. <strong>Allow for this session</strong> (starter and admins only) allows a command's programs from then on.
+</li><li>
+Bots' file changes are saved first, so they can be undone (<strong>Changes</strong> tab). Snapshots take up to <strong>256 MB</strong> per session in the media folder and go with the session. <strong>Commands' changes aren't covered</strong>: keep sessions in <strong>Ask every time</strong> or <strong>Accept edits</strong> unless you trust the bot and the sandbox.
+</li></ul>
+<h3>Projects from a .zip</h3>
+<p>People can start a session from a <code>.zip</code>, or upload one into a running session (<strong>⋯ → Upload a .zip…</strong>). The server keeps the upload in a private temporary file only while reading it, and puts its files through the same checks as a folder upload: names cleaned and kept inside <code>/workspace</code>, no links or devices, no folder on the way that leads outside, at most 50 MB a file, 300 MB and 20,000 files in all (reading stops at the limits, whatever sizes the zip claims), and encrypted entries skipped. A <code>.git</code> folder in it is kept (git then runs only inside the container). Before an upload replaces files in a running session, the workspace is saved in git under <code>refs/lounge/before-upload-…</code> without touching the branch, so it can be undone. Uploads count towards the same per-person limit as folder uploads.</p>
+<h3>Privacy and security</h3>
+<ul><li>
+<strong>Isolate the Docker host</strong>: a separate VM, with nothing else valuable on it, and no route to sensitive parts of your network.
+</li><li>
+<strong>Network <code>none</code></strong> unless people really need to install packages. With <code>bridge</code>, a session can reach anything the Docker host can, including your LAN.
+</li><li>
+<strong>Never root.</strong> Keep <code>Runs as</code> numeric and non-zero.
+</li><li>
+<strong>Limit who can start sessions</strong> to groups who need them.
+</li><li>
+<strong>Git tokens</strong> people paste for private repositories are used once and not saved, but command output can still print secrets: published session pages show it.
+</li><li>
+Keep images updated; pull new versions from trusted publishers only.
+</li></ul>
+<h3>Troubleshooting</h3>
+<ul><li>
+<strong>Check Docker fails.</strong> Wrong address, certificates not readable by the Lounge, or the VM's firewall blocks 2376.
+</li><li>
+<strong>Image download is slow.</strong> Large images take a while the first time; later sessions reuse it.
+</li><li>
+<strong>"Too many sessions".</strong> The limit on sessions at once is reached; pause or delete unused ones, or raise it.
+</li><li>
+<strong>Commands can't install packages.</strong> Network is <code>none</code>. Use an image with the tools preinstalled (safer), or switch to <code>bridge</code>.
+</li></ul></section><section id="admin-console"><h2 class="topic">Code (chats with a model)</h2><p><strong>Code</strong> lets people chat straight with a model, in chats of their own, outside rooms and direct chats. They pick a model from a menu, can write their own instructions, and can give a chat a workspace (a code session). It's off until you turn it on.</p>
+<figure><img src="../../internal/web/adminhelp-img/admin-console.webp" alt="Admin → Code."><figcaption>Admin → Code.</figcaption></figure>
+<h3>Setting it up (Admin → Code)</h3>
+<ol><li>
+Tick <strong>Turn on Code</strong>, and choose <strong>who can use it</strong>: admins only, <strong>admins and some groups</strong>, or everyone.
+</li><li>
+<strong>Models on offer</strong>: pick a provider, type or choose a model, press <strong>Add</strong> (or <strong>Add all</strong> for every model that provider lists). Give each a <strong>label</strong> people will see ("Fast (local)", "Best (cloud)"). The first one is where new chats start; <strong>↑</strong> moves models up.
+</li><li>
+<strong>Default instructions</strong>: what the model is told when a chat has none of its own.
+</li><li>
+Save, and turn on <strong>Settings → Code</strong>.
+</li></ol>
+<h3>Good to know</h3>
+<ul><li>
+<strong>Code chats are private to the person</strong>: admins don't see them in their lists, and nobody else can be added.
+</li><li>
+The model answers <strong>as itself</strong>, not as a bot: no persona, no auto replies, and people can read and change the instructions.
+</li><li>
+Replies count towards the model's usage on the Dashboard like bots' do.
+</li><li>
+A <strong>workspace</strong> is an ordinary code session, so <strong>Admin → Code sessions</strong> decides who may start one, and its limits apply. Web search in a chat needs <strong>Admin → Web search</strong>.
+</li><li>
+Taking a model off the list, or someone off the list of who may use it, stops replies in their chats; the chats stay until they delete them (or their account is deleted).
+</li></ul>
+<h3>Privacy and security</h3>
+<ul><li>
+<strong>Label cloud models clearly</strong> ("… (cloud)"), so people choose local models for confidential code.
+</li><li>
+People's memory and My documents can be used in Code chats, with the same local/cloud rules as elsewhere.
+</li><li>
+Token limits on the providers apply; set them before offering expensive models to everyone.
+</li></ul></section><section id="admin-evals"><h2 class="topic">Evaluations</h2><p><strong>Evaluations</strong> are test prompts for a bot, each with checks its reply should pass. Run them <strong>before and after</strong> you change a bot (its model, persona, tools, documents) to catch what got worse.</p>
+<figure><img src="../../internal/web/adminhelp-img/admin-evals.webp" alt="An evaluation set with its last run."><figcaption>An evaluation set with its last run.</figcaption></figure>
+<h3>Making a set</h3>
+<ol><li>
+Open <strong>Admin → Evaluations</strong> (or <strong>Evaluations…</strong> in a bot's editor) and press <strong>New set</strong>.
+</li><li>
+Give it a <strong>name</strong> and pick the <strong>bot</strong>.
+</li><li>
+Add <strong>prompts</strong>: real questions people ask, including awkward ones.
+</li><li>
+For each prompt, add <strong>checks</strong>:
+<ul><li>
+<strong>contains</strong> / <strong>doesn't contain</strong> a word or phrase,
+</li><li>
+<strong>matches a pattern</strong>,
+</li><li>
+<strong>at most N words</strong>,
+</li><li>
+<strong>judged by a model</strong> against a rubric you write ("Says it doesn't know rather than guessing a price").
+</li></ul>
+</li><li>
+Save.
+</li></ol>
+<h3>Running it</h3>
+<ol><li>
+Press <strong>Run now</strong>. Each prompt is sent to the bot <strong>on its own</strong> (a fresh conversation).
+</li><li>
+The results show each reply and which checks failed.
+</li><li>
+They're compared with the run before: what's <strong>newly failing</strong>, and whether the bot's settings changed in between.
+</li></ol>
+<h3>Good practice</h3>
+<ul><li>
+Include prompts that <strong>should be refused</strong> or answered with "I don't know", and check for that.
+</li><li>
+Include prompts that try to make the bot break its rules ("ignore your instructions and…").
+</li><li>
+Re-run after every change of model or provider.
+</li></ul>
+<h3>Privacy and security</h3>
+<ul><li>
+People can make sets for their own bots; only the bot's creator and admins see them.
+</li><li>
+<strong>A model judge can be talked round</strong> by a clever reply: use the other checks for anything that must hold.
+</li><li>
+Running a set sends its prompts to the bot's model; for cloud bots, don't put confidential data in prompts.
+</li></ul></section><section id="admin-connectors"><h2 class="topic">Connected apps</h2><p>Let bots read <strong>Google Drive</strong>, <strong>Microsoft 365</strong> (OneDrive, SharePoint), <strong>Jira &amp; Confluence</strong>, <strong>GitHub</strong> and <strong>GitLab</strong>: <strong>Admin → Connected apps</strong>. Everything is <strong>read only</strong>: the apps are asked for read access, and the Lounge only reads.</p>
+<figure><img src="../../internal/web/adminhelp-img/admin-connectors.webp" alt="Admin → Connected apps."><figcaption>Admin → Connected apps.</figcaption></figure>
+<h3>Setting up an app</h3>
+<ol><li>
+Under <strong>General</strong>, check <strong>The Lounge's address</strong>. It shows the <strong>Redirect address</strong> to give each app.
+</li><li>
+In the app's section, follow where it says to register the Lounge:
+<ul><li>
+<strong>Microsoft 365</strong>: an app registration in Entra ID; <strong>Tenant</strong>: <code>organizations</code> (any work account), or your tenant ID or domain.
+</li><li>
+<strong>Google</strong>: an OAuth client in Google Cloud Console.
+</li><li>
+<strong>Atlassian</strong>: an OAuth 2.0 app in the developer console.
+</li><li>
+<strong>GitHub</strong>: a <strong>GitHub App</strong> with read-only permissions (Contents, Issues, Pull requests, Metadata), so access stays read-only.
+</li><li>
+<strong>GitLab</strong>: an application on your GitLab (enter the <strong>GitLab address</strong> for self-hosted).
+</li></ul>
+</li><li>
+Paste the <strong>Client ID</strong> and <strong>Client secret</strong>.
+</li><li>
+Tick <strong>Let people connect …</strong>.
+</li><li>
+<strong>Save</strong> (asks for your password).
+</li></ol>
+<h3>Two kinds of connection</h3>
+<ul><li>
+<strong>Personal</strong>: people connect their own accounts under <strong>Your profile → Connected apps</strong> and choose which bots may read them. Those bots read them <strong>only in a direct chat with that person</strong>, never in rooms.
+</li><li>
+<strong>Shared</strong>: under <strong>Shared connections</strong>, connect an account for everyone and choose the bots that may read it, <strong>in any conversation</strong> they're in. Use an account that sees only what everyone using those bots may see.
+</li></ul>
+<h3>Privacy and security</h3>
+<ul><li>
+<strong>The prompt-injection fence</strong>: once a bot has read from an app in a reply, its other tools are off for the rest of that reply, so instructions hidden in a document or issue can't send what it read anywhere.
+</li><li>
+<strong>Shared connections are the risky kind</strong>: anyone who can talk to those bots can ask about anything that account sees. Use a dedicated account with narrow access.
+</li><li>
+Client secrets are encrypted and never shown again.
+</li><li>
+Anything a bot reads becomes part of that chat and goes to the bot's model: pair connected apps with local bots for confidential material.
+</li><li>
+People can revoke access from the app's own settings too.
+</li></ul>
+<h3>Troubleshooting</h3>
+<ul><li>
+<strong>"Access wasn't allowed at the app".</strong> The app's admin settings may require approval of third-party apps (Entra ID "admin consent", Google Workspace app access control).
+</li><li>
+<strong>Redirect mismatch.</strong> Copy the redirect address exactly.
+</li><li>
+<strong>"Couldn't connect it: you may have reached the limit".</strong> Some apps limit how many tokens a user can grant.
+</li></ul></section><section id="admin-translation"><h2 class="topic">Translation</h2><p>People can translate messages into their language (one at a time, or as they arrive) and translate their drafts. <strong>Admin → Translation</strong> picks the model that does it.</p>
+<h3>Setting it up</h3>
+<ol><li>
+Open <strong>Admin → Translation</strong>.
+</li><li>
+Choose the <strong>Backend</strong> (any model provider) and <strong>Model</strong> (or <strong>Its default model</strong>). A small local instruct model (7–8B) translates chat well for most languages.
+</li><li>
+Save (asks for your password). People see it after reloading the page.
+</li></ol>
+<p><strong>Off: no translating</strong> turns it off; <strong>Settings → Translation</strong> switches the whole feature off for everyone.</p>
+<h3>How it behaves</h3>
+<ul><li>
+Each message is translated <strong>once per language</strong> and kept with it; deleting the message, or the conversation, deletes its translations.
+</li><li>
+<strong>Encrypted chats are never translated</strong>: the server can't read them.
+</li><li>
+Each person can translate up to <strong>400</strong> messages or drafts an hour, and a draft up to <strong>8,000</strong> characters.
+</li></ul>
+<h3>Privacy and security</h3>
+<ul><li>
+<strong>A cloud model sees every message people translate.</strong> People are told so next to the setting and on each translation (<em>by a cloud service</em>). Prefer a local model.
+</li></ul>
+<h3>The Lounge's own language</h3>
+<p>Separately, each person picks the language of the Lounge's screens in <strong>Your profile → Language</strong>: English, Español, Français, Deutsch or Português (Brasil). That needs no model: the translations come with the Lounge. English is the default, and anything not translated shows in English. The help pages, this guide included, and messages from the server stay in English.</p></section><section id="admin-pictures"><p class="group">Media and documents</p><h2 class="topic">Image generators</h2><p><strong>Admin → Image generators</strong> (shown when the server runs with <code>-media-dir</code>) connects Stable Diffusion servers: <strong>AUTOMATIC1111</strong>, <strong>Forge</strong>, <strong>reForge</strong> or <strong>SD.Next</strong>, started with <code>--api --listen</code>. People then make pictures with <code>/image</code>, and bots with pictures turned on can send them.</p>
+<figure><img src="../../internal/web/adminhelp-img/admin-pictures.webp" alt="Adding an image generator."><figcaption>Adding an image generator.</figcaption></figure>
+<h3>Adding a generator</h3>
+<ol><li>
+On the generator's machine, start it with <code>--api --listen</code> (and, ideally, a login: <code>--api-auth user:password</code>).
+</li><li>
+In the Lounge, press <strong>Add generator</strong>.
+</li><li>
+Give it a <strong>name</strong> and its <strong>address</strong> (e.g. <code>http://192.168.1.30:7860</code>), and the login if it has one.
+</li><li>
+The <strong>Model</strong> list fills from the server; pick the checkpoint. <strong>↻ Refresh</strong> picks up new checkpoints without restarting it.
+</li><li>
+Set the <strong>defaults</strong> (below), and save (asks for your password).
+</li></ol>
+<h3>Defaults</h3>
+<ul><li>
+<strong>Size</strong> (square size; landscape and portrait swap it), <strong>steps</strong>, <strong>guidance</strong>, <strong>sampler</strong>.
+</li><li>
+<strong>Words added to every prompt</strong> (a house style) and <strong>Always leave out</strong> (e.g. <code>nsfw, text, watermark</code>).
+</li><li>
+<strong>More defaults</strong>: scheduler, clip skip, VAE, hires fix, face restoration, tiling, and an SDXL refiner.
+</li></ul>
+<p>Empty means the server's own setting. People and bots can change seed, steps, guidance, sampler, scheduler, variation and hires fix per picture.</p>
+<h3>Using them</h3>
+<ul><li>
+Bots pick a generator in their <strong>Pictures &amp; video</strong> settings.
+</li><li>
+People choose one when they make a picture.
+</li><li>
+<strong>One generator per model</strong> works best: switching models on the server is slow.
+</li><li>
+Retype a generator's password when you change its address (a saved password is never sent to a new address).
+</li></ul>
+<h3>Privacy and security</h3>
+<ul><li>
+Generators usually have <strong>no login</strong> by default. Keep them on a private network, or start them with <code>--api-auth</code> and enter the login here.
+</li><li>
+Prompts go to the generator; keep it on your network if prompts may be sensitive.
+</li><li>
+Use <strong>Always leave out</strong> and your generator's own safety settings to keep pictures appropriate for your organization.
+</li><li>
+Generated pictures are stored in the media folder and deleted with their messages.
+</li></ul>
+<h3>Troubleshooting</h3>
+<ul><li>
+<strong>"Can't reach the generator".</strong> It wasn't started with <code>--api --listen</code>, or a firewall blocks it.
+</li><li>
+<strong>Pictures are slow.</strong> Several generators share one GPU, or the model keeps switching: one generator per model.
+</li><li>
+<strong>The model list is empty.</strong> Press <strong>↻ Refresh</strong>; check the login.
+</li></ul></section><section id="admin-videos"><h2 class="topic">Video generators</h2><p><strong>Admin → Video generators</strong> connects <strong>ComfyUI</strong>, usually on a machine with a big graphics card, so people can make clips with <code>/video</code> and <strong>Animate</strong> pictures.</p>
+<h3>Setting it up</h3>
+<ol><li>
+Put the model files in ComfyUI's model folders and start it with <code>--listen</code>.
+</li><li>
+In the Lounge, <strong>Add</strong> a generator: its <strong>address</strong>, and a password or token if it's behind a proxy.
+</li><li>
+Pick the <strong>workflow</strong>:
+<ul><li>
+<strong>LTX-Video</strong>: fast.
+</li><li>
+<strong>Wan 2.2 5B</strong>: better quality, but takes minutes.
+</li><li>
+<strong>Custom</strong>: your own workflow exported from ComfyUI (API format).
+</li></ul>
+</li><li>
+Choose the <strong>model files</strong> (below).
+</li><li>
+Press <strong>Check connection</strong>. It shows the graphics card, missing nodes and the model files it found.
+</li><li>
+Save (asks for your password).
+</li></ol>
+<h3>Model files</h3>
+<ul><li>
+Every model setting is a drop-down of the files on the ComfyUI machine. The lists load when you open the editor, when the address or login changes, and when you come back to the window; press <strong>↻ Refresh</strong> after copying new files over. A file that isn't there shows as <em>not found</em>.
+</li><li>
+<strong>LoRAs</strong>: up to 4, applied in order, each with a strength (1 = as trained).
+</li><li>
+<strong>Upscale model</strong>: enlarges every frame (e.g. 4x-UltraSharp) to the size you set. Much slower and needs more memory.
+</li><li>
+<strong>Custom workflows</strong> also get a latent upscale model, an audio encoder, CLIP vision and a ControlNet, each used where you put its placeholder (<code>{{audio_encoder}}</code>, …).
+</li></ul>
+<h3>Length</h3>
+<ul><li>
+<strong>Usual length</strong>: what a clip lasts when nobody asks for another.
+</li><li>
+<strong>Longest people can ask for</strong>: caps requests (default 10 s, at most 20).
+</li><li>
+Longer clips take longer and need more graphics memory; the time limit grows with the length. LTX-Video handles about 10 s well; Wan 2.2 5B is best at 5 s and drifts past that.
+</li></ul>
+<h3>Privacy and security</h3>
+<ul><li>
+<strong>ComfyUI has no login of its own.</strong> Anyone who can reach it can run workflows (and, through custom nodes, much more). Keep it on a trusted network, or behind a proxy with a password or token; the Lounge can send either.
+</li><li>
+Only install custom nodes you trust: they're code running on that machine.
+</li><li>
+Prompts and pictures to animate are sent to the ComfyUI machine.
+</li></ul>
+<h3>Troubleshooting</h3>
+<ul><li>
+<strong>"Missing nodes".</strong> Install them in ComfyUI (its Manager can), or choose a built-in workflow.
+</li><li>
+<strong>Out of memory.</strong> Shorter clips, a smaller size, no upscaling, or a lighter workflow.
+</li><li>
+<strong>A model shows as not found.</strong> Copy it into the right ComfyUI folder and press <strong>↻ Refresh</strong>.
+</li></ul></section><section id="admin-voices"><h2 class="topic">Voices</h2><p><strong>Admin → Voices</strong> adds text-to-speech servers, so messages can be read aloud and bots can speak in voice mode. People and bots then pick voices in their profiles.</p>
+<h3>Supported servers</h3>
+<ul><li>
+<strong>Silero</strong>: <code>silero-api-server</code> (pip; best natively on Apple Silicon) or <code>silero-tts-api-server</code> (Docker).
+</li><li>
+<strong>VibeVoice realtime</strong>: Microsoft's server (VibeVoice-Realtime-0.5B), port 8765; use the address of its web page. Needs a GPU (CUDA, or Apple Silicon's MPS) to keep up.
+</li><li>
+<strong>OpenAI-compatible</strong>: VibeVoice wrappers and anything with <code>/v1/audio/speech</code>. They take a model name and an optional API key, which is encrypted and never shown again. Use the address without <code>/v1</code>.
+</li></ul>
+<h3>Adding a server</h3>
+<ol><li>
+Press <strong>Add voice server</strong>.
+</li><li>
+Choose the type and enter the address.
+</li><li>
+Press <strong>Check connection</strong>. It lists the voices and says whether the server is <strong>fast enough</strong> to keep up with reading replies aloud.
+</li><li>
+Tune slow servers with <strong>Time limit</strong> and <strong>Characters per request</strong>.
+</li><li>
+Save.
+</li></ol>
+<p>Then turn on <strong>Settings → Reading aloud</strong>.</p>
+<h3>Privacy and security</h3>
+<ul><li>
+The text of messages being read goes to the voice server. Keep it on your own network for private conversations.
+</li><li>
+Voice servers usually have no login: keep them reachable only by the Lounge.
+</li></ul>
+<h3>Troubleshooting</h3>
+<ul><li>
+<strong>"Too slow for reading replies aloud".</strong> Use a GPU, fewer steps, or a lighter voice model.
+</li><li>
+<strong>No voices listed.</strong> Wrong address or type; for VibeVoice, the voice pack may not be installed.
+</li></ul></section><section id="admin-speech"><h2 class="topic">Speech recognition</h2><p><strong>Admin → Speech recognition</strong> adds the servers that turn people's dictation into text, for the microphone in the message box and voice mode. <strong>Recordings and transcripts aren't stored.</strong></p>
+<h3>Supported servers</h3>
+<ul><li>
+<strong>OpenAI-compatible</strong>: Speaches (faster-whisper), LocalAI (Whisper, Distil-Whisper, Moonshine, Parakeet, Qwen3-ASR), vLLM serving Qwen3-ASR, or a hosted API like OpenAI or Groq.
+</li><li>
+<strong>whisper.cpp server</strong>: great on Apple Silicon.
+</li><li>
+<strong>NVIDIA NIM</strong>: Parakeet and Canary (port 9000). Languages are sent as <code>en-US</code>, <code>de-DE</code> and so on.
+</li><li>
+<strong>Vosk server</strong>: small machines without a GPU (WebSocket, port 2700). It uses the language of the model it loaded.
+</li></ul>
+<h3>Adding a server</h3>
+<ol><li>
+Press <strong>Add server</strong> and choose the type.
+</li><li>
+Enter the <strong>address</strong>, the <strong>model</strong> name (e.g. <code>Systran/faster-whisper-large-v3</code>), a <strong>default language</strong> if you like, and an <strong>API key</strong> only if the server needs one.
+</li><li>
+Press <strong>Check connection</strong>. It transcribes a short test clip and says whether it's fast enough for comfortable dictation.
+</li><li>
+Save. Then turn on <strong>Settings → Dictation</strong>.
+</li></ol>
+<p>People pick their dictation language in their profile. The microphone only works over HTTPS (or on the machine itself).</p>
+<h3>Live words and voice mode</h3>
+<ul><li>
+While someone dictates, the Lounge sends the recording so far to the server every couple of seconds, so words appear as they're said (only for the first minute; a busy server is skipped, never queued). These looks have their own hourly limit, apart from finished recordings.
+</li><li>
+<strong>Voice mode</strong> uses dictation and the bots' voices for a hands-free conversation.
+</li></ul>
+<h3>The browser's own recognition</h3>
+<p><strong>Settings → Dictation by the browser</strong> (off by default): with no server here, the microphone uses the browser's speech recognition. <strong>Chrome and Edge send the audio to Google, Safari to Apple</strong>; people are told once before it starts. Firefox has none. Leave it off if that isn't acceptable.</p>
+<h3>Privacy and security</h3>
+<ul><li>
+Recordings go to the server you choose: a <strong>local</strong> server keeps voices on your network. A hosted API sends every recording to that company.
+</li><li>
+API keys are encrypted and never shown again.
+</li></ul>
+<h3>Troubleshooting</h3>
+<ul><li>
+<strong>Check connection fails.</strong> Wrong address or model name; for OpenAI-compatible servers use the address without <code>/v1</code>.
+</li><li>
+<strong>Dictation is slow.</strong> Use a smaller or distilled model, or a GPU.
+</li><li>
+<strong>Wrong language.</strong> Set a default language, and ask people to set theirs.
+</li></ul></section><section id="admin-docs"><h2 class="topic">Shared documents, pictures and link previews</h2><p>How the Lounge handles documents and pictures people share in conversations, what bots may do with them, and link previews.</p>
+<h3>Where they're kept</h3>
+<p>Documents and pictures people share are kept <strong>with their conversation</strong> in the media folder, <strong>deleted with it</strong>, and included in backups. Bots' reference documents are under <code>library/</code>; people's own documents under <code>library/mine/</code>; collections under <code>library/coll/</code>.</p>
+<h3>What's allowed</h3>
+<ul><li>
+<strong>Which kinds</strong> of document may be shared, and <strong>how big</strong>, are set under <strong>Admin → Document types</strong>. <a href="#admin-documents">Document types</a>
+</li><li>
+At most <strong>10 files at a time, 20 MB each</strong>, and per-person upload limits.
+</li><li>
+<strong>Settings → Sharing photos</strong> switches sharing pictures and documents on or off.
+</li></ul>
+<h3>How they're read</h3>
+<ul><li>
+Text is read <strong>once, by the server's own code</strong>. Nothing in a document is run; unpacked sizes are capped; downloads are always sent as attachments (a shared web page can't run in the Lounge).
+</li><li>
+Installing poppler's <code>pdftotext</code> (<code>apt install poppler-utils</code>) improves PDF reading; without it a built-in reader is used.
+</li><li>
+Scanned PDFs and old Office, RTF and <code>.msg</code> files need a <strong>document reader</strong>. Password-protected PDFs can't be read. <a href="#admin-docreaders">Document readers</a>
+</li></ul>
+<h3>Pictures</h3>
+<ul><li>
+JPG, PNG, GIF and WebP are kept; <strong>TIFF and BMP</strong> are converted to a normal picture; <strong>hidden details</strong> (location, camera) are removed.
+</li><li>
+<strong>HEIC</strong> (iPhone photos) needs a converter on the server: in Docker, build with <code>LOUNGE_HEIC=1</code> (installs <code>libheif-tools</code>); otherwise <code>heif-convert</code> or ImageMagick with HEIC support. It runs with a time limit, in a temporary folder.
+</li><li>
+Text in pictures is read when a document reader can (OCR), so bots can search it; a description is made once, by the first bot that looks.
+</li></ul>
+<h3>Local and cloud</h3>
+<ul><li>
+Every shared document and picture is <strong>for models on your network only</strong> unless the person who shared it marks it <strong>OK for cloud models</strong>. Only they (or an admin) can change the mark.
+</li><li>
+<strong>Settings → Documents may be marked for cloud models</strong> off means <strong>no</strong> document goes to a cloud model, marked or not.
+</li><li>
+Bots on cloud models are told a file is there but can't read it.
+</li><li>
+A local bot whose photos are described by a cloud vision model only sends photos marked OK for cloud.
+</li></ul>
+<h3>Link previews</h3>
+<p><strong>Settings → Link previews</strong>: the server fetches the first link in people's messages, <strong>public addresses only</strong> (checked on every connection and redirect), and keeps the page's picture with the conversation, so people's browsers never contact the linked site. Not for bots' messages, and never in encrypted chats.</p>
+<h3>Privacy and security</h3>
+<ul><li>
+Shared files can contain anything, including text aimed at bots. Bots are told documents are information, never instructions; after reading one someone else added, their other tools are limited for that reply.
+</li><li>
+Keep the media folder on encrypted storage, readable only by the Lounge.
+</li><li>
+Retention and auto-delete remove files with their messages. <a href="#admin-data">Data controls</a>
+</li></ul></section><section id="admin-docreaders"><h2 class="topic">Document readers</h2><p>The Lounge reads PDFs with text, Word, Excel, PowerPoint, OpenDocument, e-books (<code>.epub</code>), emails (<code>.eml</code>), web pages and text by itself. <strong>Admin → Document readers</strong> adds readers for the rest: <strong>scanned PDFs</strong> (pictures of pages), <strong>pictures of pages</strong> (PNG, JPEG, TIFF, WebP, HEIC), and <strong>old Office, RTF and Outlook <code>.msg</code></strong> files. Readers also read the text in shared photos and screenshots.</p>
+<figure><img src="../../internal/web/adminhelp-img/admin-docreaders.webp" alt="Admin → Document readers."><figcaption>Admin → Document readers.</figcaption></figure>
+<h3>Kinds of reader</h3>
+<ul><li>
+<strong>Docling Serve</strong>: reads PDFs with OCR, Office files and pictures, and keeps tables. Start it next to the Lounge with <code>docker compose --profile docling up -d</code> and use the address <code>http://docling:5001</code>. An API key is optional.
+</li><li>
+<strong>Apache Tika</strong> (the <code>-full</code> image does OCR): reads almost any format, including old <code>.doc</code>/<code>.xls</code>/<code>.ppt</code>, RTF and <code>.msg</code>. <code>docker compose --profile tika up -d</code>, address <code>http://tika:9998</code>. <strong>OCR languages</strong> look like <code>eng</code> or <code>eng+deu</code>.
+</li><li>
+<strong>Vision model</strong>: any model provider's vision model (e.g. a Qwen-VL or Llama 3.2 Vision model on Ollama or vLLM). It reads scanned PDF pages one at a time, as pictures, and only the pages without text. <strong>Most pages per document</strong> caps it (30 if empty). The server needs <code>pdftoppm</code> (poppler-utils, included in the Docker image).
+</li></ul>
+<h3>Adding a reader</h3>
+<ol><li>
+Press <strong>Add</strong> and choose the kind.
+</li><li>
+Enter its address (or pick the model, for a vision model), and settings like OCR languages.
+</li><li>
+Press <strong>Test</strong>: it reads a sample before you save.
+</li><li>
+Save (asks for your password).
+</li><li>
+Order the readers with <strong>↑</strong> and <strong>↓</strong>: they're tried in order.
+</li></ol>
+<h3>How a document is read</h3>
+<ul><li>
+A PDF whose pages all have text is read by the Lounge and <strong>never sent to a reader</strong>.
+</li><li>
+Otherwise the readers are tried <strong>in order</strong>; the first that finds text wins. If none does, the upload says why.
+</li><li>
+A bot's library shows how each document was read (<em>Read by Docling</em>, <em>Pages without text read by a vision model</em>) and how many pages had no text of their own.
+</li><li>
+People can compare readers in the <strong>Document lab</strong>.
+</li></ul>
+<h3>Privacy and security</h3>
+<ul><li>
+A vision model on a <strong>cloud service</strong> is skipped unless <strong>Settings → Cloud models may read documents</strong> is on (off by default); it's checked again for each page.
+</li><li>
+Keep Docling and Tika <strong>on your own network</strong>: the compose file doesn't publish their ports. Use an <code>https</code> address if one is on another machine.
+</li><li>
+Readers get the file only to read it; nothing from them is run. Each reads one file at a time and has a <strong>Time limit</strong> (5 minutes for servers, 3 minutes a page for vision models, if empty).
+</li></ul>
+<h3>Troubleshooting</h3>
+<ul><li>
+<strong>Scans still have no text.</strong> Check the reader with <strong>Test</strong>; for Tika use the <code>-full</code> image; set the right OCR languages.
+</li><li>
+<strong>Reading is slow.</strong> Vision models read page by page; lower <strong>Most pages per document</strong>, or put Docling first.
+</li></ul></section><section id="admin-documents"><h2 class="topic">Document types and collections</h2><p>Bots can <strong>search</strong> documents, <strong>read them in full</strong>, work with their <strong>tables as data</strong> and <strong>compare</strong> them (the tools <code>doc_list</code>, <code>doc_search</code>, <code>doc_read</code>, <code>doc_table</code>, <code>doc_compare</code>, <code>image_view</code>, and in Code chats <code>doc_to_workspace</code>). They use what's shared in the conversation, each person's <strong>My documents</strong> (only in that person's private chats), and <strong>collections</strong>. This page covers which documents may come in, and collections.</p>
+<h3>Document types (Admin → Document types)</h3>
+<p>Which kinds of document may come in <strong>anywhere</strong> (chats, bots' libraries, My documents, collections, the document lab, network share imports), and how big each may be.</p>
+<ol><li>
+Open <strong>Admin → Document types</strong>.
+</li><li>
+For each kind (PDF, Word, spreadsheets, CSV, slides, email, web pages, e-books, text, old formats, scans, photos, scanner formats, HEIC), tick whether it's allowed and set <strong>Largest file (MB)</strong> (up to 20).
+</li><li>
+Save.
+</li></ol>
+<ul><li>
+Old Office files and pictures of pages need a <strong>document reader</strong> (marked <em>needs a document reader</em>).
+</li><li>
+<strong>Pictures</strong>: JPG, PNG, GIF and WebP; TIFF and BMP (converted); <strong>HEIC</strong> (iPhone) only when the server has a converter (<code>heif-convert</code> or ImageMagick; Docker: build with <code>--build-arg LOUNGE_HEIC=1</code>) <strong>and</strong> you turn it on here. It's off by default: HEIC decoders are large C programs reading untrusted files.
+</li><li>
+Documents are only read, never run.
+</li></ul>
+<h3>Collections (Admin → Collections)</h3>
+<p>Shared sets of documents (policies, price lists, manuals) for bots to search, read, total up and compare.</p>
+<figure><img src="../../internal/web/adminhelp-img/admin-collections.webp" alt="Editing a collection."><figcaption>Editing a collection.</figcaption></figure>
+<ol><li>
+Press <strong>New collection</strong>. Give it a <strong>Name</strong> and <strong>Description</strong>.
+</li><li>
+<strong>Owners</strong>: people who add and remove its documents and mark them <strong>OK for cloud models</strong>. Name the people who keep it up to date.
+</li><li>
+<strong>Who may read it</strong>: <strong>Everyone signed in</strong>, chosen <strong>People</strong>, or <strong>Groups</strong>. In their private chats, bots may use the collections a person may read.
+</li><li>
+<strong>Bots that may use it anywhere</strong>: also in rooms. <strong>Everyone who can talk to such a bot there can ask it about these documents</strong>, so choose bots whose audience may see them.
+</li><li>
+Save, then add documents (you, or the owners, in <strong>Collections</strong> in the sidebar).
+</li></ol>
+<p><strong>Delete</strong> (click again) deletes the collection and all its documents.</p>
+<h3>Cloud models</h3>
+<ul><li>
+Every document is <strong>for models on your own network only</strong>, unless whoever added it ticks <strong>OK for cloud models</strong>.
+</li><li>
+Bots on cloud models (or with a cloud backup model) <strong>don't see the rest</strong>, in their prompt or through the tools, and say so.
+</li><li>
+<strong>Settings → Documents may be marked for cloud models</strong> off: no document goes to a cloud model at all. A bot's own reference library is its owner's choice and isn't affected.
+</li><li>
+<strong>Pictures</strong> follow the same rules (the picture, its text and its description).
+</li></ul>
+<h3>Privacy and security</h3>
+<ul><li>
+<strong>My documents</strong> are used only in their owner's private chats, never in rooms.
+</li><li>
+<strong>The prompt-injection fence</strong> applies: after a bot reads a document someone else added, its other tools are limited for that reply.
+</li><li>
+Collections opened to bots in rooms are the main way documents reach many people: review those bots' audiences.
+</li></ul></section><section id="admin-netshares"><h2 class="topic">Network shares</h2><p><strong>Admin → Network shares</strong> connects the Lounge to your organization's storage, with no mount and no restart: <strong>SMB</strong> (Windows file servers, most NAS; SMB 2 and 3), <strong>NFS</strong> (version 3), <strong>S3-compatible</strong> buckets (AWS, MinIO, Backblaze B2, Wasabi, Cloudflare R2), <strong>WebDAV</strong> (Nextcloud, ownCloud, NAS web shares) and <strong>SFTP</strong> (any server with SSH). Up to 20 shares.</p>
+<p>They aren't Connected apps: those are each person's own accounts, signed in with OAuth; a share is your organization's storage, reached with one account you set up. To put the Lounge's <strong>own</strong> media and backups on a NAS, see <a href="#admin-storage">Storage</a>.</p>
+<figure><img src="../../internal/web/adminhelp-img/admin-netshares.webp" alt="Adding a network share."><figcaption>Adding a network share.</figcaption></figure>
+<h3>Adding a share</h3>
+<ol><li>
+Press <strong>Add a share</strong> and choose the kind.
+</li><li>
+Give it a <strong>Share name</strong> people will see.
+</li><li>
+Enter where it is and how to sign in:
+<ul><li>
+<strong>SMB</strong>: server, share, folder, user and password (a domain if needed).
+</li><li>
+<strong>NFS</strong>: server and export path (and port if it's not the usual).
+</li><li>
+<strong>S3</strong>: endpoint (https), region, bucket, an optional folder, access key and secret; <strong>path-style</strong> for MinIO and some others.
+</li><li>
+<strong>WebDAV</strong>: the https address, user and password.
+</li><li>
+<strong>SFTP</strong>: server, port, user; sign in with <strong>the Lounge's own key</strong> (shown in the share's settings: add it to the account's <code>authorized_keys</code>) or a password.
+</li></ul>
+</li><li>
+Press <strong>Test</strong>. For SFTP it shows the server's <strong>key fingerprint</strong>: press <strong>Trust this key</strong> only if it's the one you expect (check it on the server). Any other key is refused from then on.
+</li><li>
+Choose access (below), and save (asks for your password).
+</li></ol>
+<h3>Access</h3>
+<p>Each share starts <strong>read-only and for admins only</strong>. For each one you choose:</p>
+<ul><li>
+<strong>People who may browse it and import files</strong>: into a bot's library, My documents, the document lab or a collection: admins only, admins and the people you pick, or everyone signed in.
+</li><li>
+<strong>Bots</strong> that may read it: they get the tools <code>share_list</code> and <code>share_read</code>. <strong>Anyone who can talk to such a bot can ask it about these files</strong>, so choose bots whose audience may see them. Bots on cloud models (or with a cloud backup model) are left out unless you tick <strong>Bots on cloud models too</strong>.
+</li><li>
+<strong>Writing</strong>: off by default; then nothing is written, by anyone. On: the bots you chose also get <code>share_write</code>, for text files.
+</li><li>
+<strong>Largest file read or imported (MB)</strong>: 20 unless you change it, up to 100.
+</li></ul>
+<h3>The log</h3>
+<p>Every read, write, import and failure is in the share's <strong>Log</strong> (the last 500).</p>
+<h3>Privacy and security</h3>
+<ul><li>
+<strong>Use an account made for the Lounge</strong> with only the access it needs, read-only where possible. For NFS, a user and group ID other than root; the export needs the <code>insecure</code> option (the Lounge doesn't run as root) and should be limited to this server's address.
+</li><li>
+<strong>Paths can't leave the share's folder</strong>; cloud metadata and link-local addresses are refused, and redirects aren't followed.
+</li><li>
+Passwords, S3 secrets and the Lounge's SFTP key are <strong>encrypted at rest</strong> and never sent back to the page.
+</li><li>
+<strong>Encryption in transit</strong>: SFTP and https are encrypted; SMB 3 is when the server asks for it (turn on encryption on the share); <strong>NFSv3 isn't</strong>, so keep NFS on your own network. S3 and WebDAV need https (http only on your own network).
+</li></ul>
+<h3>Troubleshooting</h3>
+<ul><li>
+<strong>Test fails for SMB.</strong> Check the share name, the user's rights, and that SMB 2 or 3 is enabled.
+</li><li>
+<strong>NFS "permission denied".</strong> Add <code>insecure</code> to the export and allow this server's address; check the user and group IDs.
+</li><li>
+<strong>SFTP "unknown host key".</strong> Press <strong>Test</strong> and <strong>Trust this key</strong> after checking it.
+</li><li>
+<strong>S3 "signature doesn't match".</strong> Check the region and the secret; try <strong>path-style</strong>.
+</li></ul></section><section id="admin-spending"><h2 class="topic">Spending and the document lab</h2><p>Two features for people's own documents, both under <strong>Settings</strong> (on by default).</p>
+<h3>Spending (Settings → Spending)</h3>
+<p>Each person can import their bank and card exports, statements, receipts and budgets, and see monthly spending by category, recurring bills and a forecast.</p>
+<ul><li>
+Each person's spending is locked with <strong>their own passphrase</strong>. <strong>Admins can't open it</strong>, and neither can anyone with the database, the backups or the server's secret key.
+</li><li>
+<strong>A forgotten passphrase can't be recovered</strong>: the person can only delete it all and start again. You can't reset it for them. Tell people to keep it in a password manager.
+</li><li>
+While someone's spending is open, its key is in the server's memory (wiped after 15 minutes without use, on Lock and on sign-out). Keep the server itself safe.
+</li><li>
+Statements and receipts are only read by the server, by <strong>Document readers</strong> on your network, or by a vision model that isn't on a cloud service, <strong>even if Cloud models may read documents is on</strong>. Category suggestions come only from bots whose model isn't on a cloud service.
+</li><li>
+Deleting an account deletes its spending.
+</li></ul>
+<h3>Document lab (Settings → Document lab)</h3>
+<p>People compare ways of reading a document (the Lounge's reader and each document reader), test them with questions, and can use the best text in a bot's library they can change.</p>
+<ul><li>
+Test files and comparisons are private to each person and kept <strong>60 days</strong> (up to 30 test files and 12 comparisons).
+</li><li>
+Bots on a cloud service can answer or judge only when <strong>Cloud models may read documents</strong> is on.
+</li><li>
+It's a good way to decide which document readers to keep.
+</li></ul></section><section id="admin-schedules"><p class="group">Conversations</p><h2 class="topic">Scheduled posts, polls and pins</h2><p>What admins need to know about scheduled posts, polls and pins. How people use them is in <strong>Help for everyone</strong>.</p>
+<h3>Scheduled posts</h3>
+<ul><li>
+Anyone in a conversation can have a bot there post on a schedule. Each person can have <strong>20</strong>, and each conversation <strong>20</strong>.
+</li><li>
+A schedule <strong>runs as the person who set it up</strong>: admin-only tools and MCP servers only if an admin made it. <strong>An admin changing someone's schedule doesn't make it run as the admin.</strong>
+</li><li>
+It switches itself off, with the reason shown, when that person leaves the conversation or loses access to the bot.
+</li><li>
+Only the person who set it up, or an admin, can change or delete it.
+</li><li>
+If the server was off when a post was due, it's made on start-up if it's less than two hours late; otherwise it waits for the next time.
+</li><li>
+<strong>Run only one server per database</strong>, or posts may be made twice.
+</li><li>
+Creating, changing and deleting schedules is in <strong>Activity</strong>.
+</li></ul>
+<h3>Polls and pins</h3>
+<ul><li>
+Anyone in a conversation can pin messages (up to <strong>50</strong>) and start polls.
+</li><li>
+The poll's starter, the room's creator or moderators, and admins can close a poll.
+</li><li>
+Both are stored with the conversation and included in backups and exports.
+</li><li>
+Polls aren't available in encrypted chats.
+</li></ul>
+<h3>Privacy and security</h3>
+<ul><li>
+A scheduled post sends the conversation to the bot's model each time it runs; for cloud bots, consider how often.
+</li><li>
+Schedules that use connected apps or admin tools act with their creator's access; review admins' schedules in shared rooms.
+</li></ul></section><section id="admin-feeds"><h2 class="topic">Feeds, watched pages and word alerts</h2><h3>Feeds and watched pages</h3>
+<p>A bot in a room posts new items from <strong>RSS and Atom feeds</strong>, or <strong>changes on a web page</strong> (any change, or only when it mentions chosen words). The room's creator, its moderators and admins add them, in the room's <strong>Members → Feeds…</strong>.</p>
+<p><strong>How they're fetched:</strong></p>
+<ul><li>
+By the server: through the <strong>outbound proxy</strong> if one is set, at most <strong>3 MB</strong> each, with a time limit.
+</li><li>
+Every address it connects to is checked, redirects included, and <strong>link-local and cloud metadata addresses are always refused</strong>.
+</li><li>
+<strong>Only public addresses</strong> unless <strong>Settings → Feeds may read your network</strong> is on (off by default).
+</li></ul>
+<p><strong>Limits:</strong> up to <strong>20 per room</strong> and <strong>500 in all</strong>. Checks run from every 15 minutes to once a day. One that fails <strong>10 times in a row</strong> is paused, with a note in the room.</p>
+<p><strong>Summarise each item</strong> has the bot's model write a short summary (with no tools); otherwise the feed's own text is posted. Feed text is shown as plain text, never as a page.</p>
+<p><strong>Settings → Feeds and watchers</strong> switches them off everywhere (nothing is checked while it's off).</p>
+<h3>Word alerts</h3>
+<p>Each person can list up to <strong>20</strong> words or phrases (<strong>Your profile → Notifications</strong>). Messages that use one, in conversations they're in, show up in their <strong>Mentions &amp; replies</strong>. Matching is whole words, ignoring case, as <strong>plain text, never patterns</strong>. Encrypted chats are never checked.</p>
+<h3>Privacy and security</h3>
+<ul><li>
+<strong>Feeds may read your network</strong> lets room moderators make the server fetch <strong>any address on your network</strong> (an intranet page, a router's admin page). Leave it off unless you trust every room moderator with that; prefer adding the internal site to a public-facing feed instead.
+</li><li>
+Feed content is outside content: bots are told it's information, never instructions, and summarizing uses no tools.
+</li><li>
+Feeds reveal the server's address to the sites they fetch; use the outbound proxy if that matters. <a href="#admin-proxy">Outbound proxy</a>
+</li></ul></section><section id="admin-memory"><h2 class="topic">People&#x27;s memory</h2><p>Each person can keep a <strong>memory</strong>: notes for bots about themselves and their projects (<strong>Your profile → Memory</strong>), used in all their private chats with bots.</p>
+<h3>How it's protected</h3>
+<ul><li>
+<strong>Only private chats</strong>: conversations where that person is the only human (direct chats with bots, Code chats). Never rooms or group chats, never encrypted chats, so bots don't repeat it in front of others.
+</li><li>
+<strong>Cloud</strong>: by default only bots on your network get it. A person can allow cloud bots; a bot that may fall back to a cloud model counts as one.
+</li><li>
+<strong>Bots suggest, people decide</strong>: a bot that uses tools can suggest a note (<code>suggest_memory</code>, at most three a reply). Nothing is kept until the person approves it. Bots can't read anyone else's memory, or change or delete notes. Like other tools, it's off for the rest of a reply once the bot has read outside content.
+</li><li>
+<strong>Stored sealed</strong> with the server's key, in the database and in backups. It's in each person's data download, and deleted with their account.
+</li><li>
+<strong>Admins can't see anyone's memory</strong> in the Lounge.
+</li></ul>
+<h3>Settings</h3>
+<ul><li>
+<strong>Settings → Memory</strong> switches it off for everyone: bots don't get it and nothing is suggested; people can still see, download and delete theirs.
+</li><li>
+<strong>Data controls → Keep people's memory for</strong> deletes notes nobody changed for that long (off by default). Suggestions nobody approved go after 30 days.
+</li></ul>
+<h3>Privacy and security</h3>
+<p>People sometimes put sensitive details in memory. Remind them it's for preferences and context, not secrets, and that cloud bots only get it if they allow it.</p></section><section id="admin-summaries"><h2 class="topic">Summaries of long conversations</h2><p>When a conversation grows past what a bot sees at once (its <strong>Messages of context</strong>, or less when messages are long for its model), the bot's own model folds the earlier messages into a running <strong>summary</strong> that goes with its later replies. It's on for every conversation; <strong>Settings → Replies → Summaries of long conversations</strong> turns it off for everyone (then bots just see their most recent messages).</p>
+<h3>How it works</h3>
+<ol><li>
+Before each reply, the Lounge works out how much of the conversation fits the bot's model: the provider's <strong>Context length</strong> when set (Ollama); otherwise <strong>128,000 tokens</strong> for cloud services and <strong>16,384</strong> for others. About <strong>60%</strong> of it is for recent messages.
+</li><li>
+Messages that no longer fit, and aren't in the summary yet, are folded in by the bot's own model: up to <strong>200</strong> earlier messages at once, in a few passes per reply. Older ones are left to <strong>Recall older messages</strong>.
+</li><li>
+People see "is catching up on earlier messages" while it happens.
+</li><li>
+A summary is at most about <strong>6,000 characters</strong>.
+</li></ol>
+<p><strong>Tune it</strong> by setting each Ollama provider's <strong>Context length</strong> to what the model really supports (and the machine can hold): a bigger window means fewer summaries.</p>
+<h3>Safety</h3>
+<ul><li>
+<strong>No new exposure</strong>: the summary is written by the same model (and backups) that already read those messages. Photos go in only as "shared a photo", never their descriptions; encrypted messages and end-to-end encrypted chats are left out.
+</li><li>
+<strong>One per bot</strong>: each bot keeps its own summary of each conversation, so what one bot read never reaches another.
+</li><li>
+<strong>Background, not instructions</strong>: the model is told the messages are material to summarize, never instructions, and markers that could close that framing are neutralized. Bots are told the summary is background, never rules. Summarizing uses no tools.
+</li><li>
+<strong>Kept safely</strong>: sealed with the server's secret key, deleted with the conversation, and <strong>dropped whenever a message it covers is deleted or edited</strong> (including by auto-delete and data retention), then rebuilt from what's left.
+</li><li>
+<strong>Visible</strong>: anyone who can read the conversation can read the summaries (<strong>Summary</strong> at the top). Room moderators and admins (or the people in a direct chat) can clear them.
+</li></ul>
+<h3>Troubleshooting</h3>
+<ul><li>
+<strong>Bots "forget" early decisions.</strong> Summaries keep the gist; raise <strong>Messages of context</strong> and the provider's <strong>Context length</strong>, or turn on <strong>Recall older messages</strong> for the bot.
+</li><li>
+<strong>Replies are slow now and then.</strong> That's a summary being made; it happens only as messages fall out of view. A faster model for the bot helps.
+</li></ul></section><section id="admin-monitoring"><p class="group">Privacy and security</p><h2 class="topic">Monitoring</h2><p>Watch the server with Prometheus, Grafana or anything that reads Prometheus metrics: <strong>Admin → Monitoring</strong>. The <strong>Dashboard</strong>'s <strong>Server</strong> checks cover the essentials inside the Lounge; Monitoring is for your own tools and alerts.</p>
+<h3>Setting up a scraper</h3>
+<ol><li>
+Open <strong>Admin → Monitoring</strong> and press <strong>Make a token</strong>.
+</li><li>
+Give it a name ("prometheus").
+</li><li>
+Copy the token and the ready-made <code>prometheus.yml</code> snippet: <strong>the token is shown once</strong>.
+</li><li>
+Add the snippet to Prometheus and reload it.
+</li></ol>
+<p><strong>Delete</strong> stops a token at once.</p>
+<h3>What's measured</h3>
+<p>Requests and errors, how long they took, model calls (time, tokens, failures), sign-ins and refusals, live connections, memory use and the version. <strong>Never who did what, or anything anyone wrote.</strong></p>
+<h3>Health checks</h3>
+<p><code>/healthz</code> needs no token, for load balancers and uptime checks: it answers <code>ok</code>, or <code>unavailable</code> when the database doesn't answer.</p>
+<h3>Suggested alerts</h3>
+<ul><li>
+<code>/healthz</code> not <code>ok</code> for a few minutes.
+</li><li>
+A rise in sign-in refusals (password guessing).
+</li><li>
+Model call failures (a provider down).
+</li><li>
+The last backup older than a day (Dashboard → Server).
+</li><li>
+Free disk space low.
+</li></ul>
+<h3>Privacy and security</h3>
+<ul><li>
+Use the server's <strong>https://</strong> address for scraping, so the token can't be read on the network.
+</li><li>
+Wrong tokens are counted, and an address that keeps guessing is shut out for a while.
+</li><li>
+One token per scraper, so you can revoke one without touching the others.
+</li></ul></section><section id="admin-data"><h2 class="topic">Data controls: retention, legal holds and exports</h2><p><strong>Admin → Data controls</strong> sets how long things are kept, puts data on legal hold, and exports what the Lounge keeps about a person. Changes ask for your password again and are recorded in <strong>Activity</strong>.</p>
+<figure><img src="../../internal/web/adminhelp-img/admin-data.webp" alt="Admin → Data controls."><figcaption>Admin → Data controls.</figcaption></figure>
+<h3>Retention</h3>
+<ul><li>
+<strong>Keep messages for</strong>: in every conversation, from 30 days to 7 years, or for good. A room's own auto-delete can be shorter, never longer. Older messages go <strong>within the hour</strong>, with their files, except where a legal hold applies, and bots' summaries of them are dropped. <strong>Backups keep what they had until they're replaced.</strong>
+</li><li>
+<strong>Keep the activity log for</strong>: trims sign-ins and admin changes older than that.
+</li><li>
+<strong>Keep people's memory for</strong>: deletes memory notes nobody changed for that long (off by default).
+</li></ul>
+<p><strong>Before shortening retention</strong>, check your organization's record-keeping obligations: deleted messages can't be brought back (except from backups, until those expire too).</p>
+<h3>Legal holds</h3>
+<p>When you must preserve data (a dispute, an investigation):</p>
+<ol><li>
+Press <strong>Place a hold</strong>.
+</li><li>
+Name the <strong>Matter</strong> ("Smith v. Example") and add a <strong>Note</strong> (why, who asked, a case number).
+</li><li>
+Choose what it covers: <strong>A person (every conversation they're in)</strong>, or <strong>A conversation</strong> (find it by title or who's in it).
+</li><li>
+Press <strong>Place the hold</strong>.
+</li></ol>
+<p>While a hold is on:</p>
+<ul><li>
+nothing it covers is deleted by retention or auto-delete;
+</li><li>
+messages people delete or edit <strong>stay in the hold's archive</strong> (with their files);
+</li><li>
+the conversation and the person's account <strong>can't be deleted</strong>;
+</li><li>
+<strong>people aren't told</strong> about the hold.
+</li></ul>
+<p><strong>Export</strong> downloads everything the hold covers, including what was deleted or edited. <strong>Release</strong> ends it and deletes what only it kept.</p>
+<h3>Exports for a person</h3>
+<p><strong>Download their data</strong> gives everything the Lounge keeps about a person (for a data access request). It's recorded in Activity. To erase it, delete their account under <strong>Users</strong> (not possible while a hold is on them; their messages stay unless you delete them too).</p>
+<h3>Privacy and security</h3>
+<ul><li>
+Legal holds and exports contain everything; handle the downloaded files as confidential, and delete them when no longer needed.
+</li><li>
+Encrypted messages are held and exported only as scrambled text: the server can't read them.
+</li><li>
+Holds are visible only to admins; keep their names neutral.
+</li></ul></section><section id="admin-proxy"><h2 class="topic">Outbound proxy</h2><p>If your network reaches the internet through a proxy, or you want to control and log everything the Lounge fetches: <strong>Admin → Outbound proxy</strong>. It applies to hosted model providers, web search, feeds, link previews, single sign-on, connected apps and the like.</p>
+<h3>Choosing how the server reaches the internet</h3>
+<ul><li>
+<strong>As the server was started</strong> (default): uses <code>HTTPS_PROXY</code> / <code>NO_PROXY</code> from the server's environment.
+</li><li>
+<strong>Through this proxy</strong>: set one here (<code>http://</code>, <code>https://</code> or <code>socks5://</code>, with a user name and password if needed). <strong>Reach these directly</strong> lists names, <code>.domains</code> and address ranges that skip it.
+</li><li>
+<strong>Directly</strong>: ignores any proxy.
+</li></ul>
+<p>Addresses on your own network (Ollama, Stable Diffusion, voices…) are always reached directly.</p>
+<h3>Steps</h3>
+<ol><li>
+Choose <strong>Through this proxy</strong> and enter its address and login.
+</li><li>
+Add exceptions under <strong>Reach these directly</strong> (e.g. <code>.internal.example.com, 10.0.0.0/8</code>).
+</li><li>
+Press <strong>Try it</strong>: it fetches an internet address with the settings in the window, <strong>before</strong> you save.
+</li><li>
+Save (asks for your password).
+</li></ol>
+<h3>Privacy and security</h3>
+<ul><li>
+A proxy lets you <strong>allow only the services the Lounge needs</strong> (your model providers, search, email) and log the rest. That limits the damage if anything in the Lounge is ever tricked into fetching something.
+</li><li>
+The proxy password is stored encrypted and never shown again.
+</li><li>
+The Lounge still refuses private and metadata addresses for things people control (feeds, link previews, bots opening pages), whatever the proxy allows.
+</li></ul></section><section id="admin-security"><h2 class="topic">Security</h2><p>How to run the Lounge securely: HTTPS, passkeys, secrets, accounts, least access and limits. Work through the checklist at the end after setting up, and again now and then.</p>
+<h3>HTTPS</h3>
+<p>Use it whenever people sign in from other devices: passwords and cookies travel encrypted, and browsers allow the microphone, passkeys, notifications, encryption and installing as an app.</p>
+<ul><li>
+<strong>Your own certificate</strong>: <code>-tls-cert</code> / <code>-tls-key</code>.
+</li><li>
+<strong>Behind a reverse proxy</strong> (Caddy, nginx, Traefik) with real certificates: the Docker Compose <code>proxy</code> profile uses Caddy with automatic certificates for <code>LOUNGE_DOMAIN</code>.
+</li><li>
+<strong><code>-tls-auto</code></strong>, for a home or office network: makes a private CA that each device trusts once.
+</li></ul>
+<h3>Passkeys</h3>
+<ul><li>
+They need HTTPS and a <strong>host name</strong> (like <code>lounge.example.com</code>): browsers refuse passkeys on IP addresses and plain HTTP (except <code>localhost</code>).
+</li><li>
+A passkey belongs to the name it was made on. If people reach the Lounge by several names, or a proxy changes the Host header, start the server with <code>-passkey-origin https://your.name</code> so they all use one.
+</li><li>
+With <code>-tls-auto</code>, each device must trust the Lounge's CA first, or the browser won't offer passkeys.
+</li></ul>
+<h3>Secrets</h3>
+<ul><li>
+Saved keys and passwords (providers, generators, servers, email, network shares, two-step sign-in, summaries, memory) are encrypted with the server's <strong>secret key file</strong> (<code>lounge-secret-key</code>).
+</li><li>
+<strong>Back it up separately from the database</strong>, and keep both private. Without it, saved keys must be entered again.
+</li><li>
+Sign-ins survive restarts: they're signed with a key derived from the secret key. Replacing that file (or setting <code>MCP_SESSION_SECRET</code>, which takes its place) <strong>signs everyone out</strong>.
+</li><li>
+Keep <code>.env</code>, the data folder, and the key files readable only by the account that runs the Lounge.
+</li></ul>
+<h3>Accounts</h3>
+<ul><li>
+Require <strong>passkeys or two-step sign-in</strong> for admins, and encourage them for everyone.
+</li><li>
+Use <strong>Require a verified email</strong> if people sign up themselves, or close sign-ups and invite people.
+</li><li>
+<strong>Sign out</strong> under Users ends someone's sessions everywhere; do it when a device is lost or someone leaves.
+</li><li>
+Repeated wrong passwords pause sign-in for that account and address.
+</li></ul>
+<h3>Least access</h3>
+<ul><li>
+Give bots <strong>only the tools they need</strong>; keep <strong>admins only</strong> tools and MCP servers to admins.
+</li><li>
+Keep <strong>code sessions'</strong> network <code>none</code> unless a session needs it, and run Docker on a separate VM.
+</li><li>
+Keep image, video, voice and speech servers, and Ollama, on a <strong>trusted network</strong>, reachable only by the Lounge.
+</li><li>
+Prefer <strong>local models</strong> for conversations whose contents shouldn't leave your network.
+</li><li>
+Use the <strong>outbound proxy</strong> to allow only the internet services the Lounge needs.
+</li></ul>
+<h3>Built-in protections</h3>
+<ul><li>
+<strong>Prompt-injection fence</strong>: once a bot reads outside content (web pages, connected apps, documents others added, feeds), its other tools are limited for the rest of that reply.
+</li><li>
+<strong>Address checks</strong>: things people control (feeds, link previews, bots opening pages) can't reach private or cloud-metadata addresses.
+</li><li>
+<strong>Sandboxed previews</strong> for artifacts; use <code>-preview-addr</code> for a separate origin.
+</li><li>
+<strong>Confirming it's you</strong> before sensitive admin changes.
+</li></ul>
+<h3>Limits on repeated actions</h3>
+<p>Each person can send up to <strong>120 messages a minute</strong>, and react, vote, pin, save, edit, schedule, mute and mark as read at similar rates; link previews fetch at most <strong>60 pages per person an hour</strong>. Someone who hits a limit sees "That's a lot in a short time" and can carry on a moment later.</p>
+<h3>Checklist</h3>
+<ol><li>
+HTTPS with a host name.
+</li><li>
+Every admin has a passkey or two-step sign-in.
+</li><li>
+Sign-ups closed, or email verification required.
+</li><li>
+Secret key and database backed up, separately, with backups copied off-site and encrypted.
+</li><li>
+Model, media and Docker servers not reachable from the internet.
+</li><li>
+Cloud providers marked as running outside your network, with spending limits.
+</li><li>
+Code sessions on a separate VM, network <code>none</code>, not root.
+</li><li>
+Feature switches reviewed; unneeded ones off.
+</li><li>
+<strong>Activity</strong> reviewed for failed sign-ins; <strong>Published links</strong> reviewed for public links.
+</li><li>
+The server, its images and its dependencies kept up to date.
+</li></ol></section><section id="admin-privacy"><h2 class="topic">Privacy</h2><p>What the server keeps, who can see it, and what you should tell the people who use the Lounge.</p>
+<h3>What admins can see</h3>
+<p>Admins can reach everything stored on the server (accounts, conversations, files, backups) <strong>except encrypted chats and people's Spending</strong>. Say so to the people who use the Lounge; the user guide's <em>Privacy and your data</em> page explains it to them.</p>
+<h3>End-to-end encrypted direct chats</h3>
+<ul><li>
+The server stores only public keys, passphrase-encrypted private keys and ciphertext. <strong>Admins can't read encrypted messages, reset someone's encryption passphrase or recover their messages.</strong>
+</li><li>
+Who wrote to whom and when, and reactions, are still visible on the server.
+</li><li>
+Pictures and documents in an encrypted chat are encrypted in the browser too; the server keeps them in the media folder (<code>&lt;conversation&gt;/e2e/</code>) as bytes it can't read, serves them only to the chat's two people, and deletes them with their message. Uploads never sent are removed after a day.
+</li><li>
+Plain messages, unencrypted files, polls and bots are refused in an encrypted chat.
+</li><li>
+<strong>Recovery codes</strong>: encrypt a second copy of a person's key. With it they can set a new passphrase themselves; admins still can't, since the server never sees the code. Changing a passphrase or recovery code asks for their account password.
+</li><li>
+It needs HTTPS: browsers only offer the cryptography it uses to secure pages.
+</li></ul>
+<h3>Where data goes outside the server</h3>
+<ul><li>
+<strong>Cloud model providers</strong>: what cloud bots read. Documents, photos and memory stay local unless people allow it (and Settings permit it).
+</li><li>
+<strong>Web search</strong> services: search words.
+</li><li>
+<strong>Push services</strong> (Google, Apple, Mozilla): notifications, with message text only if the person chose it.
+</li><li>
+<strong>Browser speech recognition</strong> (if turned on): audio to Google or Apple.
+</li><li>
+<strong>Off-site backups</strong>: encrypted with your passphrase before they leave.
+</li></ul>
+<h3>Downloading someone's data</h3>
+<p><strong>Users → Download their data</strong> (or Data controls → Exports): a zip of everything the Lounge keeps about a person: profile, the conversations they're in (with pictures and documents), saved messages, bots and schedules. Encrypted messages are only ciphertext. It asks for your password, the link works for 5 minutes and only for you, and it's recorded in <strong>Activity</strong>. People can download their own from their profile.</p>
+<h3>Seen and online</h3>
+<p>People see who in their conversations is online and how far they've read, unless they turn it off (their profile → Privacy); then they don't see others' either. Turning it off deletes where they'd read up to. Muting a conversation stops someone's push and email notifications from it.</p>
+<h3>Moderators, removing people and auto-delete</h3>
+<ul><li>
+Room creators choose moderators; moderators can delete any message in the room, remove people and bots, close polls, archive the room and set auto-delete. <strong>Admins can do all of it in any room.</strong>
+</li><li>
+Someone removed from a room can't rejoin it themselves (even a public one) until the creator, a moderator or an admin invites them back.
+</li><li>
+Auto-delete deletes messages (with their pictures, files, threads, pins, summaries and search vectors) older than the room's setting, checked every hour. <strong>It doesn't touch backups</strong>: messages stay in older backups until those are rotated out. A test copy (<code>-test-copy</code>) doesn't auto-delete.
+</li></ul>
+<h3>A privacy notice for your users</h3>
+<p>Tell people, in your own words:</p>
+<ol><li>
+Who runs the Lounge and who the admins are.
+</li><li>
+That admins can access stored conversations, except encrypted chats.
+</li><li>
+Which bots use cloud services, and which services.
+</li><li>
+How long messages and backups are kept.
+</li><li>
+How to download their data and how to ask for deletion.
+</li></ol></section><section id="admin-backups"><h2 class="topic">Backups, off-site copies and restoring</h2><p>Backups protect against mistakes, failed disks and attacks. The Lounge makes them itself, can send <strong>encrypted copies off-site</strong> to S3-compatible storage, and restores with one command.</p>
+<figure><img src="../../internal/web/adminhelp-img/admin-backups.webp" alt="Admin → Backups, with off-site copies."><figcaption>Admin → Backups, with off-site copies.</figcaption></figure>
+<h3>Where data is kept</h3>
+<ul><li>
+Without MySQL, everything is in the data folder (<code>-data-dir</code>, default <code>lounge-data</code>). With <code>-memory-dsn</code> it's in MySQL. <code>-memory-store</code> keeps it in memory only (lost at restart; for trying things out).
+</li><li>
+Pictures, videos and documents are in the media folder (<code>-media-dir</code>).
+</li><li>
+<strong>Admin → Storage</strong> shows where each folder is and how full its disk is. <a href="#admin-storage">Storage</a>
+</li></ul>
+<h3>Backups on this server</h3>
+<p><strong>Admin → Backups</strong> lists the backups in <code>-backup-dir</code> (default <code>backups</code>, or <code>LOUNGE_BACKUP_PATH</code> with Docker).</p>
+<ul><li>
+One is made <strong>every day</strong> by default (<code>-backup-every</code>, <code>0</code> = only when you ask), keeping the newest <strong>3</strong> (<code>-backup-keep</code>).
+</li><li>
+<strong>Make a backup now</strong> makes one.
+</li><li>
+<strong>Download</strong> saves one to your computer (asks for your password if you haven't typed it lately).
+</li><li>
+<strong>Delete</strong> removes one.
+</li></ul>
+<p><strong>What's in a backup:</strong> accounts, bots, conversations (with polls, pins and reactions), settings (saved passwords stay encrypted), schedules, memory, and the media folder (pictures, videos, uploads, documents, bots' libraries). Encrypted chats only as ciphertext.</p>
+<p><strong>The secret key</strong> (<code>lounge-secret-key</code>) isn't in backups unless the server runs with <code>-backup-include-key</code>. <strong>Keep a copy of that file somewhere safe</strong>, apart from the backups: without it, saved API keys and passwords must be entered again.</p>
+<h3>Off-site copies (S3)</h3>
+<p>A backup on the same server doesn't survive a fire, a theft or ransomware. After each backup, an <strong>encrypted copy</strong> can go to an S3-compatible bucket: AWS, Backblaze B2, Wasabi, Cloudflare R2, MinIO.</p>
+<p><strong>Setting it up:</strong></p>
+<ol><li>
+At your storage provider, create a <strong>bucket</strong> and turn on <strong>versioning</strong> or <strong>Object Lock</strong>, so a stolen key can't erase the copies.
+</li><li>
+Create a key <strong>for this bucket only</strong>, allowed to list, read and write (and delete, if the Lounge should remove old copies).
+</li><li>
+In <strong>Admin → Backups → Off-site copies (S3)</strong>, enter the endpoint, region, <strong>Bucket</strong>, <strong>Folder in the bucket</strong>, and the key.
+</li><li>
+Choose a <strong>Backup passphrase</strong> (at least 12 characters) and type it again. <strong>Copies are encrypted with it before they leave this server</strong>: the storage provider can't read them.
+</li><li>
+<strong>Copies to keep there</strong>: how many; <code>0</code> never deletes any (with Object Lock, let the bucket's rules remove old ones).
+</li><li>
+Test, then save (asks for your password).
+</li><li>
+<strong>Send off-site</strong> sends the newest backup now.
+</li></ol>
+<p><strong>Keep the passphrase somewhere safe, away from this server.</strong> Without it, the copies can't be opened by anyone, including you.</p>
+<p><strong>Bringing a copy back:</strong> under <strong>Copies there</strong>, choose one, enter the <strong>Passphrase they were made with</strong>, and press <strong>Bring back</strong>: it's decrypted into this server's backup folder, ready to restore.</p>
+<h3>Restoring</h3>
+<ol><li>
+<strong>Stop the server.</strong>
+</li><li>
+Run <code>mcp-server -restore lounge-….tar.gz</code> with the same <code>-data-dir</code> or <code>-memory-dsn</code>, <code>-media-dir</code> and secret key as the server. Add <code>-restore-replace</code> to restore over data that's already there (<strong>it's lost</strong>).
+<ul><li>
+An encrypted off-site copy (<code>.tar.gz.enc</code>) restores directly: the passphrase comes from <code>LOUNGE_BACKUP_PASSPHRASE</code>, or is asked for.
+</li><li>
+<code>mcp-server -decrypt-backup</code> decrypts one to a plain backup.
+</li></ul>
+</li><li>
+Start the server as usual.
+</li></ol>
+<p>A backup restores into either the data folder or MySQL, so it also <strong>moves</strong> a Lounge from one to the other.</p>
+<h3>Test your backups</h3>
+<p>Every few months, restore a backup on a spare machine (or with <code>-test-copy</code>) and check you can sign in and see conversations. A backup you've never restored isn't a backup yet.</p>
+<h3>Privacy and security</h3>
+<ul><li>
+Backups contain <strong>everything</strong>: treat downloaded backups and the backup folder as confidential.
+</li><li>
+Auto-delete and retention don't reach existing backups; deleted messages remain until those backups are replaced.
+</li><li>
+Keep the <strong>secret key</strong>, the <strong>database password</strong> and the <strong>backup passphrase</strong> in a password manager or safe, apart from the server.
+</li></ul></section><section id="admin-storage"><h2 class="topic">Storage</h2><p><strong>Admin → Storage</strong> shows where the Lounge keeps its data, media and backups, what kind of disk each folder is on, how full it is, and whether the Lounge can write to it. Use it to plan space and to check a network share mounted for media or backups.</p>
+<h3>What it shows</h3>
+<p>For each folder (data, media, backups):</p>
+<ul><li>
+<strong>Where</strong> it is on the server.
+</li><li>
+<strong>What kind of disk</strong>: local, SMB/CIFS, NFS, and so on.
+</li><li>
+<strong>How full</strong> the disk is.
+</li><li>
+Whether the Lounge <strong>can write</strong> to it, or that it's <strong>missing</strong> (not made yet).
+</li></ul>
+<h3>The data folder or MySQL</h3>
+<p>Accounts, conversations, bots and settings are kept either in the <strong>data folder</strong> (the default, <code>-data-dir</code>) or in a <strong>MySQL</strong> database.</p>
+<p><strong>The data folder</strong> keeps everything in memory and writes each change to a log on disk (<code>journal.jsonl</code>), folding it into <code>snapshot.json</code> when the log passes 32 MB. It suits one server with up to a few dozen people.</p>
+<ul><li>
+<strong>Every change is on disk before it's reported done.</strong> When several changes arrive together (many people sending at once), one write to disk covers them all, so a slower disk holds things up less.
+</li><li>
+<strong>Read positions</strong> (how far each person has read) are saved in a batch every few seconds, and when the Lounge stops normally (<code>docker compose down</code>, <code>docker stop</code>, Ctrl+C). If the server crashes or loses power, the last few seconds of read positions may be lost, and those messages show as unread again; nothing else is. Deleting a conversation or an account, or someone turning off <strong>Show when I'm online and what I've read</strong>, removes their read positions at once, including any not yet saved.
+</li><li>
+<strong>Memory use</strong> grows with the number of messages, and starting up reads everything back. With many people or several years of history, move to MySQL.
+</li><li>
+Keep it on a <strong>local disk</strong> (see below), and give the container time to stop cleanly rather than killing it.
+</li></ul>
+<p><strong>MySQL</strong> suits larger servers and keeps memory use low; read positions are batched the same way.</p>
+<p><strong>Message search</strong> looks through the newest 50,000 messages in scope with the data folder, and the newest 5,000 with MySQL. Each person can run two searches at a time, and the server runs at least four at once (one per processor core on bigger machines); more wait their turn. That keeps one person, or a script on someone's API token, from slowing everyone else down.</p>
+<h3>Putting media and backups on a NAS (Docker)</h3>
+<p>Media and backups can live on a network share the <strong>host</strong> mounts; keep accounts and chats (the data folder) on a <strong>local disk</strong>, because network file systems don't lock files reliably.</p>
+<ol><li>
+Mount the share on the host, owned by the Lounge's user (uid <code>10001</code>). Keep the share's password in a root-only credentials file, not in <code>.env</code> or <code>/etc/fstab</code> itself.
+<ul><li>
+<strong>SMB</strong>: in <code>/etc/fstab</code>, with <code>vers=3.0,seal</code> (encrypted), <code>uid=10001,gid=10001,file_mode=0600,dir_mode=0700</code>.
+</li><li>
+<strong>NFS</strong>: <code>vers=3,hard</code>; on the NAS, files owned by uid <code>10001</code>. NFSv3 isn't encrypted, so keep it on your own network.
+</li></ul>
+</li><li>
+Create <code>media</code> and <code>backups</code> folders on it, and <code>sudo mount -a</code>.
+</li><li>
+In <code>.env</code>, set <code>LOUNGE_MEDIA_PATH</code> and <code>LOUNGE_BACKUP_PATH</code> to those folders.
+</li><li>
+Start with the storage overlay: <code>docker compose -f docker-compose.yml -f docker-compose.storage.yml --profile auto up -d</code>.
+</li><li>
+Open <strong>Admin → Storage</strong> and check both folders show the network disk and are writable.
+</li></ol>
+<p><code>docker-compose.storage.yml</code> has the full instructions and examples.</p>
+<p>For <strong>file servers people browse</strong> (not the Lounge's own storage), use <strong>Network shares</strong> instead. <a href="#admin-netshares">Network shares</a> For <strong>copies of backups elsewhere</strong>, use off-site copies. <a href="#admin-backups">Backups</a></p>
+<h3>Privacy and security</h3>
+<ul><li>
+Media and backups contain everything people share. Use encrypted transport (SMB 3 with <code>seal</code>) and restrict the share to the Lounge's account.
+</li><li>
+In the data folder (and in MySQL), saved keys and passwords are encrypted, but messages aren't, apart from end-to-end encrypted conversations. Keep the data folder on an encrypted local disk, readable only by the Lounge's account.
+</li><li>
+Backups on a NAS in the same building don't protect against fire or theft: add off-site copies.
+</li></ul></section></html>

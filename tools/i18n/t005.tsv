@@ -1,0 +1,300 @@
+1500	Servidor guardado	Serveur enregistré	Server gespeichert	Servidor salvo
+1501	Tipo de servidor	Type de serveur	Servertyp	Tipo de servidor
+1502	Servidores que convierten el dictado en texto: Whisper y Distil-Whisper, NVIDIA Parakeet y Canary, Qwen3-ASR, Moonshine o Vosk. No se guardan grabaciones ni transcripciones.	Des serveurs qui transforment la dictée en texte : Whisper et Distil-Whisper, NVIDIA Parakeet et Canary, Qwen3-ASR, Moonshine ou Vosk. Les enregistrements et transcriptions ne sont pas conservés.	Server, die Diktate in Text umwandeln: Whisper und Distil-Whisper, NVIDIA Parakeet und Canary, Qwen3-ASR, Moonshine oder Vosk. Aufnahmen und Transkripte werden nicht gespeichert.	Servidores que transformam ditado em texto: Whisper e Distil-Whisper, NVIDIA Parakeet e Canary, Qwen3-ASR, Moonshine ou Vosk. Gravações e transcrições não são guardadas.
+1503	Servicio	Service	Dienst	Serviço
+1504	Página de la sesión	Page de la session	Sitzungsseite	Página da sessão
+1505	Sesiones	Sessions	Sitzungen	Sessões
+1506	Sesiones a la vez	Sessions simultanées	Sitzungen gleichzeitig	Sessões ao mesmo tempo
+1507	Conjunto	Ensemble	Satz	Conjunto
+1508	Conjunto creado	Ensemble créé	Satz erstellt	Conjunto criado
+1509	Establecer contraseña	Définir le mot de passe	Passwort setzen	Definir senha
+1510	Conjunto guardado	Ensemble enregistré	Satz gespeichert	Conjunto salvo
+1511	Establecer la frase nueva	Définir la nouvelle phrase secrète	Neue Passphrase setzen	Definir a nova frase
+1512	Ajustar la temperatura:	Régler la température :	Temperatur einstellen:	Definir a temperatura:
+1513	Configurar	Configurer	Einrichten	Configurar
+1514	Configurar el cifrado	Configurer le chiffrement	Verschlüsselung einrichten	Configurar a criptografia
+1515	Configurado, bloqueado en este dispositivo.	Configuré, verrouillé sur cet appareil.	Eingerichtet, auf diesem Gerät gesperrt.	Configurado, bloqueado neste dispositivo.
+1516	Configurado, desbloqueado en este dispositivo.	Configuré, déverrouillé sur cet appareil.	Eingerichtet, auf diesem Gerät entsperrt.	Configurado, desbloqueado neste dispositivo.
+1517	Configurar…	Configurer…	Einrichten…	Configurar…
+1518	Definido con -admins al iniciar el servidor	Défini avec -admins au démarrage du serveur	Mit -admins beim Serverstart festgelegt	Definido com -admins ao iniciar o servidor
+1519	Ajustes	Réglages	Einstellungen	Configurações
+1520	Ajustes guardados	Réglages enregistrés	Einstellungen gespeichert	Configurações salvas
+1521	Forma	Forme	Form	Formato
+1522	Compartir imágenes o documentos	Partager des images ou des documents	Bilder oder Dokumente teilen	Compartilhar imagens ou documentos
+1523	Comparte imágenes o documentos: PDF, Word, Excel, PowerPoint, texto (o suéltalos aquí)	Partagez des images ou des documents : PDF, Word, Excel, PowerPoint, texte (ou déposez-les ici)	Bilder oder Dokumente teilen: PDF, Word, Excel, PowerPoint, Text (oder hier ablegen)	Compartilhe imagens ou documentos: PDF, Word, Excel, PowerPoint, texto (ou solte aqui)
+1524	Compartir con todos	Partager avec tout le monde	Mit allen teilen	Compartilhar com todos
+1525	Compartido	Partagé	Geteilt	Compartilhado
+1526	Conexiones compartidas	Connexions partagées	Geteilte Verbindungen	Conexões compartilhadas
+1527	Foto compartida	Photo partagée	Geteiltes Foto	Foto compartilhada
+1528	Compartido con todos	Partagé avec tout le monde	Mit allen geteilt	Compartilhado com todos
+1529	Compartido. Pueden volver a leer este chat.	Partagé. Ils peuvent à nouveau lire cette discussion.	Geteilt. Sie können diesen Chat wieder lesen.	Compartilhado. Eles podem ler esta conversa de novo.
+1530	Compartir	Partage	Teilen	Compartilhamento
+1531	Se gira hacia la cámara y sonríe, el pelo se mueve con la brisa, acercamiento lento	Elle se tourne vers la caméra et sourit, cheveux dans la brise, lent travelling avant	Sie dreht sich zur Kamera und lächelt, Haare im Wind, langsamer Zoom	Ela se vira para a câmera e sorri, cabelo ao vento, aproximação lenta
+1532	Preselección sin embeddings	Présélection sans embeddings	Vorauswahl ohne Embeddings	Pré-seleção sem embeddings
+1533	Mostrar	Afficher	Anzeigen	Mostrar
+1534	Mostrar conversaciones	Afficher les conversations	Gespräche anzeigen	Mostrar conversas
+1535	Mostrar mensajes anteriores	Afficher les messages précédents	Frühere Nachrichten anzeigen	Mostrar mensagens anteriores
+1536	Mostrar cada imagen y vídeo de esta conversación como presentación	Afficher chaque image et vidéo de cette conversation en diaporama	Alle Bilder und Videos dieses Gesprächs als Diashow zeigen	Mostrar cada imagem e vídeo desta conversa como apresentação
+1537	Mostrar original	Afficher l'original	Original anzeigen	Mostrar original
+1538	Mostrar el secreto de firma	Afficher le secret de signature	Signaturgeheimnis anzeigen	Mostrar o segredo de assinatura
+1539	Volver a mostrar este bot en el panel	Afficher à nouveau ce bot dans le tableau de bord	Diesen Bot wieder in der Übersicht zeigen	Mostrar este bot no painel de novo
+1540	Mostrar traducción	Afficher la traduction	Übersetzung anzeigen	Mostrar tradução
+1541	Mostrar cuándo estoy en línea y lo que he leído	Montrer quand je suis en ligne et ce que j'ai lu	Zeigen, wann ich online bin und was ich gelesen habe	Mostrar quando estou online e o que li
+1542	Se muestra aquí, pero no se guarda:	Affiché ici, mais pas enregistré :	Hier angezeigt, aber nicht gespeichert:	Mostrado aqui, mas não salvo:
+1543	Iniciar sesión	Se connecter	Anmelden	Entrar
+1544	Inicia sesión primero.	Connectez-vous d'abord.	Melde dich zuerst an.	Entre primeiro.
+1545	Inicia sesión para continuar.	Connectez-vous pour continuer.	Melde dich an, um fortzufahren.	Entre para continuar.
+1546	Iniciar sesión con Microsoft	Se connecter avec Microsoft	Mit Microsoft anmelden	Entrar com Microsoft
+1547	Iniciar sesión con inicio de sesión único	Se connecter avec l'authentification unique	Mit Single Sign-on anmelden	Entrar com login único
+1548	Inicia sesión con tu móvil, una llave de seguridad, Windows Hello, Touch ID o un gestor de contraseñas en lugar de tu contraseña. Nada que escribir, y nada que pueda robar un sitio falso. Una passkey cuenta por sí sola como inicio de sesión en dos pasos.	Connectez-vous avec votre téléphone, une clé de sécurité, Windows Hello, Touch ID ou un gestionnaire de mots de passe au lieu de votre mot de passe. Rien à taper, et rien qu'un faux site puisse voler. Une clé d'accès compte à elle seule comme connexion en deux étapes.	Melde dich mit deinem Handy, einem Sicherheitsschlüssel, Windows Hello, Touch ID oder einem Passwortmanager statt mit deinem Passwort an. Nichts zu tippen und nichts, was eine gefälschte Seite stehlen kann. Ein Passkey zählt allein schon als Zwei-Schritt-Anmeldung.	Entre com seu celular, uma chave de segurança, Windows Hello, Touch ID ou um gerenciador de senhas em vez da senha. Nada para digitar, e nada que um site falso possa roubar. Uma chave de acesso já conta como login em duas etapas.
+1549	Iniciar sesión con…	Se connecter avec…	Anmelden mit…	Entrar com…
+1550	Cerrar sesión	Se déconnecter	Abmelden	Sair
+1551	Cerrar sesión en todos los demás dispositivos	Déconnecter tous les autres appareils	Alle anderen Geräte abmelden	Sair de todos os outros dispositivos
+1552	Inicio de sesión y seguridad	Connexion et sécurité	Anmeldung & Sicherheit	Login e segurança
+1553	Reglas de inicio de sesión	Règles de connexion	Anmelderegeln	Regras de login
+1554	Inicios de sesión (y fallidos), y cambios en cuentas, ajustes, proveedores, bots, enlaces y copias de seguridad. Los mensajes no están.	Connexions (et échecs), et changements des comptes, réglages, fournisseurs, bots, liens et sauvegardes. Les messages n'y figurent pas.	Anmeldungen (auch fehlgeschlagene) und Änderungen an Konten, Einstellungen, Anbietern, Bots, Links und Backups. Nachrichten stehen nicht darin.	Logins (e os que falharam), e mudanças em contas, configurações, provedores, bots, links e backups. As mensagens não estão nele.
+1555	Sesión iniciada	Connecté	Angemeldet	Conectado
+1556	Sesión iniciada con un código de recuperación. Crea códigos nuevos en Tu perfil → Inicio de sesión en dos pasos.	Connecté avec un code de récupération. Créez-en de nouveaux dans Votre profil → Connexion en deux étapes.	Mit einem Wiederherstellungscode angemeldet. Erstelle neue unter Dein Profil → Zwei-Schritt-Anmeldung.	Entrou com um código de recuperação. Gere novos em Seu perfil → Login em duas etapas.
+1557	Sesión cerrada	Déconnecté	Abgemeldet	Saiu
+1558	Sesión cerrada en todos los demás	Déconnecté partout ailleurs	Überall sonst abgemeldet	Saiu de todos os outros
+1559	Sesión cerrada en ese dispositivo	Déconnecté de cet appareil	Von diesem Gerät abgemeldet	Saiu daquele dispositivo
+1560	Al iniciar sesión se pide tu contraseña y un código.	La connexion demande votre mot de passe et un code.	Beim Anmelden werden dein Passwort und ein Code verlangt.	Para entrar, pede-se sua senha e um código.
+1561	Inicia sesión con contraseña y código	Se connecte avec un mot de passe et un code	Meldet sich mit Passwort und Code an	Entra com senha e código
+1562	Inicio de sesión único	Authentification unique	Single Sign-on	Login único
+1563	El inicio de sesión único no está configurado en este servidor.	L'authentification unique n'est pas configurée sur ce serveur.	Single Sign-on ist auf diesem Server nicht eingerichtet.	O login único não está configurado neste servidor.
+1564	Inicio de sesión único guardado	Authentification unique enregistrée	Single Sign-on gespeichert	Login único salvo
+1565	Código de seis dígitos	Code à six chiffres	Sechsstelliger Code	Código de seis dígitos
+1566	Tamaño	Taille	Größe	Tamanho
+1567	Tamaño, duración y los valores predeterminados de cada clip.	Taille, durée et valeurs par défaut de chaque clip.	Größe, Länge und die Standardwerte jedes Clips.	Tamanho, duração e os padrões de cada clipe.
+1568	Habilidad	Compétence	Skill	Habilidade
+1569	Scripts de habilidades	Scripts de compétences	Skill-Skripte	Scripts de habilidades
+1570	Ajustes de habilidades	Réglages des compétences	Skill-Einstellungen	Configurações de habilidades
+1571	Ajustes de habilidades…	Réglages des compétences…	Skill-Einstellungen…	Configurações de habilidades…
+1572	Habilidades	Compétences	Skills	Habilidades
+1573	Habilidades que puede tener un bot (o chat de consola)	Compétences qu'un bot (ou une discussion de console) peut avoir	Skills, die ein Bot (oder Konsolen-Chat) haben darf	Habilidades que um bot (ou conversa do console) pode ter
+1574	Habilidades por bot	Compétences par bot	Skills pro Bot	Habilidades por bot
+1575	Presentación	Diaporama	Diashow	Apresentação
+1576	Presentación de las imágenes y vídeos de esta conversación	Diaporama des images et vidéos de cette conversation	Diashow der Bilder und Videos dieses Gesprächs	Apresentação das imagens e vídeos desta conversa
+1577	Lento: prueba un modelo más pequeño o una GPU.	Lent : essayez un modèle plus petit ou un GPU.	Langsam: probier ein kleineres Modell oder eine GPU.	Lento: tente um modelo menor ou uma GPU.
+1578	Pequeño	Petit	Klein	Pequeno
+1579	Smith contra Ejemplo	Smith c. Exemple	Smith gegen Beispiel	Smith vs. Exemplo
+1580	Alguien	Quelqu'un	Jemand	Alguém
+1581	A veces	Parfois	Manchmal	Às vezes
+1582	Fuentes	Sources	Quellen	Fontes
+1583	Español	Espagnol	Spanisch	Espanhol
+1584	Speaches (Whisper, Distil-Whisper), LocalAI (Whisper, Distil-Whisper, Moonshine, Parakeet, Qwen3-ASR), vLLM sirviendo Qwen3-ASR, o una API alojada como OpenAI o Groq.	Speaches (Whisper, Distil-Whisper), LocalAI (Whisper, Distil-Whisper, Moonshine, Parakeet, Qwen3-ASR), vLLM servant Qwen3-ASR, ou une API hébergée comme OpenAI ou Groq.	Speaches (Whisper, Distil-Whisper), LocalAI (Whisper, Distil-Whisper, Moonshine, Parakeet, Qwen3-ASR), vLLM mit Qwen3-ASR oder eine gehostete API wie OpenAI oder Groq.	Speaches (Whisper, Distil-Whisper), LocalAI (Whisper, Distil-Whisper, Moonshine, Parakeet, Qwen3-ASR), vLLM servindo Qwen3-ASR, ou uma API hospedada como OpenAI ou Groq.
+1585	Hablar tras un silencio de	Prendre la parole après un silence de	Sich melden nach einer Ruhepause von	Falar depois de um silêncio de
+1586	Reconocimiento de voz	Reconnaissance vocale	Spracherkennung	Reconhecimento de fala
+1587	Servidor de reconocimiento de voz	Serveur de reconnaissance vocale	Spracherkennungsserver	Servidor de reconhecimento de fala
+1588	Cuadrado	Carré	Quadrat	Quadrado
+1589	Tamaño cuadrado	Taille carrée	Quadratische Größe	Tamanho quadrado
+1590	Servidores Stable Diffusion que pueden usar personas y bots. Funcionan AUTOMATIC1111, Forge, reForge y SD.Next; inícialos con --api, y --listen para llegar a ellos desde este servidor.	Des serveurs Stable Diffusion utilisables par les personnes et les bots. AUTOMATIC1111, Forge, reForge et SD.Next fonctionnent ; lancez-les avec --api, et --listen pour les joindre depuis ce serveur.	Stable-Diffusion-Server, die Personen und Bots nutzen können. AUTOMATIC1111, Forge, reForge und SD.Next funktionieren; starte sie mit --api und --listen, um sie von diesem Server aus zu erreichen.	Servidores Stable Diffusion que pessoas e bots podem usar. AUTOMATIC1111, Forge, reForge e SD.Next funcionam; inicie com --api, e --listen para alcançá-los deste servidor.
+1591	Inicia Ollama con OLLAMA_HOST=0.0.0.0 para que otras máquinas lleguen a él.	Lancez Ollama avec OLLAMA_HOST=0.0.0.0 pour que d'autres machines puissent le joindre.	Starte Ollama mit OLLAMA_HOST=0.0.0.0, damit andere Rechner es erreichen.	Inicie o Ollama com OLLAMA_HOST=0.0.0.0 para outras máquinas o alcançarem.
+1592	Empezar una conversación directa	Démarrer une conversation directe	Ein direktes Gespräch beginnen	Começar uma conversa direta
+1593	Crear una encuesta	Lancer un sondage	Eine Umfrage starten	Criar uma enquete
+1594	Crear una encuesta (o escribe /poll)	Lancer un sondage (ou tapez /poll)	Eine Umfrage starten (oder /poll tippen)	Criar uma enquete (ou digite /poll)
+1595	Iniciar sesión de código	Démarrer une session de code	Code-Sitzung starten	Iniciar sessão de código
+1596	Empezar desde	Partir de	Beginnen mit	Começar de
+1597	Empieza desde una descripción o un agente de plugin, o rellénalo tú.	Partez d'une description ou d'un agent de plugin, ou remplissez-le vous-même.	Beginne mit einer Beschreibung oder einem Plugin-Agenten, oder füll es selbst aus.	Comece de uma descrição ou de um agente de plugin, ou preencha você mesmo.
+1598	Empezar desde un agente de plugin	Partir d'un agent de plugin	Mit einem Plugin-Agenten beginnen	Começar de um agente de plugin
+1599	Inícialo con --api (y --listen); su API compatible con OpenAI está en el puerto 5000. Sin clave salvo que pongas --api-key.	Lancez-le avec --api (et --listen) ; son API compatible OpenAI est sur le port 5000. Pas de clé sauf si vous définissez --api-key.	Starte es mit --api (und --listen); seine OpenAI-kompatible API liegt auf Port 5000. Kein Schlüssel, außer du setzt --api-key.	Inicie com --api (e --listen); a API compatível com OpenAI fica na porta 5000. Sem chave, a menos que você defina --api-key.
+1600	Empezar la revisión	Lancer la relecture	Review starten	Começar a revisão
+1601	Inicia el servidor en la pestaña Developer de LM Studio, con «Serve on local network» activado.	Démarrez le serveur dans l'onglet Developer de LM Studio, avec « Serve on local network » activé.	Starte den Server im Developer-Tab von LM Studio, mit „Serve on local network“ an.	Inicie o servidor na aba Developer do LM Studio, com "Serve on local network" ativado.
+1602	Iniciar el espacio de trabajo	Démarrer l'espace de travail	Arbeitsbereich starten	Iniciar o espaço de trabalho
+1603	Empezado desde	Démarré depuis	Begonnen mit	Começado de
+1604	Iniciando el contenedor…	Démarrage du conteneur…	Container wird gestartet…	Iniciando o contêiner…
+1605	Iniciando…	Démarrage…	Wird gestartet…	Iniciando…
+1606	Estado:	État :	Status:	Status:
+1607	Paso a paso: qué hacer, qué buscar, cómo presentar la respuesta. Se puede usar Markdown.	Étape par étape : quoi faire, quoi chercher, comment présenter la réponse. Le Markdown est accepté.	Schritt für Schritt: was zu tun ist, worauf zu achten ist, wie die Antwort aufgebaut wird. Markdown geht.	Passo a passo: o que fazer, o que procurar, como montar a resposta. Pode usar Markdown.
+1608	Pasos	Étapes	Schritte	Passos
+1609	Pasos	Étapes	Schritte	Passos
+1610	Detener	Arrêter	Stopp	Parar
+1611	Detener	Arrêter	Stoppen:	Parar
+1612	Parar y escribirlo	Arrêter et l'écrire	Stoppen und aufschreiben	Parar e escrever
+1613	Dejar de hacer esta imagen	Arrêter de créer cette image	Dieses Bild abbrechen	Parar de fazer esta imagem
+1614	Dejar de hacer este vídeo	Arrêter de créer cette vidéo	Dieses Video abbrechen	Parar de fazer este vídeo
+1615	Detener mi imagen	Arrêter mon image	Mein Bild stoppen	Parar minha imagem
+1616	Detener mi vídeo	Arrêter ma vidéo	Mein Video stoppen	Parar meu vídeo
+1617	Detener respuestas	Arrêter les réponses	Antworten stoppen	Parar respostas
+1618	Dejar de compartir	Arrêter le partage	Nicht mehr teilen	Parar de compartilhar
+1619	Dejar de compartir 2	Arrêter de partager 2	2 nicht mehr teilen	Parar de compartilhar 2
+1620	Detén el servidor y ejecútalo una vez con la copia:	Arrêtez le serveur, puis lancez-le une fois avec la sauvegarde :	Stoppe den Server und führe ihn einmal mit dem Backup aus:	Pare o servidor e rode uma vez com o backup:
+1621	Se dejó de compartir	Partage arrêté	Teilen beendet	Deixou de compartilhar
+1622	HTTP transmisible (servidores MCP actuales)	HTTP en flux (serveurs MCP actuels)	Streamable HTTP (aktuelle MCP-Server)	HTTP com streaming (servidores MCP atuais)
+1623	Intensidad	Intensité	Stärke	Intensidade
+1624	Sugerir una respuesta	Suggérer une réponse	Eine Antwort vorschlagen	Sugerir uma resposta
+1625	Sugerir una respuesta con tu estilo	Suggérer une réponse dans votre style	Eine Antwort in deinem Ton vorschlagen	Sugerir uma resposta no seu estilo
+1626	Resumir cada elemento	Résumer chaque élément	Jeden Eintrag zusammenfassen	Resumir cada item
+1627	Resumen	Résumé	Zusammenfassung	Resumo
+1628	¿Seguro?	Sûr ?	Sicher?	Certeza?
+1629	Activa o desactiva funciones para todos en este servidor y luego Guarda los ajustes. Los administradores pueden seguir creando bots y salas cuando están desactivadas.	Activez ou désactivez des fonctions pour tout le monde sur ce serveur, puis Enregistrez les réglages. Les administrateurs peuvent toujours créer des bots et des salons quand c'est désactivé.	Schalte Funktionen für alle auf diesem Server ein oder aus und klicke dann auf Einstellungen speichern. Admins können weiterhin Bots und Räume erstellen, wenn diese aus sind.	Ative ou desative recursos para todos neste servidor e depois Salve as configurações. Os administradores ainda podem criar bots e salas quando estiverem desativados.
+1630	Pasar al refinador en	Passer au raffineur à	Zum Refiner wechseln bei	Trocar para o refinador em
+1631	Activado	Activé	Eingeschaltet	Ativado
+1632	TLS (normalmente puerto 465)	TLS (généralement port 465)	TLS (meist Port 465)	TLS (geralmente porta 465)
+1633	Carpeta TLS	Dossier TLS	TLS-Ordner	Pasta TLS
+1634	Tableta	Tablette	Tablet	Tablet
+1635	Retirar	Retirer	Offline nehmen	Tirar do ar
+1636	Retirado	Retiré	Offline genommen	Tirado do ar
+1637	Habla directamente con un modelo: pulsa +.	Parlez directement à un modèle : appuyez sur +.	Sprich direkt mit einem Modell: drück +.	Fale direto com um modelo: toque em +.
+1638	Temperatura	Température	Temperatur	Temperatura
+1639	Plantillas, listas de comprobación o ejemplos a los que se refieren las instrucciones (archivos de texto). Van al bot junto con las instrucciones.	Modèles, check-lists ou exemples auxquels les instructions renvoient (fichiers texte). Ils vont au bot avec les instructions.	Vorlagen, Checklisten oder Beispiele, auf die sich die Anweisungen beziehen (Textdateien). Sie gehen zusammen mit den Anweisungen an den Bot.	Modelos, checklists ou exemplos citados nas instruções (arquivos de texto). Vão para o bot junto com as instruções.
+1640	Tenant	Locataire	Mandant	Tenant
+1641	Terminal	Terminal	Terminal	Terminal
+1642	Probar	Tester	Testen	Testar
+1643	Copia de prueba: desde aquí no se envían correos, notificaciones push ni publicaciones programadas.	Copie de test : aucun e-mail, notification push ou publication programmée n'est envoyé d'ici.	Testkopie: von hier werden keine E-Mails, Push-Benachrichtigungen oder geplanten Beiträge gesendet.	Cópia de teste: daqui não saem e-mails, notificações push nem publicações agendadas.
+1644	Prompts de prueba con comprobaciones, para ejecutar antes y después de un cambio	Des invites de test avec vérifications, à lancer avant et après un changement	Test-Prompts mit Prüfungen, vor und nach einer Änderung auszuführen	Prompts de teste com verificações, para rodar antes e depois de uma mudança
+1645	Codificador de texto	Encodeur de texte	Text-Encoder	Codificador de texto
+1646	Texto a vídeo	Texte vers vidéo	Text zu Video	Texto para vídeo
+1647	Servidores de texto a voz (Silero, VibeVoice o cualquiera con una API de voz compatible con OpenAI). Personas y bots eligen una voz de estos en sus perfiles.	Des serveurs de synthèse vocale (Silero, VibeVoice ou tout serveur avec une API vocale compatible OpenAI). Les personnes et les bots y choisissent une voix dans leur profil.	Text-zu-Sprache-Server (Silero, VibeVoice oder alles mit einer OpenAI-kompatiblen Sprach-API). Personen und Bots wählen daraus in ihrem Profil eine Stimme.	Servidores de texto para fala (Silero, VibeVoice ou qualquer um com API de voz compatível com OpenAI). Pessoas e bots escolhem uma voz deles no perfil.
+1648	Esa app no está configurada en este servidor.	Cette application n'est pas configurée sur ce serveur.	Diese App ist auf diesem Server nicht eingerichtet.	Esse app não está configurado neste servidor.
+1649	Esa conversación no está disponible.	Cette conversation n'est pas disponible.	Dieses Gespräch ist nicht verfügbar.	Essa conversa não está disponível.
+1650	Ese dispositivo ya tiene una passkey para tu cuenta aquí.	Cet appareil a déjà une clé d'accès pour votre compte ici.	Dieses Gerät hat schon einen Passkey für dein Konto hier.	Esse dispositivo já tem uma chave de acesso para sua conta aqui.
+1651	Esa frase no es correcta.	Cette phrase secrète n'est pas correcte.	Diese Passphrase stimmt nicht.	Essa frase não está certa.
+1652	Ese proveedor no listó modelos.	Ce fournisseur n'a listé aucun modèle.	Dieser Anbieter hat keine Modelle aufgelistet.	Esse provedor não listou modelos.
+1653	Ese código de recuperación no es correcto.	Ce code de récupération n'est pas correct.	Dieser Wiederherstellungscode stimmt nicht.	Esse código de recuperação não está certo.
+1654	No se pudo comprobar ese inicio de sesión. Inténtalo de nuevo o pregunta a un administrador.	Cette connexion n'a pas pu être vérifiée. Réessayez, ou demandez à un administrateur.	Diese Anmeldung ließ sich nicht prüfen. Versuch es noch einmal oder frag einen Admin.	Não foi possível verificar esse login. Tente de novo ou pergunte a um administrador.
+1655	Ese inicio de sesión tardó demasiado o se empezó en otro navegador. Inténtalo de nuevo.	Cette connexion a pris trop de temps, ou a été commencée dans un autre navigateur. Réessayez.	Diese Anmeldung hat zu lange gedauert oder wurde in einem anderen Browser begonnen. Versuch es noch einmal.	Esse login demorou demais, ou foi começado em outro navegador. Tente de novo.
+1656	Ese hilo se borró.	Ce fil a été supprimé.	Dieser Thread wurde gelöscht.	Esse tópico foi apagado.
+1657	Tardó demasiado, o se empezó en otro navegador. Inténtalo de nuevo.	Cela a pris trop de temps, ou a été commencé dans un autre navigateur. Réessayez.	Das hat zu lange gedauert oder wurde in einem anderen Browser begonnen. Versuch es noch einmal.	Demorou demais, ou foi começado em outro navegador. Tente de novo.
+1658	Tardó demasiado. Inténtalo de nuevo.	Cela a pris trop de temps. Réessayez.	Das hat zu lange gedauert. Versuch es noch einmal.	Demorou demais. Tente de novo.
+1659	Esa era otra cuenta en el inicio de sesión de tu organización. Usa la tuya.	C'était un autre compte sur la connexion de votre organisation. Utilisez le vôtre.	Das war ein anderes Konto bei der Anmeldung deiner Organisation. Nimm dein eigenes.	Essa era outra conta no login da sua organização. Use a sua.
+1660	La máquina de ComfyUI y cómo iniciar sesión.	La machine ComfyUI et comment s'y connecter.	Der ComfyUI-Rechner und wie man sich anmeldet.	A máquina do ComfyUI e como entrar.
+1661	El Lounge necesita acceso a Docker, lo que equivale a acceso de root en esa máquina: mejor un host Docker aparte, o Docker sin root. Ver el README.	Le Lounge a besoin d'accéder à Docker, ce qui équivaut à un accès root sur cette machine : préférez un hôte Docker séparé, ou Docker sans root. Voir le README.	Die Lounge braucht Zugriff auf Docker, also Root-Zugriff auf diesen Rechner: besser ein eigener Docker-Host oder rootless Docker. Siehe README.	O Lounge precisa de acesso ao Docker, o que equivale a acesso root nessa máquina: prefira um host Docker separado, ou Docker sem root. Veja o README.
+1662	El Lounge necesita permiso para cambiar la carpeta.	Le Lounge a besoin de l'autorisation de modifier le dossier.	Die Lounge braucht die Erlaubnis, den Ordner zu ändern.	O Lounge precisa de permissão para alterar a pasta.
+1663	El Lounge necesita tu OK para leer y escribir la carpeta de nuevo (los navegadores preguntan cada cierto tiempo).	Le Lounge a besoin de votre accord pour relire et écrire le dossier (les navigateurs redemandent au bout d'un moment).	Die Lounge braucht wieder dein OK, um den Ordner zu lesen und zu schreiben (Browser fragen nach einer Weile erneut).	O Lounge precisa do seu OK para ler e gravar a pasta de novo (os navegadores perguntam depois de um tempo).
+1664	La dirección del Lounge	L'adresse du Lounge	Die Adresse der Lounge	O endereço do Lounge
+1665	El idioma del Lounge	La langue du Lounge	Die Sprache der Lounge	O idioma do Lounge
+1666	El servidor Stable Diffusion (AUTOMATIC1111 o Forge) y cómo iniciar sesión.	Le serveur Stable Diffusion (AUTOMATIC1111 ou Forge) et comment s'y connecter.	Der Stable-Diffusion-Server (AUTOMATIC1111 oder Forge) und wie man sich anmeldet.	O servidor Stable Diffusion (AUTOMATIC1111 ou Forge) e como entrar.
+1667	El registro de actividad está desactivado en este servidor (-activity-log off).	Le journal d'activité est désactivé sur ce serveur (-activity-log off).	Das Aktivitätsprotokoll ist auf diesem Server aus (-activity-log off).	O registro de atividade está desativado neste servidor (-activity-log off).
+1668	El bot puede mostrar código en sus mensajes, pero no crea archivos.	Le bot peut montrer du code dans ses messages, mais ne crée pas de fichiers.	Der Bot kann Code in seinen Nachrichten zeigen, erstellt aber keine Dateien.	O bot pode mostrar código nas mensagens, mas não cria arquivos.
+1669	El bot encuentra todo lo que toca el cambio y escribe un plan. Nada cambia hasta que pulses Adelante en su respuesta; luego se hace en un paso que puedes deshacer.	Le bot trouve tout ce que le changement touche et rédige un plan. Rien ne change tant que vous n'appuyez pas sur Allez-y dans sa réponse ; ensuite c'est fait en une étape annulable.	Der Bot findet alles, was die Änderung betrifft, und schreibt einen Plan. Nichts ändert sich, bis du in seiner Antwort auf Los drückst; dann geschieht es in einem Schritt, den du rückgängig machen kannst.	O bot encontra tudo o que a mudança afeta e escreve um plano. Nada muda até você clicar em Pode seguir na resposta dele; aí é feito num passo que pode ser desfeito.
+1670	El bot solo muestra imágenes si el modelo las añade por sí mismo (abajo).	Le bot ne montre des images que si le modèle les ajoute lui-même (ci-dessous).	Der Bot zeigt nur Bilder, wenn das Modell sie selbst einfügt (unten).	O bot só mostra imagens se o modelo as adicionar por conta própria (abaixo).
+1671	El bot lee el código, las pruebas y la configuración y escribe hallazgos por gravedad, con casos de prueba que vale la pena añadir. No cambia nada.	Le bot lit le code, les tests et la configuration et écrit ses constats par gravité, avec des cas de test à ajouter. Il ne change rien.	Der Bot liest Code, Tests und Konfiguration und schreibt Befunde nach Schwere, mit lohnenden Testfällen. Er ändert nichts.	O bot lê o código, os testes e a configuração e escreve achados por gravidade, com casos de teste que valem a pena. Ele não muda nada.
+1672	El bot ve los archivos del proyecto actual cuando responde. Las vistas previas de sitios web se ejecutan aisladas, lejos de las cuentas de la gente.	Le bot voit les fichiers du projet en cours quand il répond. Les aperçus de sites web tournent dans un bac à sable, à l'écart des comptes des gens.	Der Bot sieht beim Antworten die Dateien des aktuellen Projekts. Vorschauen von Websites laufen abgeschottet, getrennt von den Konten der Leute.	O bot vê os arquivos do projeto atual quando responde. As pré-visualizações de sites rodam isoladas, longe das contas das pessoas.
+1673	El bot usa una habilidad cuando un mensaje encaja con ella, o las que alguien nombre al principio de un mensaje (/lease-review /client-memo …, hasta tres). Sus habilidades privadas solo funcionan en bots creados por su dueño.	Le bot utilise une compétence quand un message s'y prête, ou celles que quelqu'un nomme au début d'un message (/lease-review /client-memo …, jusqu'à trois). Ses compétences privées ne marchent que sur les bots créés par leur propriétaire.	Der Bot nutzt einen Skill, wenn eine Nachricht dazu passt, oder die, die jemand am Anfang einer Nachricht nennt (/lease-review /client-memo …, bis zu drei). Private Skills funktionieren nur bei Bots, die ihr Besitzer erstellt hat.	O bot usa uma habilidade quando uma mensagem combina com ela, ou as que alguém cita no início da mensagem (/lease-review /client-memo …, até três). As habilidades privadas só funcionam em bots criados pelo dono.
+1674	El propio modelo del bot	Le propre modèle du bot	Das eigene Modell des Bots	O próprio modelo do bot
+1675	El navegador no pudo contactar con su servicio push. En Brave, activa «Usar los servicios de Google para mensajes push» en Configuración → Privacidad; si no, vuelve a intentarlo en un momento.	Le navigateur n'a pas pu joindre son service push. Dans Brave, activez « Utiliser les services Google pour les notifications push » dans Paramètres → Confidentialité ; sinon réessayez dans un instant.	Der Browser hat seinen Push-Dienst nicht erreicht. In Brave schalte „Google-Dienste für Push-Nachrichten verwenden“ unter Einstellungen → Datenschutz ein; sonst versuch es gleich noch einmal.	O navegador não alcançou o serviço de push. No Brave, ative "Usar serviços do Google para mensagens push" em Configurações → Privacidade; senão, tente de novo em instantes.
+1676	El navegador no permitió notificaciones para este sitio. Permítelas en su configuración del sitio (el icono a la izquierda de la dirección) y vuelve a intentarlo.	Le navigateur n'a pas autorisé les notifications pour ce site. Autorisez-les dans les paramètres du site (l'icône à gauche de l'adresse), puis réessayez.	Der Browser hat Benachrichtigungen für diese Seite nicht erlaubt. Erlaube sie in den Website-Einstellungen (das Symbol links neben der Adresse) und versuch es noch einmal.	O navegador não permitiu notificações para este site. Permita nas configurações do site (o ícone à esquerda do endereço) e tente de novo.
+1677	El navegador no permitió notificaciones.	Le navigateur n'a pas autorisé les notifications.	Der Browser hat Benachrichtigungen nicht erlaubt.	O navegador não permitiu notificações.
+1678	El cambio	Le changement	Die Änderung	A mudança
+1679	Los cambios	Les changements	Die Änderungen	As mudanças
+1680	La exportación está empezando. Una grande puede tardar un minuto.	L'export commence. Un gros export peut prendre une minute.	Der Export startet. Ein großer kann eine Minute dauern.	A exportação está começando. Uma grande pode levar um minuto.
+1681	El primero es donde empiezan los chats nuevos.	Le premier est celui où commencent les nouvelles discussions.	Mit dem ersten beginnen neue Chats.	O primeiro é onde começam as conversas novas.
+1682	La clave caduca en 15 minutos si no terminas.	La clé expire dans 15 minutes si vous ne terminez pas.	Der Schlüssel läuft in 15 Minuten ab, wenn du nicht fertig wirst.	A chave expira em 15 minutos se você não terminar.
+1683	No se pudo cargar el lounge:	Le lounge n'a pas pu se charger :	Die Lounge konnte nicht laden:	O lounge não carregou:
+1684	El micrófono está bloqueado para este sitio. Permítelo en la barra de direcciones del navegador y vuelve a intentarlo.	Le micro est bloqué pour ce site. Autorisez-le dans la barre d'adresse du navigateur, puis réessayez.	Das Mikrofon ist für diese Seite blockiert. Erlaube es in der Adressleiste des Browsers und versuch es noch einmal.	O microfone está bloqueado para este site. Permita na barra de endereço do navegador e tente de novo.
+1685	El micrófono necesita HTTPS	Le micro nécessite HTTPS	Das Mikrofon braucht HTTPS	O microfone precisa de HTTPS
+1686	El modelo que usan los bots de este proveedor si no indican uno.	Le modèle qu'utilisent les bots de ce fournisseur s'ils n'en nomment pas.	Das Modell, das Bots dieses Anbieters nutzen, wenn sie keins nennen.	O modelo que os bots deste provedor usam se não indicarem um.
+1687	El modelo también puede añadir imágenes por sí mismo	Le modèle peut aussi ajouter des images lui-même	Das Modell kann auch selbst Bilder einfügen	O modelo também pode adicionar imagens por conta própria
+1688	El modelo puede buscar en la web y leer páginas	Le modèle peut chercher sur le web et lire des pages	Das Modell kann im Web suchen und Seiten lesen	O modelo pode pesquisar na web e ler páginas
+1689	El modelo que traduce mensajes y borradores. Cada mensaje se traduce una vez por idioma y se guarda con él (se borra con él). Los chats cifrados nunca se traducen.	Le modèle qui traduit les messages et brouillons. Chaque message est traduit une fois par langue et gardé avec lui (supprimé avec lui). Les discussions chiffrées ne sont jamais traduites.	Das Modell, das Nachrichten und Entwürfe übersetzt. Jede Nachricht wird einmal pro Sprache übersetzt und mit ihr gespeichert (mit ihr gelöscht). Verschlüsselte Chats werden nie übersetzt.	O modelo que traduz mensagens e rascunhos. Cada mensagem é traduzida uma vez por idioma e guardada com ela (apagada com ela). Conversas criptografadas nunca são traduzidas.
+1690	La contraseña nueva necesita al menos 8 caracteres.	Le nouveau mot de passe doit faire au moins 8 caractères.	Das neue Passwort braucht mindestens 8 Zeichen.	A nova senha precisa de pelo menos 8 caracteres.
+1691	Las contraseñas nuevas no coinciden.	Les nouveaux mots de passe ne correspondent pas.	Die neuen Passwörter stimmen nicht überein.	As novas senhas não coincidem.
+1692	La página cambia	La page change	Die Seite ändert sich	A página muda
+1693	Las contraseñas no coinciden.	Les mots de passe ne correspondent pas.	Die Passwörter stimmen nicht überein.	As senhas não coincidem.
+1694	El programa se ejecuta en este servidor con sus permisos. Añade solo programas de confianza.	Le programme tourne sur ce serveur avec ses droits. N'ajoutez que des programmes de confiance.	Das Programm läuft auf diesem Server mit dessen Rechten. Füge nur Programme hinzu, denen du vertraust.	O programa roda neste servidor com os direitos dele. Adicione só programas confiáveis.
+1695	El proveedor está en esta red	Le fournisseur est sur ce réseau	Der Anbieter ist in diesem Netz	O provedor está nesta rede
+1696	La respuesta de la ejecución anterior	La réponse de l'exécution précédente	Die Antwort im vorigen Lauf	A resposta da execução anterior
+1697	La respuesta debe pasar	La réponse doit réussir	Die Antwort soll bestehen	A resposta deve passar
+1698	La respuesta se cortó: continúala	La réponse a été coupée : la continuer	Die Antwort wurde abgeschnitten: fortsetzen	A resposta foi cortada: continuar
+1699	El servidor lo comprueba (solo direcciones públicas, salvo que un administrador permita tu red).	Le serveur le vérifie (adresses publiques seulement, sauf si un administrateur autorise votre réseau).	Der Server prüft es (nur öffentliche Adressen, außer ein Admin erlaubt dein Netz).	O servidor verifica (só endereços públicos, a menos que um administrador permita sua rede).
+1700	El servidor no listó modelos; elige Otro… para escribir un nombre.	Le serveur n'a listé aucun modèle ; choisissez Autre… pour taper un nom.	Der Server hat keine Modelle aufgelistet; wähle Andere…, um einen Namen einzugeben.	O servidor não listou modelos; escolha Outro… para digitar um nome.
+1701	La sesión no se inició.	La session n'a pas démarré.	Die Sitzung ist nicht gestartet.	A sessão não iniciou.
+1702	La sesión está en modo plan: quien la inició (o un administrador) puede pasarla a Aceptar cambios.	La session est en mode plan : la personne qui l'a lancée (ou un administrateur) peut la passer en Accepter les modifications.	Die Sitzung ist im Planmodus: wer sie gestartet hat (oder ein Admin), kann auf Änderungen annehmen umstellen.	A sessão está no modo plano: quem a iniciou (ou um administrador) pode mudar para Aceitar alterações.
+1703	Se canceló el inicio de sesión en la página de inicio de sesión de tu organización.	La connexion a été annulée sur la page de connexion de votre organisation.	Die Anmeldung wurde auf der Anmeldeseite deiner Organisation abgebrochen.	O login foi cancelado na página de login da sua organização.
+1704	El token	Le jeton	Das Token	O token
+1705	El token se usa una vez, para clonar, y nunca se guarda ni se muestra a los bots. Usa uno de solo lectura (GitHub: un token detallado con Contents: read).	Le jeton sert une fois, pour cloner, et n'est jamais enregistré ni montré aux bots. Utilisez-en un en lecture seule (GitHub : un jeton à granularité fine avec Contents: read).	Das Token wird einmal zum Klonen benutzt und nie gespeichert oder Bots gezeigt. Nimm ein nur lesendes (GitHub: ein Fine-grained-Token mit Contents: read).	O token é usado uma vez, para clonar, e nunca é salvo nem mostrado aos bots. Use um somente leitura (GitHub: um token granular com Contents: read).
+1706	Las dos frases no coinciden.	Les deux phrases secrètes ne correspondent pas.	Die beiden Passphrasen stimmen nicht überein.	As duas frases não coincidem.
+1707	El webhook no funcionó:	Le webhook n'a pas fonctionné :	Der Webhook hat nicht funktioniert:	O webhook não funcionou:
+1708	El flujo, y los archivos de modelo que carga.	Le workflow, et les fichiers de modèle qu'il charge.	Der Workflow und die Modelldateien, die er lädt.	O fluxo, e os arquivos de modelo que ele carrega.
+1709	El espacio de trabajo está vacío.	L'espace de travail est vide.	Der Arbeitsbereich ist leer.	O espaço de trabalho está vazio.
+1710	Reciben un enlace para crear su propia cuenta (aunque el registro esté cerrado), con esta dirección de correo ya confirmada. El enlace funciona una vez, durante 7 días (24 horas si los hace administradores).	Ils reçoivent un lien pour créer leur propre compte (même si les inscriptions sont fermées), avec cette adresse e-mail déjà confirmée. Le lien fonctionne une fois, pendant 7 jours (24 heures s'il en fait des administrateurs).	Sie bekommen einen Link, um ein eigenes Konto zu erstellen (auch wenn die Registrierung geschlossen ist), mit dieser schon bestätigten E-Mail-Adresse. Der Link funktioniert einmal, 7 Tage lang (24 Stunden, wenn er sie zu Admins macht).	Eles recebem um link para criar a própria conta (mesmo com cadastros fechados), com este e-mail já confirmado. O link funciona uma vez, por 7 dias (24 horas se os tornar administradores).
+1711	Pueden callar cuando no tienen nada que añadir. Para que no hablen sin fin, se detienen tras 8 mensajes seguidos sin que escriba una persona, hasta que alguien escriba.	Ils peuvent se taire quand ils n'ont rien à ajouter. Pour qu'ils ne parlent pas sans fin, ils s'arrêtent après 8 messages d'affilée sans qu'une personne écrive, jusqu'à ce que quelqu'un écrive.	Sie dürfen still bleiben, wenn sie nichts beizutragen haben. Damit sie nicht endlos reden, pausieren sie nach 8 Nachrichten am Stück ohne menschliche Eingabe, bis jemand schreibt.	Eles podem ficar quietos quando não têm nada a acrescentar. Para não falarem sem parar, pausam após 8 mensagens seguidas sem uma pessoa escrever, até alguém escrever.
+1712	Este Lounge pide a todos confirmar una dirección de correo antes de participar.	Ce Lounge demande à chacun de confirmer une adresse e-mail avant de participer.	Diese Lounge verlangt von allen, eine E-Mail-Adresse zu bestätigen, bevor sie mitmachen.	Este Lounge pede a todos que confirmem um e-mail antes de participar.
+1713	Este Lounge aún no está configurado. Abre el enlace de configuración que aparece en el registro del servidor para crear la primera cuenta (de administrador).	Ce Lounge n'est pas encore configuré. Ouvrez le lien de configuration affiché dans le journal du serveur pour créer le premier compte (administrateur).	Diese Lounge ist noch nicht eingerichtet. Öffne den Einrichtungslink aus dem Serverprotokoll, um das erste (Admin-)Konto zu erstellen.	Este Lounge ainda não está configurado. Abra o link de configuração que aparece no registro do servidor para criar a primeira conta (de administrador).
+1714	Esto también cierra tu sesión en todos los demás sitios.	Cela vous déconnecte aussi partout ailleurs.	Damit wirst du auch überall sonst abgemeldet.	Isso também faz você sair de todos os outros lugares.
+1715	Este bot no está compartido contigo: ves lo que dice aquí, pero no te responde.	Ce bot n'est pas partagé avec vous : vous voyez ce qu'il dit ici, mais il ne vous répond pas.	Dieser Bot ist nicht mit dir geteilt: du siehst hier, was er sagt, aber er antwortet dir nicht.	Este bot não está compartilhado com você: você vê o que ele diz aqui, mas ele não te responde.
+1716	Este navegador bloquea las notificaciones del Lounge: permítelas en su configuración del sitio.	Ce navigateur bloque les notifications du Lounge : autorisez-les dans les paramètres du site.	Dieser Browser blockiert Benachrichtigungen der Lounge: erlaube sie in den Website-Einstellungen.	Este navegador bloqueia as notificações do Lounge: permita nas configurações do site.
+1717	Este navegador no puede confirmar con inicio de sesión único. Usa tu contraseña o una passkey.	Ce navigateur ne peut pas confirmer avec l'authentification unique. Utilisez votre mot de passe ou une clé d'accès.	Dieser Browser kann nicht mit Single Sign-on bestätigen. Nimm dein Passwort oder einen Passkey.	Este navegador não consegue confirmar com login único. Use sua senha ou uma chave de acesso.
+1718	Este navegador no puede vincular carpetas (Chrome y Edge sí). Puedes subir una en su lugar y luego descargar lo que cambió.	Ce navigateur ne peut pas lier de dossiers (Chrome et Edge le peuvent). Vous pouvez en envoyer un à la place, puis télécharger ce qui a changé.	Dieser Browser kann keine Ordner verknüpfen (Chrome und Edge können es). Du kannst stattdessen einen hochladen und dann herunterladen, was sich geändert hat.	Este navegador não consegue vincular pastas (Chrome e Edge conseguem). Você pode enviar uma no lugar e depois baixar o que mudou.
+1719	Este navegador no puede grabar aquí:	Ce navigateur ne peut pas enregistrer ici :	Dieser Browser kann hier nicht aufnehmen:	Este navegador não consegue gravar aqui:
+1720	Este navegador no puede mostrar notificaciones.	Ce navigateur ne peut pas afficher de notifications.	Dieser Browser kann keine Benachrichtigungen anzeigen.	Este navegador não consegue mostrar notificações.
+1721	Este navegador no usará passkeys en esta dirección. Abre el Lounge por su nombre con HTTPS.	Ce navigateur n'utilisera pas de clés d'accès à cette adresse. Ouvrez le Lounge par son nom en HTTPS.	Dieser Browser nutzt unter dieser Adresse keine Passkeys. Öffne die Lounge unter ihrem Namen über HTTPS.	Este navegador não usa chaves de acesso neste endereço. Abra o Lounge pelo nome via HTTPS.
+1722	Este chat ya está cifrado de extremo a extremo.	Cette discussion est désormais chiffrée de bout en bout.	Dieser Chat ist jetzt Ende-zu-Ende-verschlüsselt.	Esta conversa agora é criptografada de ponta a ponta.
+1723	Ajustes de este chat	Réglages de cette discussion	Einstellungen dieses Chats	Configurações desta conversa
+1724	Esta conversación	Cette conversation	Dieses Gespräch	Esta conversa
+1725	Esta conversación no tiene sesión de código.	Cette conversation n'a pas de session de code.	Dieses Gespräch hat keine Code-Sitzung.	Esta conversa não tem sessão de código.
+1726	Archivos de esta conversación	Fichiers de cette conversation	Dateien dieses Gesprächs	Arquivos desta conversa
+1727	El registro de notificaciones de este dispositivo está caducado. Desactiva las notificaciones, recarga la página y vuelve a activarlas.	L'inscription aux notifications de cet appareil est périmée. Désactivez les notifications, rechargez la page, puis réactivez-les.	Die Benachrichtigungs-Registrierung dieses Geräts ist veraltet. Schalte Benachrichtigungen aus, lade die Seite neu und schalte sie wieder ein.	O registro de notificações deste dispositivo está desatualizado. Desative as notificações, recarregue a página e ative de novo.
+1728	Este archivo es demasiado largo para comparar aquí; descarga ambas versiones para compararlas.	Ce fichier est trop long pour être comparé ici ; téléchargez les deux versions pour les comparer.	Diese Datei ist zu lang für einen Vergleich hier; lade beide Versionen herunter, um sie zu vergleichen.	Este arquivo é longo demais para comparar aqui; baixe as duas versões para comparar.
+1729	Es un cambio delicado, así que vuelve a introducir tu contraseña.	C'est un changement sensible : saisissez à nouveau votre mot de passe.	Das ist eine sensible Änderung, gib also dein Passwort noch einmal ein.	É uma mudança sensível, então digite sua senha de novo.
+1730	Este enlace ya no funciona: lo que mostraba se borró.	Ce lien ne fonctionne plus : ce qu'il montrait a été supprimé.	Dieser Link funktioniert nicht mehr: was er zeigte, wurde gelöscht.	Este link não funciona mais: o que ele mostrava foi apagado.
+1731	Esta página está en HTTP sin cifrar: un token enviado por ella se puede leer en la red. Usa la dirección https:// del servidor para la monitorización.	Cette page est en HTTP simple : un jeton envoyé par elle peut être lu sur le réseau. Utilisez l'adresse https:// du serveur pour la supervision.	Diese Seite läuft über unverschlüsseltes HTTP: ein darüber gesendetes Token kann im Netz mitgelesen werden. Nutze für das Monitoring die https://-Adresse des Servers.	Esta página está em HTTP simples: um token enviado por ela pode ser lido na rede. Use o endereço https:// do servidor para o monitoramento.
+1732	Este proveedor está fuera de tu red: el texto de mensajes y documentos se le enviará para indexarlo.	Ce fournisseur est hors de votre réseau : le texte des messages et documents lui sera envoyé pour être indexé.	Dieser Anbieter ist außerhalb deines Netzes: Text aus Nachrichten und Dokumenten wird zum Indexieren dorthin gesendet.	Este provedor está fora da sua rede: o texto de mensagens e documentos será enviado a ele para ser indexado.
+1733	Este servidor permite programas MCP (-mcp-stdio): los servidores stdio de los plugins se añaden desactivados.	Ce serveur autorise les programmes MCP (-mcp-stdio) : les serveurs stdio des plugins sont ajoutés désactivés.	Dieser Server erlaubt MCP-Programme (-mcp-stdio): stdio-Server aus Plugins werden ausgeschaltet hinzugefügt.	Este servidor permite programas MCP (-mcp-stdio): os servidores stdio dos plugins são adicionados desativados.
+1734	Este servidor no tiene herramientas para modelos.	Ce serveur n'a pas d'outils pour les modèles.	Dieser Server hat keine Werkzeuge für Modelle.	Este servidor não tem ferramentas para modelos.
+1735	Esta sesión no se pudo iniciar	Cette session n'a pas pu démarrer	Diese Sitzung konnte nicht starten	Esta sessão não pôde iniciar
+1736	Hilo	Fil	Thread	Tópico
+1737	Hilos	Fils	Threads	Tópicos
+1738	A través de este proxy	Via ce proxy	Über diesen Proxy	Por este proxy
+1739	-	-	-	-
+1740	Marca la casilla cuando hayas guardado el código.	Cochez la case une fois le code enregistré.	Hake das Kästchen an, sobald du den Code gespeichert hast.	Marque a caixa depois de guardar o código.
+1741	Mosaico	Mosaïque	Kacheln	Ladrilho
+1742	Límite de tiempo	Délai maximal	Zeitlimit	Limite de tempo
+1743	Límite de tiempo por ejecución (segundos)	Délai par exécution (secondes)	Zeitlimit pro Lauf (Sekunden)	Limite de tempo por execução (segundos)
+1744	Límite de tiempo: cuánto puede tardar una respuesta; súbelo para modelos locales lentos, bájalo para rendirse antes cuando un servicio se cuelga.	Délai maximal : combien de temps une réponse peut prendre ; augmentez-le pour les modèles locaux lents, baissez-le pour abandonner plus tôt quand un service bloque.	Zeitlimit: wie lange eine Antwort dauern darf; erhöhe es für langsame lokale Modelle, senke es, um früher aufzugeben, wenn ein Dienst hängt.	Limite de tempo: quanto uma resposta pode levar; aumente para modelos locais lentos, diminua para desistir antes quando um serviço trava.
+1745	Título	Titre	Titel	Título
+1746	Para asegurarte de que nadie está en medio, compara este número de seguridad con	Pour être sûr que personne n'est au milieu, comparez ce numéro de sécurité avec	Um sicher zu sein, dass niemand dazwischen ist, vergleiche diese Sicherheitsnummer mit	Para ter certeza de que ninguém está no meio, compare este número de segurança com
+1747	Hasta la fecha	Jusqu'au	Bis Datum	Até a data
+1748	Para borrar los datos de alguien, borra su cuenta en Usuarios (no es posible mientras tenga una retención). Los chats cifrados se exportan solo como texto cifrado.	Pour supprimer les données de quelqu'un, supprimez son compte dans Utilisateurs (impossible tant qu'une conservation le vise). Les discussions chiffrées ne sont exportées que sous forme chiffrée.	Um die Daten einer Person zu löschen, lösche ihr Konto unter Benutzer (nicht möglich, solange eine Aufbewahrung für sie gilt). Verschlüsselte Chats werden nur als Geheimtext exportiert.	Para apagar os dados de alguém, apague a conta em Usuários (não é possível enquanto houver retenção sobre a pessoa). Conversas criptografadas são exportadas só como texto cifrado.
+1749	Hoy	Aujourd'hui	Heute	Hoje
+1750	Together AI	Together AI	Together AI	Together AI
+1751	Tokens	Jetons	Tokens	Tokens
+1752	Tokens de entrada	Jetons en entrée	Tokens rein	Tokens de entrada
+1753	Los tokens dejan que un agente (como Hermes) u otro programa use el Lounge como tú: leer y publicar, recibir tus @menciones y preguntar a bots. Cada uno solo sirve para lo que permitas, hasta que caduque o lo revoques.	Les jetons permettent à un agent (comme Hermes) ou à un autre programme d'utiliser le Lounge en votre nom : lire et publier, recevoir vos @mentions et interroger les bots. Chacun ne sert qu'à ce que vous autorisez, jusqu'à son expiration ou sa révocation.	Tokens lassen einen Agenten (wie Hermes) oder ein anderes Programm die Lounge als du nutzen: lesen und posten, deine @Erwähnungen bekommen und Bots fragen. Jedes funktioniert nur für das, was du erlaubst, bis es abläuft oder du es widerrufst.	Os tokens deixam um agente (como o Hermes) ou outro programa usar o Lounge como você: ler e publicar, receber suas @menções e perguntar aos bots. Cada um só vale para o que você permitir, até expirar ou você revogar.
+1754	Los tokens solo funcionan por HTTPS: esta página está en HTTP, así que los agentes necesitan la dirección https:// del servidor.	Les jetons ne fonctionnent qu'en HTTPS : cette page est en HTTP simple, donc les agents ont besoin de l'adresse https:// du serveur.	Tokens funktionieren nur über HTTPS: diese Seite läuft über HTTP, Agenten brauchen also die https://-Adresse des Servers.	Os tokens só funcionam por HTTPS: esta página está em HTTP, então os agentes precisam do endereço https:// do servidor.
+1755	Tokens de salida	Jetons en sortie	Tokens raus	Tokens de saída
+1756	Tokens por día	Jetons par jour	Tokens pro Tag	Tokens por dia
+1757	Tokens por mes	Jetons par mois	Tokens pro Monat	Tokens por mês
+1758	Herramientas	Outils	Werkzeuge	Ferramentas
+1759	Herramientas y web	Outils et web	Werkzeuge & Web	Ferramentas e web
+1760	Herramientas que pueden usar los bots:	Outils que les bots peuvent utiliser :	Werkzeuge, die Bots nutzen dürfen:	Ferramentas que os bots podem usar:
+1761	Herramientas de otros servidores MCP que este bot puede usar. Su modelo debe manejar bien las herramientas.	Outils d'autres serveurs MCP que ce bot peut utiliser. Son modèle doit bien gérer les outils.	Werkzeuge anderer MCP-Server, die dieser Bot nutzen kann. Sein Modell muss gut mit Werkzeugen umgehen.	Ferramentas de outros servidores MCP que este bot pode usar. O modelo dele precisa lidar bem com ferramentas.
+1762	Rasgos	Traits	Eigenschaften	Traços
+1763	Traducir	Traduire	Übersetzen	Traduzir
+1764	Traducir a	Traduire en	Übersetzen in	Traduzir para
+1765	Traducir los mensajes según llegan	Traduire les messages à leur arrivée	Nachrichten beim Eintreffen übersetzen	Traduzir as mensagens assim que chegam
+1766	Traducir los mensajes a	Traduire les messages en	Nachrichten übersetzen in	Traduzir as mensagens para
+1767	Traducir tu mensaje	Traduire votre message	Deine Nachricht übersetzen	Traduzir sua mensagem
+1768	Traducir tu mensaje a otro idioma	Traduire votre message dans une autre langue	Deine Nachricht in eine andere Sprache übersetzen	Traduzir sua mensagem para outro idioma
+1769	Traducido. Pulsa Ctrl+Z (o ⌘Z) en el cuadro para deshacer.	Traduit. Appuyez sur Ctrl+Z (ou ⌘Z) dans la zone pour annuler.	Übersetzt. Drück Strg+Z (oder ⌘Z) im Feld, um es rückgängig zu machen.	Traduzido. Aperte Ctrl+Z (ou ⌘Z) na caixa para desfazer.
+1770	La traducción de mensajes no está configurada en este servidor.	La traduction des messages n'est pas configurée sur ce serveur.	Das Übersetzen von Nachrichten ist auf diesem Server nicht eingerichtet.	A tradução de mensagens não está configurada neste servidor.
+1771	Traducción	Traduction	Übersetzung	Tradução
+1772	La traducción está desactivada en Ajustes.	La traduction est désactivée dans les Réglages.	Übersetzung ist unter Einstellungen ausgeschaltet.	A tradução está desativada em Configurações.
+1773	Traducción guardada. La gente la verá tras recargar la página.	Traduction enregistrée. Les gens la verront après avoir rechargé la page.	Übersetzung gespeichert. Andere sehen sie nach dem Neuladen der Seite.	Tradução salva. As pessoas verão depois de recarregar a página.
+1774	Se prueban en orden cuando su propio modelo falla (caído, demasiado lento o sin tokens). La respuesta se marca como «modelo de respaldo». Un bot en tu red solo puede pasar a un modelo en la nube si un administrador lo permite.	Essayés dans l'ordre quand son propre modèle échoue (en panne, trop lent ou hors limite de jetons). La réponse est marquée « modèle de secours ». Un bot sur votre réseau ne peut basculer vers un modèle cloud que si un administrateur l'autorise.	Werden der Reihe nach versucht, wenn sein eigenes Modell ausfällt (nicht erreichbar, zu langsam oder über dem Token-Limit). Die Antwort wird als „Ersatzmodell“ markiert. Ein Bot in deinem Netz kann nur auf ein Cloud-Modell ausweichen, wenn ein Admin es erlaubt.	Tentados em ordem quando o próprio modelo falha (fora do ar, lento demais ou acima do limite de tokens). A resposta é marcada como "modelo reserva". Um bot na sua rede só pode cair para um modelo na nuvem se um administrador permitir.
+1775	Confiar en las direcciones del proveedor	Faire confiance aux adresses du fournisseur	Den Adressen des Anbieters vertrauen	Confiar nos endereços do provedor
+1776	Prueba una búsqueda con los ajustes de la pantalla (no se guarda nada).	Essayez une recherche avec les réglages à l'écran (rien n'est enregistré).	Probier eine Suche mit den Einstellungen auf dem Bildschirm (nichts wird gespeichert).	Teste uma busca com as configurações da tela (nada é salvo).
+1777	Volver a intentar	Réessayer	Noch einmal versuchen	Tentar de novo
+1778	Volver a intentar: otra respuesta	Réessayer : une autre réponse	Noch einmal: eine andere Antwort	Tentar de novo: outra resposta
+1779	Probar una dirección	Essayer une adresse	Eine Adresse ausprobieren	Testar um endereço
+1780	Probarlo	L'essayer	Ausprobieren	Testar
+1781	Turco	Turc	Türkisch	Turco
+1782	Rechazar…	Refuser…	Ablehnen…	Recusar…
+1783	Rechazarlo	Le refuser	Ablehnen	Recusar
+1784	Activarlo	L'activer	Einschalten	Ativar
+1785	Desactivar	Désactiver	Ausschalten	Desativar
+1786	Desactivar el correo	Désactiver l'e-mail	E-Mail ausschalten	Desativar o e-mail
+1787	Desactiva los enlaces públicos en Ajustes para pausarlos todos a la vez.	Désactivez les liens publics dans les Réglages pour tous les mettre en pause d'un coup.	Schalte öffentliche Links unter Einstellungen aus, um alle auf einmal zu pausieren.	Desative os links públicos em Configurações para pausar todos de uma vez.
+1788	Activar	Activer	Einschalten	Ativar
+1789	Activar Code	Activer Code	Code einschalten	Ativar o Code
+1790	Activa primero una app (y guarda).	Activez d'abord une application (et enregistrez).	Schalte zuerst eine App ein (und speichere).	Ative um app primeiro (e salve).
+1791	¿Activar el borrado automático?	Activer la suppression automatique ?	Automatisches Löschen einschalten?	Ativar a exclusão automática?
+1792	Activar las sesiones de código	Activer les sessions de code	Code-Sitzungen einschalten	Ativar as sessões de código
+1793	Activar el inicio de sesión único	Activer l'authentification unique	Single Sign-on einschalten	Ativar o login único
+1794	Desactivado, nadie ve lo tuyo y tú no ves lo de nadie.	Désactivé, personne ne voit le vôtre, et vous ne voyez celui de personne.	Aus: niemand sieht deins, und du siehst das von niemandem.	Desativado, ninguém vê o seu, e você não vê o de ninguém.
+1795	Inicio de sesión en dos pasos	Connexion en deux étapes	Zwei-Schritt-Anmeldung	Login em duas etapas
+1796	El inicio de sesión en dos pasos está activado	La connexion en deux étapes est activée	Zwei-Schritt-Anmeldung ist an	O login em duas etapas está ativado
+1797	-	-	-	-
+1798	Ucraniano	Ukrainien	Ukrainisch	Ucraniano
+1799	Desarchivar	Désarchiver	Aus dem Archiv holen	Desarquivar

@@ -1,0 +1,195 @@
+# The Lounge and its MySQL database. See the README's "Running with Docker
+# Compose". In short:
+#
+#   cp .env.example .env      # then set the passwords, and pick a way in
+#   docker compose up -d --build
+#
+# Which containers start is picked by COMPOSE_PROFILES in .env:
+#   auto   the Lounge with HTTPS of its own (-tls-auto): https://<this host>:8443
+#   proxy  the Lounge behind Caddy, with real certificates for LOUNGE_DOMAIN
+#   local  the Lounge on plain http://127.0.0.1:8080, on this machine only
+#   code   also a Docker-in-Docker engine for code sessions (add it to one of
+#          the above, e.g. COMPOSE_PROFILES=auto,code). Or run the engine on a
+#          separate VM instead (safer): see CODE_ENGINE_CERTS in .env.example
+#
+# Only MySQL, for the backend tests (it publishes 127.0.0.1:3306 with the
+# override file):
+#   docker compose -f docker-compose.yml -f docker-compose.test.yml up -d mysql
+#   export MCP_TEST_MYSQL_DSN="lounge:$MYSQL_PASSWORD@tcp(127.0.0.1:3306)/lounge"
+#   go test ./internal/memory ./internal/chat -run MySQL -v
+
+name: lounge
+
+x-lounge: &lounge
+  build: .
+  image: lounge:local
+  restart: unless-stopped
+  depends_on:
+    mysql:
+      condition: service_healthy
+  volumes:
+    - lounge-data:/data
+    # The code-sessions engine's client certificate: from the "code" profile's
+    # engine, or, with CODE_ENGINE_CERTS=./code-vm-certs, from an engine on a
+    # separate VM (docker/code-vm/setup-docker-tls.sh makes it).
+    - ${CODE_ENGINE_CERTS:-docker-client-certs}:/docker-certs:ro
+  extra_hosts:
+    - "host.docker.internal:host-gateway"   # Ollama and other servers on this machine
+  networks: [lounge, readers]
+  read_only: true
+  tmpfs: [/tmp]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  healthcheck:
+    test: ["CMD-SHELL", "wget -q -O /dev/null --no-check-certificate http://127.0.0.1:8080/healthz || wget -q -O /dev/null --no-check-certificate https://127.0.0.1:8443/healthz"]
+    interval: 30s
+    timeout: 5s
+    retries: 3
+    start_period: 20s
+
+services:
+  mysql:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?set MYSQL_ROOT_PASSWORD in .env}
+      MYSQL_DATABASE: lounge
+      MYSQL_USER: lounge
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?set MYSQL_PASSWORD in .env}
+    volumes:
+      - mysql-data:/var/lib/mysql
+    networks: [lounge]   # not published: only the Lounge reaches it
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u lounge -p\"$$MYSQL_PASSWORD\" --silent"]
+      interval: 5s
+      retries: 30
+
+  # HTTPS of its own: https://<this host>:8443. Each device trusts its
+  # certificate authority once: https://<this host>:8443/lounge-ca.crt (check
+  # the fingerprint the log prints).
+  lounge:
+    <<: *lounge
+    profiles: [auto]
+    environment:
+      MCP_MEMORY_DSN: "lounge:${MYSQL_PASSWORD:?set MYSQL_PASSWORD in .env}@tcp(mysql:3306)/lounge"
+      TZ: ${TZ:-UTC}
+      LOUNGE_HTTPS: auto
+      LOUNGE_HOSTS: ${LOUNGE_HOSTS:-}
+      LOUNGE_ARGS: ${LOUNGE_ARGS:-}
+      MCP_SECRET_KEY: ${MCP_SECRET_KEY:-}
+    ports:
+      - "${LOUNGE_BIND:-0.0.0.0}:8443:8443"   # the Lounge
+      - "${LOUNGE_BIND:-0.0.0.0}:8444:8444"   # previews of bots' websites, on their own origin
+      - "${LOUNGE_BIND:-0.0.0.0}:8080:8080"   # redirects to https
+
+  # Behind Caddy: https://LOUNGE_DOMAIN, with certificates from Let's Encrypt.
+  # The domain must point at this machine, with ports 80 and 443 reachable.
+  lounge-proxy:
+    <<: *lounge
+    profiles: [proxy]
+    environment:
+      MCP_MEMORY_DSN: "lounge:${MYSQL_PASSWORD:?set MYSQL_PASSWORD in .env}@tcp(mysql:3306)/lounge"
+      TZ: ${TZ:-UTC}
+      LOUNGE_HTTPS: proxy
+      LOUNGE_DOMAIN: ${LOUNGE_DOMAIN:-}
+      LOUNGE_PROXY_IP: 172.29.0.10
+      LOUNGE_ARGS: ${LOUNGE_ARGS:-}
+      MCP_SECRET_KEY: ${MCP_SECRET_KEY:-}
+    # no ports: only Caddy talks to it
+
+  caddy:
+    image: caddy:2
+    profiles: [proxy]
+    restart: unless-stopped
+    command: caddy reverse-proxy --from "${LOUNGE_DOMAIN:-lounge.example.com}" --to lounge-proxy:8080
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - caddy-data:/data
+      - caddy-config:/config
+    networks:
+      lounge:
+        ipv4_address: 172.29.0.10   # the Lounge trusts X-Forwarded-For from this address only
+    depends_on: [lounge-proxy]
+
+  # Plain HTTP on this machine only: http://127.0.0.1:8080. The microphone,
+  # passkeys and encrypted chats need HTTPS, so they won't work from other
+  # devices this way.
+  lounge-local:
+    <<: *lounge
+    profiles: [local]
+    environment:
+      MCP_MEMORY_DSN: "lounge:${MYSQL_PASSWORD:?set MYSQL_PASSWORD in .env}@tcp(mysql:3306)/lounge"
+      TZ: ${TZ:-UTC}
+      LOUNGE_HTTPS: local
+      LOUNGE_ARGS: ${LOUNGE_ARGS:-}
+      MCP_SECRET_KEY: ${MCP_SECRET_KEY:-}
+    ports:
+      - "127.0.0.1:8080:8080"
+
+  # Code sessions: a Docker engine of their own, so session containers never
+  # touch this machine's Docker. It must run privileged (Docker-in-Docker
+  # can't otherwise), which is NOT a security boundary against this machine:
+  # only turn it on if you trust the people allowed to start code sessions.
+  # The Lounge reaches it over TLS with client certificates it generates.
+  # In the Lounge: Admin → Code sessions → Docker address tcp://docker:2376,
+  # TLS folder /docker-certs.
+  docker:
+    image: docker:27-dind
+    profiles: [code]
+    restart: unless-stopped
+    privileged: true
+    environment:
+      DOCKER_TLS_CERTDIR: /certs
+    volumes:
+      - docker-ca:/certs                        # its CA and server keys: stay in this container
+      - docker-client-certs:/certs/client       # the client certificate: shared, read-only, with the Lounge
+      - docker-lib:/var/lib/docker
+    networks: [lounge, code-net]
+
+  # Document readers (optional): read scanned PDFs, pictures of pages and old
+  # Office/RTF/Outlook files. Start one with --profile docling or --profile
+  # tika, then add it under Admin → Document readers. They sit on their own
+  # network with no way out to the internet, and their ports aren't
+  # published: only the Lounge reaches them.
+  docling:
+    image: ${DOCLING_IMAGE:-ghcr.io/docling-project/docling-serve-cpu:latest}
+    profiles: [docling]
+    restart: unless-stopped
+    environment:
+      DOCLING_SERVE_ENABLE_UI: "false"
+      DOCLING_SERVE_MAX_SYNC_WAIT: "600"
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs: [/tmp]
+    networks: [readers]   # address in the Lounge: http://docling:5001
+
+  tika:
+    image: ${TIKA_IMAGE:-apache/tika:latest-full}
+    profiles: [tika]
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs: [/tmp]
+    networks: [readers]   # address in the Lounge: http://tika:9998
+
+volumes:
+  lounge-data:
+  mysql-data:
+  caddy-data:
+  caddy-config:
+  docker-ca:
+  docker-client-certs:
+  docker-lib:
+
+networks:
+  lounge:
+    ipam:
+      config:
+        - subnet: 172.29.0.0/24
+  readers:
+    internal: true   # document readers: no way out to the internet
+  code-net: {}   # the sessions' way out to the internet (cloning, packages)

@@ -1,0 +1,344 @@
+0	-	-	-	-
+1	(ese proveedor ya no existe: la búsqueda funciona solo por palabras)	(ce fournisseur n'existe plus : la recherche ne fonctionne que par mots)	(dieser Anbieter ist weg: die Suche geht nur nach Wörtern)	(esse provedor não existe mais: a busca funciona só por palavras)
+2	, o usa una de tus llaves de acceso	, ou utilisez une de vos clés d'accès	, oder nimm einen deiner Passkeys	, ou use uma das suas chaves de acesso
+3	, o vuelve a iniciar sesión con el inicio de sesión único	, ou reconnectez-vous avec l'authentification unique	, oder melde dich erneut per Single Sign-on an	, ou entre de novo com o login único
+4	una herramienta	un outil	ein Werkzeug	uma ferramenta
+5	-	-	-	-
+6	-	-	-	-
+7	Esta página no parece existir (se comprobó al escribir la respuesta). Puede que el bot se la inventara.	Cette page ne semble pas exister (vérifié à l'écriture de la réponse). Le bot l'a peut-être inventée.	Diese Seite scheint es nicht zu geben (geprüft, als die Antwort geschrieben wurde). Der Bot hat sie vielleicht erfunden.	Esta página parece não existir (verificado quando a resposta foi escrita). O bot pode ter inventado.
+8	-	-	-	-
+9	enlace roto	lien cassé	defekter Link	link quebrado
+10	No viene de una búsqueda web y no se pudo comprobar: puede que no exista.	Ne vient pas d'une recherche web et n'a pas pu être vérifié : il n'existe peut-être pas.	Nicht aus einer Websuche und konnte nicht geprüft werden: es gibt ihn vielleicht nicht.	Não veio de uma pesquisa na web e não pôde ser verificado: pode não existir.
+11	enlace sin verificar	lien non vérifié	ungeprüfter Link	link não verificado
+12	Enviar lo que sigue como código, manteniendo el espaciado (/code python …)	Envoyer la suite comme du code, espacement conservé (/code python …)	Das Folgende als Code senden, Abstände bleiben (/code python …)	Enviar o que vem a seguir como código, mantendo o espaçamento (/code python …)
+13	-	-	-	-
+14	-	-	-	-
+15	Responder a este mensaje	Répondre à ce message	Auf diese Nachricht antworten	Responder a esta mensagem
+16	un archivo	un fichier	eine Datei	um arquivo
+17	(una imagen)	(une image)	(ein Bild)	(uma imagem)
+18	(un mensaje)	(un message)	(eine Nachricht)	(uma mensagem)
+19	Respondiendo a	En réponse à	Antwort auf	Respondendo a
+20	Cancelar la respuesta	Annuler la réponse	Antwort abbrechen	Cancelar a resposta
+21	Cancelar la respuesta (Esc)	Annuler la réponse (Échap)	Antwort abbrechen (Esc)	Cancelar a resposta (Esc)
+22	Ir al mensaje	Aller au message	Zur Nachricht	Ir para a mensagem
+23	Ese mensaje está más atrás en la conversación.	Ce message est plus haut dans la conversation.	Diese Nachricht liegt weiter zurück im Gespräch.	Essa mensagem está mais para trás na conversa.
+24	Documentos de referencia	Documents de référence	Referenzdokumente	Documentos de referência
+25	Guarda primero el bot y luego añade aquí manuales, políticas o notas para que responda a partir de ellos.	Enregistrez d'abord le bot, puis ajoutez ici des manuels, règles ou notes pour qu'il y puise ses réponses.	Speichere zuerst den Bot und füge dann hier Handbücher, Richtlinien oder Notizen hinzu, aus denen er antwortet.	Salve o bot primeiro e depois adicione aqui manuais, políticas ou notas para ele responder com base neles.
+26	Añadir documentos	Ajouter des documents	Dokumente hinzufügen	Adicionar documentos
+27	¿Quitar?	Retirer ?	Entfernen?	Remover?
+28	Leyendo	Lecture	Wird gelesen	Lendo
+29	No se pudieron añadir:	Impossible de les ajouter :	Konnten nicht hinzugefügt werden:	Não foi possível adicionar:
+30	No se pudo cargar la biblioteca.	Impossible de charger la bibliothèque.	Die Bibliothek konnte nicht geladen werden.	Não foi possível carregar a biblioteca.
+31	Manuales, políticas, listas de precios, notas: PDF, Word, Excel, PowerPoint, OpenDocument, páginas web o texto, hasta 50.	Manuels, règles, grilles tarifaires, notes : PDF, Word, Excel, PowerPoint, OpenDocument, pages web ou texte, jusqu'à 50.	Handbücher, Richtlinien, Preislisten, Notizen: PDF, Word, Excel, PowerPoint, OpenDocument, Webseiten oder Text, bis zu 50.	Manuais, políticas, listas de preços, notas: PDF, Word, Excel, PowerPoint, OpenDocument, páginas web ou texto, até 50.
+32	En cada turno el bot lee los pasajes que mejor encajan con la pregunta y dice de qué documento salen. Todos los que pueden hablar con el bot pueden obtener respuestas de ellos.	À chaque tour, le bot lit les passages qui correspondent le mieux à la question et indique de quel document ils viennent. Tous ceux qui peuvent parler au bot peuvent obtenir des réponses à partir d'eux.	In jeder Runde liest der Bot die Stellen, die am besten zur Frage passen, und sagt, aus welchem Dokument sie stammen. Alle, die mit dem Bot sprechen können, bekommen Antworten daraus.	A cada vez, o bot lê os trechos que mais combinam com a pergunta e diz de qual documento vieram. Todos que podem falar com o bot podem obter respostas deles.
+33	Dom	Dim	So	Dom
+34	Lun	Lun	Mo	Seg
+35	Mar	Mar	Di	Ter
+36	Mié	Mer	Mi	Qua
+37	Jue	Jeu	Do	Qui
+38	Vie	Ven	Fr	Sex
+39	Sáb	Sam	Sa	Sáb
+40	Publicaciones programadas	Publications programmées	Geplante Beiträge	Publicações agendadas
+41	Haz que un bot publique aquí según un horario: un resumen por la mañana, una revisión semanal del inventario, un recordatorio. Se ejecuta como la persona que lo configuró, con lo que esta puede usar.	Faites publier un bot ici selon un horaire : un résumé le matin, un point hebdomadaire sur le stock, un rappel. Il agit au nom de la personne qui l'a configuré, avec ce qu'elle a le droit d'utiliser.	Lass einen Bot hier nach Plan posten: eine Zusammenfassung am Morgen, eine wöchentliche Bestandsprüfung, eine Erinnerung. Er läuft als die Person, die ihn eingerichtet hat, mit dem, was sie nutzen darf.	Faça um bot publicar aqui num horário: um resumo de manhã, uma checagem semanal do estoque, um lembrete. Ele roda como a pessoa que configurou, com o que ela pode usar.
+42	Siguiente:	Prochaine :	Nächster:	Próxima:
+43	está publicando ahora.	publie maintenant.	postet gerade.	está publicando agora.
+44	Aún no hay publicaciones programadas aquí.	Pas encore de publication programmée ici.	Hier gibt es noch keine geplanten Beiträge.	Ainda não há publicações agendadas aqui.
+45	Primero añade un bot a esta conversación.	Ajoutez d'abord un bot à cette conversation.	Füge diesem Gespräch zuerst einen Bot hinzu.	Adicione um bot a esta conversa primeiro.
+46	Añadir una publicación programada	Ajouter une publication programmée	Einen geplanten Beitrag hinzufügen	Adicionar uma publicação agendada
+47	p. ej. Resume la conversación de ayer en cinco puntos y luego enumera las preguntas abiertas.	par ex. Résume la conversation d'hier en cinq points, puis liste les questions ouvertes.	z. B. Fasse das Gespräch von gestern in fünf Stichpunkten zusammen und liste dann offene Fragen auf.	p. ex. Resuma a conversa de ontem em cinco tópicos e depois liste as perguntas em aberto.
+48	Cada día	Tous les jours	Jeden Tag	Todo dia
+49	Días laborables (lun–vie)	En semaine (lun–ven)	Werktags (Mo–Fr)	Dias úteis (seg–sex)
+50	Ciertos días	Certains jours	An bestimmten Tagen	Em certos dias
+51	Cada pocas horas	Toutes les quelques heures	Alle paar Stunden	A cada poucas horas
+52	Una vez	Une fois	Einmal	Uma vez
+53	Cada hora	Toutes les heures	Jede Stunde	A cada hora
+54	A las	À	Um	Às
+55	Días	Jours	Tage	Dias
+56	Publicación programada borrada	Publication programmée supprimée	Geplanter Beitrag gelöscht	Publicação agendada apagada
+57	Programarla	La programmer	Einplanen	Agendar
+58	Guardado (desactivado).	Enregistré (désactivé).	Gespeichert (ausgeschaltet).	Salvo (desativado).
+59	Editar la publicación programada	Modifier la publication programmée	Geplanten Beitrag bearbeiten	Editar a publicação agendada
+60	Publicación programada	Publication programmée	Geplanter Beitrag	Publicação agendada
+61	Un bot publica aquí según un horario.	Un bot publique ici selon un horaire.	Ein Bot postet hier nach Plan.	Um bot publica aqui num horário.
+62	¿Qué debe hacer?	Que doit-il faire ?	Was soll er tun?	O que ele deve fazer?
+63	el bot lo lee cada vez, junto con la conversación hasta el momento	le bot le lit à chaque fois, avec la conversation jusque-là	der Bot liest das jedes Mal, mit dem bisherigen Gespräch	o bot lê isto toda vez, junto com a conversa até agora
+64	Cuándo	Quand	Wann	Quando
+65	Más	Plus	Mehr	Mais
+66	Más acciones	Plus d'actions	Weitere Aktionen	Mais ações
+67	Desfijar	Désépingler	Lösen	Desafixar
+68	Fijar para todos	Épingler pour tous	Für alle anheften	Fixar para todos
+69	Quitar de guardados	Retirer des enregistrés	Aus Gespeichertem entfernen	Remover dos salvos
+70	Guardar para mí	Enregistrer pour moi	Für mich speichern	Salvar para mim
+71	Copiar texto	Copier le texte	Text kopieren	Copiar texto
+72	Volver a verificar	Revérifier	Nochmal prüfen	Verificar de novo
+73	Verificar los hechos	Vérifier les faits	Fakten prüfen	Verificar os fatos
+74	Fijado para todos aquí	Épinglé pour tous ici	Für alle hier angeheftet	Fixado para todos aqui
+75	Desfijado	Désépinglé	Gelöst	Desafixado
+76	Guardado. Encuéntralo en Mensajes guardados.	Enregistré. Retrouvez-le dans Messages enregistrés.	Gespeichert. Du findest es unter Gespeicherte Nachrichten.	Salvo. Encontre em Mensagens salvas.
+77	Quitado de guardados	Retiré des enregistrés	Aus Gespeichertem entfernt	Removido dos salvos
+78	Ese mensaje está más atrás: desplázate hacia arriba y pulsa «Mostrar mensajes anteriores».	Ce message est plus haut : remontez et appuyez sur « Afficher les messages précédents ».	Diese Nachricht liegt weiter zurück: scrolle nach oben und drück „Frühere Nachrichten anzeigen“.	Essa mensagem está mais para trás: role para cima e clique em "Mostrar mensagens anteriores".
+79	-	-	-	-
+80	Aún no hay nada fijado. Fija un mensaje desde su menú ⋯: todos aquí lo ven en esta lista.	Rien d'épinglé pour l'instant. Épinglez un message depuis son menu ⋯ : tout le monde ici le voit dans cette liste.	Noch nichts angeheftet. Hefte eine Nachricht über ihr ⋯-Menü an: alle hier sehen sie in dieser Liste.	Nada fixado ainda. Fixe uma mensagem pelo menu ⋯ dela: todos aqui veem nesta lista.
+81	chat directo	discussion directe	Direktchat	conversa direta
+82	una sala	un salon	ein Raum	uma sala
+83	Aún no hay nada guardado. Guarda un mensaje desde su menú ⋯: solo tú ves esta lista.	Rien d'enregistré pour l'instant. Enregistrez un message depuis son menu ⋯ : vous seul voyez cette liste.	Noch nichts gespeichert. Speichere eine Nachricht über ihr ⋯-Menü: nur du siehst diese Liste.	Nada salvo ainda. Salve uma mensagem pelo menu ⋯ dela: só você vê esta lista.
+84	p. ej. ¿Dónde comemos el viernes?	par ex. Où mange-t-on vendredi ?	z. B. Wo essen wir am Freitag?	p. ex. Onde vamos comer na sexta?
+85	+ Añadir una respuesta	+ Ajouter une réponse	+ Antwort hinzufügen	+ Adicionar uma resposta
+86	Pregunta	Question	Frage	Pergunta
+87	Respuestas	Réponses	Antworten	Respostas
+88	Se puede elegir más de una respuesta	On peut choisir plusieurs réponses	Man kann mehr als eine Antwort wählen	Dá para escolher mais de uma resposta
+89	Publicar la encuesta	Publier le sondage	Umfrage posten	Publicar a enquete
+90	Aún no hay votos	Pas encore de vote	Noch keine Stimmen	Ainda sem votos
+91	-	-	-	-
+92	· se permiten varias respuestas	· plusieurs réponses possibles	· mehrere Antworten erlaubt	· várias respostas permitidas
+93	· cerrada	· clos	· geschlossen	· encerrada
+94	Reabrir	Rouvrir	Wieder öffnen	Reabrir
+95	Cerrar la encuesta	Clore le sondage	Umfrage schließen	Encerrar a enquete
+96	Descarga todo lo que el Lounge guarda sobre ti: tu perfil, cada conversación en la que estás (con imágenes y documentos), mensajes guardados, tus bots y publicaciones programadas, en un zip.	Téléchargez tout ce que le Lounge garde sur vous : votre profil, chaque conversation où vous êtes (avec images et documents), messages enregistrés, vos bots et publications programmées, dans un zip.	Lade alles herunter, was die Lounge über dich speichert: dein Profil, jedes Gespräch, in dem du bist (mit Bildern und Dokumenten), gespeicherte Nachrichten, deine Bots und geplanten Beiträge, als Zip.	Baixe tudo o que o Lounge guarda sobre você: seu perfil, cada conversa de que participa (com imagens e documentos), mensagens salvas, seus bots e publicações agendadas, num zip.
+97	Descargar mis datos	Télécharger mes données	Meine Daten herunterladen	Baixar meus dados
+98	Tu descarga está empezando. Una cuenta grande puede tardar un minuto.	Votre téléchargement commence. Un gros compte peut prendre une minute.	Dein Download startet. Ein großes Konto kann eine Minute dauern.	Seu download está começando. Uma conta grande pode levar um minuto.
+99	Buscar emoji	Rechercher un emoji	Emoji suchen	Buscar emoji
+100	-	-	-	-
+101	Emoji	Emoji	Emoji	Emoji
+102	-	-	-	-
+103	No se pudo cargar la lista de emoji.	Impossible de charger la liste des emojis.	Die Emoji-Liste konnte nicht geladen werden.	Não foi possível carregar a lista de emojis.
+104	Recientes	Récents	Zuletzt	Recentes
+105	No se encontraron emoji.	Aucun emoji trouvé.	Keine Emojis gefunden.	Nenhum emoji encontrado.
+106	Añadir una reacción	Ajouter une réaction	Reaktion hinzufügen	Adicionar uma reação
+107	Reaccionar	Réagir	Reagieren	Reagir
+108	-	-	-	-
+109	-	-	-	-
+110	-	-	-	-
+111	-	-	-	-
+112	Leer en la web	Lire sur le web	Im Web lesen	Ler na web
+113	Puede que el bot se los haya inventado o los recuerde mal. Compruébalos antes de fiarte de esta respuesta.	Le bot les a peut-être inventés ou mal retenus. Vérifiez-les avant de vous fier à cette réponse.	Der Bot hat sie vielleicht erfunden oder falsch erinnert. Prüfe sie, bevor du dich auf diese Antwort verlässt.	O bot pode ter inventado ou se lembrado mal. Confira antes de confiar nesta resposta.
+114	Cita	Cite	Zitiert	Cita
+115	, que no es una de sus fuentes	, qui ne fait pas partie de ses sources	, das nicht zu seinen Quellen gehört	, que não é uma das fontes
+116	Cita «	Cite « 	Zitiert „	Cita "
+117	», que no está en sus fuentes	 », qui n'est pas dans ses sources	“, das nicht in seinen Quellen steht	", que não está nas fontes
+118	Respaldado	Confirmé	Belegt	Confirmado
+119	Respaldado en parte	En partie confirmé	Teilweise belegt	Parcialmente confirmado
+120	Contradicho	Contredit	Widerlegt	Contradito
+121	No se pudo verificar	Impossible à vérifier	Nicht überprüfbar	Não foi possível verificar
+122	-	-	-	-
+123	Verificando con la web…	Vérification sur le web…	Wird mit dem Web abgeglichen…	Verificando na web…
+124	-	-	-	-
+125	No se pudo verificar esto:	Impossible de vérifier ceci :	Das konnte nicht geprüft werden:	Não foi possível verificar isto:
+126	algo salió mal	quelque chose s'est mal passé	etwas ist schiefgegangen	algo deu errado
+127	nada que verificar	rien à vérifier	nichts zu prüfen	nada para verificar
+128	-	-	-	-
+129	Verificado por el propio modelo del bot con una búsqueda web. También puede equivocarse: abre las fuentes para lo que importe.	Vérifié par le modèle du bot avec une recherche web. Il peut aussi se tromper : ouvrez les sources pour ce qui compte.	Vom eigenen Modell des Bots mit einer Websuche geprüft. Es kann sich auch irren: öffne die Quellen für alles, was wichtig ist.	Verificado pelo próprio modelo do bot com uma pesquisa na web. Ele também pode errar: abra as fontes para o que importar.
+130	Verificando: el resultado aparecerá bajo la respuesta.	Vérification : le résultat s'affichera sous la réponse.	Wird geprüft: das Ergebnis erscheint unter der Antwort.	Verificando: o resultado vai aparecer abaixo da resposta.
+131	Se pidió con /	Demandé avec /	Angefordert mit /	Pedido com /
+132	El bot la cargó mientras respondía	Le bot l'a chargée en répondant	Der Bot hat ihn beim Antworten geladen	O bot carregou enquanto respondia
+133	Elegida porque el mensaje encaja	Choisie parce que le message correspond	Gewählt, weil die Nachricht passt	Escolhida porque a mensagem combina
+134	Usó la	A utilisé la	Nutzte den	Usou a
+135	Opcional: ¿qué debe decir? p. ej. di que sí, pero pide que sea el sábado	Facultatif : que doit-il dire ? par ex. dis oui, mais demande samedi	Optional: was soll er sagen? z. B. sag zu, aber bitte um Samstag	Opcional: o que ele deve dizer? p. ex. diga sim, mas peça para ser no sábado
+136	vacío = el predeterminado de ese backend	vide = la valeur par défaut de ce backend	leer = Standard dieses Backends	vazio = o padrão desse backend
+137	Escribiendo…	Écriture…	Schreibt…	Escrevendo…
+138	sin red	pas de réseau	kein Netz	sem rede
+139	, sin red (el clonado tiene su propio paso)	, sans réseau (le clonage a sa propre étape)	, ohne Netz (Klonen hat einen eigenen Schritt)	, sem rede (o clone tem uma etapa própria)
+140	usado por	utilisé par	genutzt von	usado por
+141	aún no hay bots	pas encore de bots	noch keine Bots	ainda sem bots
+142	el servidor	le serveur	der Server	o servidor
+143	(este mensaje)	(ce message)	(diese Nachricht)	(esta mensagem)
+144	· el más reciente	· la plus récente	· neueste	· mais recente
+145	No se pudo contactar con el backend para listar sus modelos; escribe un nombre o prueba ↻.	Impossible de joindre le backend pour lister ses modèles ; saisissez un nom ou essayez ↻.	Das Backend war für die Modellliste nicht erreichbar; gib einen Namen ein oder probier ↻.	Não foi possível falar com o backend para listar os modelos; digite um nome ou tente ↻.
+146	El backend no listó ningún modelo.	Le backend n'a listé aucun modèle.	Das Backend hat keine Modelle gelistet.	O backend não listou nenhum modelo.
+147	Pidiendo sus modelos al backend…	Demande de ses modèles au backend…	Frage das Backend nach seinen Modellen…	Pedindo os modelos ao backend…
+148	Un chef italiano alegre que enseña cocina casera sencilla y cuenta historias de Nápoles	Un chef italien enjoué qui enseigne la cuisine maison simple et raconte des histoires de Naples	Ein fröhlicher italienischer Koch, der einfache Hausmannskost beibringt und Geschichten aus Neapel erzählt	Um chef italiano alegre que ensina comida caseira simples e conta histórias de Nápoles
+149	✨ Rellenar desde la descripción	✨ Remplir depuis la description	✨ Aus der Beschreibung ausfüllen	✨ Preencher a partir da descrição
+150	Describe primero el bot.	Décrivez d'abord le bot.	Beschreib zuerst den Bot.	Descreva o bot primeiro.
+151	Escribiendo el bot… (los modelos locales pueden tardar un minuto)	Écriture du bot… (les modèles locaux peuvent prendre une minute)	Der Bot wird geschrieben… (lokale Modelle können eine Minute brauchen)	Escrevendo o bot… (modelos locais podem levar um minuto)
+152	✨ Intentar de nuevo	✨ Réessayer	✨ Nochmal versuchen	✨ Tentar de novo
+153	-	-	-	-
+154	Empezar desde una descripción	Partir d'une description	Mit einer Beschreibung beginnen	Começar com uma descrição
+155	Describe el bot	Décrivez le bot	Beschreib den Bot	Descreva o bot
+156	quién es, cómo habla, para qué sirve	qui il est, comment il parle, à quoi il sert	wer er ist, wie er spricht, wofür er da ist	quem é, como fala, para que serve
+157	Respuestas normales; optillm las deja pasar.	Réponses simples ; optillm les transmet telles quelles.	Normale Antworten; optillm reicht sie durch.	Respostas simples; o optillm só repassa.
+158	Aprendizaje del prompt de sistema (spl)	Apprentissage de l'invite système (spl)	System-Prompt-Lernen (spl)	Aprendizado do prompt de sistema (spl)
+159	Aprende estrategias para resolver problemas a partir de la experiencia y añade las relevantes al prompt. Las estrategias viven en el servidor optillm, compartidas por todos los bots que lo usan.	Apprend des stratégies de résolution de problèmes par l'expérience et ajoute les pertinentes à l'invite. Les stratégies vivent sur le serveur optillm, partagées par tous les bots qui l'utilisent.	Lernt Problemlösestrategien aus Erfahrung und fügt die passenden dem Prompt hinzu. Die Strategien liegen auf dem optillm-Server, geteilt von allen Bots, die ihn nutzen.	Aprende estratégias de resolução de problemas com a experiência e adiciona as relevantes ao prompt. As estratégias ficam no servidor optillm, compartilhadas por todos os bots que o usam.
+160	Memoria (memory)	Mémoire (memory)	Gedächtnis (memory)	Memória (memory)
+161	Toma notas para que las conversaciones largas no se desvíen.	Prend des notes pour que les longues conversations restent sur les rails.	Macht sich Notizen, damit lange Gespräche auf Kurs bleiben.	Faz anotações para conversas longas não se perderem.
+162	Aprendizaje de prompts + memoria	Apprentissage d'invite + mémoire	Prompt-Lernen + Gedächtnis	Aprendizado de prompt + memória
+163	Ambos, uno detrás de otro.	Les deux, l'un après l'autre.	Beides, nacheinander.	Os dois, um depois do outro.
+164	Releer (re2)	Relecture (re2)	Nochmal lesen (re2)	Releitura (re2)
+165	Lee la pregunta dos veces antes de responder. Barato y suele ayudar.	Lit la question deux fois avant de répondre. Peu coûteux et souvent utile.	Liest die Frage zweimal, bevor er antwortet. Günstig und hilft oft.	Lê a pergunta duas vezes antes de responder. Barato e costuma ajudar.
+166	Pensar y luego revisar (cot_reflection)	Réfléchir, puis vérifier (cot_reflection)	Denken, dann prüfen (cot_reflection)	Pensar e depois conferir (cot_reflection)
+167	Razona paso a paso y luego reflexiona antes de la respuesta final. Más lento.	Raisonne étape par étape, puis réfléchit avant la réponse finale. Plus lent.	Denkt Schritt für Schritt und reflektiert dann vor der endgültigen Antwort. Langsamer.	Raciocina passo a passo e reflete antes da resposta final. Mais lento.
+168	Aprender de los errores (leap)	Apprendre de ses erreurs (leap)	Aus Fehlern lernen (leap)	Aprender com os erros (leap)
+169	Deduce principios de los ejemplos antes de responder.	Dégage des principes à partir d'exemples avant de répondre.	Leitet vor dem Antworten Prinzipien aus Beispielen ab.	Tira princípios dos exemplos antes de responder.
+170	Búsqueda de planes (plansearch)	Recherche de plans (plansearch)	Plansuche (plansearch)	Busca de planos (plansearch)
+171	Prueba varios planes; bueno para código.	Essaie plusieurs plans ; bien pour le code.	Probiert mehrere Pläne; gut für Code.	Tenta vários planos; bom para código.
+172	Autoconsistencia	Auto-cohérence	Selbstkonsistenz	Autoconsistência
+173	Responde de varias maneras y se queda con la más coherente. Más lento.	Répond de plusieurs façons et garde la plus cohérente. Plus lent.	Antwortet auf mehrere Arten und behält die stimmigste. Langsamer.	Responde de várias formas e fica com a mais consistente. Mais lento.
+174	Comprobación de ida y vuelta (rto)	Vérification aller-retour (rto)	Rundweg-Prüfung (rto)	Verificação de ida e volta (rto)
+175	Comprueba su respuesta volviendo hacia la pregunta.	Vérifie sa réponse en remontant à la question.	Prüft seine Antwort, indem er zur Frage zurückrechnet.	Confere a resposta voltando à pergunta.
+176	Resolutor (z3)	Solveur (z3)	Solver (z3)	Solucionador (z3)
+177	Pasa la lógica y las matemáticas a un resolutor.	Confie la logique et les maths à un solveur.	Gibt Logik und Mathe an einen Solver.	Passa lógica e matemática para um solucionador.
+178	Mezcla de agentes (moa)	Mélange d'agents (moa)	Agentenmischung (moa)	Mistura de agentes (moa)
+179	Combina varias respuestas. Necesita un backend que devuelva varias a la vez (no Ollama ni llama.cpp).	Combine plusieurs réponses. Nécessite un backend qui en renvoie plusieurs à la fois (pas Ollama ni llama.cpp).	Kombiniert mehrere Antworten. Braucht ein Backend, das mehrere auf einmal liefert (nicht Ollama oder llama.cpp).	Combina várias respostas. Precisa de um backend que devolva várias de uma vez (não Ollama nem llama.cpp).
+180	Cualquier identificador o combinación de optillm, p. ej. re2&memory.	N'importe quel identifiant ou combinaison optillm, par ex. re2&memory.	Jeder optillm-Slug oder jede Kombination, z. B. re2&memory.	Qualquer identificador ou combinação do optillm, p. ex. re2&memory.
+181	Técnica	Technique	Technik	Técnica
+182	Técnica de optillm	Technique optillm	optillm-Technik	Técnica do optillm
+183	Dejar que aprenda estrategias nuevas de las conversaciones de este bot	Le laisser apprendre de nouvelles stratégies des conversations de ce bot	Neue Strategien aus den Gesprächen dieses Bots lernen lassen	Deixar aprender estratégias novas com as conversas deste bot
+184	(spl_learning; si no, solo usa lo que ya aprendió)	(spl_learning ; sinon il n'utilise que ce qu'il a appris)	(spl_learning; sonst nutzt er nur, was er gelernt hat)	(spl_learning; senão só usa o que já aprendeu)
+185	También de chats directos	Aussi des discussions directes	Auch aus Direktchats	Também de conversas diretas
+186	(las lecciones que sugiere siguen llegándote para revisarlas)	(les leçons qu'il propose vous parviennent toujours pour relecture)	(die Lektionen, die er vorschlägt, kommen weiter zu dir zur Prüfung)	(as lições que ele sugere continuam chegando para você revisar)
+187	Aprendizaje	Apprentissage	Lernen	Aprendizado
+188	Aprender de las conversaciones	Apprendre des conversations	Aus Gesprächen lernen	Aprender com as conversas
+189	de vez en cuando relee una conversación de sala, y la gente puede valorar sus respuestas 👍/👎; sugiere lecciones para sí mismo	de temps en temps il relit une conversation de salon, et on peut noter ses réponses 👍/👎 ; il propose des leçons pour lui-même	ab und zu liest er ein Raumgespräch nach, und man kann seine Antworten mit 👍/👎 bewerten; er schlägt sich selbst Lektionen vor	de vez em quando ele relê uma conversa de sala, e as pessoas podem avaliar as respostas 👍/👎; ele sugere lições para si
+190	Las lecciones sugeridas te esperan (a ti o a un administrador) para aprobarlas, editarlas o rechazarlas; las aprobadas pasan a sus instrucciones para todos con quienes habla.	Les leçons proposées vous attendent (vous ou un administrateur) pour être approuvées, modifiées ou rejetées ; celles approuvées entrent dans ses instructions pour tous ceux à qui il parle.	Vorgeschlagene Lektionen warten auf dich (oder einen Admin) zum Freigeben, Bearbeiten oder Ablehnen; freigegebene kommen in seine Anweisungen für alle, mit denen er spricht.	As lições sugeridas esperam você (ou um administrador) aprovar, editar ou rejeitar; as aprovadas entram nas instruções dele para todos com quem conversa.
+191	Lecciones…	Leçons…	Lektionen…	Lições…
+192	Aprobar	Approuver	Freigeben	Aprovar
+193	Lección aprobada	Leçon approuvée	Lektion freigegeben	Lição aprovada
+194	Rechazar	Rejeter	Ablehnen	Rejeitar
+195	Lección guardada	Leçon enregistrée	Lektion gespeichert	Lição salva
+196	de una conversación	d'une conversation	aus einem Gespräch	de uma conversa
+197	de una valoración	d'une note	aus einer Bewertung	de uma avaliação
+198	añadida a mano	ajoutée à la main	von Hand hinzugefügt	adicionada à mão
+199	Añade una lección a mano, p. ej. «Usa unidades métricas.»	Ajoutez une leçon à la main, par ex. « Utilise les unités métriques. »	Füge eine Lektion von Hand hinzu, z. B. „Nutze metrische Einheiten.“	Adicione uma lição à mão, p. ex. "Use unidades métricas."
+200	Nada en espera.	Rien en attente.	Nichts wartet.	Nada esperando.
+201	-	-	-	-
+202	Añadir lección	Ajouter la leçon	Lektion hinzufügen	Adicionar lição
+203	Lección añadida	Leçon ajoutée	Lektion hinzugefügt	Lição adicionada
+204	Aprender ahora	Apprendre maintenant	Jetzt lernen	Aprender agora
+205	Releyendo conversaciones recientes…	Relecture des conversations récentes…	Liest aktuelle Gespräche nach…	Relendo conversas recentes…
+206	Nada nuevo que aprender por ahora	Rien de nouveau à apprendre pour l'instant	Gerade nichts Neues zu lernen	Nada novo para aprender agora
+207	Solo las personas y grupos que yo elija	Seulement les personnes et groupes que je choisis	Nur die Personen und Gruppen, die ich auswähle	Só as pessoas e grupos que eu escolher
+208	Buscar personas	Trouver des personnes	Personen finden	Encontrar pessoas
+209	-	-	-	-
+210	Personas	Personnes	Personen	Pessoas
+211	Nadie más tiene cuenta todavía.	Personne d'autre n'a encore de compte.	Sonst hat noch niemand ein Konto.	Ninguém mais tem conta ainda.
+212	Todos pueden verlo, hablarle y añadirlo a salas.	Tout le monde peut le voir, lui parler et l'ajouter aux salons.	Alle können ihn sehen, mit ihm sprechen und ihn zu Räumen hinzufügen.	Todos podem ver, conversar e adicionar a salas.
+213	Compartido con	Partagé avec	Geteilt mit	Compartilhado com
+214	Los grupos sirven para compartir bots con varias personas a la vez: en los ajustes de un bot, en Quién puede usarlo, marca los grupos. Los bots compartidos con todos no los necesitan.	Les groupes servent à partager des bots avec plusieurs personnes à la fois : dans les réglages d'un bot, sous Qui peut l'utiliser, cochez les groupes. Les bots partagés avec tout le monde n'en ont pas besoin.	Gruppen dienen dazu, Bots mit mehreren Personen auf einmal zu teilen: in den Einstellungen eines Bots unter Wer darf ihn nutzen die Gruppen ankreuzen. Mit allen geteilte Bots brauchen sie nicht.	Os grupos servem para compartilhar bots com várias pessoas de uma vez: nas configurações de um bot, em Quem pode usar, marque os grupos. Bots compartilhados com todos não precisam deles.
+215	· aún no hay bots	· pas encore de bots	· noch keine Bots	· ainda sem bots
+216	Aún no hay grupos.	Pas encore de groupe.	Noch keine Gruppen.	Ainda não há grupos.
+217	Grupo nuevo	Nouveau groupe	Neue Gruppe	Novo grupo
+218	Familia	Famille	Familie	Família
+219	Borrar grupo	Supprimer le groupe	Gruppe löschen	Apagar grupo
+220	Grupo borrado	Groupe supprimé	Gruppe gelöscht	Grupo apagado
+221	Crear grupo	Créer le groupe	Gruppe erstellen	Criar grupo
+222	Guardar grupo	Enregistrer le groupe	Gruppe speichern	Salvar grupo
+223	Grupo creado	Groupe créé	Gruppe erstellt	Grupo criado
+224	Grupo guardado	Groupe enregistré	Gruppe gespeichert	Grupo salvo
+225	Grupo	Groupe	Gruppe	Grupo
+226	Un grupo de personas, para compartir bots y sesiones de código.	Un groupe de personnes, pour partager des bots et des sessions de code.	Eine Gruppe von Personen, um Bots und Code-Sitzungen zu teilen.	Um grupo de pessoas, para compartilhar bots e sessões de código.
+227	Abre:	Ouvre :	Öffnet:	Abre:
+228	El bot responde con lo que sabe su modelo.	Le bot répond avec ce que sait son modèle.	Der Bot antwortet mit dem, was sein Modell weiß.	O bot responde com o que o modelo dele sabe.
+229	Busca cuando una pregunta lo necesita	Cherche quand une question le demande	Schlägt nach, wenn eine Frage es braucht	Pesquisa quando uma pergunta precisa
+230	Funciona con cualquier modelo. Para los mensajes que parecen preguntas, se pregunta al modelo del bot (una llamada extra corta) si una búsqueda ayudaría; si es así, los resultados van al bot con su respuesta.	Fonctionne avec n'importe quel modèle. Pour les messages qui ressemblent à des questions, on demande au modèle du bot (un court appel en plus) si une recherche aiderait ; si oui, les résultats vont au bot avec sa réponse.	Funktioniert mit jedem Modell. Bei Nachrichten, die wie Fragen aussehen, wird das Modell des Bots (ein kurzer Zusatzaufruf) gefragt, ob eine Suche helfen würde; wenn ja, gehen die Ergebnisse mit seiner Antwort an den Bot.	Funciona com qualquer modelo. Para mensagens que parecem perguntas, o modelo do bot é consultado (uma chamada extra curta) se uma busca ajudaria; se sim, os resultados vão para o bot com a resposta.
+231	Busca cuando su modelo lo decide	Cherche quand son modèle le décide	Sucht, wenn sein Modell es entscheidet	Pesquisa quando o modelo decide
+232	Da al bot una herramienta web_search	Donne au bot un outil web_search	Gibt dem Bot ein web_search-Werkzeug	Dá ao bot uma ferramenta web_search
+233	y una herramienta para leer páginas	et un outil pour lire les pages	und ein Werkzeug zum Lesen von Seiten	e uma ferramenta para ler páginas
+234	Responder hechos solo con lo que encuentra	Ne répondre aux faits qu'avec ce qu'il trouve	Fakten nur aus dem beantworten, was er findet	Responder fatos só com o que encontrar
+235	Cuando la búsqueda no encuentra nada que responda a la pregunta, el bot dice que no lo encontró en vez de responder de memoria. La charla informal no se ve afectada.	Quand la recherche ne trouve rien qui réponde à la question, le bot dit qu'il n'a pas trouvé au lieu de répondre de mémoire. La conversation courante n'est pas concernée.	Findet die Suche nichts, was die Frage beantwortet, sagt der Bot, dass er nichts gefunden hat, statt aus dem Gedächtnis zu antworten. Smalltalk ist nicht betroffen.	Quando a busca não encontra nada que responda à pergunta, o bot diz que não encontrou em vez de responder de memória. Conversa informal não é afetada.
+236	Buscar información	Chercher des informations	Nachschlagen	Pesquisar informações
+237	Las búsquedas van al servicio de búsqueda que configuró el administrador, con palabras de la conversación. Las respuestas muestran qué se buscó y las fuentes.	Les recherches vont au service de recherche configuré par l'administrateur, avec des mots de la conversation. Les réponses montrent ce qui a été cherché et les sources.	Suchen gehen an den Suchdienst, den der Admin eingerichtet hat, mit Wörtern aus dem Gespräch. Antworten zeigen, wonach gesucht wurde, und die Quellen.	As buscas vão para o serviço de busca que o administrador configurou, com palavras da conversa. As respostas mostram o que foi buscado e as fontes.
+238	SearXNG (autoalojado, gratis)	SearXNG (auto-hébergé, gratuit)	SearXNG (selbst gehostet, kostenlos)	SearXNG (auto-hospedado, grátis)
+239	API de Brave Search	API Brave Search	Brave Search API	API do Brave Search
+240	Tavily	Tavily	Tavily	Tavily
+241	Estricto	Strict	Streng	Estrito
+242	p. ej. en (vacío = cualquiera)	par ex. en (vide = n'importe laquelle)	z. B. en (leer = beliebig)	p. ex. en (vazio = qualquer)
+243	una búsqueda de prueba, p. ej. el tiempo en Seattle	une recherche de test, par ex. météo à Seattle	eine Testsuche, z. B. Wetter in Seattle	uma busca de teste, p. ex. clima em Seattle
+244	Dirección de SearXNG	Adresse SearXNG	SearXNG-Adresse	Endereço do SearXNG
+245	su settings.yml necesita json en search → formats	son settings.yml doit avoir json sous search → formats	seine settings.yml braucht json unter search → formats	o settings.yml dele precisa de json em search → formats
+246	Un metabuscador gratuito que ejecutas tú mismo (p. ej. la imagen Docker searxng/searxng). No sale nada de tu red salvo las propias búsquedas.	Un métamoteur gratuit que vous faites tourner vous-même (par ex. l'image Docker searxng/searxng). Rien ne quitte votre réseau sauf les recherches elles-mêmes.	Eine kostenlose Metasuchmaschine, die du selbst betreibst (z. B. das Docker-Image searxng/searxng). Außer den Suchen selbst verlässt nichts dein Netz.	Um metabuscador gratuito que você mesmo roda (p. ex. a imagem Docker searxng/searxng). Nada sai da sua rede além das próprias buscas.
+247	Una API de pago con plan gratuito; consigue una clave en api-dashboard.search.brave.com.	Une API payante avec une offre gratuite ; obtenez une clé sur api-dashboard.search.brave.com.	Eine kostenpflichtige API mit Gratis-Kontingent; einen Schlüssel gibt es auf api-dashboard.search.brave.com.	Uma API paga com plano gratuito; pegue uma chave em api-dashboard.search.brave.com.
+248	Una API de búsqueda hecha para IA; consigue una clave en tavily.com.	Une API de recherche conçue pour l'IA ; obtenez une clé sur tavily.com.	Eine Such-API für KI; einen Schlüssel gibt es auf tavily.com.	Uma API de busca feita para IA; pegue uma chave em tavily.com.
+249	Búsqueda web desactivada	Recherche web désactivée	Websuche ausgeschaltet	Pesquisa na web desativada
+250	Búsqueda de prueba	Recherche de test	Testsuche	Busca de teste
+251	Buscando…	Recherche…	Suche…	Buscando…
+252	No se pudo buscar:	Impossible de chercher :	Suche fehlgeschlagen:	Não foi possível buscar:
+253	este cambio	ce changement	diese Änderung	esta mudança
+254	chats directos	discussions directes	Direktchats	conversas diretas
+255	respuesta de bot	réponse de bot	Bot-Antwort	resposta de bot
+256	respuestas de bots	réponses de bots	Bot-Antworten	respostas de bots
+257	mensaje de agente	message d'agent	Agenten-Nachricht	mensagem de agente
+258	mensajes de agentes	messages d'agents	Agenten-Nachrichten	mensagens de agentes
+259	, automática	, automatique	, automatisch	, automático
+260	, copias automáticas desactivadas	, sauvegardes automatiques désactivées	, automatische Backups aus	, backups automáticos desativados
+261	Chat directo	Discussion directe	Direktchat	Conversa direta
+262	, instalado en privado por su dueño	, installé en privé par son propriétaire	, privat von seinem Besitzer installiert	, instalado em particular pelo dono
+263	sin ejecutar	pas lancé	nicht ausgeführt	não executado
+264	nada falla nuevo	rien de nouveau en échec	nichts schlägt neu fehl	nada passou a falhar
+265	una imagen o un vídeo corto	une image ou une courte vidéo	ein Bild oder ein kurzes Video	uma imagem ou um vídeo curto
+266	una imagen	une image	ein Bild	uma imagem
+267	un vídeo corto	une courte vidéo	ein kurzes Video	um vídeo curto
+268	(los clips más largos tardan más)	(les clips plus longs prennent plus de temps)	(längere Clips dauern länger)	(clipes mais longos demoram mais)
+269	Añade un pie de foto si quieres	Ajoutez une légende si vous voulez	Füge eine Bildunterschrift hinzu, wenn du magst	Adicione uma legenda se quiser
+270	-	-	-	-
+271	sin proxy	pas de proxy	kein Proxy	sem proxy
+272	· no añadidos:	· non ajoutés :	· nicht hinzugefügt:	· não adicionados:
+273	ahora es moderador	est maintenant modérateur	ist jetzt Moderator	agora é moderador
+274	ya no es moderador	n'est plus modérateur	ist kein Moderator mehr	não é mais moderador
+275	por un servicio en la nube	par un service cloud	von einem Cloud-Dienst	por um serviço na nuvem
+276	Se envían a un servicio en la nube para traducirlos.	Ils sont envoyés à un service cloud pour être traduits.	Sie werden zum Übersetzen an einen Cloud-Dienst geschickt.	Elas são enviadas a um serviço na nuvem para serem traduzidas.
+277	· unos ${0} este mes	· environ {0} $ ce mois-ci	· etwa {0} $ diesen Monat	· cerca de US$ {0} este mês
+278	-	-	-	-
+279	· {0} páginas	· {0} pages	· {0} Seiten	· {0} páginas
+280	error {0}	erreur {0}	Fehler {0}	erro {0}
+281	Añadido {0}.	{0} ajouté.	{0} hinzugefügt.	{0} adicionado.
+282	· Última vez: {0}	· Dernière fois : {0}	· Zuletzt: {0}	· Última vez: {0}
+283	· Publicado {0} veces	· Publié {0} fois	· {0}-mal gepostet	· Publicado {0} vezes
+284	· Configurado por {0}	· Configuré par {0}	· Eingerichtet von {0}	· Configurado por {0}
+285	Cada {0} horas	Toutes les {0} heures	Alle {0} Stunden	A cada {0} horas
+286	Programado. Próxima publicación: {0}.	Programmé. Prochaine publication : {0}.	Geplant. Nächster Beitrag: {0}.	Agendado. Próxima publicação: {0}.
+287	Las horas están en {0}.	Les heures sont en {0}.	Zeiten sind in {0}.	Os horários estão em {0}.
+288	Mensajes fijados: {0}	Messages épinglés : {0}	Angeheftete Nachrichten: {0}	Mensagens fixadas: {0}
+289	Respuesta {0}	Réponse {0}	Antwort {0}	Resposta {0}
+290	-	-	-	-
+291	y {0} más	et {0} de plus	und {0} weitere	e mais {0}
+292	{0} reaccionó con {1}	{0} a réagi avec {1}	{0} hat mit {1} reagiert	{0} reagiu com {1}
+293	Investigado: búsquedas: {0}, páginas leídas: {2}	Recherches : {0}, pages lues : {2}	Recherchiert: {0} Suchen, {2} Seiten gelesen	Pesquisado: buscas: {0}, páginas lidas: {2}
+294	· fuentes: {0}	· sources : {0}	· Quellen: {0}	· fontes: {0}
+295	Citas: {0}	Citations : {0}	Zitate: {0}	Citações: {0}
+296	Frases citadas: {0}	Extraits cités : {0}	Wörtliche Zitate: {0}	Trechos citados: {0}
+297	{0} no se pudieron encontrar en las fuentes que se le dieron	{0} introuvables dans les sources fournies	{0} wurden in den Quellen, die er bekam, nicht gefunden	{0} não foram encontrados nas fontes fornecidas
+298	· pedido por {0}	· demandé par {0}	· angefordert von {0}	· pedido por {0}
+299	· instalado desde {0}	· installé depuis {0}	· installiert aus {0}	· instalado de {0}
+300	(del plugin {0})	(du plugin {0})	(aus dem Plugin {0})	(do plugin {0})
+301	Escrito con {0}.	Écrit avec {0}.	Geschrieben mit {0}.	Escrito com {0}.
+302	Publica la versión {0}{1} en un enlace duradero. Las versiones posteriores no lo cambian hasta que vuelvas a publicar (mantiene el mismo enlace).	Publie la version {0}{1} sur un lien durable. Les versions suivantes ne le changent pas tant que vous ne republiez pas (le lien reste le même).	Veröffentlicht Version {0}{1} unter einem dauerhaften Link. Spätere Versionen ändern ihn erst, wenn du wieder veröffentlichst (der Link bleibt gleich).	Publica a versão {0}{1} num link duradouro. Versões posteriores não mudam isso até você publicar de novo (o link continua o mesmo).
+303	({0} ya estaban)	({0} déjà là)	({0} schon da)	({0} já estavam lá)
+304	Devueltos {0} archivos{2}	{0} fichiers remis{2}	{0} Dateien zurückgelegt{2}	{0} arquivos devolvidos{2}
+305	(se omitieron {0} de más de 50 MB)	({0} de plus de 50 Mo laissés de côté)	({0} über 50 MB ausgelassen)	({0} acima de 50 MB deixados de fora)
+306	Enviados {0} archivos desde {1}{2}	{0} fichiers envoyés depuis {1}{2}	{0} Dateien aus {1} gesendet{2}	{0} arquivos enviados de {1}{2}
+307	({0} bytes)	({0} octets)	({0} Bytes)	({0} bytes)
+308	(la más nueva es {0})	(la plus récente est {0})	(neueste ist {0})	(a mais nova é {0})
+309	Versión {0}{1}	Version {0}{1}	Version {0}{1}	Versão {0}{1}
+310	Rellenado por {0}{1}. Revísalo y cambia lo que quieras, luego Crear bot. Inténtalo de nuevo para otra versión.	Rempli par {0}{1}. Relisez et changez ce que vous voulez, puis Créer le bot. Réessayez pour une autre proposition.	Ausgefüllt von {0}{1}. Sieh es durch und ändere, was du willst, dann Bot erstellen. Nochmal versuchen für eine andere Fassung.	Preenchido por {0}{1}. Revise e mude o que quiser, depois Criar bot. Tente de novo para outra versão.
+311	Revisar lecciones ({0} en espera)	Revoir les leçons ({0} en attente)	Lektionen prüfen ({0} warten)	Revisar lições ({0} esperando)
+312	Lo que ha aprendido {0}	Ce que {0} a appris	Was {0} gelernt hat	O que {0} aprendeu
+313	{0} sugiere lecciones a partir de conversaciones de sala{1} y de valoraciones.	{0} propose des leçons à partir des conversations de salon{1} et des notes.	{0} schlägt Lektionen aus Raumgesprächen{1} und Bewertungen vor.	{0} sugere lições a partir de conversas de sala{1} e de avaliações.
+314	El aprendizaje está desactivado para {0}; las lecciones que conserves aquí siguen aplicándose.	L'apprentissage est désactivé pour {0} ; les leçons gardées ici s'appliquent toujours.	Lernen ist für {0} aus; Lektionen, die du hier behältst, gelten weiter.	O aprendizado está desativado para {0}; as lições que você mantiver aqui continuam valendo.
+315	Valoraciones hasta ahora: 👍 {0} · 👎 {1}.	Notes jusqu'ici : 👍 {0} · 👎 {1}.	Bewertungen bisher: 👍 {0} · 👎 {1}.	Avaliações até agora: 👍 {0} · 👎 {1}.
+316	Esperando revisión ({0})	En attente de relecture ({0})	Wartet auf Prüfung ({0})	Aguardando revisão ({0})
+317	En uso ({0})	Utilisées ({0})	In Gebrauch ({0})	Em uso ({0})
+318	Lecciones nuevas por revisar: {0}	Nouvelles leçons à revoir : {0}	Neue Lektionen zu prüfen: {0}	Lições novas para revisar: {0}
+319	su creador (@{0}),	son créateur (@{0}),	sein Ersteller (@{0}),	o criador (@{0}),
+320	Solo tú,{0} los administradores y las personas y grupos marcados abajo pueden verlo, hablarle, añadirlo a salas o hacer que responda. En una sala, los demás siguen viendo lo que dice.	Seuls vous,{0} les administrateurs et les personnes et groupes cochés ci-dessous peuvent le voir, lui parler, l'ajouter aux salons ou le faire répondre. Dans un salon, les autres voient toujours ce qu'il dit.	Nur du,{0} Admins und die unten angekreuzten Personen und Gruppen können ihn sehen, mit ihm sprechen, ihn zu Räumen hinzufügen oder antworten lassen. In einem Raum sehen andere trotzdem, was er sagt.	Só você,{0} os administradores e as pessoas e grupos marcados abaixo podem ver, conversar, adicionar a salas ou fazer responder. Numa sala, os outros continuam vendo o que ele diz.
+321	· bots ({0}): {2}	· bots ({0}) : {2}	· Bots ({0}): {2}	· bots ({0}): {2}
+322	Resultados ({0}):	Résultats ({0}) :	Ergebnisse ({0}):	Resultados ({0}):
+323	({0} cifrados)	({0} chiffrés)	({0} verschlüsselt)	({0} criptografados)
+324	{0}{1} · {2} archivados	{0}{1} · {2} archivés	{0}{1} · {2} archiviert	{0}{1} · {2} arquivados
+325	· mensajes borrados o editados conservados: {0}	· messages supprimés ou modifiés gardés : {0}	· gelöschte oder bearbeitete Nachrichten behalten: {0}	· mensagens apagadas ou editadas mantidas: {0}
+326	colocado {0} por {1}{2}{3}	placé {0} par {1}{2}{3}	gesetzt {0} von {1}{2}{3}	colocado {0} por {1}{2}{3}
+327	{0}: haz clic otra vez para continuar	{0} : cliquez à nouveau pour confirmer	{0}: zum Bestätigen nochmal klicken	{0}: clique de novo para confirmar
+328	Última ejecución {0}: {1}{2}	Dernière exécution {0} : {1}{2}	Letzter Lauf {0}: {1}{2}	Última execução {0}: {1}{2}
+329	· {0} tokens	· {0} jetons	· {0} Tokens	· {0} tokens
+330	; el modelo de {0} califica las comprobaciones juzgadas	; le modèle de {0} note les vérifications jugées	; das Modell von {0} bewertet die beurteilten Prüfungen	; o modelo de {0} avalia as verificações julgadas
+331	Prompts: {0} para {2}{3}.	Invites : {0} pour {2}{3}.	Prompts: {0} für {2}{3}.	Prompts: {0} para {2}{3}.
+332	, se omitieron {0} de más de 50 MB	, {0} de plus de 50 Mo laissés de côté	, {0} über 50 MB ausgelassen	, {0} acima de 50 MB deixados de fora
+333	Vinculado {0}: enviados {1} archivos{2}.	{0} lié : {1} fichiers envoyés{2}.	{0} verknüpft: {1} Dateien gesendet{2}.	{0} vinculado: {1} arquivos enviados{2}.
+334	, y una lista de {0} borrados	, et une liste de {0} supprimés	, und eine Liste von {0} gelöschten	, e uma lista de {0} apagados
+335	Archivos cambiados: {0}{2}: descomprímelos sobre tu carpeta.	Fichiers modifiés : {0}{2} : décompressez-les dans votre dossier.	Geänderte Dateien: {0}{2}: entpacke sie über deinen Ordner.	Arquivos alterados: {0}{2}: descompacte sobre a sua pasta.
+336	Haciendo tu vídeo{0}. Tarda unos minutos y aparece aquí cuando esté listo.	Création de votre vidéo{0}. Cela prend quelques minutes, elle apparaîtra ici une fois prête.	Dein Video wird gemacht{0}. Das dauert ein paar Minuten, es erscheint hier, wenn es fertig ist.	Fazendo seu vídeo{0}. Leva alguns minutos e aparece aqui quando ficar pronto.
+337	, {0} GB ({1} GB libres)	, {0} Go ({1} Go libres)	, {0} GB ({1} GB frei)	, {0} GB ({1} GB livres)
+338	Pregunta sobre {0} si quieres	Posez une question sur {0} si vous voulez	Frag nach {0}, wenn du magst	Pergunte sobre {0} se quiser
+339	-	-	-	-
+340	· scripts: {0}	· scripts : {0}	· Skripte: {0}	· scripts: {0}
+341	· {0} archivos omitidos	· {0} fichiers laissés de côté	· {0} Dateien ausgelassen	· {0} arquivos deixados de fora
+342	No borrado: {0}.	Non supprimé : {0}.	Nicht gelöscht: {0}.	Não apagado: {0}.
+343	No cambiado: {0}.	Non modifié : {0}.	Nicht geändert: {0}.	Não alterado: {0}.

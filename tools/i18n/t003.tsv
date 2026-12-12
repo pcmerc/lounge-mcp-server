@@ -1,0 +1,300 @@
+900	Enlaces en sus respuestas	Liens dans ses réponses	Links in seinen Antworten	Links nas respostas
+901	Volver a listar los archivos de modelo en la máquina de ComfyUI	Relister les fichiers de modèle sur la machine ComfyUI	Die Modelldateien auf dem ComfyUI-Rechner neu auflisten	Listar de novo os arquivos de modelo na máquina do ComfyUI
+902	Escuchar	Écouter	Anhören	Ouvir
+903	Página de la sesión en vivo	Page de la session en direct	Live-Sitzungsseite	Página da sessão ao vivo
+904	Llama	Llama	Llama	Llama
+905	LoRA	LoRA	LoRA	LoRA
+906	LoRAs	LoRA	LoRAs	LoRAs
+907	Cargando ejecuciones…	Chargement des exécutions…	Läufe werden geladen…	Carregando execuções…
+908	Cargando habilidades…	Chargement des compétences…	Skills werden geladen…	Carregando habilidades…
+909	Cargando voces…	Chargement des voix…	Stimmen werden geladen…	Carregando vozes…
+910	Cargando…	Chargement…	Wird geladen…	Carregando…
+911	Bloquear este dispositivo	Verrouiller cet appareil	Dieses Gerät sperren	Bloquear este dispositivo
+912	Pelo largo y oscuro, ojos verdes, pecas, normalmente con un vestido de lino	Longs cheveux bruns, yeux verts, taches de rousseur, souvent en robe d'été en lin	Lange dunkle Haare, grüne Augen, Sommersprossen, meist im Leinenkleid	Cabelo longo e escuro, olhos verdes, sardas, geralmente com um vestido de linho
+913	Comando más largo (segundos)	Commande la plus longue (secondes)	Längster Befehl (Sekunden)	Comando mais longo (segundos)
+914	Lo más largo que se puede pedir	Le plus long qu'on puisse demander	Das Längste, was man anfordern kann	O mais longo que se pode pedir
+915	Ver	Voir	Ansehen	Ver
+916	Buscando archivos de modelo…	Recherche des fichiers de modèle…	Suche nach Modelldateien…	Procurando arquivos de modelo…
+917	Buscando modelos en el servidor…	Recherche des modèles sur le serveur…	Suche nach Modellen auf dem Server…	Procurando modelos no servidor…
+918	Parece correcto.	Ça semble bon.	Sieht gut aus.	Parece certo.
+919	Lounge	Lounge	Lounge	Lounge
+920	Lounge Code da a una conversación un contenedor Docker donde personas y bots con la habilidad Code ejecutan comandos sobre un código.	Lounge Code donne à une conversation un conteneur Docker où les personnes et les bots ayant la compétence Code exécutent des commandes sur une base de code.	Lounge Code gibt einem Gespräch einen Docker-Container, in dem Personen und Bots mit dem Code-Skill Befehle auf einer Codebasis ausführen.	O Lounge Code dá a uma conversa um contêiner Docker onde pessoas e bots com a habilidade Code rodam comandos numa base de código.
+921	Grupo del Lounge	Groupe du Lounge	Lounge-Gruppe	Grupo do Lounge
+922	MB de texto que pueden ocupar sus instalaciones privadas (las de administradores no cuentan)	Mo de texte que leurs installations privées peuvent contenir (celles des administrateurs ne comptent pas)	MB Text, die ihre privaten Installationen belegen dürfen (Installationen von Admins zählen nicht)	MB de texto que as instalações privadas podem ocupar (as de administradores não contam)
+923	Servidor MCP	Serveur MCP	MCP-Server	Servidor MCP
+924	Servidor MCP añadido. Actívalo en el editor de un bot.	Serveur MCP ajouté. Activez-le dans l'éditeur d'un bot.	MCP-Server hinzugefügt. Schalte ihn im Editor eines Bots ein.	Servidor MCP adicionado. Ative no editor de um bot.
+925	Servidor MCP borrado	Serveur MCP supprimé	MCP-Server gelöscht	Servidor MCP apagado
+926	Servidor MCP guardado	Serveur MCP enregistré	MCP-Server gespeichert	Servidor MCP salvo
+927	Servidores MCP	Serveurs MCP	MCP-Server	Servidores MCP
+928	Hecho	Fait	Erstellt	Feito
+929	Hacer una copia de seguridad ahora	Faire une sauvegarde maintenant	Jetzt ein Backup machen	Fazer um backup agora
+930	Hacer una versión de chat	Faire une version de discussion	Eine Chat-Version erstellen	Fazer uma versão de chat
+931	Generar un código nuevo	Générer un nouveau code	Einen neuen Code erstellen	Gerar um novo código
+932	Hacer un vídeo corto	Faire une courte vidéo	Ein kurzes Video machen	Fazer um vídeo curto
+933	Crear un token	Créer un jeton	Ein Token erstellen	Criar um token
+934	Hacer un vídeo	Faire une vidéo	Ein Video machen	Fazer um vídeo
+935	Hacer administrador	Nommer administrateur	Zum Admin machen	Tornar administrador
+936	Hacer otro	En faire un autre	Noch eins machen	Fazer outro
+937	Crea primero grupos (Personas y acceso → Grupos).	Créez d'abord des groupes (Personnes et accès → Groupes).	Erstelle zuerst Gruppen (Personen & Zugriff → Gruppen).	Crie grupos primeiro (Pessoas e acesso → Grupos).
+938	Hacerlo	Le faire	Erstellen	Fazer
+939	Hacer moderador	Nommer modérateur	Zum Moderator machen	Tornar moderador
+940	Generar códigos nuevos	Générer de nouveaux codes	Neue Codes erstellen	Gerar novos códigos
+941	Dejar la sala de solo lectura para todos; se puede reabrir	Mettre le salon en lecture seule pour tout le monde ; il peut être rouvert	Den Raum für alle schreibgeschützt machen; er kann wieder geöffnet werden	Deixar a sala somente leitura para todos; pode ser reaberta
+942	Crear el token	Créer le jeton	Token erstellen	Criar o token
+943	Hacerle administrador	En faire un administrateur	Zum Admin machen	Tornar administrador
+944	Hacer vídeo	Faire la vidéo	Video machen	Fazer vídeo
+945	Hace un vídeo	Fait une vidéo	Macht ein Video	Faz um vídeo
+946	Haciendo una copia de seguridad…	Sauvegarde en cours…	Backup wird erstellt…	Fazendo backup…
+947	Haciendo una muestra…	Création d'un échantillon…	Probe wird erstellt…	Fazendo uma amostra…
+948	Hacer archivos	Créer des fichiers	Dateien erstellen	Criar arquivos
+949	Hacer imágenes y clips, y mirar fotos.	Créer des images et des clips, et regarder des photos.	Bilder und Clips machen und Fotos ansehen.	Fazer imagens e clipes, e ver fotos.
+950	Gestionar	Gérer	Verwalten	Gerenciar
+951	Asocia grupos del proveedor con grupos del Lounge. En cada inicio de sesión, las personas se añaden o quitan de los grupos asociados para coincidir con el proveedor. Los grupos que no asocies no se tocan, y el proveedor nunca puede hacer administrador a nadie.	Associez des groupes du fournisseur à des groupes du Lounge. À chaque connexion, les personnes sont ajoutées ou retirées des groupes associés pour correspondre au fournisseur. Les groupes non associés ne sont pas touchés, et le fournisseur ne peut jamais nommer quelqu'un administrateur.	Ordne Gruppen beim Anbieter Lounge-Gruppen zu. Bei jeder Anmeldung werden Personen den zugeordneten Gruppen hinzugefügt oder daraus entfernt, passend zum Anbieter. Nicht zugeordnete Gruppen bleiben unberührt, und der Anbieter kann nie jemanden zum Admin machen.	Associe grupos do provedor a grupos do Lounge. A cada login, as pessoas são adicionadas ou removidas dos grupos associados para bater com o provedor. Grupos não associados não são mexidos, e o provedor nunca pode tornar alguém administrador.
+952	Marcarlo como confirmado	Le marquer comme confirmé	Als bestätigt markieren	Marcar como confirmado
+953	Marcar enlaces que no se verifican (⚠)	Signaler les liens qui ne se vérifient pas (⚠)	Links markieren, die sich nicht bestätigen lassen (⚠)	Marcar links que não se confirmam (⚠)
+954	Como el sistema	Comme le système	Wie das System	Igual ao sistema
+955	Coincide con el patrón	Correspond au motif	Passt zum Muster	Corresponde ao padrão
+956	Asunto	Affaire	Angelegenheit	Assunto
+957	Mcp	Mcp	Mcp	Mcp
+958	Medios y voz	Médias et voix	Medien & Sprache	Mídia e voz
+959	Mediano	Moyen	Mittel	Médio
+960	Miembros	Membres	Mitglieder	Membros
+961	Memoria (MB)	Mémoire (Mo)	Speicher (MB)	Memória (MB)
+962	Menciones y respuestas	Mentions et réponses	Erwähnungen & Antworten	Menções e respostas
+963	Menciones y respuestas	Mentions et réponses	Erwähnungen & Antworten	Menções e respostas
+964	Menciones y respuestas	Mentions et réponses	Erwähnungen und Antworten	Menções e respostas
+965	Menciones tuyas, respuestas en hilos que empezaste y reacciones a tus mensajes, de todas tus conversaciones.	Les mentions de vous, les réponses dans les fils que vous avez lancés et les réactions à vos messages, dans toutes vos conversations.	Erwähnungen von dir, Antworten in Threads, die du begonnen hast, und Reaktionen auf deine Nachrichten, aus all deinen Gesprächen.	Menções a você, respostas em tópicos que você começou e reações às suas mensagens, de todas as suas conversas.
+966	Mensaje	Message	Nachricht	Mensagem
+967	Escribir a un bot	Écrire à un bot	Einem Bot schreiben	Mandar mensagem a um bot
+968	Escribir al bot	Écrire au bot	Dem Bot schreiben	Mandar mensagem ao bot
+969	Los mensajes se guardan para siempre	Les messages sont gardés pour toujours	Nachrichten werden für immer behalten	As mensagens são mantidas para sempre
+970	Los mensajes cifrados para tu clave antigua habrá que volver a compartirlos. Haz clic otra vez	Les messages chiffrés pour votre ancienne clé devront être repartagés. Cliquez à nouveau	Nachrichten, die für deinen alten Schlüssel verschlüsselt sind, müssen neu geteilt werden. Noch einmal klicken	As mensagens criptografadas para sua chave antiga vão precisar ser compartilhadas de novo. Clique de novo
+971	Mensajes de contexto	Messages de contexte	Nachrichten als Kontext	Mensagens de contexto
+972	Mensajes hoy	Messages aujourd'hui	Nachrichten heute	Mensagens hoje
+973	Los mensajes con estas palabras, en conversaciones en las que estás, aparecen en Menciones y respuestas. Hasta 20, separadas por comas. Nunca en chats cifrados.	Les messages contenant ces mots, dans vos conversations, apparaissent dans Mentions et réponses. Jusqu'à 20, séparés par des virgules. Jamais dans les discussions chiffrées.	Nachrichten mit diesen Wörtern in Gesprächen, in denen du bist, erscheinen unter Erwähnungen & Antworten. Bis zu 20, durch Kommas getrennt. Nie in verschlüsselten Chats.	Mensagens com estas palavras, em conversas de que você participa, aparecem em Menções e respostas. Até 20, separadas por vírgulas. Nunca em conversas criptografadas.
+974	Mensajes, últimos 30 días	Messages, 30 derniers jours	Nachrichten, letzte 30 Tage	Mensagens, últimos 30 dias
+975	El servidor en tiempo real de Microsoft VibeVoice (VibeVoice-Realtime-0.5B): usa la dirección de su página web. Sus voces se llaman como en-Carter_man; hay más idiomas en su paquete experimental de voces. Una GPU lo hace lo bastante rápido.	Le serveur temps réel de Microsoft VibeVoice (VibeVoice-Realtime-0.5B) : utilisez l'adresse de sa page web. Ses voix se nomment comme en-Carter_man ; d'autres langues viennent avec son pack de voix expérimental. Un GPU le rend assez rapide.	Der Echtzeitserver von Microsoft VibeVoice (VibeVoice-Realtime-0.5B): nutze die Adresse seiner Webseite. Seine Stimmen heißen etwa en-Carter_man; weitere Sprachen kommen mit dem experimentellen Stimmpaket. Mit einer GPU ist er schnell genug.	O servidor em tempo real do Microsoft VibeVoice (VibeVoice-Realtime-0.5B): use o endereço da página dele. As vozes têm nomes como en-Carter_man; mais idiomas vêm com o pacote experimental de vozes. Uma GPU o deixa rápido o bastante.
+976	Mistral	Mistral	Mistral	Mistral
+977	Modo:	Mode :	Modus:	Modo:
+978	Modelo	Modèle	Modell	Modelo
+979	Modelo	Modèle	Modell	Modelo
+980	Archivos de modelo	Fichiers de modèle	Modelldateien	Arquivos de modelo
+981	Nombre del modelo	Nom du modèle	Modellname	Nome do modelo
+982	Proveedores de modelos	Fournisseurs de modèles	Modellanbieter	Provedores de modelos
+983	Tokens de modelo hoy	Jetons de modèle aujourd'hui	Modell-Tokens heute	Tokens de modelo hoje
+984	Modelo:	Modèle :	Modell:	Modelo:
+985	Modelos	Modèles	Modelle	Modelos
+986	Los modelos se inventan direcciones web. Los enlaces de una búsqueda web se mantienen; los demás se comprueban si la búsqueda web está configurada, y el ajuste estricto omite los que no llevan a una página real.	Les modèles inventent des adresses web. Les liens issus d'une recherche web sont gardés ; les autres sont vérifiés quand la recherche web est configurée, et le réglage strict exclut ceux qui ne mènent pas à une vraie page.	Modelle erfinden Webadressen. Links aus einer Websuche bleiben; andere werden geprüft, wenn die Websuche eingerichtet ist, und die strenge Einstellung lässt alle weg, die nicht zu einer echten Seite führen.	Os modelos inventam endereços web. Links de uma pesquisa na web são mantidos; os outros são verificados quando a pesquisa está configurada, e a opção estrita deixa de fora os que não levam a uma página real.
+987	Modelos disponibles	Modèles proposés	Angebotene Modelle	Modelos oferecidos
+988	Moderar	Modérer	Moderieren:	Moderar
+989	Monitorización	Supervision	Monitoring	Monitoramento
+990	Más valores predeterminados	Plus de valeurs par défaut	Weitere Standardwerte	Mais padrões
+991	Hay más archivos de los mostrados.	Il y a plus de fichiers qu'affiché.	Mehr Dateien als angezeigt.	Há mais arquivos do que os mostrados.
+992	Más opciones	Plus d'options	Weitere Optionen	Mais opções
+993	La mayoría de modelos ajustados de Hugging Face usan ChatML. Si la ficha del modelo muestra [INST], elige Mistral; los modelos Llama 3 y Gemma usan el suyo. ¿No estás seguro? Prueba ChatML y haz una pregunta a un bot: una respuesta que se detiene significa que es el correcto.	La plupart des modèles affinés sur Hugging Face utilisent ChatML. Si la fiche du modèle montre [INST], choisissez Mistral ; les modèles Llama 3 et Gemma ont le leur. Pas sûr ? Essayez ChatML et posez une question à un bot : une réponse qui s'arrête veut dire que c'est le bon.	Die meisten feinabgestimmten Modelle auf Hugging Face nutzen ChatML. Zeigt die Modellkarte [INST], wähle Mistral; Llama-3- und Gemma-Modelle nutzen ihr eigenes. Unsicher? Probier ChatML und stell einem Bot eine Frage: eine Antwort, die aufhört, heißt, es passt.	A maioria dos modelos ajustados do Hugging Face usa ChatML. Se a ficha do modelo mostrar [INST], escolha Mistral; os modelos Llama 3 e Gemma usam o próprio. Na dúvida? Tente ChatML e faça uma pergunta a um bot: uma resposta que termina significa que está certo.
+994	Máximo de imágenes por respuesta	Nombre maximal d'images par réponse	Höchstens Bilder pro Antwort	Máximo de imagens por resposta
+995	Moverla a tu lista de Archivados; no cambia nada para nadie más	La déplacer dans votre liste Archivés ; rien ne change pour les autres	In deine Archiv-Liste verschieben; für niemand sonst ändert sich etwas	Mover para sua lista de Arquivados; nada muda para mais ninguém
+996	Subir	Monter	Nach oben	Subir
+997	Movido a Archivados	Déplacé dans Archivés	Ins Archiv verschoben	Movido para Arquivados
+998	Silenciar	Mettre en sourdine	Stummschalten	Silenciar
+999	Silenciado hasta	En sourdine jusqu'à	Stumm bis	Silenciado até
+1000	Silenciado hasta que lo reactives	En sourdine jusqu'à réactivation	Stumm, bis du es wieder einschaltest	Silenciado até você reativar
+1001	Silenciado; usa los controles para oírlo	En sourdine ; utilisez les commandes pour l'entendre	Stumm; nutze die Steuerung, um es zu hören	Sem som; use os controles para ouvir
+1002	Mis enlaces publicados	Mes liens publiés	Meine veröffentlichten Links	Meus links publicados
+1003	MySQL	MySQL	MySQL	MySQL
+1004	NVIDIA NIM	NVIDIA NIM	NVIDIA NIM	NVIDIA NIM
+1005	NVIDIA NIM (Parakeet, Canary)	NVIDIA NIM (Parakeet, Canary)	NVIDIA NIM (Parakeet, Canary)	NVIDIA NIM (Parakeet, Canary)
+1006	Nombre	Nom	Name	Nome
+1007	Nombre	Nom	Name	Nome
+1008	Nombre (para saber cuál es cuál)	Nom (pour savoir lequel est lequel)	Name (damit du sie auseinanderhältst)	Nome (para saber qual é qual)
+1009	Nombre (cómo lo llama /nombre)	Nom (celui qu'appelle /nom)	Name (wie /Name ihn aufruft)	Nome (como /nome chama)
+1010	Nombre del token nuevo	Nom du nouveau jeton	Name für das neue Token	Nome do novo token
+1011	Necesita el Lounge abierto por HTTPS.	Nécessite d'ouvrir le Lounge en HTTPS.	Braucht die Lounge über HTTPS.	Precisa do Lounge aberto por HTTPS.
+1012	Red	Réseau	Netzwerk	Rede
+1013	Red para clonar	Réseau pour le clonage	Netzwerk zum Klonen	Rede para clonar
+1014	Nunca	Jamais	Nie	Nunca
+1015	Nueva cuenta de agente	Nouveau compte d'agent	Neues Agentenkonto	Nova conta de agente
+1016	Nueva cuenta de agente…	Nouveau compte d'agent…	Neues Agentenkonto…	Nova conta de agente…
+1017	Chat nuevo	Nouvelle discussion	Neuer Chat	Nova conversa
+1018	Chat nuevo con un modelo	Nouvelle discussion avec un modèle	Neuer Chat mit einem Modell	Nova conversa com um modelo
+1019	Chat nuevo en la consola	Nouvelle discussion dans la console	Neuer Konsolen-Chat	Nova conversa no console
+1020	Nuevo conjunto de evaluación	Nouvel ensemble d'évaluation	Neuer Evaluierungssatz	Novo conjunto de avaliação
+1021	Nuevo en el repositorio (marca para añadir)	Nouveau dans le dépôt (cochez pour ajouter)	Neu im Repository (zum Hinzufügen anhaken)	Novo no repositório (marque para adicionar)
+1022	Nombre del modelo nuevo	Nom du nouveau modèle	Name des neuen Modells	Nome do novo modelo
+1023	Frase nueva (al menos 10 caracteres)	Nouvelle phrase secrète (au moins 10 caractères)	Neue Passphrase (mindestens 10 Zeichen)	Nova frase (pelo menos 10 caracteres)
+1024	Frase nueva establecida. Tu código de recuperación anterior ya no funciona; aquí tienes uno nuevo.	Nouvelle phrase secrète définie. Votre ancien code de récupération ne fonctionne plus ; en voici un nouveau.	Neue Passphrase gesetzt. Dein alter Wiederherstellungscode funktioniert nicht mehr; hier ist ein neuer.	Nova frase definida. Seu código de recuperação antigo não funciona mais; aqui está um novo.
+1025	Contraseña nueva	Nouveau mot de passe	Neues Passwort	Nova senha
+1026	Contraseña nueva	Nouveau mot de passe	Neues Passwort	Nova senha
+1027	Repite la contraseña nueva	Nouveau mot de passe, encore	Neues Passwort wiederholen	Nova senha de novo
+1028	Código de recuperación nuevo	Nouveau code de récupération	Neuer Wiederherstellungscode	Novo código de recuperação
+1029	Código de recuperación nuevo…	Nouveau code de récupération…	Neuer Wiederherstellungscode…	Novo código de recuperação…
+1030	Las respuestas nuevas se leerán en voz alta	Les nouvelles réponses seront lues à voix haute	Neue Antworten werden vorgelesen	As novas respostas serão lidas em voz alta
+1031	Nuevo conjunto	Nouvel ensemble	Neuer Satz	Novo conjunto
+1032	Habilidad nueva	Nouvelle compétence	Neuer Skill	Nova habilidade
+1033	Nueva sugerencia	Nouvelle suggestion	Neuer Vorschlag	Nova sugestão
+1034	Token nuevo…	Nouveau jeton…	Neues Token…	Novo token…
+1035	Imagen siguiente	Image suivante	Nächstes Bild	Próxima imagem
+1036	Ahora crearás su token. No tiene contraseña, así que nadie puede iniciar sesión como él.	Vous allez maintenant créer son jeton. Il n'a pas de mot de passe, donc personne ne peut se connecter en tant que lui.	Als Nächstes erstellst du sein Token. Es hat kein Passwort, also kann sich niemand als es anmelden.	Agora você vai criar o token dela. Ela não tem senha, então ninguém consegue entrar como ela.
+1037	No	Non	Nein	Não
+1038	Sin peticiones API esta semana.	Aucune requête API cette semaine.	Keine API-Anfragen diese Woche.	Nenhuma requisição de API nesta semana.
+1039	Aún no hay servidores MCP.	Pas encore de serveur MCP.	Noch keine MCP-Server.	Ainda não há servidores MCP.
+1040	No hay cuentas de agente.	Aucun compte d'agent.	Keine Agentenkonten.	Nenhuma conta de agente.
+1041	Aún no hay copias de seguridad	Pas encore de sauvegarde	Noch keine Backups	Ainda não há backups
+1042	Aún no hay copias de seguridad.	Pas encore de sauvegarde.	Noch keine Backups.	Ainda não há backups.
+1043	Ningún bot puede leerla aún: elige cuáles	Aucun bot ne peut encore la lire : choisissez lesquels	Noch darf kein Bot darauf zugreifen: wähle welche	Nenhum bot pode ler ainda: escolha quais
+1044	Sin respuestas de bots esta semana.	Aucune réponse de bot cette semaine.	Keine Bot-Antworten diese Woche.	Nenhuma resposta de bot nesta semana.
+1045	Aún no hay bots aquí. Invita uno para que responda por su cuenta.	Pas encore de bot ici. Invitez-en un pour qu'il réponde de lui-même.	Noch keine Bots hier. Lade einen ein, damit er selbst antwortet.	Ainda não há bots aqui. Convide um para ele responder por conta própria.
+1046	No hay bots para elegir.	Aucun bot à choisir.	Keine Bots zur Auswahl.	Nenhum bot para escolher.
+1047	Aún no hay bots.	Pas encore de bot.	Noch keine Bots.	Ainda não há bots.
+1048	Aún no hay bots. Crea el primero.	Pas encore de bot. Créez le premier.	Noch keine Bots. Erstelle den ersten.	Ainda não há bots. Crie o primeiro.
+1049	Aún no hay cambios.	Pas encore de modification.	Noch keine Änderungen.	Ainda não há alterações.
+1050	No hay sesiones de código.	Aucune session de code.	Keine Code-Sitzungen.	Nenhuma sessão de código.
+1051	Aún no hay conversaciones directas.	Pas encore de conversation directe.	Noch keine direkten Gespräche.	Ainda não há conversas diretas.
+1052	Sin dominios	Aucun domaine	Keine Domains	Nenhum domínio
+1053	No hay archivos de este tipo en ComfyUI	Aucun fichier de ce type sur ComfyUI	Keine Dateien dieser Art auf ComfyUI	Nenhum arquivo deste tipo no ComfyUI
+1054	No hay archivos.	Aucun fichier.	Keine Dateien.	Nenhum arquivo.
+1055	Aún no hay generadores.	Pas encore de générateur.	Noch keine Generatoren.	Ainda não há geradores.
+1056	Aún no hay grupos (Admin → Grupos).	Pas encore de groupe (Admin → Groupes).	Noch keine Gruppen (Admin → Gruppen).	Ainda não há grupos (Admin → Grupos).
+1057	No hay retenciones.	Aucune conservation.	Keine Aufbewahrungen.	Nenhuma retenção.
+1058	Ya no está disponible:	Plus disponible :	Nicht mehr verfügbar:	Não está mais disponível:
+1059	Ya no funciona (borrado)	Ne fonctionne plus (supprimé)	Funktioniert nicht mehr (gelöscht)	Não funciona mais (apagado)
+1060	No se encontró ningún micrófono.	Aucun micro trouvé.	Kein Mikrofon gefunden.	Nenhum microfone encontrado.
+1061	Aún no se ofrecen modelos: añade algunos en Admin → Code.	Aucun modèle n'est encore proposé : ajoutez-en dans Admin → Code.	Noch keine Modelle angeboten: füge welche unter Admin → Code hinzu.	Ainda não há modelos oferecidos: adicione em Admin → Code.
+1062	Aún no se ofrecen modelos: pregunta a un administrador.	Aucun modèle n'est encore proposé : demandez à un administrateur.	Noch keine Modelle angeboten: frag einen Admin.	Ainda não há modelos oferecidos: pergunte a um administrador.
+1063	Aún no hay modelos: añade algunos abajo. El primero es donde empiezan los chats nuevos.	Pas encore de modèle : ajoutez-en ci-dessous. Le premier est celui où commencent les nouvelles discussions.	Noch keine Modelle: füge unten welche hinzu. Mit dem ersten beginnen neue Chats.	Ainda não há modelos: adicione abaixo. O primeiro é onde começam as conversas novas.
+1064	Sin notificaciones de esta conversación durante un tiempo	Pas de notification de cette conversation pendant un moment	Eine Weile keine Benachrichtigungen aus diesem Gespräch	Sem notificações desta conversa por um tempo
+1065	Nadie coincide.	Personne ne correspond.	Niemand passt dazu.	Ninguém corresponde.
+1066	No hay generadores de imágenes configurados.	Aucun générateur d'images n'est configuré.	Keine Bildgeneratoren eingerichtet.	Nenhum gerador de imagens configurado.
+1067	Sin imágenes	Pas d'images	Keine Bilder	Sem imagens
+1068	Aún no hay imágenes aquí	Pas encore d'images ici	Noch keine Bilder hier	Ainda não há imagens aqui
+1069	Aún no hay imágenes ni vídeos en esta conversación.	Pas encore d'images ni de vidéos dans cette conversation.	Noch keine Bilder oder Videos in diesem Gespräch.	Ainda não há imagens nem vídeos nesta conversa.
+1070	Aún sin perfil.	Pas encore de profil.	Noch kein Profil.	Ainda sem perfil.
+1071	Aún no hay proveedores.	Pas encore de fournisseur.	Noch keine Anbieter.	Ainda não há provedores.
+1072	Aún no hay salas públicas.	Pas encore de salon public.	Noch keine öffentlichen Räume.	Ainda não há salas públicas.
+1073	Sin respuestas esta semana	Aucune réponse cette semaine	Keine Antworten diese Woche	Nenhuma resposta nesta semana
+1074	Sin mensajes en salas esta semana.	Aucun message dans les salons cette semaine.	Keine Raumnachrichten diese Woche.	Nenhuma mensagem em salas nesta semana.
+1075	Aún no hay salas.	Pas encore de salon.	Noch keine Räume.	Ainda não há salas.
+1076	Aún no hay ejecuciones.	Pas encore d'exécution.	Noch keine Läufe.	Ainda não há execuções.
+1077	Aún no hay sesión	Pas encore de session	Noch keine Sitzung	Ainda não há sessão
+1078	Aún no hay conjuntos.	Pas encore d'ensemble.	Noch keine Sätze.	Ainda não há conjuntos.
+1079	Ningún ajuste coincide.	Aucun réglage ne correspond.	Keine Einstellung passt.	Nenhuma configuração corresponde.
+1080	No hay conexiones compartidas.	Aucune connexion partagée.	Keine geteilten Verbindungen.	Nenhuma conexão compartilhada.
+1081	Aún no hay habilidades compartidas.	Pas encore de compétence partagée.	Noch keine geteilten Skills.	Ainda não há habilidades compartilhadas.
+1082	Aún no hay habilidades: crea una en Habilidades, en la barra lateral.	Pas encore de compétence : créez-en une dans Compétences, dans la barre latérale.	Noch keine Skills: erstelle einen unter Skills in der Seitenleiste.	Ainda não há habilidades: crie uma em Habilidades, na barra lateral.
+1083	Aún no hay servidores de reconocimiento de voz.	Pas encore de serveur de reconnaissance vocale.	Noch keine Spracherkennungsserver.	Ainda não há servidores de reconhecimento de fala.
+1084	Aún no hay tokens.	Pas encore de jeton.	Noch keine Tokens.	Ainda não há tokens.
+1085	No hay tokens.	Aucun jeton.	Keine Tokens.	Nenhum token.
+1086	Ningún generador de vídeo de aquí puede animar imágenes.	Aucun générateur de vidéo ici ne peut animer des images.	Kein Videogenerator hier kann Bilder animieren.	Nenhum gerador de vídeo daqui consegue animar imagens.
+1087	Aún no hay ningún generador de vídeo configurado.	Aucun générateur de vidéo n'est encore configuré.	Noch kein Videogenerator eingerichtet.	Nenhum gerador de vídeo configurado ainda.
+1088	Aún no hay generadores de vídeo.	Pas encore de générateur de vidéo.	Noch keine Videogeneratoren.	Ainda não há geradores de vídeo.
+1089	Sin vídeos	Pas de vidéos	Keine Videos	Sem vídeos
+1090	Sin voz	Pas de voix	Keine Stimme	Sem voz
+1091	Aún no hay servidores de voz.	Pas encore de serveur de voix.	Noch keine Sprachserver.	Ainda não há servidores de voz.
+1092	Nadie puede restablecerla por ti: si la olvidas, los mensajes cifrados ya no se podrán leer.	Personne ne peut la réinitialiser pour vous : si vous l'oubliez, les messages chiffrés ne pourront plus être lus.	Niemand kann sie für dich zurücksetzen: vergisst du sie, lassen sich verschlüsselte Nachrichten nicht mehr lesen.	Ninguém pode redefini-la por você: se esquecer, as mensagens criptografadas não poderão mais ser lidas.
+1093	Nadie la tiene abierta	Personne ne l'a ouverte	Niemand hat es offen	Ninguém está com ela aberta
+1094	Nadie ha hecho uno.	Personne n'en a fait.	Niemand hat eins erstellt.	Ninguém fez um.
+1095	Ninguno	Aucun	Keine	Nenhum
+1096	Ninguno (un relé en tu propia red, normalmente el puerto 25)	Aucun (un relais sur votre propre réseau, généralement port 25)	Keine (ein Relay im eigenen Netz, meist Port 25)	Nenhum (um relay na sua própria rede, geralmente porta 25)
+1097	Ninguno (los bots ponen el suyo)	Aucun (les bots donnent le leur)	Keiner (Bots nennen ihren eigenen)	Nenhum (os bots dão o próprio)
+1098	Ninguno asociado	Aucun associé	Keine zugeordnet	Nenhum associado
+1099	Aún ninguno	Aucun pour l'instant	Noch keine	Nenhum ainda
+1100	Aún ninguno.	Aucun pour l'instant.	Noch keine.	Nenhum ainda.
+1101	Aún ninguno: pulsa ↻ para listar los modelos del servidor	Aucun pour l'instant : appuyez sur ↻ pour lister les modèles du serveur	Noch keine: drück ↻, um die Modelle des Servers aufzulisten	Nenhum ainda: clique em ↻ para listar os modelos do servidor
+1102	Aún sin confirmar.	Pas encore confirmée.	Noch nicht bestätigt.	Ainda não confirmado.
+1103	No en hilos	Pas dans les fils	Nicht in Threads	Não em tópicos
+1104	Aún sin ejecutar.	Pas encore exécuté.	Noch nicht gelaufen.	Ainda não executado.
+1105	Aún no	Pas encore	Noch nicht	Ainda não
+1106	-	-	-	-
+1107	-	-	-	-
+1108	Nota	Note	Notiz	Nota
+1109	Nota (opcional)	Note (facultative)	Notiz (optional)	Nota (opcional)
+1110	Nada cambió en la sesión desde que lo enviaste.	Rien n'a changé dans la session depuis votre envoi.	In der Sitzung hat sich seit dem Senden nichts geändert.	Nada mudou na sessão desde que você enviou.
+1111	Aún no se eligió nada. Un .zip se desempaqueta en el proyecto.	Rien n'est encore choisi. Un .zip est décompressé dans le projet.	Noch nichts gewählt. Ein .zip wird ins Projekt entpackt.	Nada escolhido ainda. Um .zip é descompactado no projeto.
+1112	Nada conectado.	Rien de connecté.	Nichts verbunden.	Nada conectado.
+1113	Aún no se sigue nada aquí.	Rien n'est encore suivi ici.	Hier wird noch nichts verfolgt.	Nada sendo acompanhado aqui ainda.
+1114	No se encontró nada.	Rien trouvé.	Nichts gefunden.	Nada encontrado.
+1115	Aún no se ha ejecutado nada.	Rien n'a encore été exécuté.	Noch nichts gelaufen.	Nada foi executado ainda.
+1116	Nada que previsualizar aquí: ni página, app, documento, diagrama ni imagen	Rien à prévisualiser ici : aucune page, application, document, diagramme ni image	Hier gibt es nichts zur Vorschau: keine Seite, App, kein Dokument, Diagramm oder Bild	Nada para visualizar aqui: nenhuma página, app, documento, diagrama ou imagem
+1117	Nada de esto se puede instalar aquí.	Rien ici ne peut être installé.	Nichts davon lässt sich hier installieren.	Nada aqui pode ser instalado.
+1118	No hay nada publicado.	Rien n'est publié.	Nichts ist veröffentlicht.	Nada está publicado.
+1119	Nada coincide.	Rien ne correspond.	Nichts passt.	Nada corresponde.
+1120	Aún nada. Cuando alguien te @mencione, responda en tu hilo o reaccione a tu mensaje, aparecerá aquí.	Rien pour l'instant. Quand quelqu'un vous @mentionne, répond dans votre fil ou réagit à votre message, cela apparaît ici.	Noch nichts. Wenn dich jemand @erwähnt, in deinem Thread antwortet oder auf deine Nachricht reagiert, erscheint es hier.	Nada ainda. Quando alguém @mencionar você, responder no seu tópico ou reagir à sua mensagem, aparece aqui.
+1121	Nada de lo que instalaste cambió.	Rien de ce que vous avez installé n'a changé.	Nichts von dem, was du installiert hast, hat sich geändert.	Nada do que você instalou mudou.
+1122	Notificación	Notification	Benachrichtigung	Notificação
+1123	Notificaciones	Notifications	Benachrichtigungen	Notificações
+1124	Notificaciones en este dispositivo	Notifications sur cet appareil	Benachrichtigungen auf diesem Gerät	Notificações neste dispositivo
+1125	Notificaciones en este dispositivo	Notifications sur cet appareil	Benachrichtigungen auf diesem Gerät	Notificações neste dispositivo
+1126	Las notificaciones en este dispositivo necesitan el Lounge abierto por HTTPS.	Les notifications sur cet appareil nécessitent d'ouvrir le Lounge en HTTPS.	Benachrichtigungen auf diesem Gerät brauchen die Lounge über HTTPS.	As notificações neste dispositivo precisam do Lounge aberto por HTTPS.
+1127	De vez en cuando (más o menos 1 de cada 7 mensajes).	De temps en temps (environ 1 message sur 7).	Ab und zu (etwa jede siebte Nachricht).	De vez em quando (cerca de 1 em cada 7 mensagens).
+1128	OK	OK	OK	OK
+1129	Océano	Océan	Ozean	Oceano
+1130	Desactivado	Désactivé	Aus	Desativado
+1131	Desactivado por defecto. Las instalaciones de la gente solo funcionan en sus propios bots; compartir sigue pasando por un administrador.	Désactivé par défaut. Les installations des gens ne marchent que sur leurs propres bots ; le partage passe toujours par un administrateur.	Standardmäßig aus. Installationen von Leuten funktionieren nur für ihre eigenen Bots; Teilen läuft weiter über einen Admin.	Desativado por padrão. As instalações das pessoas só funcionam nos próprios bots; compartilhar continua passando por um administrador.
+1132	Desactivado en este dispositivo.	Désactivé sur cet appareil.	Auf diesem Gerät aus.	Desativado neste dispositivo.
+1133	Desactivado: sin traducción	Désactivé : pas de traduction	Aus: keine Übersetzung	Desativado: sem tradução
+1134	Desactivado: solo direcciones de internet (un servidor Git propio en tu red necesita esto activado). Las instalaciones de la gente nunca llegan a la red local, y siempre se rechazan las direcciones de metadatos en la nube y link-local.	Désactivé : seulement des adresses internet (un serveur Git auto-hébergé sur votre réseau a besoin que ce soit activé). Les installations des gens n'atteignent jamais le réseau local, et les métadonnées cloud et adresses link-local sont toujours refusées.	Aus: nur Internetadressen (ein selbst gehosteter Git-Server im eigenen Netz braucht das an). Installationen von Leuten erreichen nie das lokale Netz, und Cloud-Metadaten sowie Link-Local-Adressen werden immer abgelehnt.	Desativado: só endereços da internet (um servidor Git próprio na sua rede precisa disto ativado). As instalações das pessoas nunca chegam à rede local, e metadados de nuvem e endereços link-local são sempre recusados.
+1135	Desactivado: las búsquedas coinciden por palabras. Con un modelo de embeddings (por ejemplo nomic-embed-text en Ollama), también encuentran mensajes y pasajes de documentos que dicen lo mismo con otras palabras.	Désactivé : les recherches correspondent aux mots. Avec un modèle d'embeddings (par exemple nomic-embed-text sur Ollama), elles trouvent aussi les messages et passages de documents qui disent la même chose autrement.	Aus: Suchen finden Wörter. Mit einem Embedding-Modell (etwa nomic-embed-text auf Ollama) finden sie auch Nachrichten und Dokumentstellen, die dasselbe mit anderen Worten sagen.	Desativado: as buscas batem por palavras. Com um modelo de embeddings (por exemplo nomic-embed-text no Ollama), também encontram mensagens e trechos de documentos que dizem o mesmo com outras palavras.
+1136	A menudo	Souvent	Oft	Com frequência
+1137	Más antiguo	Plus ancien	Älter	Mais antigo
+1138	Los mensajes más antiguos se borran para todos en menos de una hora, con sus imágenes y documentos, salvo donde hay una retención legal. Las copias de seguridad conservan lo que tenían hasta que se sustituyen.	Les messages plus anciens sont supprimés pour tout le monde dans l'heure, avec leurs images et documents, sauf en cas de conservation légale. Les sauvegardes gardent ce qu'elles avaient jusqu'à leur remplacement.	Ältere Nachrichten werden innerhalb einer Stunde für alle gelöscht, mit ihren Bildern und Dokumenten, außer wo eine rechtliche Aufbewahrung gilt. Backups behalten ihren Stand, bis sie ersetzt werden.	As mensagens mais antigas são apagadas para todos em até uma hora, com imagens e documentos, exceto onde há retenção legal. Os backups mantêm o que tinham até serem substituídos.
+1139	Ollama carga los modelos con una ventana pequeña salvo que se le indique otra cosa (a menudo 2048 o 4096 tokens). Las instrucciones de un bot, sus habilidades y una conversación larga	Ollama charge les modèles avec une petite fenêtre sauf indication contraire (souvent 2048 ou 4096 jetons). Les instructions d'un bot, ses compétences et une longue conversation	Ollama lädt Modelle mit einem kleinen Fenster, wenn nichts anderes angegeben ist (oft 2048 oder 4096 Tokens). Die Anweisungen eines Bots, seine Skills und ein langes Gespräch	O Ollama carrega os modelos com uma janela pequena, a menos que se diga outra coisa (geralmente 2048 ou 4096 tokens). As instruções de um bot, as habilidades e uma conversa longa
+1140	Activado	Activé	An	Ativado
+1141	Activado (incompleto)	Activé (incomplet)	An (unvollständig)	Ativado (incompleto)
+1142	Activado en este dispositivo.	Activé sur cet appareil.	Auf diesem Gerät an.	Ativado neste dispositivo.
+1143	En iPhone y iPad, las notificaciones funcionan cuando el Lounge está en tu pantalla de inicio: Compartir → Añadir a pantalla de inicio, y ábrelo desde ahí.	Sur iPhone et iPad, les notifications fonctionnent une fois le Lounge sur l'écran d'accueil : Partager → Sur l'écran d'accueil, puis ouvrez-le de là.	Auf iPhone und iPad funktionieren Benachrichtigungen, sobald die Lounge auf dem Home-Bildschirm ist: Teilen → Zum Home-Bildschirm, dann von dort öffnen.	No iPhone e iPad, as notificações funcionam quando o Lounge está na tela de início: Compartilhar → Adicionar à Tela de Início, e abra por lá.
+1144	En o después de	Le ou après	Am oder nach	Em ou depois de
+1145	En o antes de	Le ou avant	Am oder vor	Em ou antes de
+1146	Activado: renderiza pequeño y luego amplía con detalle	Activé : rendu en petit, puis agrandissement avec détails	An: klein rendern, dann mit Details hochskalieren	Ativado: renderiza pequeno e depois amplia com detalhes
+1147	Cuando todos hayan iniciado sesión con SSO, puedes hacer que sea la única forma de entrar.	Une fois que tout le monde s'est connecté avec le SSO, vous pouvez en faire le seul moyen d'entrer.	Wenn sich alle mit SSO angemeldet haben, kannst du es zum einzigen Weg hinein machen.	Quando todos tiverem entrado com SSO, você pode torná-lo o único jeito de entrar.
+1148	Una clave para cientos de modelos de muchas empresas; openrouter.ai → Keys.	Une clé pour des centaines de modèles de nombreuses entreprises ; openrouter.ai → Keys.	Ein Schlüssel für Hunderte Modelle vieler Firmen; openrouter.ai → Keys.	Uma chave para centenas de modelos de muitas empresas; openrouter.ai → Keys.
+1149	Una línea sobre ti	Une ligne sur vous	Eine Zeile über dich	Uma linha sobre você
+1150	Una línea que la gente ve en el directorio	Une ligne que les gens voient dans l'annuaire	Eine Zeile, die man im Verzeichnis sieht	Uma linha que as pessoas veem no diretório
+1151	En línea ahora	En ligne maintenant	Jetzt online	Online agora
+1152	Solo los administradores pueden conectar cuentas compartidas.	Seuls les administrateurs peuvent connecter des comptes partagés.	Nur Admins können geteilte Konten verbinden.	Só administradores podem conectar contas compartilhadas.
+1153	Solo aquí.	Seulement ici.	Nur hier.	Só aqui.
+1154	Solo si el servidor lo necesita	Seulement si le serveur en a besoin	Nur wenn der Server eins braucht	Só se o servidor precisar
+1155	Solo en hilos	Seulement dans les fils	Nur in Threads	Só em tópicos
+1156	Solo lo que falló	Seulement ce qui a échoué	Nur Fehlgeschlagenes	Só o que falhou
+1157	Solo cuando sale su nombre, o siempre en una conversación directa.	Seulement quand son nom est cité, ou toujours dans une conversation directe.	Nur wenn sein Name fällt, oder immer in einem direkten Gespräch.	Só quando o nome dele aparece, ou sempre numa conversa direta.
+1158	Solo cuando se le nombra	Seulement quand on le nomme	Nur wenn er genannt wird	Só quando citado
+1159	Solo tú y los administradores la ven. Te permite restablecer una contraseña olvidada.	Seuls vous et les administrateurs la voyez. Elle vous permet de réinitialiser un mot de passe oublié.	Nur du und Admins sehen sie. Damit kannst du ein vergessenes Passwort zurücksetzen.	Só você e os administradores veem. Ele permite redefinir uma senha esquecida.
+1160	Solo tus bots	Seulement vos bots	Nur deine Bots	Só seus bots
+1161	Abrir	Ouvrir	Öffnen	Abrir
+1162	Abre un plugin a la izquierda para ver qué contiene y elegir qué instalar de él.	Ouvrez un plugin à gauche pour voir son contenu et choisir quoi en installer.	Öffne links ein Plugin, um zu sehen, was darin ist, und auszuwählen, was du daraus installierst.	Abra um plugin à esquerda para ver o que tem e escolher o que instalar dele.
+1163	Abrir en una pestaña nueva	Ouvrir dans un nouvel onglet	In neuem Tab öffnen	Abrir numa nova aba
+1164	Abrir en una pestaña nueva ↗	Ouvrir dans un nouvel onglet ↗	In neuem Tab öffnen ↗	Abrir numa nova aba ↗
+1165	Abrir las nuevas solas	Ouvrir les nouvelles d'elles-mêmes	Neue von selbst öffnen	Abrir as novas sozinhas
+1166	Abre el enlace que enviamos, o envíalo otra vez.	Ouvrez le lien envoyé, ou renvoyez-le.	Öffne den Link, den wir geschickt haben, oder schick ihn erneut.	Abra o link que enviamos, ou envie de novo.
+1167	Abrir la página de la sesión en una pestaña nueva	Ouvrir la page de la session dans un nouvel onglet	Die Sitzungsseite in neuem Tab öffnen	Abrir a página da sessão numa nova aba
+1168	Abrir ↗	Ouvrir ↗	Öffnen ↗	Abrir ↗
+1169	OpenAI	OpenAI	OpenAI	OpenAI
+1170	Compatible con OpenAI	Compatible OpenAI	OpenAI-kompatibel	Compatível com OpenAI
+1171	Compatible con OpenAI (:8880)	Compatible OpenAI (:8880)	OpenAI-kompatibel (:8880)	Compatível com OpenAI (:8880)
+1172	Apps estilo OpenAI (bots como modelos)	Applications de style OpenAI (bots comme modèles)	Apps im OpenAI-Stil (Bots als Modelle)	Apps estilo OpenAI (bots como modelos)
+1173	OpenRouter	OpenRouter	OpenRouter	OpenRouter
+1174	Abrir páginas de resultados y comprobar los enlaces que escriben los bots.	Ouvrir les pages de résultats, et vérifier les liens écrits par les bots.	Ergebnisseiten öffnen und die Links prüfen, die Bots schreiben.	Abrir páginas de resultados e verificar os links que os bots escrevem.
+1175	Abriendo el lounge…	Ouverture du lounge…	Die Lounge wird geöffnet…	Abrindo o lounge…
+1176	Instrucciones opcionales, p. ej. responde en menos de 100 palabras.	Instructions facultatives, par ex. répondre en moins de 100 mots.	Optionale Anweisungen, z. B. antworte in unter 100 Wörtern.	Instruções opcionais, p. ex. responda em menos de 100 palavras.
+1177	Nombre opcional	Nom facultatif	Optionaler Name	Nome opcional
+1178	Opcional: pregunta a un bot sobre ellos («@dev arregla el diseño en móviles»). Sin mensaje, nadie responde.	Facultatif : interrogez un bot à leur sujet (« @dev corrige la mise en page sur mobile »). Sans message, personne ne répond.	Optional: frag einen Bot dazu („@dev reparier das Layout auf Handys“). Ohne Nachricht antwortet niemand.	Opcional: pergunte a um bot sobre eles ("@dev conserta o layout no celular"). Sem mensagem, ninguém responde.
+1179	Opcional: por qué, quién lo pidió, un número de caso	Facultatif : pourquoi, qui l'a demandé, un numéro de dossier	Optional: warum, wer es verlangt hat, ein Aktenzeichen	Opcional: por quê, quem pediu, um número de processo
+1180	O empezar desde un agente de plugin	Ou partir d'un agent de plugin	Oder mit einem Plugin-Agenten beginnen	Ou começar de um agente de plugin
+1181	O marca varios (o Seleccionar todo) y pulsa Instalar los plugins seleccionados para instalar todo lo que contienen.	Ou cochez-en plusieurs (ou Tout sélectionner) et appuyez sur Installer les plugins sélectionnés pour tout installer.	Oder hake mehrere an (oder Alle auswählen) und drück auf Ausgewählte Plugins installieren, um alles darin zu installieren.	Ou marque vários (ou Selecionar todos) e clique em Instalar os plugins selecionados para instalar tudo o que há neles.
+1182	Otro	Autre	Andere	Outro
+1183	Otros clientes MCP (Streamable HTTP)	Autres clients MCP (Streamable HTTP)	Andere MCP-Clients (Streamable HTTP)	Outros clientes MCP (Streamable HTTP)
+1184	Otros servidores MCP cuyas herramientas pueden usar los bots: una wiki de la empresa, un sistema de tickets, una base de datos. Añade uno aquí y actívalo en el editor de un bot. Sus herramientas aparecen ante el bot como mcp_<server>_<tool>.	D'autres serveurs MCP dont les bots peuvent utiliser les outils : un wiki d'entreprise, un système de tickets, une base de données. Ajoutez-en un ici, puis activez-le dans l'éditeur d'un bot. Ses outils apparaissent au bot comme mcp_<server>_<tool>.	Andere MCP-Server, deren Werkzeuge Bots nutzen können: ein Firmenwiki, ein Ticketsystem, eine Datenbank. Füge hier einen hinzu und schalte ihn im Editor eines Bots ein. Seine Werkzeuge erscheinen dem Bot als mcp_<server>_<tool>.	Outros servidores MCP cujas ferramentas os bots podem usar: uma wiki da empresa, um sistema de chamados, um banco de dados. Adicione um aqui e ative no editor de um bot. As ferramentas aparecem para o bot como mcp_<server>_<tool>.
+1185	Otro servicio compatible con OpenAI	Autre service compatible OpenAI	Anderer OpenAI-kompatibler Dienst	Outro serviço compatível com OpenAI
+1186	De otras personas	Celles des autres	Von anderen	De outras pessoas
+1187	De otros	Des autres	Andere	De outros
+1188	Si no, envíales un enlace para confirmarla	Sinon, envoyez-leur un lien pour la confirmer	Sonst schick ihnen einen Link zum Bestätigen	Senão, mande um link para confirmarem
+1189	Otro…	Autre…	Andere…	Outro…
+1190	Otro… (escribe un nombre)	Autre… (tapez un nom)	Andere… (Namen eingeben)	Outro… (digite um nome)
+1191	Proxy de salida	Proxy sortant	Ausgehender Proxy	Proxy de saída
+1192	Resumen	Vue d'ensemble	Übersicht	Visão geral
+1193	PBKDF2	PBKDF2	PBKDF2	PBKDF2
+1194	Página	Page	Seite	Página
+1195	Dirección de la página	Adresse de la page	Seitenadresse	Endereço da página
+1196	Página, cualquier cambio	Page, tout changement	Seite, jede Änderung	Página, qualquer mudança
+1197	Páginas y enlaces	Pages et liens	Seiten & Links	Páginas e links
+1198	Primero pinta una imagen fija y luego anímala	Peindre d'abord une image fixe, puis l'animer	Erst ein Standbild malen, dann animieren	Pinte primeiro uma imagem parada e depois anime
+1199	Pásaselo en privado; no se vuelve a mostrar. Pueden cambiarla en Tu perfil → Cambiar contraseña.	Transmettez-le en privé ; il ne sera plus affiché. On peut le changer dans Votre profil → Changer le mot de passe.	Gib es privat weiter; es wird nicht noch einmal angezeigt. Ändern lässt es sich unter Dein Profil → Passwort ändern.	Passe em particular; ela não aparece de novo. Dá para mudar em Seu perfil → Alterar senha.

@@ -1,0 +1,300 @@
+0	● cargado	● chargé	● geladen	● carregado
+1	(Esc)	(Échap)	(Esc)	(Esc)
+2	(MCP) o	(MCP) ou	(MCP) oder	(MCP) ou
+3	(estilo OpenAI, bots como modelos). Los tokens solo funcionan por HTTPS. Desactívalo en Ajustes → Acceso API para agentes.	(style OpenAI, les bots comme modèles). Les jetons ne fonctionnent qu'en HTTPS. Désactivez-le dans Réglages → Accès API pour les agents.	(im OpenAI-Stil, Bots als Modelle). Tokens funktionieren nur über HTTPS. Abschalten unter Einstellungen → API-Zugang für Agenten.	(estilo OpenAI, bots como modelos). Os tokens só funcionam por HTTPS. Desative em Configurações → Acesso à API para agentes.
+4	(solo administradores)	(administrateurs seulement)	(nur Admins)	(só administradores)
+5	(no se pudo abrir)	(impossible de l'ouvrir)	(konnte nicht geöffnet werden)	(não foi possível abrir)
+6	(en persona o en una llamada): ven el mismo.	(en personne ou par téléphone) : vous voyez le même.	(persönlich oder per Anruf): ihr seht dasselbe.	(pessoalmente ou numa chamada): vocês veem o mesmo.
+7	(cuando Admin → Búsqueda web permita leer páginas)	(quand Admin → Recherche web autorise la lecture des pages)	(sobald Admin → Websuche das Lesen von Seiten erlaubt)	(quando Admin → Pesquisa na web permitir ler páginas)
+8	(se abre en una pestaña nueva)	(s'ouvre dans un nouvel onglet)	(öffnet sich in einem neuen Tab)	(abre numa nova aba)
+9	(lo fija quien creó la sala o el bot)	(défini par le créateur du salon ou du bot)	(festgelegt von der Person, die den Raum oder Bot erstellt hat)	(definido por quem criou a sala ou o bot)
+10	(este dispositivo)	(cet appareil)	(dieses Gerät)	(este dispositivo)
+11	(este servidor no puede volver a leer su carpeta; reinícialo para ver archivos nuevos)	(ce serveur ne peut pas relire son dossier ; redémarrez-le pour voir les nouveaux fichiers)	(dieser Server kann seinen Ordner nicht neu einlesen; starte ihn neu, um neue Dateien zu sehen)	(este servidor não consegue reler a pasta; reinicie-o para ver arquivos novos)
+12	(desempaquetado en el proyecto)	(décompressé dans le projet)	(ins Projekt entpackt)	(descompactado no projeto)
+13	(hasta tres por respuesta, solo de los elegidos aquí). Desactívalo para modelos pequeños que funcionan mejor con un solo conjunto de instrucciones.	(jusqu'à trois par réponse, seulement parmi ceux choisis ici). Désactivez-le pour les petits modèles qui préfèrent un seul jeu d'instructions.	(bis zu drei pro Antwort, nur aus den hier gewählten). Für kleine Modelle abschalten, die mit einem einzigen Satz Anweisungen besser arbeiten.	(até três por resposta, só dentre os escolhidos aqui). Desative para modelos pequenos que funcionam melhor com um só conjunto de instruções.
+14	(escrito por ellos)	(écrit pour eux)	(für sie geschrieben)	(escrito por eles)
+15	-	-	-	-
+16	-	-	-	-
+17	-	-	-	-
+18	-	-	-	-
+19	-	-	-	-
+20	-	-	-	-
+21	-	-	-	-
+22	-	-	-	-
+23	-	-	-	-
+24	-	-	-	-
+25	-	-	-	-
+26	Algo lento: las respuestas largas tardarán en empezar.	Un peu lent : les longues réponses mettront du temps à commencer.	Etwas langsam: lange Antworten brauchen eine Weile, bis sie beginnen.	Um pouco lento: respostas longas vão demorar para começar.
+27	Un administrador las revisará.	Un administrateur les examinera.	Ein Admin sieht sie sich an.	Um administrador vai analisá-las.
+28	Los clips tardan unos minutos, así que primero llega la respuesta y después el vídeo.	Les clips prennent quelques minutes : la réponse arrive d'abord, la vidéo ensuite.	Clips brauchen ein paar Minuten, also kommt zuerst die Antwort und dann das Video.	Os clipes levam alguns minutos, então a resposta vem primeiro e o vídeo depois.
+29	Lo bastante rápido.	Assez rapide.	Schnell genug.	Rápido o suficiente.
+30	GB	Go	GB	GB
+31	KB	Ko	KB	KB
+32	MB	Mo	MB	MB
+33	Elige uno en Modelo, o deja «Lo que esté cargado».	Choisissez-en un dans Modèle, ou gardez « Celui qui est chargé ».	Wähle eins unter Modell, oder lass „Was gerade geladen ist“.	Escolha um em Modelo, ou mantenha "O que estiver carregado".
+34	Los ajustes del bot cambiaron entre las dos ejecuciones.	Les réglages du bot ont changé entre les deux exécutions.	Die Einstellungen des Bots haben sich zwischen den beiden Läufen geändert.	As configurações do bot mudaram entre as duas execuções.
+35	Los ajustes del bot eran los mismos.	Les réglages du bot étaient les mêmes.	Die Einstellungen des Bots waren gleich.	As configurações do bot eram as mesmas.
+36	Demasiado lento para leer respuestas en voz alta. Si se ejecuta en Docker en un Mac con Apple Silicon, está emulado; instala silero-api-server de forma nativa (ver el README).	Trop lent pour lire les réponses à voix haute. S'il tourne dans Docker sur un Mac Apple Silicon, il est émulé ; installez silero-api-server nativement (voir le README).	Zu langsam zum Vorlesen. Läuft es in Docker auf einem Mac mit Apple Silicon, wird es emuliert; installiere silero-api-server nativ (siehe README).	Lento demais para ler respostas em voz alta. Se roda no Docker num Mac com Apple Silicon, está emulado; instale o silero-api-server nativamente (veja o README).
+37	Demasiado lento para leer respuestas en voz alta. VibeVoice necesita una GPU (CUDA o MPS de Apple Silicon); menos pasos también ayudan.	Trop lent pour lire les réponses à voix haute. VibeVoice a besoin d'un GPU (CUDA, ou MPS d'Apple Silicon) ; moins d'étapes aident aussi.	Zu langsam zum Vorlesen. VibeVoice braucht eine GPU (CUDA oder MPS bei Apple Silicon); weniger Schritte helfen auch.	Lento demais para ler respostas em voz alta. O VibeVoice precisa de uma GPU (CUDA, ou MPS do Apple Silicon); menos passos também ajudam.
+38	y chats directos	et discussions directes	und Direktchats	e conversas diretas
+39	días atrás	jours	Tagen	dias atrás
+40	horas atrás	heures	Stunden	horas atrás
+41	está en línea	est en ligne	ist online	está online
+42	más bajo es más estable, más alto más variado	plus bas est plus stable, plus haut plus varié	niedriger ist gleichmäßiger, höher abwechslungsreicher	mais baixo é mais estável, mais alto mais variado
+43	minutos atrás	minutes	Minuten	minutos atrás
+44	en este dispositivo).	sur cet appareil).	auf diesem Gerät).	neste dispositivo).
+45	ve el mismo):	voit le même) :	sieht dasselbe):	vê o mesmo):
+46	el modelo de este chat hizo	le modèle de cette discussion a fait	das Modell dieses Chats hat	o modelo deste chat fez
+47	quiere	veut	möchte	quer
+48	quiere ejecutar	veut exécuter	möchte ausführen	quer executar
+49	· Cambiarlo lo devuelve a un administrador.	· Le modifier le renvoie à un administrateur.	· Eine Änderung geht zurück an einen Admin.	· Alterá-lo devolve a um administrador.
+50	· COPIA DE PRUEBA	· COPIE DE TEST	· TESTKOPIE	· CÓPIA DE TESTE
+51	· por	· par	· von	· por
+52	· respuesta anterior	· réponse précédente	· frühere Antwort	· resposta anterior
+53	· para todos	· pour tout le monde	· für alle	· para todos
+54	· en un hilo	· dans un fil	· in einem Thread	· num tópico
+55	· en el hilo	· dans le fil	· im Thread	· no tópico
+56	· creado por	· créé par	· erstellt von	· criado por
+57	· aún sin usar	· pas encore utilisé	· noch nicht benutzt	· ainda não usado
+58	· solo para tus bots	· seulement pour vos bots	· nur für deine Bots	· só para seus bots
+59	· solo tú	· vous seulement	· nur du	· só você
+60	· sincronizado	· synchronisé	· synchronisiert	· sincronizado
+61	· el bot cambió desde la ejecución anterior	· le bot a changé depuis l'exécution précédente	· der Bot hat sich seit dem letzten Lauf geändert	· o bot mudou desde a execução anterior
+62	· webhook OK	· webhook OK	· Webhook OK	· webhook OK
+63	$ por millón de tokens de entrada	$ par million de jetons en entrée	$ pro Million Eingabe-Tokens	$ por milhão de tokens de entrada
+64	$ por millón de tokens de salida	$ par million de jetons en sortie	$ pro Million Ausgabe-Tokens	$ por milhão de tokens de saída
+65	-	-	-	-
+66	-	-	-	-
+67	-	-	-	-
+68	-	-	-	-
+69	(desde el punto de control)	(depuis le point de contrôle)	(vom Prüfpunkt)	(do ponto de verificação)
+70	-	-	-	-
+71	-	-	-	-
+72	(sin diferencias)	(aucune différence)	(kein Unterschied)	(sem diferença)
+73	(si no, copia el enlace y envíalo tú)	(sinon, copiez le lien et envoyez-le vous-même)	(sonst kopiere den Link und schick ihn selbst)	(senão, copie o link e envie você mesmo)
+74	-	-	-	-
+75	-	-	-	-
+76	(el modelo debe admitir herramientas)	(le modèle doit gérer les outils)	(das Modell muss Werkzeuge unterstützen)	(o modelo precisa suportar ferramentas)
+77	(lo eliges a continuación; los cambios se pueden escribir de vuelta en él)	(vous le choisissez ensuite ; les changements peuvent y être réécrits)	(du wählst ihn als Nächstes; Änderungen können dorthin zurückgeschrieben werden)	(você escolhe em seguida; as alterações podem ser gravadas de volta nela)
+78	) en cualquier servidor Git por HTTPS, o en una descarga .zip. Eliges qué instalar antes de instalar nada.	) sur n'importe quel hôte Git en HTTPS, ou un téléchargement .zip. Vous choisissez quoi installer avant toute installation.	) auf einem beliebigen Git-Host per HTTPS oder als .zip-Download. Du wählst aus, was installiert wird, bevor irgendetwas installiert wird.	) em qualquer servidor Git por HTTPS, ou num download .zip. Você escolhe o que instalar antes de qualquer instalação.
+79	-	-	-	-
+80	+ Añadir	+ Ajouter	+ Hinzufügen	+ Adicionar
+81	-	-	-	-
+82	, un plugin, o carpetas con un	, un plugin, ou des dossiers avec un	, ein Plugin oder Ordner mit einer	, um plugin, ou pastas com um
+83	, y la respuesta cita fuentes numeradas. Más lento: hasta un minuto o dos. Cualquiera puede empezar un mensaje con research: para pedirlo.	, et la réponse cite des sources numérotées. Plus lent : jusqu'à une ou deux minutes. Chacun peut aussi commencer un message par research: pour le demander.	, und die Antwort nennt nummerierte Quellen. Langsamer: bis zu ein, zwei Minuten. Wer will, kann eine Nachricht auch mit research: beginnen.	, e a resposta cita fontes numeradas. Mais lento: até um ou dois minutos. Qualquer pessoa pode começar uma mensagem com research: para pedir isso.
+84	, silenciado	, en sourdine	, stummgeschaltet	, silenciado
+85	, mensajes nuevos	, nouveaux messages	, neue Nachrichten	, mensagens novas
+86	0 = la misma imagen, pequeño = una variación cercana de la imagen de esa semilla	0 = la même image, petit = une variante proche de l'image de cette graine	0 = dasselbe Bild, klein = eine nahe Variante des Bildes dieses Seeds	0 = a mesma imagem, pequeno = uma variação próxima da imagem dessa semente
+87	1 día	1 jour	1 Tag	1 dia
+88	1 hora	1 heure	1 Stunde	1 hora
+89	1 respuesta	1 réponse	1 Antwort	1 resposta
+90	1 año	1 an	1 Jahr	1 ano
+91	1. Escanea esto con tu app de autenticación (o toca	1. Scannez ceci avec votre application d'authentification (ou touchez	1. Scanne das mit deiner Authenticator-App (oder tippe auf	1. Escaneie isto com seu app autenticador (ou toque em
+92	1024 (SDXL, Flux)	1024 (SDXL, Flux)	1024 (SDXL, Flux)	1024 (SDXL, Flux)
+93	12 horas	12 heures	12 Stunden	12 horas
+94	15 minutos	15 minutes	15 Minuten	15 minutos
+95	1–20; más es más limpio pero más lento	1–20 ; plus est plus net mais plus lent	1–20; mehr ist sauberer, aber langsamer	1–20; mais é mais limpo, porém mais lento
+96	1–3; más alto sigue la voz más de cerca	1–3 ; plus haut suit la voix de plus près	1–3; höher folgt der Stimme genauer	1–3; mais alto segue a voz mais de perto
+97	1–64; el resto espera en cola	1–64 ; les autres attendent leur tour	1–64; der Rest wartet in der Schlange	1–64; o resto espera na fila
+98	2 va bien con muchos modelos de anime	2 convient à de nombreux modèles d'anime	2 passt zu vielen Anime-Modellen	2 serve para muitos modelos de anime
+99	2. Introduce el código que muestra.	2. Saisissez le code affiché.	2. Gib den angezeigten Code ein.	2. Digite o código que aparece.
+100	3 horas	3 heures	3 Stunden	3 horas
+101	3 habilidades	3 compétences	3 Skills	3 habilidades
+102	30 días	30 jours	30 Tage	30 dias
+103	30 minutos	30 minutes	30 Minuten	30 minutos
+104	300 (predeterminado)	300 (par défaut)	300 (Standard)	300 (padrão)
+105	5 minutos	5 minutes	5 Minuten	5 minutos
+106	512 (SD 1.5)	512 (SD 1.5)	512 (SD 1.5)	512 (SD 1.5)
+107	60 (predeterminado)	60 (par défaut)	60 (Standard)	60 (padrão)
+108	768 (SD 2)	768 (SD 2)	768 (SD 2)	768 (SD 2)
+109	90 días	90 jours	90 Tage	90 dias
+110	: haz clic otra vez para continuar	: cliquez à nouveau pour continuer	: klicke noch einmal, um fortzufahren	: clique de novo para continuar
+111	-	-	-	-
+112	-	-	-	-
+113	-	-	-	-
+114	-	-	-	-
+115	-	-	-	-
+116	-	-	-	-
+117	Un repositorio Git	Un dépôt Git	Ein Git-Repository	Um repositório Git
+118	Se está haciendo una copia de seguridad…	Une sauvegarde est en cours…	Ein Backup wird erstellt…	Um backup está sendo feito…
+119	Un bot de esta sala publica las novedades de canales de noticias (RSS o Atom) y los cambios en páginas web, según ocurren.	Un bot de ce salon publie les nouveautés des flux d'actualités (RSS ou Atom) et les changements de pages web, au fur et à mesure.	Ein Bot in diesem Raum postet neue Einträge aus Newsfeeds (RSS oder Atom) und Änderungen auf Webseiten, sobald sie passieren.	Um bot desta sala publica as novidades de feeds de notícias (RSS ou Atom) e as mudanças em páginas web, assim que acontecem.
+120	Un bot espera aprobación	Un bot attend une approbation	Ein Bot wartet auf Freigabe	Um bot está aguardando aprovação
+121	Un modelo en la nube ve cada mensaje que la gente traduce, y se les avisa. Un modelo local pequeño (p. ej. un modelo instruct de 7–8B) traduce chats bastante bien en la mayoría de idiomas.	Un modèle dans le cloud voit chaque message que les gens traduisent, et ils en sont informés. Un petit modèle local (par ex. un modèle instruct de 7–8B) traduit assez bien les discussions dans la plupart des langues.	Ein Cloud-Modell sieht jede Nachricht, die übersetzt wird, und die Leute erfahren das. Ein kleines lokales Modell (z. B. ein 7–8B-Instruct-Modell) übersetzt Chats für die meisten Sprachen gut genug.	Um modelo na nuvem vê cada mensagem que as pessoas traduzem, e elas são avisadas. Um modelo local pequeno (p. ex. um modelo instruct de 7–8B) traduz conversas bem o bastante na maioria dos idiomas.
+122	Una sesión de código es un contenedor Linux privado para esta conversación, con un espacio de trabajo en	Une session de code est un conteneur Linux privé pour cette conversation, avec un espace de travail dans	Eine Code-Sitzung ist ein privater Linux-Container für dieses Gespräch, mit einem Arbeitsbereich unter	Uma sessão de código é um contêiner Linux privado para esta conversa, com um espaço de trabalho em
+123	Una conversación	Une conversation	Ein Gespräch	Uma conversa
+124	Una carpeta de este ordenador	Un dossier de cet ordinateur	Ein Ordner auf diesem Computer	Uma pasta deste computador
+125	Un juez también es un modelo, y una respuesta puede intentar convencerlo: usa las otras comprobaciones para lo que deba cumplirse sí o sí.	Un juge est aussi un modèle, et une réponse peut tenter de l'amadouer : utilisez les autres vérifications pour tout ce qui doit être respecté.	Ein Richter ist auch ein Modell, und eine Antwort kann versuchen, ihn umzustimmen: nutze die anderen Prüfungen für alles, was unbedingt gelten muss.	Um juiz também é um modelo, e uma resposta pode tentar convencê-lo: use as outras verificações para tudo o que precisa valer.
+126	Una retención legal conserva todo lo de una conversación, o todo aquello en lo que participa una persona, mientras esté activa: la retención y el borrado automático la omiten, y los mensajes que la gente borra o edita quedan en el archivo de la retención (con sus archivos), así que la exportación los incluye. No se avisa a nadie; simplemente no pueden borrar la conversación ni la cuenta.	Une conservation légale garde tout d'une conversation, ou tout ce à quoi une personne participe, tant qu'elle est active : la durée de conservation et la suppression automatique l'ignorent, et les messages supprimés ou modifiés restent dans l'archive de la conservation (avec leurs fichiers), donc l'export les contient. Personne n'est prévenu ; on ne peut simplement pas supprimer la conversation ni le compte.	Eine rechtliche Aufbewahrung behält alles in einem Gespräch oder alles, woran eine Person beteiligt ist, solange sie aktiv ist: Aufbewahrungsfristen und automatisches Löschen lassen es aus, und Nachrichten, die gelöscht oder bearbeitet werden, bleiben im Archiv der Aufbewahrung (mit ihren Dateien), sodass ein Export sie enthält. Niemand wird informiert; das Gespräch und das Konto lassen sich nur nicht löschen.	Uma retenção legal guarda tudo de uma conversa, ou tudo de que uma pessoa participa, enquanto estiver ativa: a política de retenção e a exclusão automática a ignoram, e as mensagens que as pessoas apagam ou editam ficam no arquivo da retenção (com seus arquivos), então a exportação as inclui. Ninguém é avisado; só não é possível apagar a conversa nem a conta.
+127	Un faro en un acantilado de noche, mar tormentoso, luz cálida en la ventana	Un phare sur une falaise la nuit, mer agitée, lumière chaude à la fenêtre	Ein Leuchtturm auf einer Klippe bei Nacht, stürmische See, warmes Licht im Fenster	Um farol num penhasco à noite, mar tempestuoso, luz quente na janela
+128	Un modelo escribe como tú, con la personalidad de tu perfil, y publica con tu nombre, marcado como «auto». Los bots lo responden como si lo hubieras escrito tú. Útil para juegos de rol, o para mantener una conversación mientras no estás.	Un modèle écrit à votre place, avec le persona de votre profil, et publie sous votre nom, marqué « auto ». Les bots y répondent comme si vous l'aviez écrit. Pratique pour le jeu de rôle, ou pour faire vivre une conversation pendant votre absence.	Ein Modell schreibt als du, mit der Persona aus deinem Profil, und postet unter deinem Namen, markiert mit „auto“. Bots antworten darauf, als hättest du es geschrieben. Praktisch für Rollenspiele oder um ein Gespräch am Laufen zu halten, während du weg bist.	Um modelo escreve como você, com a persona do seu perfil, e publica com seu nome, marcado como "auto". Os bots respondem como se você tivesse escrito. Útil para RPG, ou para manter uma conversa enquanto você está fora.
+129	Un modelo escribe tu próximo mensaje con tu estilo, a partir de la conversación y tu perfil. No se envía nada: edítalo y envíalo tú.	Un modèle écrit votre prochain message dans votre style, à partir de la conversation et de votre profil. Rien n'est envoyé : modifiez-le, puis envoyez-le vous-même.	Ein Modell schreibt deine nächste Nachricht in deinem Ton, aus dem Gespräch und deinem Profil. Nichts wird gesendet: bearbeite sie und schick sie selbst.	Um modelo escreve sua próxima mensagem no seu estilo, a partir da conversa e do seu perfil. Nada é enviado: edite e envie você mesmo.
+130	Un proyecto nuevo	Un nouveau projet	Ein neues Projekt	Um novo projeto
+131	Un proyecto nuevo…	Un nouveau projet…	Ein neues Projekt…	Um novo projeto…
+132	Un código de recuperación nuevo sustituye al que tienes, que deja de funcionar.	Un nouveau code de récupération remplace l'actuel, qui ne fonctionnera plus.	Ein neuer Wiederherstellungscode ersetzt deinen jetzigen, der dann nicht mehr funktioniert.	Um novo código de recuperação substitui o atual, que deixa de funcionar.
+133	Una persona (todas las conversaciones en las que está)	Une personne (toutes ses conversations)	Eine Person (alle Gespräche, in denen sie ist)	Uma pessoa (todas as conversas de que participa)
+134	Los datos de una persona	Les données d'une personne	Die Daten einer Person	Os dados de uma pessoa
+135	Un programa que inicia este servidor (stdio)	Un programme lancé par ce serveur (stdio)	Ein Programm, das dieser Server startet (stdio)	Um programa que este servidor inicia (stdio)
+136	Un conjunto de prompts de prueba para un bot, cada uno con comprobaciones que su respuesta debe superar. Ejecútalo antes y después de cambiar el bot (sus instrucciones, modelo, habilidades…) para ver si mejoró o empeoró.	Un ensemble d'invites de test pour un bot, chacune avec des vérifications que sa réponse doit réussir. Lancez-le avant et après avoir modifié le bot (instructions, modèle, compétences…) pour voir s'il s'est amélioré ou dégradé.	Ein Satz Test-Prompts für einen Bot, jeder mit Prüfungen, die seine Antwort bestehen soll. Lass ihn vor und nach einer Änderung am Bot (Anweisungen, Modell, Skills…) laufen, um zu sehen, ob er besser oder schlechter wurde.	Um conjunto de prompts de teste para um bot, cada um com verificações que a resposta deve passar. Rode antes e depois de mudar o bot (instruções, modelo, habilidades…) para ver se melhorou ou piorou.
+137	Una habilidad es saber hacer que un bot usa cuando un mensaje lo pide: una lista de comprobación, una plantilla, una forma de trabajar. Da habilidades a tus bots en sus ajustes; la gente también puede pedir una empezando un mensaje con su /nombre.	Une compétence est un savoir-faire qu'un bot utilise quand un message l'appelle : une check-list, un modèle, une façon de travailler. Donnez des compétences à vos bots dans leurs réglages ; on peut aussi en demander une en commençant un message par son /nom.	Ein Skill ist Know-how, das ein Bot nutzt, wenn eine Nachricht danach verlangt: eine Checkliste, eine Vorlage, eine Arbeitsweise. Gib deinen Bots Skills in ihren Einstellungen; man kann auch einen anfordern, indem man eine Nachricht mit seinem /Namen beginnt.	Uma habilidade é um saber que um bot usa quando uma mensagem pede: uma checklist, um modelo, um jeito de trabalhar. Dê habilidades aos seus bots nas configurações deles; as pessoas também podem pedir uma começando a mensagem com o /nome dela.
+138	Un servidor de voz a texto para dictado y mensajes de voz.	Un serveur de reconnaissance vocale pour la dictée et les messages vocaux.	Ein Sprache-zu-Text-Server für Diktat und Sprachnachrichten.	Um servidor de fala para texto para ditado e mensagens de voz.
+139	Un servidor de texto a voz para leer mensajes en voz alta.	Un serveur de synthèse vocale pour lire les messages à voix haute.	Ein Text-zu-Sprache-Server zum Vorlesen von Nachrichten.	Um servidor de texto para fala para ler mensagens em voz alta.
+140	Una variación	Une variante	Eine Variante	Uma variação
+141	-	-	-	-
+142	-	-	-	-
+143	Acceso API	Accès API	API-Zugang	Acesso à API
+144	El acceso API está desactivado: activa «Acceso API para agentes» en Ajustes. Hasta entonces, ningún token funciona.	L'accès API est désactivé : activez « Accès API pour les agents » dans Réglages. D'ici là, aucun jeton ne fonctionne.	Der API-Zugang ist aus: schalte „API-Zugang für Agenten“ unter Einstellungen ein. Bis dahin funktioniert kein Token.	O acesso à API está desativado: ative "Acesso à API para agentes" em Configurações. Até lá, nenhum token funciona.
+145	El acceso API está desactivado en este servidor, así que estos tokens no funcionan ahora.	L'accès API est désactivé sur ce serveur, donc ces jetons ne fonctionnent pas pour l'instant.	Der API-Zugang ist auf diesem Server aus, daher funktionieren diese Tokens gerade nicht.	O acesso à API está desativado neste servidor, então estes tokens não funcionam agora.
+146	Clave API	Clé API	API-Schlüssel	Chave de API
+147	Peticiones API hoy	Requêtes API aujourd'hui	API-Anfragen heute	Requisições de API hoje
+148	-	-	-	-
+149	Acerca de	À propos	Über	Sobre
+150	Más o menos 1 de cada 3 mensajes.	Environ 1 message sur 3.	Etwa jede dritte Nachricht.	Cerca de 1 em cada 3 mensagens.
+151	Más o menos 2 de cada 3 mensajes.	Environ 2 messages sur 3.	Etwa zwei von drei Nachrichten.	Cerca de 2 em cada 3 mensagens.
+152	Sobre este repositorio	À propos de ce dépôt	Über dieses Repository	Sobre este repositório
+153	Aceptar cambios	Accepter les modifications	Änderungen annehmen	Aceitar alterações
+154	Acceso	Accès	Zugriff	Acesso
+155	Token de acceso	Jeton d'accès	Zugriffstoken	Token de acesso
+156	No se permitió el acceso en la app.	L'accès n'a pas été autorisé dans l'application.	Der Zugriff wurde in der App nicht erlaubt.	O acesso não foi permitido no app.
+157	Cuenta creada	Compte créé	Konto erstellt	Conta criada
+158	Cuentas	Comptes	Konten	Contas
+159	Personas activas	Personnes actives	Aktive Personen	Pessoas ativas
+160	Actividad	Activité	Aktivität	Atividade
+161	Añadir	Ajouter	Hinzufügen	Adicionar
+162	Añadir servidor MCP	Ajouter un serveur MCP	MCP-Server hinzufügen	Adicionar servidor MCP
+163	Añadir un LoRA	Ajouter un LoRA	Ein LoRA hinzufügen	Adicionar um LoRA
+164	Añadir un modelo de respaldo	Ajouter un modèle de secours	Ein Ersatzmodell hinzufügen	Adicionar um modelo reserva
+165	Primero añade un bot a esta sala: él publica las novedades.	Ajoutez d'abord un bot à ce salon : c'est lui qui publie les nouvelles.	Füge diesem Raum zuerst einen Bot hinzu: er postet die Neuigkeiten.	Adicione primeiro um bot a esta sala: ele publica as novidades.
+166	Añadir una comprobación	Ajouter une vérification	Eine Prüfung hinzufügen	Adicionar uma verificação
+167	Añade un código a tu inicio de sesión, para que una contraseña robada no baste.	Ajoutez un code à votre connexion, pour qu'un mot de passe volé ne suffise pas.	Füge deiner Anmeldung einen Code hinzu, damit ein gestohlenes Passwort allein nicht reicht.	Adicione um código ao seu login, para que uma senha roubada não baste.
+168	Añadir un canal	Ajouter un flux	Einen Feed hinzufügen	Adicionar um feed
+169	Añadir una correspondencia	Ajouter une correspondance	Eine Zuordnung hinzufügen	Adicionar um mapeamento
+170	Añadir un proveedor de modelos	Ajouter un fournisseur de modèles	Einen Modellanbieter hinzufügen	Adicionar um provedor de modelos
+171	Añadir una passkey	Ajouter une clé d'accès	Einen Passkey hinzufügen	Adicionar uma chave de acesso
+172	Añadir una persona	Ajouter une personne	Eine Person hinzufügen	Adicionar uma pessoa
+173	Añadir un prompt	Ajouter une invite	Einen Prompt hinzufügen	Adicionar um prompt
+174	Añadir un servidor de reconocimiento de voz	Ajouter un serveur de reconnaissance vocale	Einen Spracherkennungsserver hinzufügen	Adicionar um servidor de reconhecimento de fala
+175	Añadir un generador de vídeo	Ajouter un générateur de vidéo	Einen Videogenerator hinzufügen	Adicionar um gerador de vídeo
+176	Añadir un servidor de voz	Ajouter un serveur de voix	Einen Sprachserver hinzufügen	Adicionar um servidor de voz
+177	Añadir todos	Tout ajouter	Alle hinzufügen	Adicionar todos
+178	Añadir un servidor MCP	Ajouter un serveur MCP	Einen MCP-Server hinzufügen	Adicionar um servidor MCP
+179	Primero añade un proveedor Ollama o compatible con OpenAI (los modelos de embeddings se ejecutan allí). En Ollama: ollama pull nomic-embed-text.	Ajoutez d'abord un fournisseur Ollama ou compatible OpenAI (les modèles d'embeddings y tournent). Sur Ollama : ollama pull nomic-embed-text.	Füge zuerst einen Ollama- oder OpenAI-kompatiblen Anbieter hinzu (dort laufen Embedding-Modelle). Bei Ollama: ollama pull nomic-embed-text.	Adicione primeiro um provedor Ollama ou compatível com OpenAI (os modelos de embeddings rodam lá). No Ollama: ollama pull nomic-embed-text.
+180	Añadir un emoji	Ajouter un emoji	Ein Emoji hinzufügen	Adicionar um emoji
+181	Añadir un generador de imágenes	Ajouter un générateur d'images	Einen Bildgenerator hinzufügen	Adicionar um gerador de imagens
+182	Añade código o un sitio web para que trabajen los bots. Los archivos se convierten en una nueva versión del proyecto; archivos de texto de hasta 1 MB, imágenes y fuentes de hasta 5 MB, 300 archivos.	Ajoutez du code ou un site web sur lequel les bots travailleront. Les fichiers deviennent une nouvelle version du projet ; fichiers texte jusqu'à 1 Mo, images et polices jusqu'à 5 Mo, 300 fichiers.	Füge Code oder eine Website hinzu, an der Bots arbeiten. Die Dateien werden zu einer neuen Version des Projekts; Textdateien bis 1 MB, Bilder und Schriften bis 5 MB, 300 Dateien.	Adicione código ou um site para os bots trabalharem. Os arquivos viram uma nova versão do projeto; arquivos de texto até 1 MB, imagens e fontes até 5 MB, 300 arquivos.
+183	Añadir todos los modelos que lista este proveedor	Ajouter tous les modèles de ce fournisseur	Alle Modelle dieses Anbieters hinzufügen	Adicionar todos os modelos que este provedor lista
+184	Añadir archivos	Ajouter des fichiers	Dateien hinzufügen	Adicionar arquivos
+185	Añade archivos o un .zip para que trabajen los bots	Ajoutez des fichiers ou un .zip sur lesquels les bots travailleront	Füge Dateien oder ein .zip hinzu, an denen Bots arbeiten	Adicione arquivos ou um .zip para os bots trabalharem
+186	Añadir archivos…	Ajouter des fichiers…	Dateien hinzufügen…	Adicionar arquivos…
+187	Añadir generador	Ajouter un générateur	Generator hinzufügen	Adicionar gerador
+188	Añadir persona	Ajouter une personne	Person hinzufügen	Adicionar pessoa
+189	Añadir proveedor	Ajouter un fournisseur	Anbieter hinzufügen	Adicionar provedor
+190	Añadir servidor	Ajouter un serveur	Server hinzufügen	Adicionar servidor
+191	Añadir generador de vídeo	Ajouter un générateur de vidéo	Videogenerator hinzufügen	Adicionar gerador de vídeo
+192	Añadir servidor de voz	Ajouter un serveur de voix	Sprachserver hinzufügen	Adicionar servidor de voz
+193	Añadido en esta versión	Ajouté dans cette version	In dieser Version hinzugefügt	Adicionado nesta versão
+194	Añadidos desactivados, sin secretos: un administrador rellena las claves y los activa en Admin → Servidores MCP.	Ajoutés désactivés, sans secrets : un administrateur renseigne les clés et les active dans Admin → Serveurs MCP.	Ausgeschaltet und ohne Geheimnisse hinzugefügt: ein Admin trägt die Schlüssel ein und schaltet sie unter Admin → MCP-Server ein.	Adicionados desativados, sem segredos: um administrador preenche as chaves e os ativa em Admin → Servidores MCP.
+195	Añadido a cada prompt	Ajouté à chaque invite	Zu jedem Prompt hinzugefügt	Adicionado a cada prompt
+196	Añadido. La primera comprobación será en menos de un minuto.	Ajouté. La première vérification aura lieu dans la minute.	Hinzugefügt. Die erste Prüfung erfolgt innerhalb einer Minute.	Adicionado. A primeira verificação será em até um minuto.
+197	Dirección	Adresse	Adresse	Endereço
+198	Admin	Admin	Admin	Admin
+199	Admin	Admin	Admin	Admin
+200	Funciones de administrador también (salvo las que piden volver a iniciar sesión)	Fonctions d'administration aussi (sauf celles qui demandent une connexion récente)	Auch Admin-Funktionen (außer denen, die eine frische Anmeldung brauchen)	Funções de administrador também (exceto as que pedem login recente)
+201	Ayuda de administración	Aide d'administration	Admin-Hilfe	Ajuda de administração
+202	Ayuda de administración →	Aide d'administration →	Admin-Hilfe →	Ajuda de administração →
+203	Administradores	Administrateurs	Admins	Administradores
+204	Administradores y estos grupos	Administrateurs et ces groupes	Admins und diese Gruppen	Administradores e estes grupos
+205	Los administradores pueden instalar habilidades, comandos, agentes y servidores MCP desde repositorios Git y enlaces .zip.	Les administrateurs peuvent installer des compétences, commandes, agents et serveurs MCP depuis des dépôts Git et des liens .zip.	Admins können Skills, Befehle, Agenten und MCP-Server aus Git-Repositorys und .zip-Links installieren.	Administradores podem instalar habilidades, comandos, agentes e servidores MCP de repositórios Git e links .zip.
+206	Los administradores deciden quién puede iniciar una. Una vez iniciada, todos aquí pueden usarla y pedir a los bots con la habilidad Code que trabajen en ella.	Les administrateurs décident qui peut en démarrer une. Une fois démarrée, tout le monde ici peut l'utiliser et demander aux bots ayant la compétence Code d'y travailler.	Admins entscheiden, wer eine starten darf. Läuft sie, können alle hier sie nutzen und Bots mit dem Code-Skill darin arbeiten lassen.	Administradores decidem quem pode iniciar uma. Depois de iniciada, todos aqui podem usá-la e pedir aos bots com a habilidade Code que trabalhem nela.
+207	Los administradores gestionan personas, ajustes, generadores y servidores. Borrar a alguien elimina su cuenta, sus chats directos con bots y su lugar en las salas; sus mensajes se quedan, y su nombre de usuario no se puede reutilizar.	Les administrateurs gèrent les personnes, les réglages, les générateurs et les serveurs. Supprimer quelqu'un efface son compte, ses discussions directes avec les bots et sa place dans les salons ; ses messages restent, et son nom d'utilisateur ne peut pas être réutilisé.	Admins verwalten Personen, Einstellungen, Generatoren und Server. Wer gelöscht wird, verliert sein Konto, seine Direktchats mit Bots und seinen Platz in Räumen; die Nachrichten bleiben, und der Benutzername kann nicht wieder vergeben werden.	Administradores gerenciam pessoas, configurações, geradores e servidores. Apagar alguém remove a conta, as conversas diretas com bots e o lugar nas salas; as mensagens ficam, e o nome de usuário não pode ser reutilizado.
+208	Solo administradores	Administrateurs seulement	Nur Admins	Só administradores
+209	Después de responder, el bot envía una imagen cuando alguien pide ver algo, como «mándame una foto» o «¿cómo eres?». Funciona con cualquier modelo.	Après sa réponse, le bot envoie une image quand quelqu'un demande à voir quelque chose, comme « envoie-moi une photo » ou « à quoi tu ressembles ? ». Fonctionne avec n'importe quel modèle.	Nach seiner Antwort schickt der Bot ein Bild, wenn jemand etwas sehen will, etwa „schick mir ein Bild“ oder „wie siehst du aus?“. Funktioniert mit jedem Modell.	Depois de responder, o bot manda uma imagem quando alguém pede para ver algo, como "me manda uma foto" ou "como você é?". Funciona com qualquer modelo.
+210	Después de responder, el bot envía un clip corto cuando alguien lo pide, como «mándame un vídeo» o «haz un clip de…». Funciona con cualquier modelo.	Après sa réponse, le bot envoie un court clip quand quelqu'un en demande un, comme « envoie-moi une vidéo » ou « fais un clip de… ». Fonctionne avec n'importe quel modèle.	Nach seiner Antwort schickt der Bot einen kurzen Clip, wenn jemand danach fragt, etwa „schick mir ein Video“ oder „mach einen Clip von…“. Funktioniert mit jedem Modell.	Depois de responder, o bot manda um clipe curto quando alguém pede, como "me manda um vídeo" ou "faz um clipe de…". Funciona com qualquer modelo.
+211	Otra vez	Encore	Nochmal	De novo
+212	Cuentas de agente	Comptes d'agent	Agentenkonten	Contas de agente
+213	Agentes	Agents	Agenten	Agentes
+214	Agentes esta semana	Agents cette semaine	Agenten diese Woche	Agentes nesta semana
+215	Todos / ninguno	Tous / aucun	Alle / keine	Todos / nenhum
+216	Todos los bots	Tous les bots	Alle Bots	Todos os bots
+217	Todas mis conversaciones	Toutes mes conversations	Alle meine Gespräche	Todas as minhas conversas
+218	Todos mis enlaces	Tous mes liens	Alle meine Links	Todos os meus links
+219	Todas sus herramientas. Comprueba la conexión para elegir algunas.	Tous ses outils. Vérifiez la connexion pour en choisir.	Alle seine Werkzeuge. Prüfe die Verbindung, um welche auszuwählen.	Todas as ferramentas. Verifique a conexão para escolher algumas.
+220	Todas las conversaciones de la persona	Toutes les conversations de la personne	Alle Gespräche der Person	Todas as conversas da pessoa
+221	Todos los archivos de modelo que usa están ahí.	Tous les fichiers de modèle qu'il utilise sont là.	Alle Modelldateien, die es nutzt, sind da.	Todos os arquivos de modelo que ele usa estão lá.
+222	Todos los recuentos de tokens borrados	Tous les compteurs de jetons effacés	Alle Token-Zähler gelöscht	Todas as contagens de tokens apagadas
+223	Permitir	Autoriser	Erlauben	Permitir
+224	Permitir acceso a	Autoriser l'accès à	Zugriff erlauben auf	Permitir acesso a
+225	Permitir todos los cambios de archivos (aceptar cambios)	Autoriser toutes les modifications de fichiers (accepter les modifications)	Alle Dateiänderungen erlauben (Änderungen annehmen)	Permitir todas as alterações de arquivos (aceitar alterações)
+226	Permite las ventanas emergentes para este sitio y vuelve a intentarlo.	Autorisez les fenêtres pop-up pour ce site, puis réessayez.	Erlaube Pop-up-Fenster für diese Seite und versuch es noch einmal.	Permita janelas pop-up para este site e tente de novo.
+227	Permitir repositorios en la red local (instalaciones de administradores)	Autoriser les dépôts sur le réseau local (installations des administrateurs)	Repositorys im lokalen Netz erlauben (Installationen von Admins)	Permitir repositórios na rede local (instalações de administradores)
+228	También deja que el modelo comparta un clip por su cuenta escribiendo [video: …] en su respuesta.	Permet aussi au modèle de partager un clip de lui-même en écrivant [video: …] dans sa réponse.	Lässt das Modell auch selbst einen Clip teilen, indem es [video: …] in seine Antwort schreibt.	Também deixa o modelo compartilhar um clipe por conta própria escrevendo [video: …] na resposta.
+229	También muestra una imagen por su cuenta cuando la conversación lo pide, como un lugar nuevo o algo que se describe. Funciona con cualquier modelo.	Montre aussi une image de lui-même quand la conversation s'y prête, comme un nouveau lieu ou quelque chose qu'on décrit. Fonctionne avec n'importe quel modèle.	Zeigt auch von sich aus ein Bild, wenn das Gespräch danach verlangt, etwa einen neuen Ort oder etwas, das beschrieben wird. Funktioniert mit jedem Modell.	Também mostra uma imagem por conta própria quando a conversa pede, como um lugar novo ou algo sendo descrito. Funciona com qualquer modelo.
+230	Siempre omitir	Toujours exclure	Immer auslassen	Sempre deixar de fora
+231	Un agente de IA conectado por la API	Un agent IA connecté via l'API	Ein KI-Agent, der über die API verbunden ist	Um agente de IA conectado pela API
+232	Un NIM de voz de NVIDIA con Parakeet o Canary (puerto 9000). Los idiomas se envían como en-US, de-DE, etc.; sin idioma predeterminado, inglés.	Un NIM vocal NVIDIA avec Parakeet ou Canary (port 9000). Les langues sont envoyées sous la forme en-US, de-DE, etc. ; sans langue par défaut, l'anglais.	Ein NVIDIA-Sprach-NIM mit Parakeet oder Canary (Port 9000). Sprachen werden als en-US, de-DE usw. gesendet; ohne Standardsprache Englisch.	Um NIM de fala da NVIDIA com Parakeet ou Canary (porta 9000). Os idiomas são enviados como en-US, de-DE etc.; sem idioma padrão, inglês.
+233	Un servidor SMTP para invitaciones, confirmar direcciones de correo, restablecer contraseñas y avisar cuando cambia una contraseña. La ayuda de tu proveedor de correo indica estos ajustes.	Un serveur SMTP pour les invitations, la confirmation des adresses e-mail, la réinitialisation des mots de passe et un avis quand un mot de passe change. L'aide de votre fournisseur de messagerie indique ces réglages.	Ein SMTP-Server für Einladungen, das Bestätigen von E-Mail-Adressen, Passwort-Zurücksetzungen und einen Hinweis, wenn sich ein Passwort ändert. Die Hilfeseiten deines E-Mail-Anbieters nennen diese Einstellungen.	Um servidor SMTP para convites, confirmação de endereços de e-mail, redefinição de senhas e um aviso quando uma senha muda. A ajuda do seu provedor de e-mail lista essas configurações.
+234	Una cuenta de aquí ya tiene tu dirección de correo y no se puede vincular automáticamente. Inicia sesión con tu contraseña o pregunta a un administrador.	Un compte ici a déjà votre adresse e-mail et ne peut pas être associé automatiquement. Connectez-vous avec votre mot de passe, ou demandez à un administrateur.	Ein Konto hier hat schon deine E-Mail-Adresse und kann nicht automatisch verknüpft werden. Melde dich mit deinem Passwort an oder frag einen Admin.	Uma conta aqui já tem seu endereço de e-mail e não pode ser vinculada automaticamente. Entre com sua senha ou pergunte a um administrador.
+235	Una cuenta de aquí tiene tu dirección de correo, pero aún no está confirmada. Inicia sesión con tu contraseña y confírmala primero (Tu perfil → Correo) o pregunta a un administrador.	Un compte ici a votre adresse e-mail, mais elle n'est pas encore confirmée. Connectez-vous avec votre mot de passe et confirmez-la d'abord (Votre profil → E-mail), ou demandez à un administrateur.	Ein Konto hier hat deine E-Mail-Adresse, aber sie ist noch nicht bestätigt. Melde dich mit deinem Passwort an und bestätige sie zuerst (Dein Profil → E-Mail), oder frag einen Admin.	Uma conta aqui tem seu e-mail, mas ainda não confirmado. Entre com sua senha e confirme primeiro (Seu perfil → E-mail), ou pergunte a um administrador.
+236	Una cuenta que el Lounge conecta para todos, leída por los bots que elijas en cualquier conversación donde estén. Conectar pide tu contraseña si no la has escrito hace poco.	Un compte que le Lounge connecte pour tout le monde, lu par les bots que vous choisissez dans toutes leurs conversations. La connexion demande votre mot de passe si vous ne l'avez pas saisi récemment.	Ein Konto, das die Lounge für alle verbindet, gelesen von den Bots, die du wählst, in jedem Gespräch, in dem sie sind. Beim Verbinden wird nach deinem Passwort gefragt, wenn du es länger nicht eingegeben hast.	Uma conta que o Lounge conecta para todos, lida pelos bots que você escolher em qualquer conversa em que estejam. Conectar pede sua senha se você não a digitou recentemente.
+237	Un administrador desactivó la configuración del inicio de sesión en dos pasos; lo que ya tienes sigue funcionando.	Un administrateur a désactivé la configuration de la connexion en deux étapes ; ce que vous avez continue de fonctionner.	Ein Admin hat die Einrichtung der Zwei-Schritt-Anmeldung abgeschaltet; was du hast, funktioniert weiter.	Um administrador desativou a configuração do login em duas etapas; o que você já tem continua funcionando.
+238	Un administrador desactivó las passkeys en este servidor por ahora.	Un administrateur a désactivé les clés d'accès sur ce serveur pour le moment.	Ein Admin hat Passkeys auf diesem Server vorerst abgeschaltet.	Um administrador desativou as chaves de acesso neste servidor por enquanto.
+239	Una cuenta de agente es un miembro sin contraseña que solo funciona con sus tokens: añádelo a salas y la gente lo @menciona como a cualquiera. Se entera de las menciones con wait_for_mentions, o al instante mediante un webhook.	Un compte d'agent est un membre sans mot de passe qui ne fonctionne qu'avec ses jetons : ajoutez-le à des salons, et on le @mentionne comme n'importe qui. Il apprend les mentions avec wait_for_mentions, ou immédiatement via un webhook.	Ein Agentenkonto ist ein Mitglied ohne Passwort, das nur über seine Tokens funktioniert: füge es Räumen hinzu, und man @erwähnt es wie jeden anderen. Von Erwähnungen erfährt es mit wait_for_mentions oder sofort über einen Webhook.	Uma conta de agente é um membro sem senha que só funciona com seus tokens: adicione-a a salas, e as pessoas a @mencionam como qualquer um. Ela fica sabendo das menções com wait_for_mentions, ou na hora por um webhook.
+240	Un modelo de embeddings convierte el texto en números que se parecen cuando los significados se parecen. Así las búsquedas encuentran «coche» en un mensaje sobre un automóvil. Los mensajes y documentos nuevos se indexan al llegar; los antiguos, la primera vez que se buscan.	Un modèle d'embeddings transforme le texte en nombres proches quand les sens sont proches. Les recherches trouvent alors « voiture » dans un message sur une automobile. Les nouveaux messages et documents sont indexés à leur arrivée ; les anciens, à leur première recherche.	Ein Embedding-Modell wandelt Text in Zahlen um, die nah beieinander liegen, wenn die Bedeutungen ähnlich sind. So findet die Suche „Auto“ in einer Nachricht über ein Fahrzeug. Neue Nachrichten und Dokumente werden beim Eintreffen indexiert, ältere bei der ersten Suche.	Um modelo de embeddings transforma texto em números que ficam próximos quando os sentidos são próximos. Assim a busca encontra "carro" numa mensagem sobre um automóvel. Mensagens e documentos novos são indexados ao chegar; os antigos, na primeira busca.
+241	Un espacio de trabajo vacío	Un espace de travail vide	Ein leerer Arbeitsbereich	Um espaço de trabalho vazio
+242	Animar	Animer	Animieren	Animar
+243	Animar una imagen	Animer une image	Ein Bild animieren	Animar uma imagem
+244	Animar esta imagen	Animer cette image	Dieses Bild animieren	Animar esta imagem
+245	Otro servidor Ollama	Un autre serveur Ollama	Ein weiterer Ollama-Server	Outro servidor Ollama
+246	Responder solo desde su biblioteca, citando documento y página	Répondre seulement à partir de sa bibliothèque, en citant document et page	Nur aus seiner Bibliothek antworten, mit Dokument und Seite	Responder só a partir da biblioteca, citando documento e página
+247	Responde a todos los mensajes, incluidos los de otros bots.	Répond à chaque message, y compris ceux des autres bots.	Antwortet auf jede Nachricht, auch auf die anderer Bots.	Responde a todas as mensagens, inclusive de outros bots.
+248	Anthropic	Anthropic	Anthropic	Anthropic
+249	Anthropic (Claude)	Anthropic (Claude)	Anthropic (Claude)	Anthropic (Claude)
+250	Cualquier bot puede usarlas: las tuyas compartidas y las de otros.	N'importe quel bot peut les utiliser : les vôtres qui sont partagées, et celles des autres.	Jeder Bot kann sie nutzen: deine geteilten und die anderer.	Qualquer bot pode usá-las: as suas compartilhadas e as dos outros.
+251	Cualquier servidor con /v1/chat/completions: vLLM, servidor llama.cpp, LocalAI y muchos servicios alojados.	Tout serveur avec /v1/chat/completions : vLLM, serveur llama.cpp, LocalAI et de nombreux services hébergés.	Jeder Server mit /v1/chat/completions: vLLM, llama.cpp-Server, LocalAI und viele gehostete Dienste.	Qualquer servidor com /v1/chat/completions: vLLM, servidor llama.cpp, LocalAI e muitos serviços hospedados.
+252	Cualquiera	Tout le monde	Alle	Qualquer pessoa
+253	Cualquiera cuya dirección de correo sea de uno de estos dominios puede iniciar sesión. La primera vez, el Lounge le crea una cuenta o vincula la que ya tiene esa dirección confirmada. Las cuentas de administrador nunca se vinculan automáticamente.	Toute personne dont l'adresse e-mail est dans l'un de ces domaines peut se connecter. La première fois, le Lounge lui crée un compte, ou associe celui qui a déjà cette adresse confirmée. Les comptes administrateurs ne sont jamais associés automatiquement.	Alle mit einer E-Mail-Adresse in einer dieser Domains können sich anmelden. Beim ersten Mal legt die Lounge ein Konto an oder verknüpft das Konto, das diese bestätigte Adresse schon hat. Admin-Konten werden nie automatisch verknüpft.	Qualquer pessoa com e-mail num destes domínios pode entrar. Na primeira vez, o Lounge cria uma conta ou vincula a que já tem esse endereço confirmado. Contas de administrador nunca são vinculadas automaticamente.
+254	Cualquiera con el enlace	Toute personne ayant le lien	Alle mit dem Link	Qualquer pessoa com o link
+255	App	Application	App	App
+256	Apariencia	Apparence	Aussehen	Aparência
+257	Apariencia	Apparence	Aussehen	Aparência
+258	Aprobar compartir	Approuver le partage	Teilen freigeben	Aprovar compartilhamento
+259	Árabe	Arabe	Arabisch	Árabe
+260	Archivar	Archiver	Archivieren	Arquivar
+261	Archivar para todos	Archiver pour tous	Für alle archivieren	Arquivar para todos
+262	Archivado	Archivé	Archiviert	Arquivado
+263	Archivado.	Archivé.	Archiviert.	Arquivado.
+264	Argumentos	Arguments	Argumente	Argumentos
+265	Artefacto	Artefact	Artefakt	Artefato
+266	Como herramienta	Comme outil	Als Werkzeug	Como ferramenta
+267	Como mi navegador (	Comme mon navigateur (	Wie mein Browser (	Como meu navegador (
+268	Como se inició el servidor	Comme au démarrage du serveur	Wie der Server gestartet wurde	Como o servidor foi iniciado
+269	Pide a un bot que planifique un cambio en el código y lo aplique en un solo paso que se puede deshacer	Demandez à un bot de planifier un changement dans le code, puis de l'appliquer en une étape annulable	Lass einen Bot eine Änderung am Code planen und sie in einem rückgängig machbaren Schritt umsetzen	Peça a um bot para planejar uma mudança no código e aplicá-la num passo que pode ser desfeito
+270	Pide a un bot que revise el código (no cambia nada)	Demandez à un bot de relire le code (il ne change rien)	Lass einen Bot den Code prüfen (er ändert nichts)	Peça a um bot para revisar o código (ele não muda nada)
+271	Preguntar cada vez	Demander à chaque fois	Jedes Mal fragen	Perguntar toda vez
+272	Pregunta a los bots del Lounge y úsalos como modelos estilo OpenAI (/v1)	Interrogez les bots du Lounge et utilisez-les comme modèles de style OpenAI (/v1)	Die Bots der Lounge fragen und als Modelle im OpenAI-Stil nutzen (/v1)	Pergunte aos bots do Lounge e use-os como modelos estilo OpenAI (/v1)
+273	Preguntar de nuevo al backend	Redemander au backend	Das Backend erneut fragen	Perguntar de novo ao backend
+274	Pedir de nuevo al servidor sus modelos	Redemander ses modèles au serveur	Den Server erneut nach seinen Modellen fragen	Pedir de novo ao servidor seus modelos
+275	Pedir de nuevo al servidor sus modelos, incluidos los archivos añadidos desde que arrancó	Redemander ses modèles au serveur, y compris les fichiers ajoutés depuis son démarrage	Den Server erneut nach seinen Modellen fragen, auch nach Dateien, die seit dem Start hinzukamen	Pedir de novo ao servidor seus modelos, incluindo arquivos adicionados desde que ele iniciou
+276	Pedir compartir	Demander le partage	Teilen anfragen	Pedir para compartilhar
+277	Pedir la palabra	Demander la parole	Ums Wort bitten	Pedir a palavra
+278	Pide a tu administrador que inicie el servidor con -tls-auto (o con su propio certificado) y abre la dirección https:// del Lounge. La sección HTTPS del README lo explica.	Demandez à votre administrateur de démarrer le serveur avec -tls-auto (ou son propre certificat), puis ouvrez l'adresse https:// du Lounge. La section HTTPS du README l'explique.	Bitte deinen Admin, den Server mit -tls-auto (oder einem eigenen Zertifikat) zu starten, und öffne dann die https://-Adresse der Lounge. Der HTTPS-Abschnitt im README erklärt es.	Peça ao administrador para iniciar o servidor com -tls-auto (ou com o próprio certificado) e abra o endereço https:// do Lounge. A seção HTTPS do README explica.
+279	Se pidió a ComfyUI que descargue sus modelos	ComfyUI a été invité à décharger ses modèles	ComfyUI wurde gebeten, seine Modelle zu entladen	Pedido ao ComfyUI para descarregar seus modelos
+280	Pidió compartir	A demandé le partage	Hat Teilen angefragt	Pediu para compartilhar
+281	Pidiendo al servidor sus modelos…	Demande de ses modèles au serveur…	Frage den Server nach seinen Modellen…	Pedindo ao servidor seus modelos…
+282	Pide:	Demande :	Fragt nach:	Pede:
+283	Asistente	Assistant	Assistent	Assistente
+284	Como mucho cada	Au plus toutes les	Höchstens alle	No máximo a cada
+285	Como mucho … palabras	Au plus … mots	Höchstens … Wörter	No máximo … palavras
+286	Como mucho, por hora	Au plus, par heure	Höchstens, pro Stunde	No máximo, por hora
+287	Codificador de audio	Encodeur audio	Audio-Encoder	Codificador de áudio
+288	App de autenticación	Application d'authentification	Authenticator-App	App autenticador
+289	Auto	Auto	Auto	Auto
+290	Respuestas automáticas	Réponses automatiques	Automatische Antworten	Respostas automáticas
+291	Respuestas automáticas activadas:	Réponses automatiques activées :	Automatische Antworten an:	Respostas automáticas ativadas:
+292	Respuestas automáticas guardadas	Réponses automatiques enregistrées	Automatische Antworten gespeichert	Respostas automáticas salvas
+293	Respuestas automáticas: deja que los bots, o alguien en tu lugar, respondan por su cuenta	Réponses automatiques : laissez les bots, ou un remplaçant pour vous, répondre d'eux-mêmes	Automatische Antworten: lass Bots oder eine Vertretung für dich selbstständig antworten	Respostas automáticas: deixe os bots, ou um substituto seu, responderem por conta própria
+294	Borrado automático	Suppression automatique	Automatisches Löschen	Exclusão automática
+295	El borrado automático está desactivado.	La suppression automatique est désactivée.	Automatisches Löschen ist aus.	A exclusão automática está desativada.
+296	Borrado automático desactivado: los mensajes se guardan hasta que alguien los borre	Suppression automatique désactivée : les messages sont gardés jusqu'à ce que quelqu'un les supprime	Automatisches Löschen ist aus: Nachrichten bleiben, bis jemand sie löscht	Exclusão automática desativada: as mensagens ficam até alguém apagá-las
+297	Borrado automático:	Suppression automatique :	Automatisches Löschen:	Exclusão automática:
+298	Borrado automático: no	Suppression automatique : non	Automatisches Löschen: aus	Exclusão automática: desativada
+299	Automático	Automatique	Automatisch	Automático

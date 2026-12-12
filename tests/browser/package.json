@@ -1,0 +1,11 @@
+{
+  "name": "lounge-browser-tests",
+  "private": true,
+  "description": "Clicks through the Lounge in a real browser (see README.md here).",
+  "scripts": {
+    "test": "node run.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}

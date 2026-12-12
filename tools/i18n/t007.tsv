@@ -1,0 +1,292 @@
+2140	-	-	-	-
+2141	-	-	-	-
+2142	cuánto se ciñe a ti	à quel point il vous suit	wie genau es dir folgt	o quanto ele segue você
+2143	-	-	-	-
+2144	entrada + salida, días UTC	entrée + sortie, jours UTC	Ein- + Ausgabe, UTC-Tage	entrada + saída, dias UTC
+2145	en una conversación con una sesión de código, puede ejecutar comandos, leer y escribir archivos allí y mantener el informe de la página de la sesión en vivo. Su modelo debe manejar bien las herramientas.	dans une conversation avec une session de code, il peut exécuter des commandes, lire et écrire des fichiers, et tenir le rapport de la page de session en direct. Son modèle doit bien gérer les outils.	in einem Gespräch mit einer Code-Sitzung kann er dort Befehle ausführen, Dateien lesen und schreiben und den Bericht der Live-Sitzungsseite pflegen. Sein Modell muss gut mit Werkzeugen umgehen können.	numa conversa com uma sessão de código, pode rodar comandos, ler e escrever arquivos lá e manter o relatório da página da sessão ao vivo. O modelo precisa lidar bem com ferramentas.
+2146	en otro repositorio	dans un autre dépôt	in einem anderen Repository	em outro repositório
+2147	en cada conversación; el borrado automático de una sala puede ser más corto	dans chaque conversation ; la suppression automatique d'un salon peut être plus courte	in jedem Gespräch; das automatische Löschen eines Raums kann kürzer sein	em toda conversa; a exclusão automática de uma sala pode ser mais curta
+2148	en salas y grupos, por personas o bots	dans les salons et groupes, par des personnes ou des bots	in Räumen und Gruppen, von Personen oder Bots	em salas e grupos, por pessoas ou bots
+2149	incluye la clave secreta	inclut la clé secrète	enthält den geheimen Schlüssel	inclui a chave secreta
+2150	-	-	-	-
+2151	-	-	-	-
+2152	instalado ·	installé ·	installiert ·	instalado ·
+2153	en vez de dejar que lo revise yo primero	au lieu de me laisser vérifier d'abord	statt mich zuerst prüfen zu lassen	em vez de me deixar conferir antes
+2154	está creando una imagen	crée une image	erstellt ein Bild	está criando uma imagem
+2155	está revisando una respuesta	vérifie une réponse	prüft eine Antwort	está conferindo uma resposta
+2156	está escribiendo una respuesta automática	fait écrire une réponse automatique	lässt eine automatische Antwort schreiben	está gerando uma resposta automática
+2157	está mirando la foto	regarde la photo	sieht sich das Foto an	está olhando a foto
+2158	está haciendo un vídeo	fait une vidéo	macht ein Video	está fazendo um vídeo
+2159	está recargando su modelo (no respondía nada)	recharge son modèle (il ne répondait rien)	lädt sein Modell neu (es antwortete nichts)	está recarregando o modelo (não respondia nada)
+2160	está investigando	fait des recherches	recherchiert	está pesquisando
+2161	está buscando en la web	cherche sur le web	sucht im Web	está pesquisando na web
+2162	está pensando	réfléchit	denkt nach	está pensando
+2163	está esperando aprobación	attend une approbation	wartet auf Freigabe	está aguardando aprovação
+2164	está esperando al modelo (está ocupado con otras peticiones)	attend le modèle (il est occupé par d'autres requêtes)	wartet auf das Modell (es ist mit anderen Anfragen beschäftigt)	está esperando o modelo (ele está ocupado com outras requisições)
+2165	está esperando a la máquina de vídeo	attend la machine vidéo	wartet auf den Videorechner	está esperando a máquina de vídeo
+2166	está escribiendo archivos	écrit des fichiers	schreibt Dateien	está escrevendo arquivos
+2167	está escribiendo…	écrit…	schreibt…	está escrevendo…
+2168	también sigue la personalidad de tu perfil	il suit aussi la personnalité de votre profil	es folgt auch der Persona deines Profils	também segue a persona do seu perfil
+2169	ahora mismo	à l'instant	gerade eben	agora mesmo
+2170	mantiene el mismo aspecto del bot en sus imágenes	garde le même aspect au bot dans ses images	lässt den Bot auf seinen Bildern gleich aussehen	mantém o bot com a mesma aparência nas imagens
+2171	horizontal; vertical intercambia	paysage ; portrait inverse	Querformat; Hochformat tauscht	paisagem; retrato inverte
+2172	usado por última vez	utilisé pour la dernière fois	zuletzt genutzt	usado pela última vez
+2173	fecha de lanzamiento, caída, el nombre de tu proyecto	date de lancement, panne, le nom de votre projet	Starttermin, Ausfall, der Name deines Projekts	data de lançamento, queda, o nome do seu projeto
+2174	-	-	-	-
+2175	-	-	-	-
+2176	-	-	-	-
+2177	-	-	-	-
+2178	los enlaces que no vienen de una búsqueda se abren brevemente para ver si existen; los que no, se marcan	les liens qui ne viennent pas d'une recherche sont ouverts brièvement pour vérifier qu'ils existent ; les autres sont signalés	Links, die nicht aus einer Suche stammen, werden kurz geöffnet, um zu prüfen, ob es sie gibt; die anderen werden markiert	links que não vieram de uma busca são abertos rapidamente para ver se existem; os que não existem são marcados
+2179	-	-	-	-
+2180	-	-	-	-
+2181	el texto más largo se divide	le texte plus long est découpé	längerer Text wird aufgeteilt	texto mais longo é dividido
+2182	-	-	-	-
+2183	minúsculas, números, . - _	minuscules, chiffres, . - _	Kleinbuchstaben, Zahlen, . - _	letras minúsculas, números, . - _
+2184	en minúsculas; inician sesión con él	en minuscules ; ils se connectent avec	kleingeschrieben; damit melden sie sich an	em minúsculas; entram com ele
+2185	baja resolución, borroso, marca de agua, texto	basse résolution, flou, filigrane, texte	niedrige Auflösung, unscharf, Wasserzeichen, Text	baixa resolução, borrado, marca d'água, texto
+2186	main (opcional)	main (facultatif)	main (optional)	main (opcional)
+2187	solo en memoria (¡se pierde al reiniciar el servidor!)	en mémoire seulement (perdu au redémarrage du serveur !)	nur im Speicher (geht beim Serverneustart verloren!)	só na memória (perdido quando o servidor reinicia!)
+2188	te mencionó	vous a mentionné	hat dich erwähnt	mencionou você
+2189	-	-	-	-
+2190	nombre del modelo	nom du modèle	Modellname	nome do modelo
+2191	-	-	-	-
+2192	más = más detalle, más lento	plus = plus de détails, plus lent	mehr = mehr Details, langsamer	mais = mais detalhe, mais lento
+2193	-	-	-	-
+2194	nombres, .dominios y rangos de direcciones, separados por comas	noms, .domaines et plages d'adresses, séparés par des virgules	Namen, .Domains und Adressbereiche, durch Kommas getrennt	nomes, .domínios e faixas de endereços, separados por vírgulas
+2195	necesita un modelo que admita llamadas a herramientas	nécessite un modèle qui gère les appels d'outils	braucht ein Modell mit Tool-Aufrufen	precisa de um modelo que suporte chamadas de ferramentas
+2196	necesita sh, coreutils y git	nécessite sh, coreutils et git	braucht sh, coreutils und git	precisa de sh, coreutils e git
+2197	prompt negativo	invite négative	Negativ-Prompt	prompt negativo
+2198	nunca caduca	n'expire jamais	läuft nie ab	nunca expira
+2199	nunca usado	jamais utilisé	nie genutzt	nunca usado
+2200	falla desde ahora	échoue désormais	schlägt neu fehl	passou a falhar
+2201	pasa desde ahora	réussit désormais	besteht neu	passou a passar
+2202	no hace falta cuenta	pas besoin de compte	kein Konto nötig	não precisa de conta
+2203	no hace falta cuenta: compártelo solo con quien deba verlo	pas besoin de compte : ne le partagez qu'avec ceux qui doivent le voir	kein Konto nötig: teile es nur mit Leuten, die es sehen sollen	não precisa de conta: compartilhe só com quem deve ver
+2204	sin límite	sans limite	kein Limit	sem limite
+2205	ya no está disponible	n'est plus disponible	nicht mehr verfügbar	não está mais disponível
+2206	sin proxy, aunque el entorno indique uno	pas de proxy, même si l'environnement en indique un	kein Proxy, auch wenn die Umgebung einen nennt	sem proxy, mesmo que o ambiente indique um
+2207	sin webhook (busca las menciones por sí mismo)	pas de webhook (il cherche les mentions lui-même)	kein Webhook (er prüft selbst auf Erwähnungen)	sem webhook (ele procura as menções sozinho)
+2208	ninguno (solo SDXL)	aucun (SDXL seulement)	keins (nur SDXL)	nenhum (só SDXL)
+2209	ninguno definido	aucun défini	keins gesetzt	nenhum definido
+2210	ninguno: sin internet para los comandos	aucun : pas d'internet pour les commandes	keins: kein Internet für Befehle	nenhum: sem internet para os comandos
+2211	-	-	-	-
+2212	sin confirmar	non confirmé	nicht bestätigt	não confirmado
+2213	aún no ejecutado	pas encore lancé	noch nicht ausgeführt	ainda não executado
+2214	aún sin usar	pas encore utilisé	noch nicht genutzt	ainda não usado
+2215	todavía no	pas encore	noch nicht	ainda não
+2216	no se eligió nada en él	rien n'y est choisi	nichts darin ausgewählt	nada escolhido nele
+2217	nada que instalar	rien à installer	nichts zu installieren	nada para instalar
+2218	desactivado: los bots lo conservan pero no reciben sus herramientas	désactivé : les bots le gardent mais n'obtiennent pas ses outils	aus: Bots behalten ihn, bekommen aber seine Werkzeuge nicht	desativado: os bots mantêm, mas não recebem as ferramentas
+2219	a menudo tu dirección de correo completa	souvent votre adresse e-mail complète	oft deine vollständige E-Mail-Adresse	geralmente seu e-mail completo
+2220	en Ollama, ejecuta primero ollama pull con este nombre	sur Ollama, lancez d'abord ollama pull avec ce nom	bei Ollama zuerst ollama pull mit diesem Namen ausführen	no Ollama, rode ollama pull com este nome primeiro
+2221	uno por línea	un par ligne	einer pro Zeile	um por linha
+2222	solo detrás de un proxy de inicio de sesión	uniquement derrière un proxy de connexion	nur hinter einem Login-Proxy	só atrás de um proxy de login
+2223	solo detrás de un proxy que lo necesite	uniquement derrière un proxy qui en demande	nur hinter einem Proxy, der eins braucht	só atrás de um proxy que precise
+2224	solo para un servidor en tu propia red con un certificado autofirmado	uniquement pour un serveur sur votre réseau avec un certificat auto-signé	nur für einen Server im eigenen Netz mit selbstsigniertem Zertifikat	só para um servidor na sua rede com certificado autoassinado
+2225	solo para repositorios privados	uniquement pour les dépôts privés	nur für private Repositorys	só para repositórios privados
+2226	solo para tcp:// (carpeta con ca.pem, cert.pem, key.pem)	uniquement pour tcp:// (dossier avec ca.pem, cert.pem, key.pem)	nur für tcp:// (Ordner mit ca.pem, cert.pem, key.pem)	só para tcp:// (pasta com ca.pem, cert.pem, key.pem)
+2227	solo si se inició con --api-auth	uniquement s'il a été lancé avec --api-auth	nur wenn mit --api-auth gestartet	só se foi iniciado com --api-auth
+2228	solo si el servidor lo necesita	uniquement si le serveur en a besoin	nur wenn der Server eins braucht	só se o servidor precisar
+2229	solo si sabes que es suya	uniquement si vous savez que c'est la sienne	nur wenn du weißt, dass sie ihm gehört	só se você souber que é dela
+2230	solo las personas que invites	uniquement les personnes que vous invitez	nur Leute, die du einlädst	só pessoas que você convidar
+2231	solo el paso de clonado	uniquement l'étape de clonage	nur der Klon-Schritt	só a etapa de clone
+2232	solo estas, más PATH y HOME; se guarda cifrado	uniquement celles-ci, plus PATH et HOME ; enregistré chiffré	nur diese, plus PATH und HOME; verschlüsselt gespeichert	só estas, mais PATH e HOME; salvo criptografado
+2233	abrir en la app	ouvrir dans l'application	in der App öffnen	abrir no app
+2234	abre el panel de Código	ouvrez le panneau Code	öffne das Code-Fenster	abra o painel Código
+2235	-	-	-	-
+2236	openid, email y profile siempre se piden	openid, email et profile sont toujours demandés	openid, email und profile werden immer angefragt	openid, email e profile sempre são pedidos
+2237	proxy optillm (técnicas de razonamiento, aprendizaje de prompts)	proxy optillm (techniques de raisonnement, apprentissage d'invite)	optillm-Proxy (Denktechniken, Prompt-Lernen)	proxy optillm (técnicas de raciocínio, aprendizado de prompt)
+2238	optillm se coloca delante de otro servidor de modelos y mejora las respuestas con técnicas como el aprendizaje del prompt de sistema; elige uno por bot. Ejecútalo con p. ej. optillm --base_url http://<ollama>:11434/v1 (puerto 8000). Sin clave salvo que lo iniciaras con una.	optillm se place devant un autre serveur de modèles et améliore les réponses avec des techniques comme l'apprentissage de l'invite système ; choisissez-en un par bot. Lancez-le par ex. avec optillm --base_url http://<ollama>:11434/v1 (port 8000). Pas de clé sauf si vous l'avez lancé avec une.	optillm sitzt vor einem anderen Modellserver und verbessert Antworten mit Techniken wie System-Prompt-Lernen; wähle einen pro Bot. Starte es z. B. mit optillm --base_url http://<ollama>:11434/v1 (Port 8000). Kein Schlüssel, außer du hast es mit einem gestartet.	o optillm fica na frente de outro servidor de modelos e melhora as respostas com técnicas como aprendizado do prompt de sistema; escolha um por bot. Rode com p. ex. optillm --base_url http://<ollama>:11434/v1 (porta 8000). Sem chave, a menos que você tenha iniciado com uma.
+2239	opcional, para restablecer tu contraseña	facultatif, pour réinitialiser votre mot de passe	optional, zum Zurücksetzen deines Passworts	opcional, para redefinir sua senha
+2240	opcional: un archivo con el modelo, el codificador de texto y el VAE	facultatif : un fichier avec le modèle, l'encodeur de texte et le VAE	optional: eine Datei mit Modell, Text-Encoder und VAE	opcional: um arquivo com o modelo, o codificador de texto e o VAE
+2241	opcional; si no, lo elige el idioma	facultatif ; sinon la langue le choisit	optional; sonst wählt die Sprache	opcional; senão o idioma escolhe
+2242	o, con una contraseña	ou, avec un mot de passe	oder mit einem Passwort	ou, com uma senha
+2243	organizations (cualquier cuenta de trabajo), o el id o dominio de tu inquilino	organizations (tout compte professionnel), ou l'identifiant ou le domaine de votre locataire	organizations (jedes Arbeitskonto) oder deine Mandanten-ID bzw. -Domain	organizations (qualquer conta de trabalho), ou o id ou domínio do seu locatário
+2244	si no, solo quién escribió y dónde	sinon seulement qui a écrit et où	sonst nur, wer wo geschrieben hat	senão só quem escreveu e onde
+2245	caída, retirada, nueva versión	panne, rappel, nouvelle version	Ausfall, Rückruf, neue Version	queda, recall, nova versão
+2246	tiene prioridad sobre el entorno	remplace l'environnement	hat Vorrang vor der Umgebung	tem prioridade sobre o ambiente
+2247	owner/repo, https://github.com/owner/repo, un enlace de GitLab o Gitea, o https://…/skills.zip	owner/repo, https://github.com/owner/repo, un lien GitLab ou Gitea, ou https://…/skills.zip	owner/repo, https://github.com/owner/repo, ein GitLab- oder Gitea-Link oder https://…/skills.zip	owner/repo, https://github.com/owner/repo, um link do GitLab ou Gitea, ou https://…/skills.zip
+2248	la gente no puede iniciar sesión con contraseña o llave de acceso, crear cuentas ni restablecer contraseñas. Los administradores sí, para que puedas entrar si el proveedor cae.	on ne peut plus se connecter avec un mot de passe ou une clé d'accès, créer de compte ni réinitialiser de mot de passe. Les administrateurs le peuvent encore, pour que vous puissiez entrer si le fournisseur est en panne.	Leute können sich nicht mit Passwort oder Passkey anmelden, keine Konten anlegen und keine Passwörter zurücksetzen. Admins schon, damit du reinkommst, falls der Anbieter ausfällt.	as pessoas não podem entrar com senha ou chave de acesso, criar contas nem redefinir senhas. Administradores ainda podem, para você conseguir entrar se o provedor cair.
+2249	la gente ve una etiqueta «nube» en los mensajes de sus bots	les gens voient une étiquette « cloud » sur les messages de ses bots	Leute sehen ein „Cloud“-Label an den Nachrichten seiner Bots	as pessoas veem um rótulo "nuvem" nas mensagens dos bots dele
+2250	platform.deepseek.com → API keys.	platform.deepseek.com → API keys.	platform.deepseek.com → API keys.	platform.deepseek.com → API keys.
+2251	-	-	-	-
+2252	-	-	-	-
+2253	-	-	-	-
+2254	-	-	-	-
+2255	-	-	-	-
+2256	ajustes del proxy	réglages du proxy	Proxy-Einstellungen	configurações de proxy
+2257	solo páginas públicas; las direcciones de tu red siempre se rechazan	pages publiques seulement ; les adresses de votre réseau sont toujours refusées	nur öffentliche Seiten; Adressen in deinem Netz werden immer abgelehnt	só páginas públicas; endereços da sua rede são sempre recusados
+2258	-	-	-	-
+2259	renderiza al tamaño de arriba y luego amplía añadiendo detalle (más lento)	rendu à la taille ci-dessus, puis agrandi avec plus de détails (plus lent)	in der Größe oben rendern, dann mit zusätzlichen Details hochskalieren (langsamer)	renderiza no tamanho acima e depois amplia com mais detalhe (mais lento)
+2260	respondió en tu hilo	a répondu dans votre fil	hat in deinem Thread geantwortet	respondeu na sua thread
+2261	obligatorio: te enviaremos un enlace para confirmarlo	obligatoire : nous vous enverrons un lien pour la confirmer	Pflicht: wir schicken dir einen Link zur Bestätigung	obrigatório: vamos mandar um link para confirmar
+2262	al momento, cuando no estás mirando el Lounge	tout de suite, quand vous ne regardez pas le Lounge	sofort, wenn du nicht auf die Lounge schaust	na hora, quando você não está olhando o Lounge
+2263	-	-	-	-
+2264	-	-	-	-
+2265	-	-	-	-
+2266	-	-	-	-
+2267	-	-	-	-
+2268	-	-	-	-
+2269	-	-	-	-
+2270	-	-	-	-
+2271	-	-	-	-
+2272	-	-	-	-
+2273	-	-	-	-
+2274	-	-	-	-
+2275	-	-	-	-
+2276	-	-	-	-
+2277	-	-	-	-
+2278	-	-	-	-
+2279	-	-	-	-
+2280	-	-	-	-
+2281	-	-	-	-
+2282	-	-	-	-
+2283	igual que los pasos	comme les étapes	wie Schritte	igual aos passos
+2284	misma semilla + ajustes = misma imagen; reutiliza una para mantener un estilo	même graine + réglages = même image ; réutilisez-en une pour garder un style	gleicher Seed + Einstellungen = gleiches Bild; nutze einen wieder, um einen Look zu behalten	mesma semente + configurações = mesma imagem; reutilize uma para manter o visual
+2285	los scripts y páginas que escribe se convierten en archivos que puedes abrir, previsualizar y descargar como .zip (en un chat con espacio de trabajo, van al espacio de trabajo)	les scripts et pages qu'il écrit deviennent des fichiers que vous pouvez ouvrir, prévisualiser et télécharger en .zip (dans une discussion avec un espace de travail, ils vont dans l'espace de travail)	Skripte und Seiten, die er schreibt, werden zu Dateien, die du öffnen, ansehen und als .zip herunterladen kannst (in einem Chat mit Arbeitsbereich landen sie im Arbeitsbereich)	scripts e páginas que ele escreve viram arquivos que você pode abrir, visualizar e baixar como .zip (numa conversa com espaço de trabalho, vão para o espaço de trabalho)
+2286	texturas repetibles sin costuras	textures répétables sans raccord	nahtlos wiederholbare Texturen	texturas repetíveis sem emenda
+2287	segundos por imagen	secondes par image	Sekunden pro Bild	segundos por imagem
+2288	segundos por petición, 10–3600	secondes par requête, 10–3600	Sekunden pro Anfrage, 10–3600	segundos por requisição, 10–3600
+2289	segundos por llamada a herramienta	secondes par appel d'outil	Sekunden pro Werkzeugaufruf	segundos por chamada de ferramenta
+2290	segundos por vídeo, incluida la espera en la cola de ComfyUI	secondes par vidéo, attente dans la file de ComfyUI comprise	Sekunden pro Video, inklusive Warten in der ComfyUI-Warteschlange	segundos por vídeo, incluindo a espera na fila do ComfyUI
+2291	segundos, hasta 20	secondes, jusqu'à 20	Sekunden, bis zu 20	segundos, até 20
+2292	-	-	-	-
+2293	-	-	-	-
+2294	-	-	-	-
+2295	-	-	-	-
+2296	-	-	-	-
+2297	-	-	-	-
+2298	separados por espacios	séparés par des espaces	durch Leerzeichen getrennt	separados por espaços
+2299	predeterminado del servidor	par défaut du serveur	Server-Standard	padrão do servidor
+2300	predeterminado del servidor (p. ej. Karras)	par défaut du serveur (par ex. Karras)	Server-Standard (z. B. Karras)	padrão do servidor (p. ex. Karras)
+2301	se fija al arrancar	défini au démarrage	beim Start festgelegt	definido na inicialização
+2302	corto; parte de los nombres de sus herramientas	court ; fait partie du nom de ses outils	kurz; Teil der Namen seiner Werkzeuge	curto; parte do nome das ferramentas
+2303	mostrar de nuevo	afficher à nouveau	wieder anzeigen	mostrar de novo
+2304	se muestra a la gente, p. ej. Anthropic	affiché aux gens, par ex. Anthropic	wird Leuten angezeigt, z. B. Anthropic	mostrado às pessoas, p. ex. Anthropic
+2305	muestra un botón de inicio de sesión en la página de inicio de sesión	affiche un bouton de connexion sur la page de connexion	zeigt einen Anmeldeknopf auf der Anmeldeseite	mostra um botão de login na página de login
+2306	inicios de sesión y cambios de administración	connexions et changements d'administration	Anmeldungen und Admin-Änderungen	logins e mudanças de administração
+2307	ajustes de inicio de sesión	réglages de connexion	Anmelde-Einstellungen	configurações de login
+2308	sesión iniciada con	connecté avec	angemeldet mit	conectado com
+2309	personas con sesión iniciada	personnes connectées	angemeldete Personen	pessoas conectadas
+2310	silero-api-server (pip, :8001)	silero-api-server (pip, :8001)	silero-api-server (pip, :8001)	silero-api-server (pip, :8001)
+2311	silero-tts-api-server (:8000)	silero-tts-api-server (:8000)	silero-tts-api-server (:8000)	silero-tts-api-server (:8000)
+2312	acuarela suave, colores pastel	aquarelle douce, couleurs pastel	weiches Aquarell, Pastellfarben	aquarela suave, cores pastel
+2313	-	-	-	-
+2314	-	-	-	-
+2315	-	-	-	-
+2316	-	-	-	-
+2317	-	-	-	-
+2318	-	-	-	-
+2319	-	-	-	-
+2320	-	-	-	-
+2321	-	-	-	-
+2322	-	-	-	-
+2323	-	-	-	-
+2324	-	-	-	-
+2325	-	-	-	-
+2326	-	-	-	-
+2327	-	-	-	-
+2328	-	-	-	-
+2329	-	-	-	-
+2330	-	-	-	-
+2331	-	-	-	-
+2332	iniciado por	lancé par	gestartet von	iniciado por
+2333	-	-	-	-
+2334	-	-	-	-
+2335	-	-	-	-
+2336	-	-	-	-
+2337	-	-	-	-
+2338	-	-	-	-
+2339	-	-	-	-
+2340	-	-	-	-
+2341	-	-	-	-
+2342	-	-	-	-
+2343	-	-	-	-
+2344	-	-	-	-
+2345	-	-	-	-
+2346	-	-	-	-
+2347	-	-	-	-
+2348	desactivado	désactivé	ausgeschaltet	desligado
+2349	-	-	-	-
+2350	-	-	-	-
+2351	-	-	-	-
+2352	texto que la respuesta debe incluir (sin distinguir mayúsculas)	texte que la réponse doit contenir (casse ignorée)	Text, den die Antwort enthalten muss (Groß-/Kleinschreibung egal)	texto que a resposta deve incluir (sem diferenciar maiúsculas)
+2353	texto que la respuesta no debe incluir	texte que la réponse ne doit pas contenir	Text, den die Antwort nicht enthalten darf	texto que a resposta não pode incluir
+2354	texto, marca de agua, dedos de más	texte, filigrane, doigts en trop	Text, Wasserzeichen, zusätzliche Finger	texto, marca d'água, dedos a mais
+2355	-	-	-	-
+2356	las apps devuelven a la gente aquí	les applications ramènent les gens ici	die Apps schicken Leute hierher zurück	os apps trazem as pessoas de volta aqui
+2357	el backend que eligen los bots	le backend que choisissent les bots	das Backend, das Bots wählen	o backend que os bots escolhem
+2358	el modelo del bot escribe un breve resumen (si no, se publica el texto del propio feed)	le modèle du bot écrit un court résumé (sinon le texte du flux lui-même est publié)	das Modell des Bots schreibt eine kurze Zusammenfassung (sonst wird der Text des Feeds selbst gepostet)	o modelo do bot escreve um resumo curto (senão é publicado o próprio texto do feed)
+2359	la imagen de las sesiones de código	l'image des sessions de code	das Image der Code-Sitzungen	a imagem das sessões de código
+2360	la carpeta de datos de este servidor	le dossier de données de ce serveur	der Datenordner auf diesem Server	a pasta de dados deste servidor
+2361	el conjunto de evaluación	le jeu d'évaluation	das Evaluierungsset	o conjunto de avaliação
+2362	el enlace	le lien	der Link	o link
+2363	el modelo	le modèle	das Modell	o modelo
+2364	el modelo que califica las comprobaciones «Juzgado por un modelo»	le modèle qui note les vérifications « Jugé par un modèle »	das Modell, das „Von einem Modell beurteilt“-Prüfungen bewertet	o modelo que avalia as verificações "Julgado por um modelo"
+2365	el del propio modelo	celle du modèle	die des Modells	a do próprio modelo
+2366	la dirección del proveedor; debe empezar por https://	l'adresse du fournisseur ; elle doit commencer par https://	die Adresse des Anbieters; sie muss mit https:// beginnen	o endereço do provedor; deve começar com https://
+2367	la del propio servidor	celle du serveur	die des Servers	a do próprio servidor
+2368	luego pulsa Enviar prueba abajo	puis appuyez sur Envoyer un test ci-dessous	dann unten auf Test senden drücken	depois clique em Enviar teste abaixo
+2369	estas respuestas	ces réponses	diese Antworten	estas respostas
+2370	primero inician sesión	ils se connectent d'abord	sie melden sich zuerst an	eles entram primeiro
+2371	primero inician sesión; no hace falta que estén en esta conversación	ils se connectent d'abord ; pas besoin d'être dans cette conversation	sie melden sich zuerst an; sie müssen nicht in diesem Gespräch sein	eles entram primeiro; não precisam estar nesta conversa
+2372	recibirán un enlace para confirmarlo, si el correo está configurado	ils recevront un lien pour la confirmer, si l'e-mail est configuré	sie bekommen einen Link zur Bestätigung, wenn E-Mail eingerichtet ist	vão receber um link para confirmar, se o e-mail estiver configurado
+2373	cosas que no quieres en la imagen	ce que vous ne voulez pas dans l'image	was du nicht im Bild willst	coisas que você não quer na imagem
+2374	cosas que no quieres en el vídeo	ce que vous ne voulez pas dans la vidéo	was du nicht im Video willst	coisas que você não quer no vídeo
+2375	este navegador no lo admite	ce navigateur ne le prend pas en charge	dieser Browser unterstützt das nicht	este navegador não suporta
+2376	este feed	ce flux	dieser Feed	este feed
+2377	esta respuesta	cette réponse	diese Antwort	esta resposta
+2378	límite de tiempo	limite de temps	Zeitlimit	limite de tempo
+2379	tokens con los que trabaja el modelo (num_ctx), p. ej. 8192	jetons avec lesquels le modèle travaille (num_ctx), par ex. 8192	Tokens, mit denen das Modell arbeitet (num_ctx), z. B. 8192	tokens com que o modelo trabalha (num_ctx), p. ex. 8192
+2380	-	-	-	-
+2381	ajustes de traducción	réglages de traduction	Übersetzungseinstellungen	configurações de tradução
+2382	inténtalo de nuevo	réessayez	nochmal versuchen	tente de novo
+2383	desactivado por un administrador	désactivé par un administrateur	von einem Admin ausgeschaltet	desativado por um administrador
+2384	desactivado por un administrador en este servidor	désactivé par un administrateur sur ce serveur	auf diesem Server von einem Admin ausgeschaltet	desativado por um administrador neste servidor
+2385	inicio de sesión en dos pasos	connexion en deux étapes	Zwei-Schritt-Anmeldung	login em duas etapas
+2386	uid:gid, nunca root	uid:gid, jamais root	uid:gid, nie root	uid:gid, nunca root
+2387	sin cambios (vuelve a escribirla si cambias la dirección)	inchangé (retapez-le si vous changez l'adresse)	unverändert (neu eingeben, wenn du die Adresse änderst)	sem mudanças (digite de novo se mudar o endereço)
+2388	descarga los modelos para que la máquina pueda hacer otras cosas; el siguiente vídeo los vuelve a cargar	décharge les modèles pour que la machine fasse autre chose ; la prochaine vidéo les recharge	entlädt die Modelle, damit der Rechner anderes tun kann; das nächste Video lädt sie wieder	descarrega os modelos para a máquina fazer outras coisas; o próximo vídeo carrega de novo
+2389	hasta que cierres sesión	jusqu'à ce que vous vous déconnectiez	bis du dich abmeldest	até você sair
+2390	usó una habilidad	a utilisé une compétence	hat einen Skill genutzt	usou uma habilidade
+2391	usó una palabra que vigilas:	a utilisé un mot que vous surveillez :	hat ein Wort verwendet, auf das du achtest:	usou uma palavra que você acompanha:
+2392	usa el generador de imágenes y la Apariencia del bot, así se ve igual que en sus imágenes; tarda un poco más	utilise le générateur d'images et l'Apparence du bot, pour qu'il ait le même aspect que dans ses images ; prend un peu plus de temps	nutzt den Bildgenerator und das Aussehen des Bots, damit er wie auf seinen Bildern aussieht; dauert etwas länger	usa o gerador de imagens e a Aparência do bot, para ficar igual às imagens dele; demora um pouco mais
+2393	usa {{prompt}}	utilise {{prompt}}	nutzt {{prompt}}	usa {{prompt}}
+2394	usa {{prompt}} y {{image}} en un nodo LoadImage	utilise {{prompt}} et {{image}} dans un nœud LoadImage	nutzt {{prompt}} und {{image}} in einem LoadImage-Knoten	usa {{prompt}} e {{image}} num nó LoadImage
+2395	vosk-server (WebSocket, puerto 2700). Usa el idioma del modelo que cargó, así que el ajuste de idioma no se aplica.	vosk-server (WebSocket, port 2700). Il utilise la langue du modèle chargé, le réglage de langue ne s'applique donc pas.	vosk-server (WebSocket, Port 2700). Er nutzt die Sprache des geladenen Modells, die Spracheinstellung gilt also nicht.	vosk-server (WebSocket, porta 2700). Usa o idioma do modelo carregado, então a configuração de idioma não se aplica.
+2396	-	-	-	-
+2397	-	-	-	-
+2398	lo que se le dice al modelo antes de tus mensajes; vacío: el predeterminado mostrado	ce que le modèle reçoit avant vos messages ; vide : celui par défaut affiché	was das Modell vor deinen Nachrichten gesagt bekommt; leer: der angezeigte Standard	o que o modelo recebe antes das suas mensagens; vazio: o padrão mostrado
+2399	cómo lo llama el servidor	comment le serveur l'appelle	wie der Server es nennt	como o servidor chama
+2400	lo que dice el botón de inicio de sesión	ce qu'affiche le bouton de connexion	was auf dem Anmeldeknopf steht	o que o botão de login diz
+2401	cuando se piden varias; cada una tarda el tiempo habitual del generador	quand on en demande plusieurs ; chacune prend le temps habituel du générateur	wenn mehrere gewünscht sind; jedes braucht die übliche Zeit des Generators	quando pedem várias; cada uma leva o tempo habitual do gerador
+2402	dónde lista el proveedor los grupos de alguien; Entra ID envía ids de grupo	où le fournisseur liste les groupes d'une personne ; Entra ID envoie des identifiants de groupe	wo der Anbieter die Gruppen einer Person auflistet; Entra ID sendet Gruppen-IDs	onde o provedor lista os grupos de alguém; o Entra ID envia ids de grupo
+2403	adónde enviar una prueba	où envoyer un test	wohin ein Test geschickt wird	para onde enviar um teste
+2404	servidor whisper.cpp	serveur whisper.cpp	whisper.cpp-Server	servidor whisper.cpp
+2405	el whisper-server de whisper.cpp, con un modelo ggml de Whisper o Distil-Whisper.	le whisper-server de whisper.cpp, avec un modèle ggml Whisper ou Distil-Whisper.	der whisper-server von whisper.cpp, mit einem Whisper- oder Distil-Whisper-ggml-Modell.	o whisper-server do whisper.cpp, com um modelo ggml Whisper ou Distil-Whisper.
+2406	con los ajustes de arriba, guardados o no	avec les réglages ci-dessus, enregistrés ou non	mit den Einstellungen oben, gespeichert oder nicht	com as configurações acima, salvas ou não
+2407	escribe [image: …] donde debería ir una imagen	écrit [image: …] là où une image devrait aller	schreibt [image: …], wo ein Bild hingehört	escreve [image: …] onde deveria ir uma imagem
+2408	escribiendo archivos	écriture de fichiers	schreibt Dateien	escrevendo arquivos
+2409	-	-	-	-
+2410	tu chat directo	votre discussion directe	dein Direktchat	sua conversa direta
+2411	tu contraseña, para cambiarla	votre mot de passe, pour le changer	dein Passwort, um es zu ändern	sua senha, para mudá-la
+2412	-	-	-	-
+2413	-	-	-	-
+2414	× el tamaño	× la taille	× die Größe	× o tamanho
+2415	← Ayuda para todos	← Aide pour tous	← Hilfe für alle	← Ajuda para todos
+2416	↻ Actualizar	↻ Actualiser	↻ Aktualisieren	↻ Atualizar
+2417	⏰ programado	⏰ programmé	⏰ geplant	⏰ agendado
+2418	☁ nube	☁ cloud	☁ Cloud	☁ nuvem
+2419	✓ Confirmado	✓ Confirmé	✓ Bestätigt	✓ Confirmado
+2420	✓ Activado	✓ Activé	✓ An	✓ Ativado
+2421	✓ confirmado	✓ confirmé	✓ bestätigt	✓ confirmado
+2422	🎲 Aleatorio	🎲 Aléatoire	🎲 Zufällig	🎲 Aleatório
+2423	🔑 Iniciar sesión con una llave de acceso	🔑 Se connecter avec une clé d'accès	🔑 Mit einem Passkey anmelden	🔑 Entrar com uma chave de acesso
+2424	🔑 Usar una llave de acceso	🔑 Utiliser une clé d'accès	🔑 Einen Passkey verwenden	🔑 Usar uma chave de acesso
+2425	🔒 (cifrado: desbloquea el cifrado para exportarlo)	🔒 (chiffré : déverrouillez le chiffrement pour l'exporter)	🔒 (verschlüsselt: entsperre die Verschlüsselung, um es zu exportieren)	🔒 (criptografado: desbloqueie a criptografia para exportar)
+2426	🔒 No se pudo descifrar este mensaje.	🔒 Impossible de déchiffrer ce message.	🔒 Diese Nachricht konnte nicht entschlüsselt werden.	🔒 Não foi possível descriptografar esta mensagem.
+2427	🔒 Mensaje cifrado	🔒 Message chiffré	🔒 Verschlüsselte Nachricht	🔒 Mensagem criptografada
+2428	🔒 Cifrado de extremo a extremo. Desbloquea para leer y escribir:	🔒 Chiffré de bout en bout. Déverrouillez pour lire et écrire :	🔒 Ende-zu-Ende-verschlüsselt. Entsperren zum Lesen und Schreiben:	🔒 Criptografia de ponta a ponta. Desbloqueie para ler e escrever:
+2429	🔒 Este chat está cifrado de extremo a extremo. El cifrado necesita abrir el Lounge por HTTPS.	🔒 Cette discussion est chiffrée de bout en bout. Le chiffrement nécessite d'ouvrir le Lounge en HTTPS.	🔒 Dieser Chat ist Ende-zu-Ende-verschlüsselt. Verschlüsselung braucht die Lounge über HTTPS.	🔒 Esta conversa tem criptografia de ponta a ponta. A criptografia precisa do Lounge aberto por HTTPS.
+2430	🔒 Este chat está cifrado de extremo a extremo. Configura el cifrado para leer y escribir en él:	🔒 Cette discussion est chiffrée de bout en bout. Configurez le chiffrement pour y lire et écrire :	🔒 Dieser Chat ist Ende-zu-Ende-verschlüsselt. Richte die Verschlüsselung ein, um darin zu lesen und zu schreiben:	🔒 Esta conversa tem criptografia de ponta a ponta. Configure a criptografia para ler e escrever nela:
+2431	🦊 o AB	🦊 ou AB	🦊 oder AB	🦊 ou AB

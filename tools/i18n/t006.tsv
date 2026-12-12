@@ -1,0 +1,340 @@
+1800	Deshacer	Annuler	Rückgängig	Desfazer
+1801	¿Deshacer todos?	Tout annuler ?	Alle rückgängig machen?	Desfazer todos?
+1802	Deshacer de todos modos	Annuler quand même	Trotzdem rückgängig machen	Desfazer mesmo assim
+1803	Deshecho	Annulé	Rückgängig gemacht	Desfeito
+1804	Deshecho:	Annulé :	Rückgängig gemacht:	Desfeito:
+1805	Desinstalar	Désinstaller	Deinstallieren	Desinstalar
+1806	Desvincular	Délier	Verknüpfung lösen	Desvincular
+1807	¿Desvincular? (No se borra nada)	Délier ? (Rien n'est supprimé)	Verknüpfung lösen? (Nichts wird gelöscht)	Desvincular? (Nada é apagado)
+1808	Desbloquear	Déverrouiller	Entsperren	Desbloquear
+1809	Desbloquear el cifrado	Déverrouiller le chiffrement	Verschlüsselung entsperren	Desbloquear a criptografia
+1810	Desbloquea primero el cifrado (la barra encima del cuadro de mensaje).	Déverrouillez d'abord le chiffrement (la barre au-dessus de la zone de message).	Entsperre zuerst die Verschlüsselung (die Leiste über dem Nachrichtenfeld).	Desbloqueie a criptografia primeiro (a barra acima da caixa de mensagem).
+1811	Desbloquea primero el cifrado en este dispositivo.	Déverrouillez d'abord le chiffrement sur cet appareil.	Entsperre zuerst die Verschlüsselung auf diesem Gerät.	Desbloqueie a criptografia neste dispositivo primeiro.
+1812	Reactivar sonido	Réactiver	Stummschaltung aufheben	Reativar som
+1813	Sonido reactivado.	Réactivé.	Stummschaltung aufgehoben.	Som reativado.
+1814	Sin nombre	Sans nom	Unbenannt	Sem nome
+1815	Hasta que lo reactive	Jusqu'à réactivation	Bis ich es wieder einschalte	Até eu reativar
+1816	Hasta que se rote	Jusqu'à sa rotation	Bis es rotiert wird	Até ser rotacionado
+1817	Sin título	Sans titre	Ohne Titel	Sem título
+1818	Actualizar	Mettre à jour	Aktualisieren	Atualizar
+1819	Actualizado	Mis à jour	Aktualisiert	Atualizado
+1820	Subir una carpeta…	Envoyer un dossier…	Einen Ordner hochladen…	Enviar uma pasta…
+1821	Subir imagen o vídeo…	Envoyer une image ou une vidéo…	Bild oder Video hochladen…	Enviar imagem ou vídeo…
+1822	Volver a subir la carpeta…	Renvoyer le dossier…	Ordner erneut hochladen…	Enviar a pasta de novo…
+1823	Subiendo…	Envoi…	Wird hochgeladen…	Enviando…
+1824	Ampliar por	Agrandir de	Hochskalieren um	Ampliar em
+1825	Modelo de ampliación	Modèle d'agrandissement	Upscale-Modell	Modelo de ampliação
+1826	Modelo de ampliación	Modèle d'agrandissement	Upscale-Modell	Modelo de ampliação
+1827	Ampliar a	Agrandir à	Hochskalieren auf	Ampliar para
+1828	Ampliador	Agrandisseur	Upscaler	Ampliador
+1829	Usable; un modelo más pequeño sería más rápido.	Utilisable ; un modèle plus petit serait plus rapide.	Brauchbar; ein kleineres Modell wäre schneller.	Utilizável; um modelo menor seria mais rápido.
+1830	Uso de este mes por bot y persona	Utilisation de ce mois par bot et par personne	Nutzung diesen Monat nach Bot und Person	Uso deste mês por bot e pessoa
+1831	Usar	Utiliser	Verwenden	Usar
+1832	Usar un código de recuperación	Utiliser un code de récupération	Einen Wiederherstellungscode verwenden	Usar um código de recuperação
+1833	Usa al menos 10 caracteres.	Utilisez au moins 10 caractères.	Nimm mindestens 10 Zeichen.	Use pelo menos 10 caracteres.
+1834	Usar bots	Utiliser les bots	Bots nutzen	Usar bots
+1835	Usar mi app de autenticación	Utiliser mon application d'authentification	Meine Authenticator-App verwenden	Usar meu app autenticador
+1836	Usar inicio de sesión único	Utiliser l'authentification unique	Single Sign-on verwenden	Usar login único
+1837	Usa el mismo -data-dir o -memory-dsn, -media-dir y clave que el servidor, y luego inícialo como siempre. Una copia se restaura en la carpeta de datos o en MySQL, así que también traslada un Lounge de uno a otro.	Utilisez le même -data-dir ou -memory-dsn, -media-dir et la même clé que le serveur, puis démarrez-le comme d'habitude. Une sauvegarde se restaure dans le dossier de données ou dans MySQL, elle permet donc aussi de passer un Lounge de l'un à l'autre.	Nimm dasselbe -data-dir oder -memory-dsn, -media-dir und denselben Schlüssel wie der Server, und starte ihn dann wie gewohnt. Ein Backup lässt sich in den Datenordner oder in MySQL zurückspielen, damit zieht eine Lounge auch von einem zum anderen um.	Use o mesmo -data-dir ou -memory-dsn, -media-dir e chave do servidor, e inicie como de costume. Um backup restaura na pasta de dados ou no MySQL, então também move um Lounge de um para o outro.
+1838	Usar esto	Utiliser ceci	Das verwenden	Usar isto
+1839	Usar este prompt	Utiliser cette invite	Diesen Prompt verwenden	Usar este prompt
+1840	Usa tu código de recuperación	Utilisez votre code de récupération	Nimm deinen Wiederherstellungscode	Use seu código de recuperação
+1841	Se usa cuando la gente escucha las respuestas de este bot.	Utilisée quand on écoute les réponses de ce bot.	Wird genutzt, wenn man die Antworten dieses Bots anhört.	Usada quando as pessoas ouvem as respostas deste bot.
+1842	Se usa cuando alguien escucha tus mensajes.	Utilisée quand quelqu'un écoute vos messages.	Wird genutzt, wenn jemand deine Nachrichten anhört.	Usada quando alguém ouve suas mensagens.
+1843	Nombre de usuario	Nom d'utilisateur	Benutzername	Nome de usuário
+1844	Nombre de usuario	Nom d'utilisateur	Benutzername	Nome de usuário
+1845	Nombre de usuario	Nom d'utilisateur	Benutzername	Nome de usuário
+1846	Usuario o correo	Nom d'utilisateur ou e-mail	Benutzername oder E-Mail	Usuário ou e-mail
+1847	Usuarios	Utilisateurs	Benutzer	Usuários
+1848	Duración habitual	Durée habituelle	Übliche Länge	Duração habitual
+1849	Valor	Valeur	Wert	Valor
+1850	Variación	Variante	Variation	Variação
+1851	Variación	Variante	Variation	Variação
+1852	Versión	Version	Version	Versão
+1853	Modelos abiertos muy rápidos; console.groq.com → API keys.	Modèles ouverts très rapides ; console.groq.com → API keys.	Sehr schnelle offene Modelle; console.groq.com → API keys.	Modelos abertos muito rápidos; console.groq.com → API keys.
+1854	VibeVoice en tiempo real	VibeVoice temps réel	VibeVoice Echtzeit	VibeVoice em tempo real
+1855	VibeVoice en tiempo real (:8765)	VibeVoice temps réel (:8765)	VibeVoice Echtzeit (:8765)	VibeVoice em tempo real (:8765)
+1856	Vídeo	Vidéo	Video	Vídeo
+1857	Generador de vídeo	Générateur de vidéo	Videogenerator	Gerador de vídeo
+1858	Generador de vídeo añadido	Générateur de vidéo ajouté	Videogenerator hinzugefügt	Gerador de vídeo adicionado
+1859	Generador de vídeo borrado	Générateur de vidéo supprimé	Videogenerator gelöscht	Gerador de vídeo apagado
+1860	Generador de vídeo guardado	Générateur de vidéo enregistré	Videogenerator gespeichert	Gerador de vídeo salvo
+1861	Generadores de vídeo	Générateurs de vidéo	Videogeneratoren	Geradores de vídeo
+1862	Estilo de vídeo	Style de vidéo	Videostil	Estilo de vídeo
+1863	Vídeos	Vidéos	Videos	Vídeos
+1864	Los vídeos pueden ser de hasta 20 MB. Prueba un clip más corto o más pequeño.	Les vidéos peuvent faire jusqu'à 20 Mo. Essayez un clip plus court ou plus petit.	Videos dürfen bis zu 20 MB groß sein. Probier einen kürzeren oder kleineren Clip.	Os vídeos podem ter até 20 MB. Tente um clipe mais curto ou menor.
+1865	Ver	Voir	Ansehen	Ver
+1866	Ver imagen	Voir l'image	Bild ansehen	Ver imagem
+1867	Ver perfil	Voir le profil	Profil ansehen	Ver perfil
+1868	Modelo de visión	Modèle de vision	Vision-Modell	Modelo de visão
+1869	Voz	Voix	Stimme	Voz
+1870	Voz y dictado	Voix et dictée	Stimme & Diktat	Voz e ditado
+1871	Servidor de voz	Serveur de voix	Sprachserver	Servidor de voz
+1872	Servidor de voz añadido	Serveur de voix ajouté	Sprachserver hinzugefügt	Servidor de voz adicionado
+1873	Servidor de voz borrado	Serveur de voix supprimé	Sprachserver gelöscht	Servidor de voz apagado
+1874	Servidor de voz guardado	Serveur de voix enregistré	Sprachserver gespeichert	Servidor de voz salvo
+1875	Voces	Voix	Stimmen	Vozes
+1876	Vosk	Vosk	Vosk	Vosk
+1877	Servidor Vosk	Serveur Vosk	Vosk-Server	Servidor Vosk
+1878	Esperar al menos	Attendre au moins	Mindestens warten	Esperar pelo menos
+1879	Esperando a un administrador	En attente d'un administrateur	Wartet auf einen Admin	Aguardando um administrador
+1880	Esperando aprobación	En attente d'approbation	Wartet auf Freigabe	Aguardando aprovação
+1881	Esperándote	En attente de vous	Wartet auf dich	Esperando você
+1882	Esperando tu OK en la sesión de código	En attente de votre accord dans la session de code	Wartet in der Code-Sitzung auf dein OK	Esperando seu OK na sessão de código
+1883	Vigilar una página	Surveiller une page	Eine Seite beobachten	Monitorar uma página
+1884	Las olas rompen contra un faro al anochecer, espuma al viento, la cámara gira despacio	Les vagues se brisent sur un phare au crépuscule, embruns dans le vent, la caméra tourne lentement	Wellen schlagen bei Dämmerung gegen einen Leuchtturm, Gischt im Wind, die Kamera kreist langsam	As ondas batem num farol ao entardecer, espuma ao vento, a câmera gira devagar
+1885	Te enviaremos un código por correo.	Nous vous enverrons un code par e-mail.	Wir schicken dir einen Code per E-Mail.	Vamos mandar um código por e-mail.
+1886	Página web	Page web	Webseite	Página web
+1887	Búsqueda web	Recherche web	Websuche	Pesquisa na web
+1888	La búsqueda web está desactivada	La recherche web est désactivée	Websuche ist aus	A pesquisa na web está desativada
+1889	La búsqueda web está activada	La recherche web est activée	Websuche ist an	A pesquisa na web está ativada
+1890	La búsqueda web no está disponible.	La recherche web n'est pas disponible.	Websuche ist nicht verfügbar.	A pesquisa na web não está disponível.
+1891	Búsqueda web guardada. Actívala en cada bot en sus ajustes.	Recherche web enregistrée. Activez-la pour chaque bot dans ses réglages.	Websuche gespeichert. Schalte sie für jeden Bot in seinen Einstellungen ein.	Pesquisa na web salva. Ative em cada bot nas configurações dele.
+1892	Webhook	Webhook	Webhook	Webhook
+1893	Webhook (opcional): adónde enviar sus @menciones en cuanto ocurren	Webhook (facultatif) : où envoyer ses @mentions dès qu'elles arrivent	Webhook (optional): wohin seine @Erwähnungen sofort geschickt werden	Webhook (opcional): para onde enviar as @menções na hora
+1894	¡Bienvenido! Crea la primera cuenta. Será la de administrador de este Lounge.	Bienvenue ! Créez le premier compte. Ce sera l'administrateur de ce Lounge.	Willkommen! Erstelle das erste Konto. Es wird der Admin dieser Lounge.	Boas-vindas! Crie a primeira conta. Ela será a de administrador deste Lounge.
+1895	A qué pueden llegar y qué pueden usar los comandos de una sesión.	Ce que les commandes d'une session peuvent atteindre et utiliser.	Was die Befehle einer Sitzung erreichen und nutzen können.	O que os comandos de uma sessão podem alcançar e usar.
+1896	Lo que pueden hacer los bots sin preguntar	Ce que les bots peuvent faire sans demander	Was Bots ohne Nachfrage dürfen	O que os bots podem fazer sem perguntar
+1897	Lo que ven los bots	Ce que voient les bots	Was Bots sehen	O que os bots veem
+1898	El punto de partida de cada imagen. Personas y bots pueden cambiar algunos de estos en cada imagen.	Le point de départ de chaque image. Les personnes et les bots peuvent en changer certains pour chaque image.	Wovon jedes Bild ausgeht. Personen und Bots können einiges davon pro Bild ändern.	O ponto de partida de cada imagem. Pessoas e bots podem mudar alguns destes em cada imagem.
+1899	Lo que puede hacer y consultar mientras responde.	Ce qu'il peut faire et chercher pendant qu'il répond.	Was er beim Antworten tun und nachschlagen kann.	O que ele pode fazer e consultar enquanto responde.
+1900	Qué es	Ce que c'est	Was es ist	O que é
+1901	Qué es (se muestra en su perfil)	Ce que c'est (affiché sur son profil)	Was es ist (steht im Profil)	O que é (aparece no perfil)
+1902	Lo que aprende de las valoraciones, y los documentos que puede leer.	Ce qu'il apprend des retours, et les documents qu'il peut lire.	Was er aus Feedback lernt, und die Dokumente, die er lesen kann.	O que aprende com o feedback, e os documentos que pode ler.
+1903	Cómo se llama, y cuándo debe usarla un bot.	Son nom, et quand un bot doit l'utiliser.	Wie er heißt und wann ein Bot ihn nutzen soll.	Como se chama, e quando um bot deve usar.
+1904	¿Qué debería haber hecho? p. ej. «da los pasos como lista»	Qu'aurait-il dû faire ? par ex. « donne les étapes sous forme de liste »	Was hätte er tun sollen? z. B. „gib die Schritte als Liste“	O que ele deveria ter feito? p. ex. "dê os passos em lista"
+1905	¿Qué debería decir?	Que doit-il dire ?	Was soll er sagen?	O que ele deve dizer?
+1906	Lo que alguien podría preguntar al bot	Ce que quelqu'un pourrait demander au bot	Was jemand den Bot fragen könnte	O que alguém poderia perguntar ao bot
+1907	Lo que se le dice al modelo antes de tus mensajes; vacío: el predeterminado mostrado.	Ce que le modèle reçoit avant vos messages ; vide : celui par défaut affiché.	Was das Modell vor deinen Nachrichten gesagt bekommt; leer: der angezeigte Standard.	O que o modelo recebe antes das suas mensagens; vazio: o padrão mostrado.
+1908	Lo que el modelo puede llamar mientras responde, como un bot. Necesita un modelo que maneje herramientas.	Ce que le modèle peut appeler en répondant, comme un bot. Nécessite un modèle qui gère les outils.	Was das Modell beim Antworten aufrufen darf, wie bei einem Bot. Braucht ein Modell, das Werkzeuge beherrscht.	O que o modelo pode chamar enquanto responde, como um bot. Precisa de um modelo que lide com ferramentas.
+1909	Qué cambiar. P. ej. renombra getUser a fetchUser en todas partes y actualiza las pruebas.	Quoi changer. Par ex. renommer getUser en fetchUser partout et mettre à jour les tests.	Was geändert werden soll. Z. B. getUser überall in fetchUser umbenennen und die Tests anpassen.	O que mudar. P. ex. renomear getUser para fetchUser em todo lugar e atualizar os testes.
+1910	Qué revisar	Quoi relire	Was geprüft werden soll	O que revisar
+1911	Qué revisar (por defecto: los cambios sin confirmar, o el último commit). P. ej. los cambios del login, céntrate en el manejo de errores.	Quoi relire (par défaut : les changements non validés, ou le dernier commit). Par ex. les changements de connexion, en se concentrant sur la gestion des erreurs.	Was geprüft werden soll (Standard: die nicht committeten Änderungen oder der letzte Commit). Z. B. die Login-Änderungen, mit Fokus auf Fehlerbehandlung.	O que revisar (padrão: as mudanças sem commit, ou o último commit). P. ex. as mudanças do login, com foco no tratamento de erros.
+1912	¿Qué estuvo bien? (opcional)	Qu'est-ce qui était bien ? (facultatif)	Was war gut daran? (optional)	O que foi bom? (opcional)
+1913	Qué habría sido mejor (opcional)	Ce qui aurait été mieux (facultatif)	Was besser gewesen wäre (optional)	O que teria sido melhor (opcional)
+1914	Lo que instalas es solo para tus bots; para compartir una habilidad, pide a un administrador como siempre. Instala solo desde fuentes de confianza.	Ce que vous installez n'est que pour vos bots ; pour partager une compétence, demandez à un administrateur comme d'habitude. N'installez que depuis des sources de confiance.	Was du installierst, ist nur für deine Bots; um einen Skill zu teilen, frag wie gewohnt einen Admin. Installiere nur aus Quellen, denen du vertraust.	O que você instala é só para os seus bots; para compartilhar uma habilidade, peça a um administrador, como de costume. Instale só de fontes confiáveis.
+1915	Lo que instalas se comparte con todos. Instala solo desde fuentes de confianza: las habilidades dirigen lo que hacen los bots. Los servidores MCP se añaden desactivados para que los revises; los programas (servidores stdio) y los hooks no se instalan.	Ce que vous installez est partagé avec tout le monde. N'installez que depuis des sources de confiance : les compétences orientent ce que font les bots. Les serveurs MCP sont ajoutés désactivés pour que vous les vérifiiez ; les programmes (serveurs stdio) et les hooks ne sont pas installés.	Was du installierst, wird mit allen geteilt. Installiere nur aus vertrauenswürdigen Quellen: Skills steuern, was Bots tun. MCP-Server werden ausgeschaltet hinzugefügt, damit du sie prüfst; Programme (stdio-Server) und Hooks werden nicht installiert.	O que você instala é compartilhado com todos. Instale só de fontes confiáveis: as habilidades guiam o que os bots fazem. Os servidores MCP são adicionados desativados para você verificar; programas (servidores stdio) e hooks não são instalados.
+1916	¿Para qué es esta sala? Los bots también lo leen.	À quoi sert ce salon ? Les bots le lisent aussi.	Wofür ist dieser Raum? Bots lesen das auch.	Para que serve esta sala? Os bots também leem.
+1917	Lo que esté cargado en el servidor	Celui qui est chargé sur le serveur	Was gerade auf dem Server geladen ist	O que estiver carregado no servidor
+1918	Cuando un servicio dice que está ocupado, las peticiones se reintentan unas cuantas veces solas.	Quand un service se dit occupé, les requêtes sont réessayées quelques fois d'elles-mêmes.	Meldet ein Dienst, dass er beschäftigt ist, werden Anfragen ein paar Mal von selbst wiederholt.	Quando um serviço diz que está ocupado, as requisições são tentadas de novo algumas vezes sozinhas.
+1919	Cuando se pide, y en buenos momentos	Quand on le demande, et aux bons moments	Auf Anfrage und in passenden Momenten	Quando pedido, e em bons momentos
+1920	Cuando se pide, o cuando el bot lo decide	Quand on le demande, ou quand le bot le décide	Auf Anfrage oder wenn der Bot es entscheidet	Quando pedido, ou quando o bot decide
+1921	Cuando alguien me @menciona	Quand quelqu'un me @mentionne	Wenn mich jemand @erwähnt	Quando alguém me @menciona
+1922	Cuando alguien pide uno	Quand quelqu'un en demande un	Wenn jemand danach fragt	Quando alguém pede um
+1923	Cuando alguien comparte una foto	Quand quelqu'un partage une photo	Wenn jemand ein Foto teilt	Quando alguém compartilha uma foto
+1924	Cuando la biblioteca no cubre una pregunta, lo dice en vez de responder de memoria. Añade documentos en Biblioteca, abajo.	Quand la bibliothèque ne couvre pas une question, il le dit au lieu de répondre de mémoire. Ajoutez des documents dans Bibliothèque ci-dessous.	Deckt die Bibliothek eine Frage nicht ab, sagt er das, statt aus dem Gedächtnis zu antworten. Füge unten unter Bibliothek Dokumente hinzu.	Quando a biblioteca não cobre uma pergunta, ele avisa em vez de responder de memória. Adicione documentos em Biblioteca, abaixo.
+1925	Cuándo usarla (una línea; así sabe un bot que la habilidad encaja)	Quand l'utiliser (une ligne ; c'est ainsi qu'un bot sait que la compétence convient)	Wann er genutzt wird (eine Zeile; daran erkennt ein Bot, dass der Skill passt)	Quando usar (uma linha; é assim que um bot sabe que a habilidade combina)
+1926	Cuando pides ver algo, el modelo hace una imagen con este generador.	Quand vous demandez à voir quelque chose, le modèle crée une image avec ce générateur.	Wenn du etwas sehen willst, macht das Modell mit diesem Generator ein Bild.	Quando você pede para ver algo, o modelo faz uma imagem com este gerador.
+1927	Dónde	Où	Wo	Onde
+1928	Dónde se ejecutan los modelos de los bots. Añade servicios alojados (Anthropic, OpenAI, OpenRouter…) o servidores en tu red (text-generation-webui, LM Studio, otro Ollama). El nombre de cada uno es el backend que eligen los bots. Los límites evitan que una sala muy activa dispare la factura.	Là où tournent les modèles des bots. Ajoutez des services hébergés (Anthropic, OpenAI, OpenRouter…) ou des serveurs sur votre réseau (text-generation-webui, LM Studio, un autre Ollama). Le nom de chacun est le backend que choisissent les bots. Les limites évitent qu'un salon animé ne fasse exploser la facture.	Wo die Modelle der Bots laufen. Füge gehostete Dienste (Anthropic, OpenAI, OpenRouter…) oder Server in deinem Netz hinzu (text-generation-webui, LM Studio, ein weiteres Ollama). Jeder Name ist das Backend, das Bots wählen. Limits verhindern, dass ein voller Raum hohe Kosten verursacht.	Onde rodam os modelos dos bots. Adicione serviços hospedados (Anthropic, OpenAI, OpenRouter…) ou servidores na sua rede (text-generation-webui, LM Studio, outro Ollama). O nome de cada um é o backend que os bots escolhem. Os limites evitam que uma sala movimentada estoure a conta.
+1929	Dónde está el servidor, o el programa que hay que iniciar.	Où se trouve le serveur, ou le programme à lancer.	Wo der Server ist, oder das zu startende Programm.	Onde está o servidor, ou o programa a iniciar.
+1930	Adónde van las peticiones del servidor a internet: proveedores de inicio de sesión, modelos en la nube, búsqueda web y vistas previas de enlaces, descargas de plugins, notificaciones push. Las direcciones de tu propia red (Ollama, Stable Diffusion, voces…) siempre se alcanzan directamente.	Où vont les requêtes du serveur vers internet : fournisseurs de connexion, modèles cloud, recherche web et aperçus de liens, téléchargements de plugins, notifications push. Les adresses de votre propre réseau (Ollama, Stable Diffusion, voix…) sont toujours jointes directement.	Wohin die Internet-Anfragen des Servers gehen: Anmeldeanbieter, Cloud-Modelle, Websuche und Linkvorschauen, Plugin-Downloads, Push-Benachrichtigungen. Adressen im eigenen Netz (Ollama, Stable Diffusion, Stimmen…) werden immer direkt erreicht.	Para onde vão as requisições do servidor à internet: provedores de login, modelos na nuvem, pesquisa na web e prévias de links, downloads de plugins, notificações push. Endereços da sua própria rede (Ollama, Stable Diffusion, vozes…) são sempre alcançados diretamente.
+1931	Dónde buscar	Où chercher	Wo suchen	Onde buscar
+1932	Dónde tienes la sesión iniciada	Où vous êtes connecté	Wo du angemeldet bist	Onde você está conectado
+1933	Si está activado, quién puede usarlo y cuáles de sus herramientas.	S'il est activé, qui peut l'utiliser, et lesquels de ses outils.	Ob er an ist, wer ihn nutzen darf und welche seiner Werkzeuge.	Se está ativado, quem pode usar e quais ferramentas dele.
+1934	Qué modelo de IA responde y cuánta conversación ve.	Quel modèle d'IA répond, et quelle part de la conversation il voit.	Welches KI-Modell antwortet und wie viel vom Gespräch es sieht.	Qual modelo de IA responde, e quanto da conversa ele vê.
+1935	Qué bot	Quel bot	Welcher Bot	Qual bot
+1936	Qué servicio, dónde está y cómo iniciar sesión en él.	Quel service, où il se trouve, et comment s'y connecter.	Welcher Dienst, wo er ist und wie man sich anmeldet.	Qual serviço, onde está e como entrar nele.
+1937	Qué previsualizar	Quoi prévisualiser	Was in der Vorschau	O que visualizar
+1938	Quién	Qui	Wer	Quem
+1939	Quién puede encontrarla	Qui peut le trouver	Wer ihn finden kann	Quem pode encontrar
+1940	Quién puede abrirlo	Qui peut l'ouvrir	Wer es öffnen kann	Quem pode abrir
+1941	Quién puede iniciar sesiones	Qui peut démarrer des sessions	Wer Sitzungen starten darf	Quem pode iniciar sessões
+1942	Quién puede usarlo	Qui peut l'utiliser	Wer es nutzen darf	Quem pode usar
+1943	Quién puede usarlo	Qui peut l'utiliser	Wer es nutzen darf	Quem pode usar
+1944	Quién puede usarlo y dónde aparece.	Qui peut l'utiliser, et où il apparaît.	Wer ihn nutzen darf und wo er auftaucht.	Quem pode usar, e onde aparece.
+1945	De quién vienen los correos, y adónde apuntan sus enlaces.	De qui viennent les e-mails, et où pointent leurs liens.	Von wem E-Mails kommen und wohin ihre Links zeigen.	De quem vêm os e-mails, e para onde apontam os links.
+1946	Quién es este bot: trasfondo, voz, lo que le importa. El bot lo interpreta.	Qui est ce bot : son histoire, sa voix, ce qui compte pour lui. Le bot le joue.	Wer dieser Bot ist: Hintergrund, Stimme, was ihm wichtig ist. Der Bot spielt das.	Quem é este bot: história, voz, o que importa para ele. O bot interpreta isso.
+1947	Quién está aquí	Qui est là	Wer hier ist	Quem está aqui
+1948	Por qué (opcional)	Pourquoi (facultatif)	Warum (optional)	Por quê (opcional)
+1949	¿Por qué no? (opcional: el bot lo ve)	Pourquoi pas ? (facultatif : le bot le voit)	Warum nicht? (optional: der Bot sieht es)	Por que não? (opcional: o bot vê)
+1950	Ancho	Largeur	Breite	Largura
+1951	Ancho	Largeur	Breite	Largura
+1952	Con una imagen, vídeo o documento	Avec une image, une vidéo ou un document	Mit Bild, Video oder Dokument	Com uma imagem, vídeo ou documento
+1953	Con las respuestas automáticas, los bots participan por su cuenta, sin que se les @mencione, e incluso pueden responderse entre ellos.	Avec les réponses automatiques, les bots interviennent d'eux-mêmes, sans être @mentionnés, et peuvent même se répondre entre eux.	Mit automatischen Antworten machen Bots von selbst mit, ohne @erwähnt zu werden, und können sich sogar gegenseitig antworten.	Com as respostas automáticas, os bots participam por conta própria, sem serem @mencionados, e podem até responder uns aos outros.
+1954	Con embeddings, un mensaje se asocia a habilidades por significado, lo que sigue siendo rápido con cientos de habilidades. Sin ellos, se pregunta al modelo del bot qué habilidad encaja,	Avec des embeddings, un message est associé aux compétences par le sens, ce qui reste rapide avec des centaines de compétences. Sans eux, on demande au modèle du bot quelle compétence convient,	Mit Embeddings wird eine Nachricht Skills nach Bedeutung zugeordnet, was auch bei Hunderten Skills schnell bleibt. Ohne sie wird das Modell des Bots gefragt, welcher Skill passt,	Com embeddings, uma mensagem é ligada às habilidades pelo sentido, o que continua rápido com centenas delas. Sem eles, o modelo do bot é perguntado qual habilidade combina,
+1955	Palabras o frases (separadas por comas)	Mots ou expressions (séparés par des virgules)	Wörter oder Wendungen (durch Kommas getrennt)	Palavras ou frases (separadas por vírgulas)
+1956	Palabras que vigilar	Mots à surveiller	Wörter, auf die geachtet wird	Palavras para acompanhar
+1957	Flujo de trabajo	Workflow	Workflow	Fluxo de trabalho
+1958	Funciona en sesiones de código	Fonctionne dans les sessions de code	Funktioniert in Code-Sitzungen	Funciona em sessões de código
+1959	Funciona con cualquier modelo. El bot escribe cada archivo en un bloque de código con su ruta como nombre; esos se convierten en archivos que la gente puede abrir, descargar y previsualizar.	Fonctionne avec n'importe quel modèle. Le bot écrit chaque fichier dans un bloc de code nommé avec son chemin ; ils deviennent des fichiers qu'on peut ouvrir, télécharger et prévisualiser.	Funktioniert mit jedem Modell. Der Bot schreibt jede Datei in einen Codeblock mit ihrem Pfad als Namen; daraus werden Dateien, die man öffnen, herunterladen und ansehen kann.	Funciona com qualquer modelo. O bot escreve cada arquivo num bloco de código nomeado com o caminho; eles viram arquivos que as pessoas podem abrir, baixar e visualizar.
+1960	Funciona con cualquier modelo: para las preguntas que lo necesitan, varias búsquedas y luego se leen las páginas más útiles	Fonctionne avec n'importe quel modèle : pour les questions qui le demandent, plusieurs recherches, puis les pages les plus utiles sont lues	Funktioniert mit jedem Modell: bei Fragen, die es brauchen, mehrere Suchen, dann werden die nützlichsten Seiten gelesen	Funciona com qualquer modelo: para perguntas que precisam, várias buscas e depois as páginas mais úteis são lidas
+1961	Espacio de trabajo	Espace de travail	Arbeitsbereich	Espaço de trabalho
+1962	Espacio de trabajo: un contenedor donde el modelo puede leer, cambiar y ejecutar código	Espace de travail : un conteneur où le modèle peut lire, modifier et exécuter du code	Arbeitsbereich: ein Container, in dem das Modell Code lesen, ändern und ausführen kann	Espaço de trabalho: um contêiner onde o modelo pode ler, alterar e rodar código
+1963	Escribe un mensaje	Écrivez un message	Schreib eine Nachricht	Escreva uma mensagem
+1964	Escribirlo	L'écrire	Schreiben	Escrever
+1965	Escribe algo primero y luego tradúcelo.	Écrivez d'abord quelque chose, puis traduisez-le.	Schreib zuerst etwas und übersetze es dann.	Escreva algo primeiro e depois traduza.
+1966	Escribir de vuelta en el espacio de trabajo los archivos que hizo el modelo de este chat (los que faltan o cambiaron)	Réécrire dans l'espace de travail les fichiers créés par le modèle de cette discussion (ceux qui manquent ou ont changé)	Die Dateien, die das Modell dieses Chats gemacht hat, zurück in den Arbeitsbereich schreiben (die fehlenden oder geänderten)	Gravar de volta no espaço de trabalho os arquivos que o modelo desta conversa fez (os que faltam ou mudaram)
+1967	Escribe los cambios de la sesión en tu carpeta y envía tus ediciones a la sesión, a medida que ocurren (mientras esta página está abierta). Los archivos cambiados en ambos lados siguen esperándote.	Écrivez les changements de la session dans votre dossier, et envoyez vos modifications à la session, au fur et à mesure (tant que cette page est ouverte). Les fichiers modifiés des deux côtés vous attendent toujours.	Schreibe die Änderungen der Sitzung in deinen Ordner und schicke deine Änderungen an die Sitzung, sobald sie passieren (solange diese Seite offen ist). Auf beiden Seiten geänderte Dateien warten weiter auf dich.	Grave as mudanças da sessão na sua pasta e envie suas edições à sessão, conforme acontecem (enquanto esta página estiver aberta). Arquivos alterados nos dois lados continuam esperando você.
+1968	Escribe archivos en sus mensajes	Écrit des fichiers dans ses messages	Schreibt Dateien in seine Nachrichten	Escreve arquivos nas mensagens
+1969	Escribe archivos con una herramienta	Écrit des fichiers avec un outil	Schreibt Dateien mit einem Werkzeug	Escreve arquivos com uma ferramenta
+1970	Escribiéndolo…	Écriture…	Wird aufgeschrieben…	Escrevendo…
+1971	Escrito automáticamente para ellos por un modelo	Écrit automatiquement pour eux par un modèle	Automatisch von einem Modell für sie geschrieben	Escrito automaticamente para eles por um modelo
+1972	-	-	-	-
+1973	-	-	-	-
+1974	-	-	-	-
+1975	Ayer	Hier	Gestern	Ontem
+1976	Tú	Vous	Du	Você
+1977	Archivaste esta conversación. Escribir aquí la devuelve a tu lista.	Vous avez archivé cette conversation. Écrire ici la remet dans votre liste.	Du hast dieses Gespräch archiviert. Wenn du hier schreibst, kommt es zurück in deine Liste.	Você arquivou esta conversa. Escrever aqui a traz de volta para sua lista.
+1978	Puedes crear evaluaciones para los bots que creaste.	Vous pouvez créer des évaluations pour les bots que vous avez créés.	Du kannst Evaluierungen für Bots erstellen, die du gemacht hast.	Você pode criar avaliações para os bots que criou.
+1979	Aún no tienes código de recuperación: sin él, olvidar la frase significa perder tus chats cifrados.	Vous n'avez pas encore de code de récupération : sans lui, oublier la phrase secrète, c'est perdre vos discussions chiffrées.	Du hast noch keinen Wiederherstellungscode: ohne ihn bedeutet eine vergessene Passphrase, dass deine verschlüsselten Chats verloren sind.	Você ainda não tem código de recuperação: sem ele, esquecer a frase significa perder suas conversas criptografadas.
+1980	Aún no tienes habilidades (Habilidades, en la barra lateral).	Vous n'avez pas encore de compétence (Compétences, dans la barre latérale).	Du hast noch keine Skills (Skills, in der Seitenleiste).	Você ainda não tem habilidades (Habilidades, na barra lateral).
+1981	Aún no has creado habilidades.	Vous n'avez pas encore créé de compétence.	Du hast noch keine Skills erstellt.	Você ainda não criou habilidades.
+1982	No has publicado nada. Abre un artefacto y pulsa Publicar.	Vous n'avez rien publié. Ouvrez un artefact et appuyez sur Publier.	Du hast nichts veröffentlicht. Öffne ein Artefakt und drück Veröffentlichen.	Você não publicou nada. Abra um artefato e clique em Publicar.
+1983	Aún no has configurado el cifrado.	Vous n'avez pas encore configuré le chiffrement.	Du hast die Verschlüsselung noch nicht eingerichtet.	Você ainda não configurou a criptografia.
+1984	Ya no tienes acceso a esa conversación.	Vous n'avez plus accès à cette conversation.	Du hast keinen Zugriff mehr auf dieses Gespräch.	Você não tem mais acesso a essa conversa.
+1985	Sigues con la sesión iniciada aquí; se cerró en todos los demás sitios.	Vous restez connecté ici ; vous êtes déconnecté partout ailleurs.	Du bleibst hier angemeldet; überall sonst bist du abgemeldet.	Você continua conectado aqui; saiu de todos os outros lugares.
+1986	Estás invitado	Vous êtes invité	Du bist eingeladen	Você foi convidado
+1987	Estás echando un vistazo a una sala pública.	Vous jetez un œil à un salon public.	Du schaust in einen öffentlichen Raum hinein.	Você está dando uma olhada numa sala pública.
+1988	Ya no eres administrador.	Vous n'êtes plus administrateur.	Du bist kein Admin mehr.	Você não é mais administrador.
+1989	Tu navegador no pudo reproducir ese audio.	Votre navigateur n'a pas pu lire cet audio.	Dein Browser konnte dieses Audio nicht abspielen.	Seu navegador não conseguiu tocar esse áudio.
+1990	Tu navegador está reteniendo el sonido. Haz clic en cualquier parte de la página para oírlo.	Votre navigateur retient le son. Cliquez n'importe où sur la page pour l'entendre.	Dein Browser hält den Ton zurück. Klick irgendwo auf die Seite, um ihn zu hören.	Seu navegador está segurando o som. Clique em qualquer lugar da página para ouvir.
+1991	Tu contraseña actual	Votre mot de passe actuel	Dein aktuelles Passwort	Sua senha atual
+1992	Tus datos	Vos données	Deine Daten	Seus dados
+1993	Tu nombre visible no puede estar vacío.	Votre nom affiché ne peut pas être vide.	Dein Anzeigename darf nicht leer sein.	Seu nome de exibição não pode ficar vazio.
+1994	Tu borrador va a un servicio en la nube.	Votre brouillon va à un service cloud.	Dein Entwurf geht an einen Cloud-Dienst.	Seu rascunho vai para um serviço na nuvem.
+1995	Tu dirección de correo	Votre adresse e-mail	Deine E-Mail-Adresse	Seu endereço de e-mail
+1996	Tu dirección de correo no es de las que acepta este servidor. Pregunta a un administrador.	Votre adresse e-mail n'est pas acceptée par ce serveur. Demandez à un administrateur.	Deine E-Mail-Adresse wird von diesem Server nicht akzeptiert. Frag einen Admin.	Seu e-mail não é aceito por este servidor. Pergunte a um administrador.
+1997	Tu carpeta	Votre dossier	Dein Ordner	Sua pasta
+1998	Tu clave no tiene código de recuperación (se configuró antes de que existieran), así que no se puede recuperar. Restablece tu clave en su lugar.	Votre clé n'a pas de code de récupération (elle a été créée avant leur existence), elle ne peut donc pas être récupérée. Réinitialisez votre clé à la place.	Dein Schlüssel hat keinen Wiederherstellungscode (er wurde eingerichtet, bevor es sie gab), also lässt er sich nicht wiederherstellen. Setze stattdessen deinen Schlüssel zurück.	Sua chave não tem código de recuperação (foi configurada antes de existirem), então não pode ser recuperada. Redefina sua chave.
+1999	Tu clave sigue siendo la misma; solo cambia la frase que la protege.	Votre clé reste la même ; seule la phrase secrète qui la protège change.	Dein Schlüssel bleibt gleich; nur die Passphrase, die ihn schützt, ändert sich.	Sua chave continua a mesma; só muda a frase que a protege.
+2000	Tu mensaje	Votre message	Deine Nachricht	Sua mensagem
+2001	Tu nombre e imagen, y lo que los bots saben de ti.	Votre nom et votre image, et ce que les bots savent de vous.	Dein Name und Bild und was Bots über dich wissen.	Seu nome e imagem, e o que os bots sabem de você.
+2002	Tu contraseña nueva está establecida	Votre nouveau mot de passe est défini	Dein neues Passwort ist gesetzt	Sua nova senha foi definida
+2003	Tu contraseña nueva está establecida. Inicia sesión con ella.	Votre nouveau mot de passe est défini. Connectez-vous avec.	Dein neues Passwort ist gesetzt. Melde dich damit an.	Sua nova senha foi definida. Entre com ela.
+2004	El inicio de sesión de tu organización no compartió una dirección de correo confirmada. Pregunta a un administrador.	La connexion de votre organisation n'a pas fourni d'adresse e-mail confirmée. Demandez à un administrateur.	Die Anmeldung deiner Organisation hat keine bestätigte E-Mail-Adresse übermittelt. Frag einen Admin.	O login da sua organização não informou um e-mail confirmado. Pergunte a um administrador.
+2005	Tu contraseña	Votre mot de passe	Dein Passwort	Sua senha
+2006	Tu perfil	Votre profil	Dein Profil	Seu perfil
+2007	Tu código de recuperación	Votre code de récupération	Dein Wiederherstellungscode	Seu código de recuperação
+2008	Tus códigos de recuperación	Vos codes de récupération	Deine Wiederherstellungscodes	Seus códigos de recuperação
+2009	Tu voz	Votre voix	Deine Stimme	Sua voz
+2010	Tuyos	Les vôtres	Deine	Seus
+2011	un vídeo de 10 segundos	une vidéo de 10 secondes	ein 10-Sekunden-Video	um vídeo de 10 segundos
+2012	un checkpoint o modelo de difusión, como {{model}}	un checkpoint ou modèle de diffusion, comme {{model}}	ein Checkpoint oder Diffusionsmodell, als {{model}}	um checkpoint ou modelo de difusão, como {{model}}
+2013	una conversación	une conversation	ein Gespräch	uma conversa
+2014	una carpeta	un dossier	einen Ordner	uma pasta
+2015	un número	un nombre	eine Zahl	um número
+2016	una expresión regular que la respuesta debe cumplir	une expression régulière que la réponse doit respecter	ein regulärer Ausdruck, zu dem die Antwort passen muss	uma expressão regular que a resposta deve atender
+2017	una expresión regular que la respuesta no debe cumplir	une expression régulière que la réponse ne doit pas respecter	ein regulärer Ausdruck, zu dem die Antwort nicht passen darf	uma expressão regular que a resposta não pode atender
+2018	un token revocado	un jeton révoqué	ein widerrufenes Token	um token revogado
+2019	una rúbrica, p. ej. «Educado, y remite a la política de reembolsos»	une grille, par ex. « Poli, et renvoie à la politique de remboursement »	ein Bewertungsmaßstab, z. B. „Höflich und verweist auf die Erstattungsregeln“	uma rubrica, p. ex. "Educado, e aponta para a política de reembolso"
+2020	primero se pinta una imagen fija	une image fixe peinte d'abord	zuerst ein gemaltes Standbild	primeiro uma imagem parada pintada
+2021	-	-	-	-
+2022	se añade a cada imagen que hace	ajouté à chaque image qu'il crée	wird jedem Bild hinzugefügt, das er macht	adicionado a cada imagem que ele faz
+2023	se añade a las instrucciones de cada respuesta	ajouté aux instructions de chaque réponse	wird den Anweisungen jeder Antwort hinzugefügt	adicionado às instruções de cada resposta
+2024	se añade a cada vídeo que hace	ajouté à chaque vidéo qu'il crée	wird jedem Video hinzugefügt, das er macht	adicionado a cada vídeo que ele faz
+2025	solo administradores	administrateurs seulement	nur Admins	só administradores
+2026	solo administradores: sus herramientas solo se usan cuando habla un administrador	administrateurs seulement : ses outils ne servent que quand un administrateur parle	nur Admins: seine Werkzeuge werden nur genutzt, wenn ein Admin spricht	só administradores: as ferramentas dele só são usadas quando um administrador está falando
+2027	solo administradores: solo ellos pueden añadirlo a bots, y sus herramientas solo se ejecutan cuando habla un administrador	administrateurs seulement : eux seuls peuvent l'ajouter aux bots, et ses outils ne tournent que quand un administrateur parle	nur Admins: nur sie können ihn Bots hinzufügen, und seine Werkzeuge laufen nur, wenn ein Admin spricht	só administradores: só eles podem adicioná-lo a bots, e as ferramentas dele só rodam quando um administrador está falando
+2028	administradores: inicien sesión con contraseña	administrateurs : connectez-vous avec un mot de passe	Admins: mit Passwort anmelden	administradores: entrem com senha
+2029	-	-	-	-
+2030	-	-	-	-
+2031	-	-	-	-
+2032	una imagen animada	une image animée	ein animiertes Bild	uma imagem animada
+2033	y como mucho	et au plus	und höchstens	e no máximo
+2034	y pueden dar a un chat un espacio de trabajo (una sesión de código, si pueden iniciarlas). Los chats son privados de cada persona. Las respuestas cuentan para el uso del modelo igual que las de los bots.	et peuvent donner un espace de travail à une discussion (une session de code, s'ils peuvent en démarrer). Les discussions sont privées. Les réponses comptent dans l'utilisation du modèle comme celles des bots.	und können einem Chat einen Arbeitsbereich geben (eine Code-Sitzung, wenn sie welche starten dürfen). Chats sind privat für die Person. Antworten zählen zur Modellnutzung wie die von Bots.	e podem dar a uma conversa um espaço de trabalho (uma sessão de código, se puderem iniciar). As conversas são privadas da pessoa. As respostas contam no uso do modelo como as dos bots.
+2035	cualquiera puede explorarla y unirse	tout le monde peut le parcourir et le rejoindre	alle können ihn finden und beitreten	qualquer pessoa pode explorar e entrar
+2036	cualquiera con el enlace	toute personne ayant le lien	alle mit dem Link	qualquer pessoa com o link
+2037	api.together.ai → API keys.	api.together.ai → API keys.	api.together.ai → API keys.	api.together.ai → API keys.
+2038	ajustes de apps	réglages des applications	App-Einstellungen	configurações de apps
+2039	se aplican al modelo de vídeo, en orden; intensidad 1 = como se entrenó	appliqués au modèle vidéo, dans l'ordre ; intensité 1 = tel qu'entraîné	werden der Reihe nach auf das Videomodell angewendet; Stärke 1 = wie trainiert	aplicados ao modelo de vídeo, em ordem; intensidade 1 = como foi treinado
+2040	están creando imágenes	créent des images	erstellen Bilder	estão criando imagens
+2041	están revisando respuestas	vérifient des réponses	prüfen Antworten	estão conferindo respostas
+2042	están escribiendo respuestas automáticas	font écrire des réponses automatiques	lassen automatische Antworten schreiben	estão gerando respostas automáticas
+2043	están mirando la foto	regardent la photo	sehen sich das Foto an	estão olhando a foto
+2044	están haciendo vídeos	font des vidéos	machen Videos	estão fazendo vídeos
+2045	están recargando sus modelos	rechargent leurs modèles	laden ihre Modelle neu	estão recarregando os modelos
+2046	están investigando	font des recherches	recherchieren	estão pesquisando
+2047	están buscando en la web	cherchent sur le web	suchen im Web	estão pesquisando na web
+2048	están pensando	réfléchissent	denken nach	estão pensando
+2049	están esperando aprobación	attendent une approbation	warten auf Freigabe	estão aguardando aprovação
+2050	están esperando al modelo (está ocupado con otras peticiones)	attendent le modèle (il est occupé par d'autres requêtes)	warten auf das Modell (es ist mit anderen Anfragen beschäftigt)	estão esperando o modelo (ele está ocupado com outras requisições)
+2051	están esperando a la máquina de vídeo	attendent la machine vidéo	warten auf den Videorechner	estão esperando a máquina de vídeo
+2052	están escribiendo archivos	écrivent des fichiers	schreiben Dateien	estão escrevendo arquivos
+2053	-	-	-	-
+2054	-	-	-	-
+2055	-	-	-	-
+2056	-	-	-	-
+2057	-	-	-	-
+2058	-	-	-	-
+2059	-	-	-	-
+2060	como lo nombra el servidor	tel que le serveur le nomme	wie der Server ihn nennt	como o servidor chama
+2061	como {{checkpoint}}	comme {{checkpoint}}	als {{checkpoint}}	como {{checkpoint}}
+2062	al menos 8 caracteres	au moins 8 caractères	mindestens 8 Zeichen	pelo menos 8 caracteres
+2063	al menos 8 caracteres; pueden cambiarla	au moins 8 caractères ; ils peuvent le changer	mindestens 8 Zeichen; sie können es ändern	pelo menos 8 caracteres; podem mudar
+2064	app de autenticación	application d'authentification	Authenticator-App	app autenticador
+2065	ajustes de respuestas automáticas	réglages des réponses automatiques	Einstellungen der automatischen Antworten	configurações de respostas automáticas
+2066	-	-	-	-
+2067	-	-	-	-
+2068	modelo de respaldo	modèle de secours	Ersatzmodell	modelo reserva
+2069	-	-	-	-
+2070	-	-	-	-
+2071	máxima calidad, detallado	meilleure qualité, détaillé	beste Qualität, detailliert	melhor qualidade, detalhado
+2072	borroso, distorsionado, texto	flou, déformé, texte	unscharf, verzerrt, Text	borrado, distorcido, texto
+2073	borroso, distorsionado, marca de agua, texto	flou, déformé, filigrane, texte	unscharf, verzerrt, Wasserzeichen, Text	borrado, distorcido, marca d'água, texto
+2074	-	-	-	-
+2075	pueden ser más largas que eso; Ollama corta entonces el principio, y el modelo puede no responder nada. Más necesita más memoria (el modelo se recarga con ella).	peuvent dépasser cela ; Ollama coupe alors le début, et le modèle peut ne rien répondre. Plus demande plus de mémoire (le modèle se recharge avec).	können länger sein; Ollama schneidet dann den Anfang ab, und das Modell antwortet womöglich gar nicht. Mehr braucht mehr Speicher (das Modell lädt damit neu).	podem passar disso; o Ollama então corta o começo, e o modelo pode não responder nada. Mais exige mais memória (o modelo recarrega com ela).
+2076	puede gestionar personas, ajustes, generadores y servidores	peut gérer les personnes, réglages, générateurs et serveurs	kann Personen, Einstellungen, Generatoren und Server verwalten	pode gerenciar pessoas, configurações, geradores e servidores
+2077	cambiado en la sesión	modifié dans la session	in der Sitzung geändert	alterado na sessão
+2078	cambiado en tu carpeta	modifié dans votre dossier	in deinem Ordner geändert	alterado na sua pasta
+2079	checkpoint cargado para cada imagen	checkpoint chargé pour chaque image	für jedes Bild geladener Checkpoint	checkpoint carregado para cada imagem
+2080	-	-	-	-
+2081	elegir archivos	choisir des fichiers	Dateien auswählen	escolher arquivos
+2082	eligiendo de la preselección: las habilidades que comparten más palabras con el mensaje. Una preselección más larga encuentra más pero hace mayor la pregunta de cada respuesta (los modelos locales pequeños van mejor con 10–20).	en choisissant dans la présélection : les compétences qui partagent le plus de mots avec le message. Une présélection plus longue trouve plus, mais alourdit la question de chaque réponse (les petits modèles locaux préfèrent 10–20).	aus der Vorauswahl: die Skills, die die meisten Wörter mit der Nachricht teilen. Eine längere Vorauswahl findet mehr, macht aber die Frage jeder Antwort größer (kleine lokale Modelle arbeiten am besten mit 10–20).	escolhendo da pré-seleção: as habilidades que mais compartilham palavras com a mensagem. Uma pré-seleção maior encontra mais, mas aumenta a pergunta de cada resposta (modelos locais pequenos vão melhor com 10–20).
+2083	cinematográfico, mucho detalle	cinématographique, très détaillé	filmisch, viele Details	cinematográfico, muito detalhe
+2084	cinematográfico, luz natural suave, poca profundidad de campo	cinématographique, lumière naturelle douce, faible profondeur de champ	filmisch, weiches natürliches Licht, geringe Schärfentiefe	cinematográfico, luz natural suave, pouca profundidade de campo
+2085	haz clic otra vez	cliquez à nouveau	noch einmal klicken	clique de novo
+2086	-	-	-	-
+2087	-	-	-	-
+2088	-	-	-	-
+2089	-	-	-	-
+2090	confirma que eres tú	confirmez que c'est vous	bestätige, dass du es bist	confirme que é você
+2091	console.mistral.ai → API keys.	console.mistral.ai → API keys.	console.mistral.ai → API keys.	console.mistral.ai → API keys.
+2092	-	-	-	-
+2093	curioso, directo, noctámbulo	curieux, direct, oiseau de nuit	neugierig, direkt, Nachteule	curioso, direto, notívago
+2094	-	-	-	-
+2095	-	-	-	-
+2096	-	-	-	-
+2097	-	-	-	-
+2098	-	-	-	-
+2099	predeterminado (runc); runsc para gVisor	par défaut (runc) ; runsc pour gVisor	Standard (runc); runsc für gVisor	padrão (runc); runsc para gVisor
+2100	borrado en la sesión	supprimé dans la session	in der Sitzung gelöscht	apagado na sessão
+2101	borrado en tu carpeta	supprimé dans votre dossier	in deinem Ordner gelöscht	apagado na sua pasta
+2102	-	-	-	-
+2103	p. ej. -y @modelcontextprotocol/server-everything	par ex. -y @modelcontextprotocol/server-everything	z. B. -y @modelcontextprotocol/server-everything	p. ex. -y @modelcontextprotocol/server-everything
+2104	p. ej. API_TOKEN	par ex. API_TOKEN	z. B. API_TOKEN	p. ex. API_TOKEN
+2105	p. ej. Authorization	par ex. Authorization	z. B. Authorization	p. ex. Authorization
+2106	p. ej. Bearer …	par ex. Bearer …	z. B. Bearer …	p. ex. Bearer …
+2107	p. ej. Wiki de la empresa	par ex. Wiki de l'entreprise	z. B. Firmenwiki	p. ex. Wiki da empresa
+2108	p. ej. Repite la habilidad Contratos: añádelo a esa.	par ex. Elle reprend la compétence Contrats : ajoutez plutôt à celle-ci.	z. B. Er wiederholt den Skill Verträge: ergänze lieber den.	p. ex. Repete a habilidade Contratos: adicione àquela.
+2109	p. ej. Breve y amable. Nunca aceptes planes por mí.	par ex. Court et aimable. N'accepte jamais de plans à ma place.	z. B. Kurz und freundlich. Sag nie Plänen für mich zu.	p. ex. Curto e simpático. Nunca aceite planos por mim.
+2110	p. ej. un Keycloak en tu LAN. Desactívalo para proveedores en la nube.	par ex. un Keycloak sur votre réseau local. Laissez désactivé pour les fournisseurs cloud.	z. B. ein Keycloak in deinem LAN. Für Cloud-Anbieter aus lassen.	p. ex. um Keycloak na sua LAN. Deixe desativado para provedores na nuvem.
+2111	p. ej. un estilo	par ex. un style	z. B. ein Stil	p. ex. um estilo
+2112	p. ej. una clave API; se guarda cifrada, nunca se vuelve a mostrar	par ex. une clé API ; enregistrée chiffrée, jamais réaffichée	z. B. ein API-Schlüssel; verschlüsselt gespeichert, nie wieder angezeigt	p. ex. uma chave de API; salva criptografada, nunca mais exibida
+2113	p. ej. claude	par ex. claude	z. B. claude	p. ex. claude
+2114	p. ej. llama3.1:8b	par ex. llama3.1:8b	z. B. llama3.1:8b	p. ex. llama3.1:8b
+2115	p. ej. npx	par ex. npx	z. B. npx	p. ex. npx
+2116	p. ej. portfolio-site	par ex. portfolio-site	z. B. portfolio-site	p. ex. portfolio-site
+2117	p. ej. etiquetas de calidad	par ex. balises de qualité	z. B. Qualitäts-Tags	p. ex. tags de qualidade
+2118	p. ej. sam	par ex. sam	z. B. sam	p. ex. sam
+2119	p. ej. wiki	par ex. wiki	z. B. wiki	p. ex. wiki
+2120	-	-	-	-
+2121	ajustes de correo	réglages e-mail	E-Mail-Einstellungen	configurações de e-mail
+2122	vacío = la lista habitual del modelo	vide = la liste habituelle du modèle	leer = die übliche Liste des Modells	vazio = a lista habitual do modelo
+2123	espacio de trabajo vacío	espace de travail vide	leerer Arbeitsbereich	espaço de trabalho vazio
+2124	-	-	-	-
+2125	amplía cada fotograma; más lento	agrandit chaque image ; plus lent	vergrößert jedes Bild; langsamer	amplia cada quadro; mais lento
+2126	-	-	-	-
+2127	para Microsoft Entra ID, que no indica si una dirección está confirmada. Esas direcciones pueden crear cuentas nuevas, pero nunca apropiarse de una existente.	pour Microsoft Entra ID, qui n'indique pas si une adresse est confirmée. Ces adresses peuvent créer de nouveaux comptes, mais jamais prendre le contrôle d'un compte existant.	für Microsoft Entra ID, das nicht sagt, ob eine Adresse bestätigt ist. Solche Adressen können neue Konten anlegen, aber nie ein bestehendes übernehmen.	para o Microsoft Entra ID, que não diz se um endereço está confirmado. Esses endereços podem criar contas novas, mas nunca assumir uma existente.
+2128	para bots que no indiquen uno	pour les bots qui n'en nomment pas	für Bots, die keins nennen	para bots que não indicam um
+2129	para enlaces en correos, tal como la gente lo abre	pour les liens dans les e-mails, tel que les gens l'ouvrent	für Links in E-Mails, so wie man sie öffnet	para links em e-mails, como as pessoas abrem
+2130	en muchos proveedores, una contraseña de aplicación	chez beaucoup de fournisseurs, un mot de passe d'application	bei vielen Anbietern ein App-Passwort	em muitos provedores, uma senha de app
+2131	desde el inicio	depuis le démarrage	seit dem Start	desde o início
+2132	de tu carpeta	depuis votre dossier	aus deinem Ordner	da sua pasta
+2133	git.example.com, .corp.example, 203.0.113.0/24	git.example.com, .corp.example, 203.0.113.0/24	git.example.com, .corp.example, 203.0.113.0/24	git.example.com, .corp.example, 203.0.113.0/24
+2134	dale a tu proveedor exactamente esto	donnez exactement ceci à votre fournisseur	gib deinem Anbieter genau das	passe exatamente isto ao seu provedor
+2135	-	-	-	-
+2136	-	-	-	-
+2137	útil para trabajos largos como imágenes y vídeos	pratique pour les longues tâches comme les images et vidéos	praktisch bei langen Aufgaben wie Bildern und Videos	útil para tarefas longas como imagens e vídeos
+2138	-	-	-	-
+2139	-	-	-	-

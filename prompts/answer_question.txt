@@ -1,0 +1,11 @@
+{{- /* Answer a question, using relevant notes from session memory when available. */ -}}
+Answer the question below. If the notes are relevant, use them; if they don't cover it, say so plainly.
+{{- if .memory}}
+
+Notes from this session:
+{{- range .memory}}
+- {{.Content}}
+{{- end}}
+{{- end}}
+
+Question: {{.input}}

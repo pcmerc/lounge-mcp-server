@@ -1,0 +1,300 @@
+300	Imágenes automáticas	Images automatiques	Automatische Bilder	Imagens automáticas
+301	Automático usa el modelo que elegiste aquí para tus respuestas automáticas, o si no, el modelo de un bot de esta conversación.	Automatique utilise le modèle choisi ici pour vos réponses automatiques, sinon celui d'un bot de cette conversation.	Automatisch nutzt das Modell, das du hier für deine automatischen Antworten gewählt hast, sonst das Modell eines Bots in diesem Gespräch.	Automático usa o modelo que você escolheu aqui para suas respostas automáticas, ou então o modelo de um bot desta conversa.
+302	Atrás	Retour	Zurück	Voltar
+303	De vuelta en tu lista	De retour dans votre liste	Wieder in deiner Liste	De volta à sua lista
+304	Volver a Acceso API	Retour à l'accès API	Zurück zum API-Zugang	Voltar ao acesso à API
+305	Volver a iniciar sesión	Retour à la connexion	Zurück zur Anmeldung	Voltar ao login
+306	Volver a la lista	Retour à la liste	Zurück zur Liste	Voltar à lista
+307	Volver al conjunto	Retour à l'ensemble	Zurück zum Satz	Voltar ao conjunto
+308	Backend	Backend	Backend	Backend
+309	Predeterminado del backend	Par défaut du backend	Standard des Backends	Padrão do backend
+310	Backend de respaldo	Backend de secours	Ersatz-Backend	Backend reserva
+311	Modelo de respaldo	Modèle de secours	Ersatzmodell	Modelo reserva
+312	Modelos de respaldo	Modèles de secours	Ersatzmodelle	Modelos reserva
+313	Copias de seguridad	Sauvegardes	Backups	Backups
+314	Las copias de seguridad están desactivadas (no hay carpeta de copias)	Les sauvegardes sont désactivées (pas de dossier de sauvegarde)	Backups sind aus (kein Backup-Ordner)	Os backups estão desativados (sem pasta de backup)
+315	Las copias no incluyen la clave secreta (lounge-secret-key) salvo que el servidor se ejecute con -backup-include-key. Guarda también una copia de ese archivo en un lugar seguro: sin él, las claves API y contraseñas guardadas deben introducirse de nuevo.	Les sauvegardes n'incluent pas la clé secrète (lounge-secret-key) sauf si le serveur tourne avec -backup-include-key. Gardez aussi une copie de ce fichier en lieu sûr : sans lui, les clés API et mots de passe enregistrés doivent être ressaisis.	Backups enthalten den geheimen Schlüssel (lounge-secret-key) nicht, außer der Server läuft mit -backup-include-key. Bewahre auch eine Kopie dieser Datei sicher auf: ohne sie müssen gespeicherte API-Schlüssel und Passwörter neu eingegeben werden.	Os backups não incluem a chave secreta (lounge-secret-key), a menos que o servidor rode com -backup-include-key. Guarde também uma cópia desse arquivo num lugar seguro: sem ele, as chaves de API e senhas salvas precisam ser digitadas de novo.
+316	Lo básico	L'essentiel	Grundlagen	Básico
+317	Biografía	Bio	Über mich	Bio
+318	Bot	Bot	Bot	Bot
+319	Bot creado	Bot créé	Bot erstellt	Bot criado
+320	Bot borrado	Bot supprimé	Bot gelöscht	Bot apagado
+321	Directorio de bots	Annuaire des bots	Bot-Verzeichnis	Diretório de bots
+322	Perfil del bot	Profil du bot	Bot-Profil	Perfil do bot
+323	Bot guardado	Bot enregistré	Bot gespeichert	Bot salvo
+324	Plantilla de bot	Modèle de bot	Bot-Vorlage	Modelo de bot
+325	Bots	Bots	Bots	Bots
+326	Bots y modelos	Bots et modèles	Bots & Modelle	Bots e modelos
+327	Los bots pueden leer archivos, incidencias y páginas de las personas (o compartidos) en apps externas. Solo lectura: a las apps se les pide acceso de lectura, y el Lounge solo lee.	Les bots peuvent lire les fichiers, tickets et pages des personnes (ou partagés) dans des applications externes. Lecture seule : on demande aux applications un accès en lecture, et le Lounge ne fait que lire.	Bots können Dateien, Tickets und Seiten von Personen (oder geteilte) in externen Apps lesen. Nur lesend: die Apps werden um Lesezugriff gebeten, und die Lounge liest nur.	Os bots podem ler arquivos, issues e páginas das pessoas (ou compartilhados) em apps externos. Somente leitura: os apps recebem pedido de acesso de leitura, e o Lounge só lê.
+328	Los bots de tus conversaciones leen esto, y aparece en tu perfil. Intereses, cómo te gustan las respuestas, lo que sea útil.	Les bots de vos conversations le lisent, et il apparaît sur votre profil. Centres d'intérêt, le genre de réponses que vous aimez, tout ce qui est utile.	Bots in deinen Gesprächen lesen das, und es steht in deinem Profil. Interessen, wie du Antworten magst, alles Nützliche.	Os bots das suas conversas leem isto, e aparece no seu perfil. Interesses, como você gosta das respostas, o que for útil.
+329	Los bots investigan y escriben un plan; nada cambia hasta que alguien pulsa Adelante.	Les bots explorent et rédigent un plan ; rien ne change tant que personne n'appuie sur Allez-y.	Bots schauen sich um und schreiben einen Plan; nichts ändert sich, bis jemand auf Los drückt.	Os bots investigam e escrevem um plano; nada muda até alguém clicar em Pode seguir.
+330	Los bots también pueden abrir las páginas de resultados	Les bots peuvent aussi ouvrir les pages de résultats	Bots dürfen auch Ergebnisseiten öffnen	Os bots também podem abrir as páginas de resultados
+331	Los bots pueden ejecutar los scripts de sus habilidades	Les bots peuvent exécuter les scripts de leurs compétences	Bots dürfen die Skripte ihrer Skills ausführen	Os bots podem rodar os scripts das habilidades
+332	Los bots solo leen lo que tú puedes leer allí, solo en tus chats directos con ellos (nunca en salas), y solo los bots que elijas. No pueden cambiar nada: el acceso es de solo lectura. Lo que un bot lee pasa a formar parte de ese chat.	Les bots ne lisent que ce que vous pouvez y lire, seulement dans vos discussions directes avec eux (jamais dans les salons), et seulement les bots que vous choisissez. Ils ne peuvent rien modifier : l'accès est en lecture seule. Ce qu'un bot lit fait partie de cette discussion.	Bots lesen nur, was du dort lesen kannst, nur in deinen Direktchats mit ihnen (nie in Räumen), und nur die Bots, die du wählst. Sie können nichts ändern: der Zugriff ist nur lesend. Was ein Bot liest, wird Teil dieses Chats.	Os bots só leem o que você pode ler lá, só nas suas conversas diretas com eles (nunca em salas), e só os bots que você escolher. Não podem mudar nada: o acesso é somente leitura. O que um bot lê passa a fazer parte dessa conversa.
+333	Bots que otros crearon y compartieron contigo.	Bots créés par d'autres et partagés avec vous.	Bots, die andere erstellt und mit dir geteilt haben.	Bots que outras pessoas criaram e compartilharam com você.
+334	Los bots ejecutan cualquier cosa y cambian archivos sin preguntar. Solo para bots y entornos aislados en los que confíes.	Les bots exécutent n'importe quoi et modifient des fichiers sans demander. Seulement pour des bots et des bacs à sable de confiance.	Bots führen alles aus und ändern Dateien, ohne zu fragen. Nur für Bots und Sandboxen, denen du vertraust.	Os bots executam qualquer coisa e mudam arquivos sem perguntar. Só para bots e ambientes isolados em que você confia.
+335	Los bots con la habilidad Code también trabajan aquí: pídeselo en la conversación («ejecuta las pruebas y arregla lo que falle»).	Les bots ayant la compétence Code travaillent ici aussi : demandez-leur dans la conversation (« lance les tests et corrige ce qui échoue »).	Bots mit dem Code-Skill arbeiten auch hier: frag sie im Gespräch („führ die Tests aus und behebe, was fehlschlägt“).	Bots com a habilidade Code também trabalham aqui: peça na conversa ("rode os testes e conserte o que falhar").
+336	Bots que creaste.	Bots que vous avez créés.	Bots, die du erstellt hast.	Bots que você criou.
+337	Respuestas de bots en mis chats directos	Réponses des bots dans mes discussions directes	Antworten von Bots in meinen Direktchats	Respostas de bots nas minhas conversas diretas
+338	Bots:	Bots :	Bots:	Bots:
+339	Rama	Branche	Branch	Branch
+340	Explorar salas públicas	Parcourir les salons publics	Öffentliche Räume durchsuchen	Explorar salas públicas
+341	Explorar salas	Parcourir les salons	Räume durchsuchen	Explorar salas
+342	Los navegadores solo dejan usar el micrófono a una página abierta con https:// (o como localhost).	Les navigateurs ne laissent une page utiliser le micro que si elle est ouverte en https:// (ou en localhost).	Browser erlauben einer Seite das Mikrofon nur, wenn sie über https:// (oder als localhost) geöffnet ist.	Os navegadores só deixam uma página usar o microfone quando aberta com https:// (ou como localhost).
+343	Crea el flujo en ComfyUI, luego usa Workflow → Export (API) y pégalo aquí. Pon esto donde van los valores:	Construisez le workflow dans ComfyUI, puis Workflow → Export (API) et collez-le ici. Mettez ceci là où vont les valeurs :	Baue den Workflow in ComfyUI, nutze dann Workflow → Export (API) und füge ihn hier ein. Setze dies dort ein, wo Werte hingehören:	Monte o fluxo no ComfyUI, depois use Workflow → Export (API) e cole aqui. Coloque isto onde vão os valores:
+344	Tokens API más usados esta semana	Jetons API les plus utilisés cette semaine	Meistgenutzte API-Tokens diese Woche	Tokens de API mais usados nesta semana
+345	Bots más activos esta semana	Bots les plus actifs cette semaine	Aktivste Bots diese Woche	Bots mais ativos nesta semana
+346	Salas más activas esta semana	Salons les plus actifs cette semaine	Aktivste Räume diese Woche	Salas mais ativas nesta semana
+347	Lo más activo esta semana:	Le plus actif cette semaine :	Am aktivsten diese Woche:	Mais ativos nesta semana:
+348	Botón	Bouton	Schaltfläche	Botão
+349	CLIP vision	CLIP vision	CLIP Vision	CLIP vision
+350	CPU	Processeurs	CPUs	CPUs
+351	Puede iniciar sesión con una passkey	Peut se connecter avec une clé d'accès	Kann sich mit einem Passkey anmelden	Pode entrar com uma chave de acesso
+352	¿No puedes escanear? Añade una cuenta a mano con esta clave (basada en tiempo):	Impossible de scanner ? Ajoutez un compte à la main avec cette clé (basée sur le temps) :	Scannen geht nicht? Füge ein Konto von Hand mit diesem Schlüssel hinzu (zeitbasiert):	Não consegue escanear? Adicione uma conta à mão com esta chave (baseada em tempo):
+353	Cancelar	Annuler	Abbrechen	Cancelar
+354	Cancelar compartir	Annuler le partage	Teilen abbrechen	Cancelar compartilhamento
+355	Leyenda	Légende	Bildunterschrift	Legenda
+356	Carter (hombre)	Carter (homme)	Carter (Mann)	Carter (homem)
+357	Cambiarlo	Le modifier	Ändern	Alterar
+358	Cambiar frase de contraseña…	Changer la phrase secrète…	Passphrase ändern…	Alterar frase secreta…
+359	Cambiar contraseña	Changer le mot de passe	Passwort ändern	Alterar senha
+360	Cambia tu frase de contraseña de cifrado	Changez votre phrase secrète de chiffrement	Ändere deine Verschlüsselungs-Passphrase	Altere sua frase secreta de criptografia
+361	Cambiado otra vez desde	Modifié à nouveau depuis	Seitdem erneut geändert	Alterado de novo desde
+362	Cambiado en esta versión	Modifié dans cette version	In dieser Version geändert	Alterado nesta versão
+363	Los elementos cambiados se reemplazan y los eliminados se desinstalan.	Les éléments modifiés sont remplacés et ceux supprimés désinstallés.	Geänderte Elemente werden ersetzt, entfernte deinstalliert.	Itens alterados são substituídos e os removidos são desinstalados.
+364	Cambió su contraseña	A changé son mot de passe	Hat das Passwort geändert	Alterou a senha
+365	Cambiado:	Modifié :	Geändert:	Alterado:
+366	Cambios	Modifications	Änderungen	Alterações
+367	Los cambios que hacen los bots con sus herramientas de archivos aparecen aquí, agrupados por respuesta, con el diff y un Deshacer. (Lo que cambian los comandos en la terminal no se puede deshacer aquí.)	Les modifications faites par les bots avec leurs outils de fichiers apparaissent ici, groupées par réponse, avec le diff et un Annuler. (Ce que changent les commandes dans le terminal ne peut pas être annulé ici.)	Änderungen, die Bots mit ihren Datei-Werkzeugen machen, erscheinen hier, nach Antwort gruppiert, mit Diff und Rückgängig. (Was Befehle im Terminal ändern, lässt sich hier nicht rückgängig machen.)	As alterações que os bots fazem com as ferramentas de arquivos aparecem aqui, agrupadas por resposta, com o diff e um Desfazer. (O que os comandos mudam no terminal não pode ser desfeito aqui.)
+368	Cambiar…	Modifier…	Ändern…	Alterar…
+369	Cambiar una habilidad instalada está bien, pero una actualización la sustituye por la versión del repositorio.	Modifier une compétence installée ne pose pas de problème, mais une mise à jour la remplace par la version du dépôt.	Einen installierten Skill zu ändern ist in Ordnung, aber ein Update ersetzt ihn durch die Version aus dem Repository.	Alterar uma habilidade instalada tudo bem, mas uma atualização a substitui pela versão do repositório.
+370	Caracteres por petición	Caractères par requête	Zeichen pro Anfrage	Caracteres por requisição
+371	Chat borrado	Discussion supprimée	Chat gelöscht	Conversa apagada
+372	Formato de chat	Format de discussion	Chat-Format	Formato de chat
+373	Comprobar	Vérifier	Prüfen	Verificar
+374	Comprobar Docker	Vérifier Docker	Docker prüfen	Verificar Docker
+375	Comprobar conexión	Vérifier la connexion	Verbindung prüfen	Verificar conexão
+376	Comprobar cada	Vérifier toutes les	Prüfen alle	Verificar a cada
+377	Buscar actualizaciones	Rechercher des mises à jour	Nach Updates suchen	Procurar atualizações
+378	Comprobar los enlaces de las respuestas de los bots	Vérifier les liens dans les réponses des bots	Links in Antworten von Bots prüfen	Verificar links nas respostas dos bots
+379	Comprobar ahora	Vérifier maintenant	Jetzt prüfen	Verificar agora
+380	Comprobar el proveedor	Vérifier le fournisseur	Anbieter prüfen	Verificar o provedor
+381	Valor de la comprobación	Valeur de la vérification	Prüfwert	Valor da verificação
+382	Revisa primero la salida: todo lo que un comando imprimió (claves, contraseñas, datos privados) está en la página.	Vérifiez d'abord la sortie : tout ce qu'une commande a affiché (clés, mots de passe, données privées) est sur la page.	Prüfe zuerst die Ausgabe: alles, was ein Befehl ausgegeben hat (Schlüssel, Passwörter, private Daten), steht auf der Seite.	Confira primeiro a saída: tudo o que um comando imprimiu (chaves, senhas, dados privados) está na página.
+383	Revisa tu correo	Vérifiez vos e-mails	Prüf deine E-Mails	Verifique seu e-mail
+384	Comprobado.	Vérifié.	Geprüft.	Verificado.
+385	Comprobando…	Vérification…	Wird geprüft…	Verificando…
+386	Comprobando… (haciendo una frase de prueba; puede tardar en un servidor lento)	Vérification… (création d'une phrase de test, cela peut prendre du temps sur un serveur lent)	Wird geprüft… (ein Testsatz wird erzeugt, das kann auf einem langsamen Server dauern)	Verificando… (gerando uma frase de teste; pode demorar num servidor lento)
+387	Comprobando… (enviando un sonido de prueba de 2 segundos)	Vérification… (envoi d'un son de test de 2 secondes)	Wird geprüft… (ein 2-Sekunden-Testton wird gesendet)	Verificando… (enviando um som de teste de 2 segundos)
+388	Checkpoint	Checkpoint	Checkpoint	Checkpoint
+389	Checkpoint	Checkpoint	Checkpoint	Checkpoint
+390	Checkpoints	Checkpoints	Checkpoints	Checkpoints
+391	Comprobaciones	Vérifications	Prüfungen	Verificações
+392	Chino	Chinois	Chinesisch	Chinês
+393	Elegir	Choisir	Auswählen	Escolher
+394	Elige un grupo del Lounge…	Choisissez un groupe du Lounge…	Wähle eine Lounge-Gruppe…	Escolha um grupo do Lounge…
+395	Elige un backend…	Choisissez un backend…	Wähle ein Backend…	Escolha um backend…
+396	Elige una conversación.	Choisissez une conversation.	Wähle ein Gespräch.	Escolha uma conversa.
+397	Elige un archivo…	Choisissez un fichier…	Wähle eine Datei…	Escolha um arquivo…
+398	Elige una contraseña nueva	Choisissez un nouveau mot de passe	Wähle ein neues Passwort	Escolha uma nova senha
+399	Elige una persona.	Choisissez une personne.	Wähle eine Person.	Escolha uma pessoa.
+400	Elige un agente…	Choisissez un agent…	Wähle einen Agenten…	Escolha um agente…
+401	Elige una frase de contraseña de cifrado. Protege tu clave de cifrado, que te deja leer chats cifrados en cualquier dispositivo. Es distinta de tu contraseña y nunca sale de tu navegador.	Choisissez une phrase secrète de chiffrement. Elle protège votre clé de chiffrement, qui vous permet de lire les discussions chiffrées sur n'importe quel appareil. Elle est distincte de votre mot de passe et ne quitte jamais votre navigateur.	Wähle eine Verschlüsselungs-Passphrase. Sie schützt deinen Schlüssel, mit dem du verschlüsselte Chats auf jedem Gerät lesen kannst. Sie ist getrennt von deinem Passwort und verlässt nie deinen Browser.	Escolha uma frase secreta de criptografia. Ela protege sua chave de criptografia, que permite ler conversas criptografadas em qualquer dispositivo. É separada da sua senha e nunca sai do seu navegador.
+402	Elegir los mostrados	Choisir ceux affichés	Angezeigte wählen	Escolher os exibidos
+403	Elige primero algunos archivos.	Choisissez d'abord des fichiers.	Wähle zuerst Dateien aus.	Escolha alguns arquivos primeiro.
+404	Elige algo que instalar.	Choisissez quelque chose à installer.	Wähle etwas zum Installieren.	Escolha algo para instalar.
+405	Solo los elegidos	Seulement ceux choisis	Nur ausgewählte	Só os escolhidos
+406	Borrar	Effacer	Leeren	Limpar
+407	Borrar todos los recuentos de tokens	Effacer tous les compteurs de jetons	Alle Token-Zähler löschen	Limpar todas as contagens de tokens
+408	Quitar los mostrados	Effacer ceux affichés	Angezeigte abwählen	Limpar os exibidos
+409	Borrar recuentos de tokens	Effacer les compteurs de jetons	Token-Zähler löschen	Limpar contagens de tokens
+410	Haz clic otra vez	Cliquez à nouveau	Noch einmal klicken	Clique de novo
+411	Haz clic otra vez para borrar	Cliquez à nouveau pour supprimer	Zum Löschen noch einmal klicken	Clique de novo para apagar
+412	Haz clic otra vez para borrar este mensaje	Cliquez à nouveau pour supprimer ce message	Noch einmal klicken, um diese Nachricht zu löschen	Clique de novo para apagar esta mensagem
+413	Haz clic otra vez para quitar	Cliquez à nouveau pour retirer	Zum Entfernen noch einmal klicken	Clique de novo para remover
+414	Haz clic otra vez para restablecer	Cliquez à nouveau pour réinitialiser	Zum Zurücksetzen noch einmal klicken	Clique de novo para redefinir
+415	Haz clic otra vez para desactivar	Cliquez à nouveau pour désactiver	Zum Ausschalten noch einmal klicken	Clique de novo para desativar
+416	Haz clic otra vez para…	Cliquez à nouveau pour…	Noch einmal klicken, um…	Clique de novo para…
+417	Haz clic otra vez: borra los recuentos de todos los proveedores, bots y personas, y reinicia todos los límites	Cliquez à nouveau : efface les compteurs de tous les fournisseurs, bots et personnes, et relance toutes les limites	Noch einmal klicken: löscht die Zähler aller Anbieter, Bots und Personen und setzt alle Limits zurück	Clique de novo: apaga as contagens de todos os provedores, bots e pessoas, e reinicia todos os limites
+418	Haz clic otra vez: borra los recuentos de hoy y de este mes, lo que reinicia sus límites	Cliquez à nouveau : efface les compteurs du jour et du mois, ce qui relance ses limites	Noch einmal klicken: löscht die Zähler von heute und diesem Monat, wodurch die Limits neu beginnen	Clique de novo: apaga as contagens de hoje e deste mês, o que reinicia os limites
+419	Haz clic otra vez: borra el contenedor y el espacio de trabajo	Cliquez à nouveau : supprime le conteneur et l'espace de travail	Noch einmal klicken: löscht Container und Arbeitsbereich	Clique de novo: apaga o contêiner e o espaço de trabalho
+420	Haz clic otra vez: el enlace deja de funcionar para todos	Cliquez à nouveau : le lien cesse de fonctionner pour tout le monde	Noch einmal klicken: der Link funktioniert für niemanden mehr	Clique de novo: o link deixa de funcionar para todos
+421	ID de cliente	ID client	Client-ID	ID do cliente
+422	Secreto de cliente	Secret client	Client-Geheimnis	Segredo do cliente
+423	Clip skip	Clip skip	Clip Skip	Clip skip
+424	Clip skip	Clip skip	Clip Skip	Clip skip
+425	Clips	Clips	Clips	Clipes
+426	Cerrar	Fermer	Schließen	Fechar
+427	Cerrar (Esc)	Fermer (Échap)	Schließen (Esc)	Fechar (Esc)
+428	Cerrar miembros	Fermer les membres	Mitglieder schließen	Fechar membros
+429	Cerrar la conversación	Fermer la conversation	Gespräch schließen	Fechar a conversa
+430	Cerrar el panel	Fermer le panneau	Bereich schließen	Fechar o painel
+431	Cerrar el hilo	Fermer le fil	Thread schließen	Fechar o tópico
+432	Código	Code	Code	Código
+433	Código y MCP	Code et MCP	Code & MCP	Código e MCP
+434	Code	Code	Code	Code
+435	Code no está disponible.	Code n'est pas disponible.	Code ist nicht verfügbar.	O Code não está disponível.
+436	Code deja chatear directamente con un modelo, fuera de salas y chats directos: eligen un modelo, escriben sus propias instrucciones,	Code permet de discuter directement avec un modèle, hors des salons et discussions directes : on choisit un modèle, on écrit ses propres instructions,	Mit Code chattet man direkt mit einem Modell, außerhalb von Räumen und Direktchats: man wählt ein Modell, schreibt eigene Anweisungen,	O Code deixa conversar direto com um modelo, fora das salas e conversas diretas: a pessoa escolhe um modelo, escreve as próprias instruções,
+437	Ajustes de Code	Réglages de Code	Code-Einstellungen	Configurações do Code
+438	Ajustes de Code guardados	Réglages de Code enregistrés	Code-Einstellungen gespeichert	Configurações do Code salvas
+439	Código de la app	Code de l'application	Code aus der App	Código do app
+440	Código del correo	Code de l'e-mail	Code aus der E-Mail	Código do e-mail
+441	Revisión de código	Revue de code	Code-Review	Revisão de código
+442	Sesión de código	Session de code	Code-Sitzung	Sessão de código
+443	Sesión de código borrada	Session de code supprimée	Code-Sitzung gelöscht	Sessão de código apagada
+444	Sesión de código: un contenedor donde personas y bots ejecutan comandos sobre un código	Session de code : un conteneur où les personnes et les bots exécutent des commandes sur une base de code	Code-Sitzung: ein Container, in dem Personen und Bots Befehle auf einer Codebasis ausführen	Sessão de código: um contêiner onde pessoas e bots rodam comandos numa base de código
+445	Sesiones de código	Sessions de code	Code-Sitzungen	Sessões de código
+446	Sesiones de código y servidores MCP conectados.	Sessions de code et serveurs MCP connectés.	Code-Sitzungen und verbundene MCP-Server.	Sessões de código e servidores MCP conectados.
+447	Las sesiones de código están desactivadas en este servidor.	Les sessions de code sont désactivées sur ce serveur.	Code-Sitzungen sind auf diesem Server aus.	As sessões de código estão desativadas neste servidor.
+448	Código: conserva espacios y sangría (o escribe /code; el código pegado se formatea solo)	Code : garde les espaces et l'indentation (ou tapez /code ; le code collé est mis en forme pour vous)	Code: behält Abstände und Einrückung (oder tippe /code; eingefügter Code wird automatisch formatiert)	Código: mantém espaços e recuo (ou digite /code; código colado é formatado para você)
+449	Códigos por correo	Codes par e-mail	Codes per E-Mail	Códigos por e-mail
+450	Color	Couleur	Farbe	Cor
+451	Tema de color	Thème de couleur	Farbschema	Tema de cores
+452	Dirección de ComfyUI	Adresse de ComfyUI	ComfyUI-Adresse	Endereço do ComfyUI
+453	Servidores ComfyUI que hacen clips cortos, normalmente en otra máquina con una tarjeta gráfica potente. Inicia ComfyUI con --listen para que este servidor lo alcance.	Des serveurs ComfyUI qui font de courts clips, généralement sur une autre machine avec une grosse carte graphique. Lancez ComfyUI avec --listen pour que ce serveur puisse le joindre.	ComfyUI-Server, die kurze Clips machen, meist auf einem anderen Rechner mit großer Grafikkarte. Starte ComfyUI mit --listen, damit dieser Server ihn erreicht.	Servidores ComfyUI que fazem clipes curtos, geralmente em outra máquina com uma placa de vídeo potente. Inicie o ComfyUI com --listen para que este servidor o alcance.
+454	Comando	Commande	Befehl	Comando
+455	Comandos	Commandes	Befehle	Comandos
+456	Compacto	Compact	Kompakt	Compacto
+457	Comparar y compartir	Comparer et partager	Vergleichen und teilen	Comparar e compartilhar
+458	Comparando…	Comparaison…	Wird verglichen…	Comparando…
+459	Confirmar	Confirmer	Bestätigen	Confirmar
+460	Confirma primero una dirección de correo arriba.	Confirmez d'abord une adresse e-mail ci-dessus.	Bestätige zuerst oben eine E-Mail-Adresse.	Confirme primeiro um endereço de e-mail acima.
+461	Confirma una dirección de correo arriba para activarlas.	Confirmez une adresse e-mail ci-dessus pour les activer.	Bestätige oben eine E-Mail-Adresse, um sie einzuschalten.	Confirme um endereço de e-mail acima para ativá-las.
+462	Confirmar borrado	Confirmer la suppression	Löschen bestätigen	Confirmar exclusão
+463	Confirma que eres tú	Confirmez que c'est vous	Bestätige, dass du es bist	Confirme que é você
+464	Confirma primero que eres tú: abre otra vez Apps conectadas, guarda algo sensible (o vuelve a iniciar sesión) y luego conecta.	Confirmez d'abord que c'est vous : rouvrez Applications connectées, enregistrez quelque chose de sensible (ou reconnectez-vous), puis connectez.	Bestätige zuerst, dass du es bist: öffne Verbundene Apps erneut, speichere etwas Sensibles (oder melde dich neu an) und verbinde dann.	Confirme primeiro que é você: abra Apps conectados de novo, salve algo sensível (ou entre de novo) e então conecte.
+465	Confirmar revocación	Confirmer la révocation	Widerruf bestätigen	Confirmar revogação
+466	Confirma tu correo	Confirmez votre e-mail	Bestätige deine E-Mail	Confirme seu e-mail
+467	Confirmar: quitar todo lo que añadió	Confirmer : retirer tout ce qu'il a ajouté	Bestätigen: alles entfernen, was es hinzugefügt hat	Confirmar: remover tudo o que ele adicionou
+468	Confirmó su contraseña	A confirmé son mot de passe	Hat das Passwort bestätigt	Confirmou a senha
+469	Confirmado. Puedes cerrar esta ventana.	Confirmé. Vous pouvez fermer cette fenêtre.	Bestätigt. Du kannst dieses Fenster schließen.	Confirmado. Você pode fechar esta janela.
+470	Conexión saliente	Connexion sortante	Ausgehende Verbindung	Conexão de saída
+471	Apps conectadas	Applications connectées	Verbundene Apps	Apps conectados
+472	Apps conectadas guardadas	Applications connectées enregistrées	Verbundene Apps gespeichert	Apps conectados salvos
+473	Conectada. Elige qué bots pueden leerla (Tu perfil → Apps conectadas).	Connectée. Choisissez quels bots peuvent la lire (Votre profil → Applications connectées).	Verbunden. Wähle, welche Bots darauf zugreifen dürfen (Dein Profil → Verbundene Apps).	Conectado. Escolha quais bots podem ler (Seu perfil → Apps conectados).
+474	Conectando…	Connexion…	Verbinde…	Conectando…
+475	Conexión	Connexion	Verbindung	Conexão
+476	Contiene	Contient	Enthält	Contém
+477	-	-	-	-
+478	Longitud de contexto	Longueur de contexte	Kontextlänge	Tamanho do contexto
+479	Continuar	Continuer	Weiter	Continuar
+480	ControlNet	ControlNet	ControlNet	ControlNet
+481	Conversación	Conversation	Gespräch	Conversa
+482	Conversación borrada	Conversation supprimée	Gespräch gelöscht	Conversa apagada
+483	Conversaciones	Conversations	Gespräche	Conversas
+484	Copiado	Copié	Kopiert	Copiado
+485	Copiado	Copié	Kopiert	Copiado
+486	Copiar	Copier	Kopieren	Copiar
+487	Cópialo ahora: no se vuelve a mostrar. Quien lo tenga puede actuar como esta cuenta (dentro de sus permisos), así que guárdalo en secreto, como una contraseña.	Copiez-le maintenant : il ne sera plus affiché. Quiconque l'a peut agir en tant que ce compte (dans la limite de ses permissions), gardez-le donc secret, comme un mot de passe.	Kopiere es jetzt: es wird nicht noch einmal angezeigt. Wer es hat, kann als dieses Konto handeln (im Rahmen seiner Rechte), also halte es geheim wie ein Passwort.	Copie agora: ele não aparece de novo. Quem tiver pode agir como esta conta (dentro das permissões dela), então guarde em segredo, como uma senha.
+488	Cópialo ahora: no se vuelve a mostrar. Solo puede leer los números de abajo, pero guárdalo tan en secreto como una contraseña.	Copiez-le maintenant : il ne sera plus affiché. Il ne peut lire que les chiffres ci-dessous, mais gardez-le aussi secret qu'un mot de passe.	Kopiere es jetzt: es wird nicht noch einmal angezeigt. Es kann nur die Zahlen unten lesen, aber halte es so geheim wie ein Passwort.	Copie agora: ele não aparece de novo. Só lê os números abaixo, mas guarde tão em segredo quanto uma senha.
+489	Copiar enlace	Copier le lien	Link kopieren	Copiar link
+490	Podría ser mejor	Pourrait être mieux	Könnte besser sein	Poderia ser melhor
+491	No se pudo conectar. Vuelve a intentarlo o pregunta a un administrador.	Impossible de la connecter. Réessayez, ou demandez à un administrateur.	Verbindung fehlgeschlagen. Versuch es noch einmal oder frag einen Admin.	Não foi possível conectar. Tente de novo ou pergunte a um administrador.
+492	No se pudo conectar: puede que hayas llegado al límite, o la cuenta no puede leer nada.	Impossible de la connecter : vous avez peut-être atteint la limite, ou le compte ne peut rien lire.	Verbindung fehlgeschlagen: vielleicht ist das Limit erreicht, oder das Konto kann nichts lesen.	Não foi possível conectar: talvez você tenha atingido o limite, ou a conta não consegue ler nada.
+493	No se pudo conectar:	Connexion impossible :	Verbindung fehlgeschlagen:	Não foi possível conectar:
+494	No se pudo copiar	Copie impossible	Kopieren fehlgeschlagen	Não foi possível copiar
+495	No se pudo copiar (el navegador no lo permitió).	Copie impossible (le navigateur a refusé).	Kopieren fehlgeschlagen (der Browser hat es abgelehnt).	Não foi possível copiar (o navegador recusou).
+496	No se pudo copiar; apúntalo.	Copie impossible ; notez-le.	Kopieren fehlgeschlagen; schreib es auf.	Não foi possível copiar; anote.
+497	No se pudo importar esa habilidad.	Impossible d'importer cette compétence.	Dieser Skill konnte nicht importiert werden.	Não foi possível importar essa habilidade.
+498	No se pudieron listar los archivos del modelo:	Impossible de lister les fichiers du modèle :	Die Modelldateien konnten nicht aufgelistet werden:	Não foi possível listar os arquivos do modelo:
+499	No se pudieron cargar las habilidades.	Impossible de charger les compétences.	Skills konnten nicht geladen werden.	Não foi possível carregar as habilidades.
+500	No se pudo abrir	Impossible d'ouvrir	Konnte nicht öffnen:	Não foi possível abrir
+501	No se pudo contactar con Docker:	Docker injoignable :	Docker nicht erreichbar:	Não foi possível alcançar o Docker:
+502	No se pudo contactar con el servidor para el audio.	Serveur injoignable pour l'audio.	Der Server für Audio war nicht erreichbar.	Não foi possível alcançar o servidor de áudio.
+503	No se pudo contactar con el servidor. Tus archivos siguen aquí; vuelve a intentarlo.	Serveur injoignable. Vos fichiers sont toujours là ; réessayez.	Der Server war nicht erreichbar. Deine Dateien sind noch da; versuch es noch einmal.	Não foi possível alcançar o servidor. Seus arquivos continuam aqui; tente de novo.
+504	No se pudo contactar con el servicio de inicio de sesión de tu organización. Inténtalo de nuevo en un momento.	Le service de connexion de votre organisation est injoignable. Réessayez dans un instant.	Der Anmeldedienst deiner Organisation war nicht erreichbar. Versuch es gleich noch einmal.	Não foi possível alcançar o serviço de login da sua organização. Tente de novo em instantes.
+505	No se pudo leer	Impossible de lire	Konnte nicht lesen:	Não foi possível ler
+506	No se pudo enviar el código.	Impossible d'envoyer le code.	Der Code konnte nicht gesendet werden.	Não foi possível enviar o código.
+507	No se pudieron enviar los archivos.	Impossible d'envoyer les fichiers.	Die Dateien konnten nicht gesendet werden.	Não foi possível enviar os arquivos.
+508	No se pudo enviar:	Envoi impossible :	Senden fehlgeschlagen:	Não foi possível enviar:
+509	No se pudo iniciar	Démarrage impossible	Start fehlgeschlagen	Não foi possível iniciar
+510	No se pudo iniciar el micrófono:	Impossible de démarrer le micro :	Das Mikrofon konnte nicht gestartet werden:	Não foi possível iniciar o microfone:
+511	No se pudieron activar las notificaciones:	Impossible d'activer les notifications :	Benachrichtigungen konnten nicht eingeschaltet werden:	Não foi possível ativar as notificações:
+512	Crear un bot	Créer un bot	Einen Bot erstellen	Criar um bot
+513	Crear una imagen	Créer une image	Ein Bild erstellen	Criar uma imagem
+514	Crear un código de recuperación…	Créer un code de récupération…	Einen Wiederherstellungscode erstellen…	Criar um código de recuperação…
+515	Crear una sala	Créer un salon	Einen Raum erstellen	Criar uma sala
+516	Crear cuenta	Créer un compte	Konto erstellen	Criar conta
+517	Crear bot	Créer le bot	Bot erstellen	Criar bot
+518	Crear mi clave	Créer ma clé	Meinen Schlüssel erstellen	Criar minha chave
+519	Crear imagen	Créer l'image	Bild erstellen	Criar imagem
+520	Crear sala	Créer le salon	Raum erstellen	Criar sala
+521	Crear conjunto	Créer l'ensemble	Satz erstellen	Criar conjunto
+522	Frase de contraseña de cifrado actual	Phrase secrète de chiffrement actuelle	Aktuelle Verschlüsselungs-Passphrase	Frase secreta de criptografia atual
+523	Contraseña actual	Mot de passe actuel	Aktuelles Passwort	Senha atual
+524	Color personalizado	Couleur personnalisée	Eigene Farbe	Cor personalizada
+525	Flujo personalizado	Workflow personnalisé	Eigener Workflow	Fluxo personalizado
+526	-	-	-	-
+527	Oscuro	Sombre	Dunkel	Escuro
+528	Panel	Tableau de bord	Übersicht	Painel
+529	Control de datos	Contrôle des données	Datenkontrolle	Controle de dados
+530	DeepSeek	DeepSeek	DeepSeek	DeepSeek
+531	Predeterminado	Par défaut	Standard	Padrão
+532	Instrucciones predeterminadas	Instructions par défaut	Standardanweisungen	Instruções padrão
+533	Idioma predeterminado	Langue par défaut	Standardsprache	Idioma padrão
+534	Modelo predeterminado	Modèle par défaut	Standardmodell	Modelo padrão
+535	Nombre del modelo predeterminado	Nom du modèle par défaut	Name des Standardmodells	Nome do modelo padrão
+536	Borrar	Supprimer	Löschen	Apagar
+537	Borrar bot	Supprimer le bot	Bot löschen	Apagar bot
+538	Borrar conversación	Supprimer la conversation	Gespräch löschen	Apagar conversa
+539	Borrar para ambos	Supprimer pour les deux	Für beide löschen	Apagar para os dois
+540	¿Borrarlo? Haz clic otra vez	Le supprimer ? Cliquez à nouveau	Löschen? Noch einmal klicken	Apagar? Clique de novo
+541	Borrar sala	Supprimer le salon	Raum löschen	Apagar sala
+542	¿Borrar el conjunto y sus ejecuciones? Haz clic otra vez	Supprimer l'ensemble et ses exécutions ? Cliquez à nouveau	Satz und seine Läufe löschen? Noch einmal klicken	Apagar o conjunto e suas execuções? Clique de novo
+543	Borrar este chat	Supprimer cette discussion	Diesen Chat löschen	Apagar esta conversa
+544	Borrar este mensaje	Supprimer ce message	Diese Nachricht löschen	Apagar esta mensagem
+545	¿Borrar?	Supprimer ?	Löschen?	Apagar?
+546	Eliminación de ruido	Débruitage	Entrauschen	Remoção de ruído
+547	Denegar	Refuser	Ablehnen	Negar
+548	Denegar…	Refuser…	Ablehnen…	Negar…
+549	Describir fotos con otro modelo	Décrire les photos avec un autre modèle	Fotos mit einem anderen Modell beschreiben	Descrever fotos com outro modelo
+550	Describe la imagen	Décrivez l'image	Beschreibe das Bild	Descreva a imagem
+551	Describe la imagen que quieres.	Décrivez l'image que vous voulez.	Beschreibe das Bild, das du willst.	Descreva a imagem que você quer.
+552	Describe el vídeo que quieres.	Décrivez la vidéo que vous voulez.	Beschreibe das Video, das du willst.	Descreva o vídeo que você quer.
+553	Describe lo que pasa	Décrivez ce qui se passe	Beschreibe, was passiert	Descreva o que acontece
+554	Descripción	Description	Beschreibung	Descrição
+555	Detalles	Détails	Details	Detalhes
+556	Detectar automáticamente	Détecter automatiquement	Automatisch erkennen	Detectar automaticamente
+557	Deutsch	Deutsch	Deutsch	Deutsch
+558	Diagrama	Diagramme	Diagramm	Diagrama
+559	Dictar (hablar en vez de escribir)	Dicter (parler au lieu de taper)	Diktieren (sprechen statt tippen)	Ditar (falar em vez de digitar)
+560	Dictar un mensaje	Dicter un message	Eine Nachricht diktieren	Ditar uma mensagem
+561	Dictado	Dictée	Diktat	Ditado
+562	No se oyó nada. Inténtalo de nuevo un poco más cerca del micrófono.	Rien n'a été entendu. Réessayez un peu plus près du micro.	Nichts verstanden. Versuch es etwas näher am Mikrofon.	Não deu para ouvir nada. Tente de novo um pouco mais perto do microfone.
+563	Modelo de difusión	Modèle de diffusion	Diffusionsmodell	Modelo de difusão
+564	Modelos de difusión	Modèles de diffusion	Diffusionsmodelle	Modelos de difusão
+565	Directos	Directs	Direkt	Diretas
+566	Conversación directa	Conversation directe	Direktes Gespräch	Conversa direta
+567	Mensajes directos de personas	Messages directs de personnes	Direktnachrichten von Personen	Mensagens diretas de pessoas
+568	Directamente	Directement	Direkt	Diretamente
+569	Desconectar	Déconnecter	Trennen	Desconectar
+570	¿Desconectar? Haz clic otra vez	Déconnecter ? Cliquez à nouveau	Trennen? Noch einmal klicken	Desconectar? Clique de novo
+571	Desconectada. También puedes quitar el Lounge de los ajustes de la propia app.	Déconnectée. Vous pouvez aussi retirer le Lounge des réglages de l'application elle-même.	Getrennt. Du kannst die Lounge auch in den Einstellungen der App selbst entfernen.	Desconectado. Você também pode remover o Lounge nas configurações do próprio app.
+572	Nombre visible	Nom affiché	Anzeigename	Nome de exibição
+573	Docker	Docker	Docker	Docker
+574	Documento	Document	Dokument	Documento
+575	No contiene	Ne contient pas	Enthält nicht	Não contém
+576	No mira las fotos	Ne regarde pas les photos	Schaut sich keine Fotos an	Não olha as fotos
+577	No coincide con el patrón	Ne correspond pas au motif	Passt nicht zum Muster	Não corresponde ao padrão
+578	No comprobar el certificado del servidor	Ne pas vérifier le certificat du serveur	Zertifikat des Servers nicht prüfen	Não verificar o certificado do servidor
+579	Hecho	Terminé	Fertig	Pronto
+580	Descargar	Télécharger	Herunterladen	Baixar
+581	Descargar	Télécharger	Herunterladen	Baixar
+582	Descargar .zip	Télécharger le .zip	.zip herunterladen	Baixar .zip
+583	Descargar como Markdown (.md)	Télécharger en Markdown (.md)	Als Markdown herunterladen (.md)	Baixar como Markdown (.md)
+584	Descargar datos	Télécharger les données	Daten herunterladen	Baixar dados
+585	Descargar todos los archivos como .zip	Télécharger tous les fichiers en .zip	Alle Dateien als .zip herunterladen	Baixar todos os arquivos como .zip
+586	Descarga todo lo que has escrito aquí.	Téléchargez tout ce que vous avez écrit ici.	Lade alles herunter, was du hier geschrieben hast.	Baixe tudo o que você escreveu aqui.
+587	Descargar el espacio de trabajo como .tar	Télécharger l'espace de travail en .tar	Arbeitsbereich als .tar herunterladen	Baixar o espaço de trabalho como .tar
+588	Descargar sus datos	Télécharger ses données	Ihre Daten herunterladen	Baixar os dados dela
+589	Descargar lo que cambió (.tar)	Télécharger ce qui a changé (.tar)	Geändertes herunterladen (.tar)	Baixar o que mudou (.tar)
+590	Descargando (puede tardar minutos)…	Téléchargement (cela peut prendre des minutes)…	Wird heruntergeladen (kann Minuten dauern)…	Baixando (pode levar minutos)…
+591	Suelta aquí archivos o una carpeta, o	Déposez des fichiers ou un dossier ici, ou	Dateien oder einen Ordner hier ablegen oder	Solte arquivos ou uma pasta aqui, ou
+592	Neerlandés	Néerlandais	Niederländisch	Holandês
+593	Cada @mención y cada respuesta a sus mensajes se envía allí por POST como JSON, firmada con	Chaque @mention et chaque réponse à ses messages y est envoyée en POST sous forme de JSON, signée avec	Jede @Erwähnung und jede Antwort auf seine Nachrichten wird dort als JSON gePOSTet, signiert mit	Cada @menção e cada resposta às mensagens dele é enviada lá por POST como JSON, assinada com
+594	Cada uno se convierte en una plantilla de bot: Crear un bot → O empezar desde un agente de plugin. Sus nombres de herramientas son los de Claude Code, como referencia.	Chacun devient un modèle de bot : Créer un bot → Ou partir d'un agent de plugin. Ses noms d'outils sont ceux de Claude Code, pour référence.	Jeder wird zu einer Bot-Vorlage: Einen Bot erstellen → Oder mit einem Plugin-Agenten beginnen. Seine Werkzeugnamen sind die von Claude Code, zur Orientierung.	Cada um vira um modelo de bot: Criar um bot → Ou começar de um agente de plugin. Os nomes das ferramentas são os do Claude Code, para referência.
+595	Cada uno se convierte en una habilidad que la gente ejecuta como /nombre.	Chacun devient une compétence qu'on lance avec /nom.	Jeder wird zu einem Skill, den man als /Name ausführt.	Cada um vira uma habilidade que as pessoas rodam como /nome.
+596	Cupo de cada persona	Quota de chaque personne	Kontingent pro Person	Cota de cada pessoa
+597	Cada prompt se envía al bot por separado (una conversación nueva). Su respuesta pasa cuando pasan todas las comprobaciones.	Chaque invite est envoyée seule au bot (une nouvelle conversation). Sa réponse réussit quand toutes les vérifications réussissent.	Jeder Prompt geht einzeln an den Bot (ein neues Gespräch). Die Antwort besteht, wenn alle Prüfungen bestehen.	Cada prompt é enviado ao bot sozinho (uma conversa nova). A resposta passa quando todas as verificações passam.
+598	Respuesta anterior	Réponse précédente	Frühere Antwort	Resposta anterior
+599	Los mensajes anteriores se quedan como están (sin cifrar).	Les messages précédents restent tels quels (non chiffrés).	Frühere Nachrichten bleiben, wie sie sind (unverschlüsselt).	As mensagens anteriores ficam como estão (sem criptografia).

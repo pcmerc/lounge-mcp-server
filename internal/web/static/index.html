@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Lounge</title>
+  <meta name="color-scheme" content="light dark">
+  <link rel="preload" href="/static/fonts/atkinson-hyperlegible-regular.woff" as="font" type="font/woff" crossorigin>
+  <script src="/static/theme.js"></script>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231F3B36'/%3E%3Ccircle cx='12' cy='16' r='5' fill='%23B9832B'/%3E%3Ccircle cx='21' cy='16' r='5' fill='%23EBF0EC'/%3E%3C/svg%3E">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
+  <meta name="theme-color" content="#1F3B36">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Lounge">
+  <script type="module" src="/static/app.js"></script>
+</head>
+<body>
+  <div id="boot" class="boot" aria-live="polite">Opening the lounge…</div>
+
+  <main id="auth" class="auth" hidden>
+    <section class="auth-card" aria-labelledby="auth-title">
+      <h1 id="auth-title" class="wordmark">Lounge</h1>
+      <p class="auth-lede">Rooms and direct conversations with people and bots.</p>
+      <div class="auth-tabs" role="tablist">
+        <button role="tab" id="tab-signin" aria-selected="true" data-mode="signin">Sign in</button>
+        <button role="tab" id="tab-signup" aria-selected="false" data-mode="signup">Create account</button>
+      </div>
+      <form id="auth-form" class="stack" novalidate>
+        <a class="btn btn-primary sso-btn" id="btn-sso" href="/ui/auth/sso/start" hidden>Sign in with single sign-on</a>
+        <div class="passkey-or" id="sso-or" hidden><span>or, with a password</span></div>
+        <label>Username
+          <input name="username" autocomplete="username webauthn" required autocapitalize="none" spellcheck="false">
+        </label>
+        <label class="signup-only" hidden>Display name
+          <input name="display_name" autocomplete="nickname">
+        </label>
+        <label class="signup-only" hidden><span>Email <span class="sub" id="email-hint">optional, for resetting your password</span></span>
+          <input name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false">
+        </label>
+        <label>Password
+          <input name="password" type="password" autocomplete="current-password" required minlength="8">
+        </label>
+        <p id="auth-error" class="form-error" role="alert"></p>
+        <p id="auth-note" class="form-note" role="status"></p>
+        <button class="btn btn-primary" type="submit" id="auth-submit">Sign in</button>
+        <button class="link-btn forgot" type="button" id="btn-forgot" hidden>Forgot password?</button>
+        <div class="passkey-or" id="passkey-or" hidden><span>or</span></div>
+        <button class="btn btn-quiet passkey-btn" type="button" id="btn-passkey" hidden>🔑 Sign in with a passkey</button>
+      </form>
+      <div id="auth-alt" class="stack" hidden></div>
+    </section>
+  </main>
+
+  <div id="app" class="app" hidden>
+    <aside id="sidebar" class="sidebar" aria-label="Conversations">
+      <header class="sidebar-head">
+        <button id="btn-home" class="wordmark wordmark-sm home-btn" type="button" title="Close the conversation">Lounge</button>
+        <button id="me-chip" class="me-chip" type="button" aria-label="Edit your profile"></button>
+      </header>
+      <nav class="sidebar-scroll">
+        <section class="side-section" id="console-section" hidden>
+          <div class="side-title side-fold-head">
+            <h2><button class="side-fold" type="button" aria-expanded="true" aria-controls="fold-console" data-fold="console">Code<span class="side-fold-count" hidden></span></button></h2>
+            <button class="icon-btn" id="btn-console-new" type="button" aria-label="New Code chat" title="New chat with a model">+</button>
+          </div>
+          <div class="side-fold-body" id="fold-console">
+            <ul id="console-list" class="conv-list console-list"></ul>
+          </div>
+        </section>
+        <section class="side-section">
+          <div class="side-title side-fold-head">
+            <h2><button class="side-fold" type="button" aria-expanded="true" aria-controls="fold-rooms" data-fold="rooms">Rooms<span class="side-fold-count" hidden></span></button></h2>
+            <button class="icon-btn" id="btn-new-room" type="button" aria-label="Create a room" title="Create a room">+</button>
+          </div>
+          <div class="side-fold-body" id="fold-rooms">
+            <ul id="room-list" class="conv-list"></ul>
+            <button class="side-link" id="btn-browse" type="button">Browse public rooms</button>
+          </div>
+        </section>
+        <section class="side-section">
+          <div class="side-title side-fold-head">
+            <h2><button class="side-fold" type="button" aria-expanded="true" aria-controls="fold-direct" data-fold="direct">Direct<span class="side-fold-count" hidden></span></button></h2>
+            <button class="icon-btn" id="btn-new-dm" type="button" aria-label="Start a direct conversation" title="Start a direct conversation">+</button>
+          </div>
+          <div class="side-fold-body" id="fold-direct">
+            <ul id="dm-list" class="conv-list"></ul>
+          </div>
+        </section>
+        <section class="side-section" id="archived-section" hidden>
+          <details id="archived-box" class="archived-box">
+            <summary class="side-title"><h2>Archived <span id="archived-count" class="side-count"></span></h2></summary>
+            <ul id="archived-list" class="conv-list"></ul>
+          </details>
+        </section>
+        <section class="side-section">
+          <details class="side-group side-group-top" data-group="bots">
+            <summary class="side-title side-group-head"><h2>Bots</h2><span class="side-group-count" hidden></span></summary>
+            <div class="side-group-body">
+              <button class="side-link" id="btn-for-me" type="button">Mentions &amp; replies <span id="activity-count" class="side-count" hidden></span></button>
+              <button class="side-link" id="btn-bots" type="button">Bot directory</button>
+              <button class="side-link" id="btn-skills" type="button">Skills <span id="skills-count" class="side-count" hidden></span></button>
+              <button class="side-link" id="btn-saved" type="button">Saved messages</button>
+              <button class="side-link" id="btn-mydocs" type="button">My documents</button>
+              <button class="side-link" id="btn-collections" type="button" hidden>Collections</button>
+              <button class="side-link" id="btn-doclab" type="button" hidden>Document lab</button>
+              <button class="side-link" id="btn-agents" type="button" hidden>Agents</button>
+            </div>
+          </details>
+          <button class="side-link" id="btn-spending" type="button" hidden>Spending</button>
+          <button class="side-link" id="btn-help" type="button">Help</button>
+        </section>
+        <section class="side-section" id="admin-section" hidden>
+          <div class="side-title"><h2>Admin</h2></div>
+          <details class="side-group" data-group="overview">
+            <summary class="side-link side-group-head"><span>Overview</span><span class="side-group-count" hidden></span></summary>
+            <div class="side-group-body">
+              <button class="side-link" id="btn-dashboard" type="button">Dashboard</button>
+              <button class="side-link" id="btn-activity" type="button">Activity</button>
+              <button class="side-link" id="btn-adminhelp" type="button">Admin help</button>
+            </div>
+          </details>
+          <details class="side-group" data-group="people">
+            <summary class="side-link side-group-head"><span>People &amp; access</span><span class="side-group-count" hidden></span></summary>
+            <div class="side-group-body">
+              <button class="side-link" id="btn-users" type="button">Users</button>
+              <button class="side-link" id="btn-groups" type="button">Groups</button>
+              <button class="side-link" id="btn-apiaccess" type="button">API access</button>
+              <button class="side-link" id="btn-sso-admin" type="button">Single sign-on</button>
+              <button class="side-link" id="btn-data" type="button">Data controls</button>
+              <button class="side-link" id="btn-published" type="button" hidden>Published links</button>
+            </div>
+          </details>
+          <details class="side-group" data-group="server">
+            <summary class="side-link side-group-head"><span>Server</span><span class="side-group-count" hidden></span></summary>
+            <div class="side-group-body">
+              <button class="side-link" id="btn-settings" type="button">Settings</button>
+              <button class="side-link" id="btn-email" type="button">Email</button>
+              <button class="side-link" id="btn-backups" type="button">Backups</button>
+              <button class="side-link" id="btn-storage" type="button">Storage</button>
+              <button class="side-link" id="btn-netshares" type="button">Network shares</button>
+              <button class="side-link" id="btn-monitoring" type="button">Monitoring</button>
+              <button class="side-link" id="btn-proxy" type="button">Outbound proxy</button>
+            </div>
+          </details>
+          <details class="side-group" data-group="models">
+            <summary class="side-link side-group-head"><span>Bots &amp; models</span><span class="side-group-count" hidden></span></summary>
+            <div class="side-group-body">
+              <button class="side-link" id="btn-providers" type="button">Model providers</button>
+              <button class="side-link" id="btn-evals" type="button">Evaluations</button>
+              <button class="side-link" id="btn-connectors" type="button">Connected apps</button>
+              <button class="side-link" id="btn-translation" type="button">Translation</button>
+              <button class="side-link" id="btn-docreaders" type="button">Document readers</button>
+              <button class="side-link" id="btn-doctypes" type="button">Document types</button>
+              <button class="side-link" id="btn-admincollections" type="button">Collections</button>
+              <button class="side-link" id="btn-websearch" type="button">Web search</button>
+              <button class="side-link" id="btn-mcpservers" type="button">MCP servers</button>
+              <button class="side-link" id="btn-codeadmin" type="button">Code sessions</button>
+              <button class="side-link" id="btn-consoleadmin" type="button">Code</button>
+            </div>
+          </details>
+          <details class="side-group" data-group="media">
+            <summary class="side-link side-group-head"><span>Media &amp; speech</span><span class="side-group-count" hidden></span></summary>
+            <div class="side-group-body">
+              <button class="side-link" id="btn-generators" type="button" hidden>Image generators</button>
+              <button class="side-link" id="btn-videogens" type="button" hidden>Video generators</button>
+              <button class="side-link" id="btn-voices" type="button" hidden>Voices</button>
+              <button class="side-link" id="btn-speech" type="button" hidden>Speech recognition</button>
+            </div>
+          </details>
+        </section>
+        <section class="side-section recents-section" id="recents-section" hidden>
+          <div class="side-title side-fold-head">
+            <h2><button class="side-fold" type="button" aria-expanded="true" aria-controls="fold-recents" data-fold="recents">Recents<span class="side-fold-count" hidden></span></button></h2>
+            <select id="recents-count" class="recents-count" aria-label="How many recent conversations to show">
+              <option value="10">Latest 10</option>
+              <option value="all">Show all</option>
+            </select>
+          </div>
+          <div class="side-fold-body" id="fold-recents">
+            <ul id="recents-list" class="conv-list recents-list"></ul>
+          </div>
+        </section>
+      </nav>
+    </aside>
+
+    <section id="room" class="room" aria-label="Conversation">
+      <header class="room-head">
+        <button id="btn-menu" class="icon-btn menu-btn" type="button" aria-label="Show conversations">☰</button>
+        <div class="room-ident">
+          <h1 id="room-title" class="room-title"></h1>
+          <p id="room-desc" class="room-desc"></p>
+          <div id="console-bar" class="console-bar" hidden></div>
+        </div>
+        <div id="seats" class="seats" aria-label="Who's here"></div>
+        <div class="room-actions">
+          <button id="btn-search" class="btn btn-quiet" type="button"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="lbl">Search</span></button>
+          <button id="btn-slideshow" class="btn btn-quiet" type="button" hidden title="Slideshow of this conversation's pictures and videos"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="5" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9v5l4-2.5z" fill="currentColor"/><path d="M8 21h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="lbl">Slideshow</span></button>
+          <button id="btn-code" class="btn btn-quiet" type="button" hidden title="Code session: a container where people and bots run commands on a codebase"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lbl">Code</span><span class="auto-dot" aria-hidden="true"></span></button>
+          <button id="btn-e2e" class="btn btn-quiet" type="button" hidden title="End-to-end encryption for this chat"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="lbl">Encrypt</span></button>
+          <button id="btn-summary" class="btn btn-quiet" type="button" hidden title="Earlier messages are summarized"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 5h14M5 10h14M5 15h9M5 20h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="lbl">Summary</span></button>
+          <button id="btn-pins" class="btn btn-quiet" type="button" hidden title="Pinned messages"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 3h6l-1 6 4 4H6l4-4z M12 13v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg><span class="lbl">Pinned</span><span class="pin-count" aria-hidden="true"></span></button>
+          <button id="btn-schedule" class="btn btn-quiet" type="button" hidden title="Scheduled posts: have a bot post here on a schedule"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 9v4l2.5 2.5M9 2.5h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="lbl">Scheduled</span></button>
+          <button id="btn-auto" class="btn btn-quiet" type="button" hidden title="Auto replies: let bots, or a stand-in for you, reply on their own"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6M20 12a8 8 0 0 1-13.7 5.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M18 2.5v4h-4M6 21.5v-4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lbl">Auto</span><span class="auto-dot" aria-hidden="true"></span></button>
+          <button id="btn-members" class="btn btn-quiet" type="button" aria-expanded="false" aria-controls="members"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="9" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="15" y="5" width="6.5" height="6.5" rx="2" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="lbl">Members</span></button>
+        </div>
+      </header>
+
+      <div id="empty" class="empty">
+        <h2>Pick a room, or start something.</h2>
+        <p>Rooms are for groups. Direct conversations are one-to-one, with a person or a bot.</p>
+        <div class="row">
+          <button class="btn btn-primary" id="empty-browse" type="button">Browse rooms</button>
+          <button class="btn" id="empty-dm" type="button">Message a bot</button>
+        </div>
+      </div>
+
+      <div id="timeline" class="timeline" hidden>
+        <button id="load-older" class="load-older" type="button" hidden>Show earlier messages</button>
+        <ol id="messages" class="messages" aria-live="polite" aria-relevant="additions"></ol>
+      </div>
+
+      <footer id="composer-wrap" class="composer-wrap" hidden>
+        <p id="typing" class="typing" aria-live="polite"></p>
+        <div id="archived-bar" class="join-bar archived-bar" hidden role="status"></div>
+        <div id="join-bar" class="join-bar" hidden>
+          <span>You're looking in on a public room.</span>
+          <button class="btn btn-primary" id="btn-join" type="button">Join room</button>
+        </div>
+        <div id="e2e-bar" class="e2e-bar" hidden role="status"></div>
+        <div id="approval-bar" class="approval-bar" hidden role="region" aria-label="A bot is waiting for approval"></div>
+        <div id="reply-bar" class="reply-bar" hidden role="status"></div>
+        <div id="attach-tray" class="attach-tray" hidden aria-label="Files to send"></div>
+        <div id="rec-bar" class="rec-bar" hidden role="status" aria-live="polite"></div>
+        <form id="composer" class="composer">
+          <div id="mention-pop" class="mention-pop" role="listbox" hidden></div>
+          <button class="composer-plus" id="btn-plus" type="button" aria-label="Message tools" title="Message tools: files, emoji, code, polls, dictation…" aria-haspopup="menu" aria-expanded="false" aria-controls="composer-tools"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+          <textarea id="input" rows="1" placeholder="Write a message" aria-label="Message"></textarea>
+          <button class="btn btn-primary send" type="submit">Send</button>
+          <div id="composer-tools" class="composer-tools" role="menu" aria-label="Message tools" hidden>
+            <button role="menuitem" class="icon-btn pic-btn" id="btn-attach" type="button" aria-label="Share pictures or documents" title="Share pictures or documents: PDF, Word, Excel, PowerPoint, text (or drop them here)" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20.5 11.5l-8.2 8.2a5 5 0 0 1-7.1-7.1l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7l-8.4 8.4a1.7 1.7 0 0 1-2.4-2.4l7.7-7.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button role="menuitem" class="icon-btn pic-btn" id="btn-files" type="button" aria-label="Add files" title="Add files or a .zip for bots to work on" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2.2h7a2 2 0 0 1 2 2v8.8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 11v6M9 14h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+            <button role="menuitem" class="icon-btn pic-btn" id="btn-emoji" type="button" aria-label="Add an emoji" title="Emoji (or type : and a name)" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 14.5a4.6 4.6 0 0 0 8 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="10" r="1.2" fill="currentColor"/><circle cx="15" cy="10" r="1.2" fill="currentColor"/></svg></button>
+            <button role="menuitem" class="icon-btn pic-btn" id="btn-code-fmt" type="button" aria-label="Format as code" title="Code: keeps spacing and indentation (or type /code; pasted code is formatted for you)"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8.5 7.5L4 12l4.5 4.5M15.5 7.5L20 12l-4.5 4.5M13.5 5l-3 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button role="menuitem" class="icon-btn pic-btn" id="btn-poll" type="button" aria-label="Start a poll" title="Start a poll (or type /poll)"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 20V11M12 20V5M19 20v-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+            <button role="menuitem" class="icon-btn pic-btn" id="btn-translate" type="button" aria-label="Translate your message" title="Translate your message into another language" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 5h9M8.5 3v2M6 5c.5 3 2.5 5.5 5 7M11 5c-.7 3.5-3 6.3-6.5 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 21l4-9 4 9M13.5 18h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button role="menuitem" class="icon-btn pic-btn" id="btn-suggest" type="button" aria-label="Suggest a reply" title="Suggest a reply in your voice" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z" fill="currentColor"/></svg></button>
+            <button role="menuitem" class="icon-btn pic-btn" id="btn-image" type="button" aria-label="Create a picture" title="Create a picture" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="10" r="2" fill="currentColor"/><path d="M4 18l5-5 4 4 3-3 4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+            <button role="menuitem" class="icon-btn pic-btn" id="btn-video" type="button" aria-label="Make a video" title="Make a short video" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 10.5l5-3v9l-5-3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+            <button role="menuitem" class="icon-btn pic-btn mic-btn" id="btn-mic" type="button" aria-label="Dictate a message" title="Dictate (speak instead of typing)" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+            <button role="menuitem" class="icon-btn pic-btn voice-btn" id="btn-voice" type="button" aria-label="Voice mode" title="Voice mode: talk with the bots here, hands-free" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+            <input id="attach-input" type="file" multiple accept="image/jpeg,image/png,image/gif,image/webp,.jpg,.jpeg,.png,.gif,.webp,.tif,.tiff,.bmp,.heic,.heif,.pdf,.docx,.xlsx,.pptx,.odt,.txt,.md,.csv,.tsv,.json,.html,.htm,.xml,.log,.yaml,.yml" hidden>
+            <p class="hint tools-hint" id="hint">Enter sends, Shift+Enter adds a line. Type @ to call on someone, &lt;/&gt; for code; ↑ edits your last message.</p>
+          </div>
+        </form>
+        <p class="hint composer-note" id="composer-note" role="status" hidden></p>
+      </footer>
+    </section>
+
+    <aside id="artifact" class="artifact-panel" aria-label="Artifact" hidden></aside>
+
+    <aside id="thread" class="thread-panel" aria-label="Thread" hidden></aside>
+
+    <aside id="members" class="members" aria-label="Members" hidden>
+      <header class="members-head">
+        <h2 id="members-title">Members</h2>
+        <button class="icon-btn" id="btn-close-members" type="button" aria-label="Close members">×</button>
+      </header>
+      <div id="member-list" class="member-list"></div>
+      <label class="read-aloud" id="read-aloud-row" hidden>
+        <input type="checkbox" id="read-aloud">
+        <span>Read new replies aloud<small>Plays messages from anyone with a voice, as they arrive.</small></span>
+      </label>
+      <p id="keep-note" class="subtle keep-note" hidden></p>
+      <div class="members-foot">
+        <button class="btn" id="btn-invite" type="button">Invite</button>
+        <button class="btn btn-quiet" id="btn-mute" type="button">Mute</button>
+        <button class="btn btn-quiet" id="btn-keep" type="button" aria-haspopup="menu" hidden>Auto-delete: Off</button>
+        <button class="btn btn-quiet" id="btn-feeds" type="button" hidden>Feeds…</button>
+        <button class="btn btn-quiet" id="btn-memory" type="button" aria-haspopup="menu" hidden>Memory: General</button>
+        <button class="btn btn-quiet" id="btn-export" type="button" aria-haspopup="menu">Export…</button>
+        <button class="btn btn-quiet" id="btn-archive" type="button">Archive</button>
+        <button class="btn btn-quiet" id="btn-archive-all" type="button" hidden>Archive for all</button>
+        <button class="btn btn-quiet" id="btn-leave" type="button">Leave room</button>
+        <button class="btn btn-danger-quiet" id="btn-delete" type="button" hidden>Delete room</button>
+      </div>
+    </aside>
+  </div>
+
+  <dialog id="dialog" class="dialog">
+    <form class="dialog-inner" id="dialog-form" novalidate>
+      <header class="dialog-head">
+        <h2 id="dialog-title"></h2>
+        <button class="icon-btn" type="button" id="dialog-close" aria-label="Close">×</button>
+      </header>
+      <div id="dialog-body" class="dialog-body"></div>
+      <p id="dialog-error" class="form-error" role="alert"></p>
+      <footer id="dialog-actions" class="dialog-actions"></footer>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>
