@@ -375,10 +375,19 @@ export function changePassword() {
   cur.focus();
 }
 
+// randomBelow returns a uniform random integer in [0, n): values from the
+// top of the range that would favour small results are drawn again.
+function randomBelow(n) {
+  const limit = 2 ** 32 - (2 ** 32 % n);
+  const v = new Uint32Array(1);
+  do crypto.getRandomValues(v); while (v[0] >= limit);
+  return v[0] % n;
+}
+
 export function randomPassword() {
   const words = "amber brook cedar delta ember fable grove harbor indigo juniper kettle lantern meadow nectar orbit pebble quartz river saffron timber umber violet willow".split(" ");
-  const pick = () => words[crypto.getRandomValues(new Uint32Array(1))[0] % words.length];
-  return `${pick()}-${pick()}-${pick()}-${crypto.getRandomValues(new Uint32Array(1))[0] % 90 + 10}`;
+  const pick = () => words[randomBelow(words.length)];
+  return `${pick()}-${pick()}-${pick()}-${randomBelow(90) + 10}`;
 }
 
 // passwordNote shows a password once, with a copy button, so the admin can pass it on.

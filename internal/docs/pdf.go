@@ -18,6 +18,7 @@ import (
 	"regexp"
 	"strconv"
 	"strings"
+	"unicode"
 	"unicode/utf16"
 )
 
@@ -295,6 +296,11 @@ func (r *pdfReader) inflate(b []byte) ([]byte, error) {
 }
 
 func unpredictPNG(b []byte, cols int) []byte {
+	// Columns comes from the file: without a whole row there's nothing to
+	// do, and a forged one mustn't size the buffer below.
+	if cols < 1 || cols >= len(b) {
+		return nil
+	}
 	var out []byte
 	prev := make([]byte, cols)
 	for len(b) >= cols+1 {
@@ -1210,12 +1216,12 @@ func glyphRune(name string) rune {
 		return rune(name[0])
 	}
 	if strings.HasPrefix(name, "uni") && len(name) == 7 {
-		if v, err := strconv.ParseUint(name[3:], 16, 32); err == nil {
+		if v, err := strconv.ParseUint(name[3:], 16, 32); err == nil && v <= unicode.MaxRune {
 			return rune(v)
 		}
 	}
 	if len(name) > 1 && name[0] == 'u' && len(name) <= 7 {
-		if v, err := strconv.ParseUint(name[1:], 16, 32); err == nil {
+		if v, err := strconv.ParseUint(name[1:], 16, 32); err == nil && v <= unicode.MaxRune {
 			return rune(v)
 		}
 	}

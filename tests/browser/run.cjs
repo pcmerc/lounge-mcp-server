@@ -115,7 +115,8 @@ function fakePluginZip() {
 }
 
 // fakeIdP: a small OpenID provider over HTTPS (the test certificate). Its
-// sign-in page sends people straight back, as idp.who.
+// sign-in page sends people straight back, as idp.who, to idp.redirectURI:
+// like a real provider, only to the address registered for the client.
 function fakeIdP() {
   const crypto = require("crypto");
   const { privateKey, publicKey } = crypto.generateKeyPairSync("rsa", { modulusLength: 2048 });
@@ -132,8 +133,9 @@ function fakeIdP() {
     if (u.pathname === "/jwks") return json(200, { keys: [jwk] });
     if (u.pathname === "/auth") {
       const q = u.searchParams, code = b64(crypto.randomBytes(16));
-      codes.set(code, { nonce: q.get("nonce"), challenge: q.get("code_challenge"), redirect: q.get("redirect_uri"), who: { ...idp.who } });
-      res.writeHead(302, { Location: q.get("redirect_uri") + "?code=" + code + "&state=" + encodeURIComponent(q.get("state")) });
+      if (!idp.redirectURI || q.get("redirect_uri") !== idp.redirectURI) return json(400, { error: "invalid_request", error_description: "unregistered redirect_uri" });
+      codes.set(code, { nonce: q.get("nonce"), challenge: q.get("code_challenge"), redirect: idp.redirectURI, who: { ...idp.who } });
+      res.writeHead(302, { Location: idp.redirectURI + "?code=" + code + "&state=" + encodeURIComponent(q.get("state")) });
       return res.end();
     }
     if (u.pathname === "/token" && req.method === "POST") {
@@ -2348,6 +2350,7 @@ test("phone layout", async (_, server, browser, cookies) => {
 
 test("single sign-on", async ({ ann }, server, browser) => {
   const idp = await fakeIdP();
+  idp.redirectURI = server.url + "ui/auth/sso/callback";
   try {
     await ann.goto(server.url); await ann.waitForSelector("#app:not([hidden])");
     await adminClick(ann, "#btn-sso-admin");
@@ -2358,7 +2361,7 @@ test("single sign-on", async ({ ann }, server, browser) => {
     await ann.fill(`${pane} label:has-text("Issuer") input`, idp.issuer);
     await ann.fill(`${pane} label:has-text("Client ID") input`, idp.clientId);
     await ann.fill(`${pane} label:has-text("Client secret") input`, idp.secret);
-    await ann.fill(`${pane} label:has-text("Redirect address") input`, server.url + "ui/auth/sso/callback");
+    await ann.fill(`${pane} label:has-text("Redirect address") input`, idp.redirectURI);
     await ann.check(`${pane} label:has-text("on this network") input`); // the test provider is on this computer
     await ann.click('#dialog button:has-text("Check the provider")');
     await ann.waitForSelector(`${pane} p[role=status]:has-text("Found it")`);

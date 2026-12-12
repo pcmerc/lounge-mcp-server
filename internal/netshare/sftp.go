@@ -244,6 +244,11 @@ func (r *reader) str() string {
 
 // send writes a packet; for requests (all but INIT) body starts after the id.
 func (f *sftpFS) send(typ byte, body buf) error {
+	// Writes go in chunks, so only a bug makes one this big; its length
+	// wouldn't fit the header.
+	if len(body) > maxPacket {
+		return fmt.Errorf("an SFTP request of %d bytes is too big", len(body))
+	}
 	pkt := make(buf, 0, 9+len(body))
 	pkt = pkt.u32(uint32(1 + len(body)))
 	pkt = append(pkt, typ)
