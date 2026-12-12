@@ -22,9 +22,11 @@ func (c *client) dictate(wav []byte) (int, map[string]any) {
 		c.t.Fatal(err)
 	}
 	defer resp.Body.Close()
-	var out map[string]any
-	json.NewDecoder(resp.Body).Decode(&out)
-	return resp.StatusCode, out
+	var buf bytes.Buffer
+	if _, err := buf.ReadFrom(resp.Body); err != nil {
+		c.t.Fatal(err)
+	}
+	return resp.StatusCode, c.parseJSON(buf.Bytes())
 }
 
 func TestDictation(t *testing.T) {
@@ -151,7 +153,9 @@ func TestDictationPeek(t *testing.T) {
 		}
 		defer resp.Body.Close()
 		var out map[string]any
-		json.NewDecoder(resp.Body).Decode(&out)
+		if err := json.NewDecoder(resp.Body).Decode(&out); err != nil {
+			t.Errorf("json.NewDecoder(resp.Body).Decode: %v", err)
+		}
 		return resp.StatusCode, out
 	}
 	if code, out := peek(stt.TestWAV(2 * time.Second)); code != 200 || out["text"] == "" {

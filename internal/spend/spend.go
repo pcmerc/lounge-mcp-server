@@ -61,7 +61,6 @@ var NotSpending = map[string]bool{"Transfers": true, "Income": true}
 
 var (
 	merchantNoise = regexp.MustCompile(`[0-9#*_/\\.:]+`)
-	spaces        = regexp.MustCompile(`\s+`)
 	cardWords     = map[string]bool{"pos": true, "purchase": true, "debit": true, "card": true, "visa": true, "mastercard": true, "ach": true, "recurring": true, "payment": false, "sq": true, "tst": true, "pp": true, "online": true, "web": true}
 )
 

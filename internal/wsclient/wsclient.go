@@ -76,7 +76,10 @@ func Dial(ctx context.Context, raw string) (*Conn, error) {
 		conn = tc
 	}
 	if dl, ok := ctx.Deadline(); ok {
-		conn.SetDeadline(dl)
+		if err := conn.SetDeadline(dl); err != nil {
+			conn.Close()
+			return nil, err
+		}
 	}
 	keyRaw := make([]byte, 16)
 	rand.Read(keyRaw)
@@ -210,7 +213,8 @@ func (w *Conn) ReadMessage() (byte, []byte, error) {
 
 // Close says goodbye and closes the connection.
 func (w *Conn) Close() {
-	w.Conn.SetDeadline(time.Now().Add(time.Second))
-	w.Write(OpClose, []byte{0x03, 0xE8}) // 1000: normal
+	// Saying goodbye is a courtesy; the connection is closed either way.
+	_ = w.Conn.SetDeadline(time.Now().Add(time.Second))
+	_ = w.Write(OpClose, []byte{0x03, 0xE8}) // 1000: normal
 	w.Conn.Close()
 }

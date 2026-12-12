@@ -144,7 +144,9 @@ func TestSSOSignIn(t *testing.T) {
 	}
 
 	// An existing account with that address, confirmed: linked, not duplicated.
-	r.svc.Store().SetUserEmail(t.Context(), "bo", "bo@example.com", true)
+	if err := r.svc.Store().SetUserEmail(t.Context(), "bo", "bo@example.com", true); err != nil {
+		t.Fatalf("r.svc.Store().SetUserEmail: %v", err)
+	}
 	idp.Claims = claims("bo-sub", "bo@example.com", true)
 	c3 := freshClient(t, r)
 	ssoSignIn(t, r, idp, c3, "", nil)
@@ -154,13 +156,17 @@ func TestSSOSignIn(t *testing.T) {
 	// Unconfirmed: refused (it might not be theirs).
 	cy := r.signup(t, "cy")
 	_ = cy
-	r.svc.Store().SetUserEmail(t.Context(), "cy", "cy2@example.com", false)
+	if err := r.svc.Store().SetUserEmail(t.Context(), "cy", "cy2@example.com", false); err != nil {
+		t.Fatalf("r.svc.Store().SetUserEmail: %v", err)
+	}
 	idp.Claims = claims("cy-sub", "cy2@example.com", true)
 	if loc := ssoSignIn(t, r, idp, freshClient(t, r), "", nil); loc != "/#sso-error=unverified" {
 		t.Fatalf("unconfirmed link: %q", loc)
 	}
 	// An admin's account isn't linked by address (the provider would hold the keys to it).
-	r.svc.Store().SetUserEmail(t.Context(), "ann", "boss@example.com", true)
+	if err := r.svc.Store().SetUserEmail(t.Context(), "ann", "boss@example.com", true); err != nil {
+		t.Fatalf("r.svc.Store().SetUserEmail: %v", err)
+	}
 	idp.Claims = claims("boss-sub", "boss@example.com", true)
 	if loc := ssoSignIn(t, r, idp, freshClient(t, r), "", nil); loc != "/#sso-error=exists" {
 		t.Fatalf("admin linked: %q", loc)
@@ -168,7 +174,9 @@ func TestSSOSignIn(t *testing.T) {
 	// Trusted-but-unconfirmed addresses make accounts, but don't take over one.
 	ann.must("adminSaveSSOConfig", ssoSettings(idp, map[string]any{"trust_email": true}))
 	r.signup(t, "gus")
-	r.svc.Store().SetUserEmail(t.Context(), "gus", "gus@example.com", true)
+	if err := r.svc.Store().SetUserEmail(t.Context(), "gus", "gus@example.com", true); err != nil {
+		t.Fatalf("r.svc.Store().SetUserEmail: %v", err)
+	}
 	idp.Claims = claims("gus-sub", "gus@example.com", false)
 	if loc := ssoSignIn(t, r, idp, freshClient(t, r), "", nil); loc != "/#sso-error=exists" {
 		t.Fatalf("trusted address took over an account: %q", loc)

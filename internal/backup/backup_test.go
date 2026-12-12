@@ -22,8 +22,12 @@ func filled(t *testing.T, dir string) *chat.FileStore {
 	if _, err := fs.CreateUser(ctx, chat.User{ID: "ann", DisplayName: "Ann", PasswordHash: "secret-hash", IsAdmin: true}); err != nil {
 		t.Fatal(err)
 	}
-	fs.SetUserEmail(ctx, "ann", "ann@example.com", true)
-	fs.SetSetting(ctx, "provider.x", "sealed:abc")
+	if err := fs.SetUserEmail(ctx, "ann", "ann@example.com", true); err != nil {
+		t.Fatalf("fs.SetUserEmail: %v", err)
+	}
+	if err := fs.SetSetting(ctx, "provider.x", "sealed:abc"); err != nil {
+		t.Fatalf("fs.SetSetting: %v", err)
+	}
 	c, err := fs.CreateConversation(ctx, chat.Conversation{Kind: chat.ConvRoom, Title: "general", Participants: []chat.Participant{{Kind: chat.KindUser, ID: "ann"}}})
 	if err != nil {
 		t.Fatal(err)
@@ -51,9 +55,15 @@ func TestBackupAndRestore(t *testing.T) {
 	root := t.TempDir()
 	src := filled(t, filepath.Join(root, "data"))
 	media := filepath.Join(root, "media")
-	os.MkdirAll(filepath.Join(media, "conv1"), 0o700)
-	os.WriteFile(filepath.Join(media, "conv1", "p1.png"), []byte("\x89PNG fake"), 0o600)
-	os.WriteFile(filepath.Join(root, "memory.json"), []byte(`{"facts":[]}`), 0o600)
+	if err := os.MkdirAll(filepath.Join(media, "conv1"), 0o700); err != nil {
+		t.Fatalf("os.MkdirAll: %v", err)
+	}
+	if err := os.WriteFile(filepath.Join(media, "conv1", "p1.png"), []byte("\x89PNG fake"), 0o600); err != nil {
+		t.Fatalf("os.WriteFile: %v", err)
+	}
+	if err := os.WriteFile(filepath.Join(root, "memory.json"), []byte(`{"facts":[]}`), 0o600); err != nil {
+		t.Fatalf("os.WriteFile: %v", err)
+	}
 	key := []byte("0123456789abcdef0123456789abcdef")
 	archive := filepath.Join(root, "b", Name(time.Now()))
 
@@ -127,7 +137,9 @@ func TestBackupAndRestore(t *testing.T) {
 func TestRestoreRefusesBadArchives(t *testing.T) {
 	dir := t.TempDir()
 	bad := filepath.Join(dir, "x.tar.gz")
-	os.WriteFile(bad, []byte("not a backup"), 0o600)
+	if err := os.WriteFile(bad, []byte("not a backup"), 0o600); err != nil {
+		t.Fatalf("os.WriteFile: %v", err)
+	}
 	fs, _ := chat.OpenFileStore(filepath.Join(dir, "d"), nil)
 	defer fs.Close()
 	if _, err := Restore(context.Background(), bad, RestoreOptions{Store: fs}); err == nil {

@@ -85,7 +85,9 @@ func fakeShare(t *testing.T) *memShare {
 
 func TestNetSharesSettings(t *testing.T) {
 	svc, _ := newService(t, &scripted{})
-	svc.SetSecretKey([]byte(strings.Repeat("k", 32)))
+	if err := svc.SetSecretKey([]byte(strings.Repeat("k", 32))); err != nil {
+		t.Fatalf("svc.SetSecretKey: %v", err)
+	}
 	ctx := t.Context()
 	bad := [][]NetShare{
 		{{Name: "Bad Name", Kind: "smb", Host: "nas", Share: "files"}},
@@ -154,12 +156,16 @@ func TestNetSharesSettings(t *testing.T) {
 	}
 	// Saved again without the password: kept. With another account: not.
 	l[0].Label = "Team files"
-	svc.SaveNetShares(ctx, l)
+	if err := svc.SaveNetShares(ctx, l); err != nil {
+		t.Fatalf("svc.SaveNetShares: %v", err)
+	}
 	if sh, _ := svc.netShare("nas"); sh.Password != "hunter22" {
 		t.Fatalf("password lost: %q", sh.Password)
 	}
 	l[0].User = "someone-else"
-	svc.SaveNetShares(ctx, l)
+	if err := svc.SaveNetShares(ctx, l); err != nil {
+		t.Fatalf("svc.SaveNetShares: %v", err)
+	}
 	if sh, _ := svc.netShare("nas"); sh.Password != "" {
 		t.Fatal("password kept for another account")
 	}
@@ -197,7 +203,9 @@ func TestNetSharesPeople(t *testing.T) {
 	l := svc.NetShares()
 	l[0].People = []string{"bob"}
 	l[0].MaxMB = 1
-	svc.SaveNetShares(ctx, l)
+	if err := svc.SaveNetShares(ctx, l); err != nil {
+		t.Fatalf("svc.SaveNetShares: %v", err)
+	}
 	if data, err := svc.ShareRead(ctx, bob, "nas", "notes.txt", "import"); err != nil || string(data) != "The vault code is in the safe." {
 		t.Fatalf("bob read: %q %v", data, err)
 	}
@@ -206,7 +214,9 @@ func TestNetSharesPeople(t *testing.T) {
 	}
 	// Off: nobody.
 	l[0].Off = true
-	svc.SaveNetShares(ctx, l)
+	if err := svc.SaveNetShares(ctx, l); err != nil {
+		t.Fatalf("svc.SaveNetShares: %v", err)
+	}
 	if len(svc.SharesFor(admin)) != 0 {
 		t.Fatal("an off share is listed")
 	}
@@ -215,7 +225,9 @@ func TestNetSharesPeople(t *testing.T) {
 		t.Fatalf("log: %+v", log)
 	}
 	// Removing the share removes its log.
-	svc.SaveNetShares(ctx, nil)
+	if err := svc.SaveNetShares(ctx, nil); err != nil {
+		t.Fatalf("svc.SaveNetShares: %v", err)
+	}
 	if len(svc.ShareLog("nas", 0)) != 0 {
 		t.Fatal("log kept")
 	}
@@ -233,16 +245,22 @@ func TestNetSharesBotTools(t *testing.T) {
 	svc, _ := newService(t, &scripted{})
 	ctx := t.Context()
 	m := fakeShare(t)
-	svc.SaveProvider(ctx, Provider{Name: "cloudy", Kind: llm.KindOpenAI, BaseURL: "http://127.0.0.1:1", APIKey: "k", DefaultModel: "m", Cloud: true})
+	if _, err := svc.SaveProvider(ctx, Provider{Name: "cloudy", Kind: llm.KindOpenAI, BaseURL: "http://127.0.0.1:1", APIKey: "k", DefaultModel: "m", Cloud: true}); err != nil {
+		t.Fatalf("svc.SaveProvider: %v", err)
+	}
 	local := Bot{Name: "helper", Backend: "fake"}
 	cloud := Bot{Name: "sky", Backend: "cloudy"}
-	svc.SaveNetShares(ctx, []NetShare{{Name: "nas", Kind: "smb", Host: "nas", Share: "files"}})
+	if err := svc.SaveNetShares(ctx, []NetShare{{Name: "nas", Kind: "smb", Host: "nas", Share: "files"}}); err != nil {
+		t.Fatalf("svc.SaveNetShares: %v", err)
+	}
 	if defs, _ := svc.botTools(local, "c1"); len(defs) != 0 {
 		t.Fatalf("a bot not on the list got %v", toolNames(defs))
 	}
 	l := svc.NetShares()
 	l[0].Bots = []string{"helper", "sky"}
-	svc.SaveNetShares(ctx, l)
+	if err := svc.SaveNetShares(ctx, l); err != nil {
+		t.Fatalf("svc.SaveNetShares: %v", err)
+	}
 	defs, set := svc.botTools(local, "c1")
 	if names := toolNames(defs); !slices.Equal(names, []string{ShareListTool, ShareReadTool}) {
 		t.Fatalf("read-only share: %v", names)
@@ -273,7 +291,9 @@ func TestNetSharesBotTools(t *testing.T) {
 	}
 	// Writable: the write tool appears and works; cloud bots with the switch on.
 	l[0].Writable, l[0].CloudBots = true, true
-	svc.SaveNetShares(ctx, l)
+	if err := svc.SaveNetShares(ctx, l); err != nil {
+		t.Fatalf("svc.SaveNetShares: %v", err)
+	}
 	defs, set = svc.botTools(local, "c1")
 	if !slices.Contains(toolNames(defs), ShareWriteTool) {
 		t.Fatal("no write tool")
@@ -286,7 +306,9 @@ func TestNetSharesBotTools(t *testing.T) {
 	}
 	// Made read-only again: an old tool set can't write.
 	l[0].Writable = false
-	svc.SaveNetShares(ctx, l)
+	if err := svc.SaveNetShares(ctx, l); err != nil {
+		t.Fatalf("svc.SaveNetShares: %v", err)
+	}
 	if _, err := run(ShareWriteTool, `{"share":"nas","path":"x.txt","content":"no"}`); err == nil {
 		t.Fatal("wrote to a read-only share")
 	}

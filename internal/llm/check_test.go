@@ -14,18 +14,26 @@ func TestCheckAndFixOllamaModel(t *testing.T) {
 	var created map[string]any
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		var req map[string]any
-		json.NewDecoder(r.Body).Decode(&req)
+		if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+			t.Errorf("json.NewDecoder(r.Body).Decode: %v", err)
+		}
 		switch r.URL.Path {
 		case "/api/show":
 			switch req["model"] {
 			case "hf.co/someone/SaulLM-54B-Instruct-i1-GGUF:Q4_K_M":
-				json.NewEncoder(w).Encode(map[string]any{"template": "{{ .Prompt }}", "details": map[string]any{"family": "llama"}})
+				if err := json.NewEncoder(w).Encode(map[string]any{"template": "{{ .Prompt }}", "details": map[string]any{"family": "llama"}}); err != nil {
+					t.Errorf("json.NewEncoder(w).Encode: %v", err)
+				}
 			default:
-				json.NewEncoder(w).Encode(map[string]any{"template": "{{- range .Messages }}<|im_start|>{{ .Role }}…", "parameters": "stop \"<|im_end|>\"\n"})
+				if err := json.NewEncoder(w).Encode(map[string]any{"template": "{{- range .Messages }}<|im_start|>{{ .Role }}…", "parameters": "stop \"<|im_end|>\"\n"}); err != nil {
+					t.Errorf("json.NewEncoder(w).Encode: %v", err)
+				}
 			}
 		case "/api/create":
 			created = req
-			w.Write([]byte(`{"status":"success"}`))
+			if _, err := w.Write([]byte(`{"status":"success"}`)); err != nil {
+				t.Errorf("w.Write: %v", err)
+			}
 		}
 	}))
 	defer srv.Close()

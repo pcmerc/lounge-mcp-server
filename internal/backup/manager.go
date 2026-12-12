@@ -98,11 +98,9 @@ func (m *Manager) Run(ctx context.Context) {
 	if m.Every <= 0 {
 		return
 	}
-	next := time.Now().Add(m.Every)
+	next := time.Now().Add(time.Minute) // none yet: one soon after start
 	if list, err := m.List(); err == nil && len(list) > 0 {
 		next = list[0].Made.Add(m.Every)
-	} else {
-		next = time.Now().Add(time.Minute) // none yet: one soon after start
 	}
 	for {
 		wait := time.Until(next)

@@ -10,9 +10,15 @@ func TestSearchFilters(t *testing.T) {
 	conv, _ := svc.CreateConversation(ctx, NewConversation{Kind: ConvRoom, Title: "t", Users: []Participant{{ID: "ann"}, {ID: "bo"}}})
 	no := false
 	root, _ := svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "the lease renewal is due", Reply: &no})
-	svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "bo"}, Content: "lease questions for later", Reply: &no})
-	svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "bo"}, Content: "renewal lease signed", Thread: root.Message.ID, Reply: &no})
-	svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "bo"}, Content: "lunch?", Reply: &no})
+	if _, err := svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "bo"}, Content: "lease questions for later", Reply: &no}); err != nil {
+		t.Fatalf("svc.Send: %v", err)
+	}
+	if _, err := svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "bo"}, Content: "renewal lease signed", Thread: root.Message.ID, Reply: &no}); err != nil {
+		t.Fatalf("svc.Send: %v", err)
+	}
+	if _, err := svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "bo"}, Content: "lunch?", Reply: &no}); err != nil {
+		t.Fatalf("svc.Send: %v", err)
+	}
 	q := func(text string, f SearchFilter) []string {
 		hits, err := svc.SearchMessages(ctx, SearchQuery{Query: text, ConversationID: conv.ID, Filter: f})
 		if err != nil {

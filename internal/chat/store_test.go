@@ -390,7 +390,9 @@ func loungeContract(t *testing.T, s Store) {
 			m, _ := s.AppendMessage(ctx, Message{ConversationID: d.ID, AuthorKind: KindUser, AuthorID: uid, Kind: MsgMessage, Content: "m"})
 			seqs = append(seqs, m.Seq)
 		}
-		s.AppendMessage(ctx, Message{ConversationID: d.ID, AuthorKind: KindSystem, AuthorID: "system", Kind: MsgEvent, Content: "joined"})
+		if _, err := s.AppendMessage(ctx, Message{ConversationID: d.ID, AuthorKind: KindSystem, AuthorID: "system", Kind: MsgEvent, Content: "joined"}); err != nil {
+			t.Fatalf("s.AppendMessage: %v", err)
+		}
 		all, _ := s.ListMessages(ctx, d.ID, MessageQuery{})
 		if got, err := s.GetMessage(ctx, d.ID, all[2].ID); err != nil || got.Seq != seqs[2] {
 			t.Fatalf("GetMessage: %+v %v", got, err)
@@ -418,7 +420,9 @@ func loungeContract(t *testing.T, s Store) {
 			if err := s.AddUsage(ctx, x, "2026-11-06", 10, 5); err != nil {
 				t.Fatal(err)
 			}
-			s.AddUsage(ctx, x, "2026-11", 10, 5)
+			if err := s.AddUsage(ctx, x, "2026-11", 10, 5); err != nil {
+				t.Fatalf("s.AddUsage: %v", err)
+			}
 		}
 		list, err := s.UsageScopes(ctx)
 		if err != nil || !slices.Contains(list, sc) || !slices.Contains(list, other) {
@@ -433,7 +437,9 @@ func loungeContract(t *testing.T, s Store) {
 		if u, _ := s.GetUsage(ctx, other, "2026-11"); u.InputTokens != 10 {
 			t.Fatal("deleted the wrong scope")
 		}
-		s.DeleteUsage(ctx, other)
+		if err := s.DeleteUsage(ctx, other); err != nil {
+			t.Fatalf("s.DeleteUsage: %v", err)
+		}
 	})
 }
 

@@ -12,7 +12,9 @@ func zipOf(t *testing.T, files map[string]string) []byte {
 	zw := zip.NewWriter(&b)
 	for name, body := range files {
 		w, _ := zw.Create(name)
-		w.Write([]byte(body))
+		if _, err := w.Write([]byte(body)); err != nil {
+			t.Fatalf("w.Write: %v", err)
+		}
 	}
 	zw.Close()
 	return b.Bytes()

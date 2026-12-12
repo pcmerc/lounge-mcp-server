@@ -44,15 +44,21 @@ func TestSkillsRPC(t *testing.T) {
 		rc, _ := f.Open()
 		w, _ := zw.Create(f.Name)
 		b := new(bytes.Buffer)
-		b.ReadFrom(rc)
-		w.Write(bytes.Replace(b.Bytes(), []byte("name: lease-review"), []byte("name: my-lease-review"), 1))
+		if _, err := b.ReadFrom(rc); err != nil {
+			t.Fatalf("b.ReadFrom: %v", err)
+		}
+		if _, err := w.Write(bytes.Replace(b.Bytes(), []byte("name: lease-review"), []byte("name: my-lease-review"), 1)); err != nil {
+			t.Fatalf("w.Write: %v", err)
+		}
 	}
 	zw.Close()
 	code, out := cy.raw("POST", "/ui/skill-import", buf.Bytes())
 	var res struct {
 		Skill struct{ Name, Owner, Status string }
 	}
-	json.Unmarshal(out, &res)
+	if err := json.Unmarshal(out, &res); err != nil {
+		t.Fatalf("json.Unmarshal: %v", err)
+	}
 	if code != 200 || res.Skill.Name != "my-lease-review" || res.Skill.Owner != "cy" || res.Skill.Status != "private" {
 		t.Fatalf("%d %s", code, out)
 	}

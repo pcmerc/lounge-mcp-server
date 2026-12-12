@@ -67,11 +67,11 @@ func (f *FakeIdP) IssuerURL() string {
 func (f *FakeIdP) serve(w http.ResponseWriter, r *http.Request) {
 	switch r.URL.Path {
 	case "/.well-known/openid-configuration":
-		json.NewEncoder(w).Encode(map[string]any{"issuer": f.IssuerURL(), "authorization_endpoint": f.Srv.URL + "/auth",
+		_ = json.NewEncoder(w).Encode(map[string]any{"issuer": f.IssuerURL(), "authorization_endpoint": f.Srv.URL + "/auth",
 			"token_endpoint": f.Srv.URL + "/token", "jwks_uri": f.Srv.URL + "/keys", "token_endpoint_auth_methods_supported": []string{"client_secret_basic"}})
 	case "/keys":
 		e := big.NewInt(int64(f.RSA.E)).Bytes()
-		json.NewEncoder(w).Encode(map[string]any{"keys": []map[string]any{
+		_ = json.NewEncoder(w).Encode(map[string]any{"keys": []map[string]any{
 			{"kty": "RSA", "kid": "r1", "use": "sig", "n": B64(f.RSA.N.Bytes()), "e": B64(e)},
 			{"kty": "EC", "kid": "e1", "crv": "P-256", "x": B64(f.EC.X.FillBytes(make([]byte, 32))), "y": B64(f.EC.Y.FillBytes(make([]byte, 32)))},
 		}})
@@ -81,10 +81,13 @@ func (f *FakeIdP) serve(w http.ResponseWriter, r *http.Request) {
 		secret, _ = url.QueryUnescape(secret)
 		if !ok || id != f.ClientID || secret != f.Secret {
 			w.WriteHeader(401)
-			json.NewEncoder(w).Encode(map[string]string{"error": "invalid_client"})
+			_ = json.NewEncoder(w).Encode(map[string]string{"error": "invalid_client"})
 			return
 		}
-		r.ParseForm()
+		if err := r.ParseForm(); err != nil {
+			http.Error(w, err.Error(), http.StatusBadRequest)
+			return
+		}
 		f.mu.Lock()
 		c, found := f.codes[r.Form.Get("code")]
 		delete(f.codes, r.Form.Get("code"))
@@ -92,10 +95,10 @@ func (f *FakeIdP) serve(w http.ResponseWriter, r *http.Request) {
 		sum := sha256.Sum256([]byte(r.Form.Get("code_verifier")))
 		if !found || B64(sum[:]) != c.challenge || r.Form.Get("redirect_uri") != c.redirect {
 			w.WriteHeader(400)
-			json.NewEncoder(w).Encode(map[string]string{"error": "invalid_grant"})
+			_ = json.NewEncoder(w).Encode(map[string]string{"error": "invalid_grant"})
 			return
 		}
-		json.NewEncoder(w).Encode(map[string]any{"id_token": f.Sign(f.claimsFor(c.nonce)), "access_token": "x", "token_type": "Bearer"})
+		_ = json.NewEncoder(w).Encode(map[string]any{"id_token": f.Sign(f.claimsFor(c.nonce)), "access_token": "x", "token_type": "Bearer"})
 	default:
 		http.NotFound(w, r)
 	}

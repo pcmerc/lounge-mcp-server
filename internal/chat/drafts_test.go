@@ -44,11 +44,15 @@ func draftsOf(t *testing.T, events <-chan Event, until func(Event) bool) []Event
 
 func TestDraftsWhileWriting(t *testing.T) {
 	svc, ctx := newService(t, writer("Hello", " there,", " friend.\n[image: a fo", "x in snow]"))
-	svc.SaveBot(ctx, Bot{Name: "kai", Backend: "fake"})
+	if _, err := svc.SaveBot(ctx, Bot{Name: "kai", Backend: "fake"}); err != nil {
+		t.Fatalf("svc.SaveBot: %v", err)
+	}
 	conv, _ := svc.CreateConversation(ctx, NewConversation{Users: []Participant{{ID: "ann"}}, Bots: []string{"kai"}})
 	events, stop := svc.Subscribe(conv.ID)
 	defer stop()
-	svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "hi", Async: true})
+	if _, err := svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "hi", Async: true}); err != nil {
+		t.Fatalf("svc.Send: %v", err)
+	}
 	got := draftsOf(t, events, func(e Event) bool { return e.Type == DraftEventType && !e.Active })
 	var texts []string
 	for _, e := range got {
@@ -67,12 +71,18 @@ func TestDraftsWhileWriting(t *testing.T) {
 
 func TestDraftsOff(t *testing.T) {
 	svc, ctx := newService(t, writer("Hello", " there"))
-	svc.SetFeatures(ctx, map[string]bool{FeatureStreaming: false})
-	svc.SaveBot(ctx, Bot{Name: "kai", Backend: "fake"})
+	if _, err := svc.SetFeatures(ctx, map[string]bool{FeatureStreaming: false}); err != nil {
+		t.Fatalf("svc.SetFeatures: %v", err)
+	}
+	if _, err := svc.SaveBot(ctx, Bot{Name: "kai", Backend: "fake"}); err != nil {
+		t.Fatalf("svc.SaveBot: %v", err)
+	}
 	conv, _ := svc.CreateConversation(ctx, NewConversation{Users: []Participant{{ID: "ann"}}, Bots: []string{"kai"}})
 	events, stop := svc.Subscribe(conv.ID)
 	defer stop()
-	svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "hi", Async: true})
+	if _, err := svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "hi", Async: true}); err != nil {
+		t.Fatalf("svc.Send: %v", err)
+	}
 	got := draftsOf(t, events, func(e Event) bool { return e.Type == "message" && e.Message.AuthorKind == KindBot })
 	if len(got) != 0 {
 		t.Fatalf("drafts while off: %+v", got)

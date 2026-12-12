@@ -9,13 +9,21 @@ import (
 
 func TestDeleteUser(t *testing.T) {
 	svc, ctx := newService(t, &scripted{reply: func(llm.ChatRequest, int) llm.ChatResponse { return llm.ChatResponse{Content: "hi"} }})
-	svc.CreateUser(ctx, User{ID: "ann", DisplayName: "Ann"})
-	svc.CreateUser(ctx, User{ID: "bob", DisplayName: "Bob"})
-	svc.SaveBot(ctx, Bot{Name: "annbot", Backend: "fake", Owner: "ann"})
+	if _, err := svc.CreateUser(ctx, User{ID: "ann", DisplayName: "Ann"}); err != nil {
+		t.Fatalf("svc.CreateUser: %v", err)
+	}
+	if _, err := svc.CreateUser(ctx, User{ID: "bob", DisplayName: "Bob"}); err != nil {
+		t.Fatalf("svc.CreateUser: %v", err)
+	}
+	if _, err := svc.SaveBot(ctx, Bot{Name: "annbot", Backend: "fake", Owner: "ann"}); err != nil {
+		t.Fatalf("svc.SaveBot: %v", err)
+	}
 	room, _ := svc.CreateConversation(ctx, NewConversation{Kind: ConvRoom, Title: "r", Users: []Participant{{ID: "ann"}, {ID: "bob"}}})
 	botChat, _ := svc.OpenDirect(ctx, Participant{Kind: KindUser, ID: "ann"}, Participant{Kind: KindBot, ID: "annbot"})
 	people, _ := svc.OpenDirect(ctx, Participant{Kind: KindUser, ID: "ann"}, Participant{Kind: KindUser, ID: "bob"})
-	svc.Send(ctx, SendParams{ConversationID: room.ID, User: Participant{ID: "ann"}, Content: "bye all"})
+	if _, err := svc.Send(ctx, SendParams{ConversationID: room.ID, User: Participant{ID: "ann"}, Content: "bye all"}); err != nil {
+		t.Fatalf("svc.Send: %v", err)
+	}
 
 	res, err := svc.DeleteUser(ctx, "ann", "admin")
 	if err != nil {
@@ -81,7 +89,9 @@ func TestFeatureSwitches(t *testing.T) {
 		t.Fatalf("draft while switched off: %v", err)
 	}
 	// Bots stop drawing too: their markers are dropped quietly.
-	svc.SaveBot(ctx, Bot{Name: "pix", Backend: "fake", ImageBackend: "studio", ImageMode: ImageInline})
+	if _, err := svc.SaveBot(ctx, Bot{Name: "pix", Backend: "fake", ImageBackend: "studio", ImageMode: ImageInline}); err != nil {
+		t.Fatalf("svc.SaveBot: %v", err)
+	}
 	text, refs := svc.botImages(ctx, &conv, Bot{Name: "pix", ImageBackend: "studio", ImageMode: ImageInline}, "Look!\n[image: a red fox]")
 	if text != "Look!" || len(refs) != 0 {
 		t.Fatalf("got %q %v", text, refs)

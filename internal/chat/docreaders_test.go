@@ -22,7 +22,9 @@ func fakeReaders(t *testing.T) (docling, tika *httptest.Server, hits *atomic.Int
 	lastKey.Store("")
 	docling = httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Path == "/health" {
-			w.Write([]byte(`{"status":"ok"}`))
+			if _, err := w.Write([]byte(`{"status":"ok"}`)); err != nil {
+				t.Errorf("w.Write: %v", err)
+			}
 			return
 		}
 		hits.Add(1)
@@ -36,24 +38,32 @@ func fakeReaders(t *testing.T) (docling, tika *httptest.Server, hits *atomic.Int
 			http.Error(w, "bad form", 400)
 			return
 		}
-		io.Copy(io.Discard, f)
-		json.NewEncoder(w).Encode(map[string]any{"status": "success", "document": map[string]any{
+		if _, err := io.Copy(io.Discard, f); err != nil {
+			t.Errorf("io.Copy: %v", err)
+		}
+		if err := json.NewEncoder(w).Encode(map[string]any{"status": "success", "document": map[string]any{
 			"md_content": "# Scanned " + fh.Filename + "\n\n| Item | Amount |\n|---|---|\n| Rent | 1200.00 |\n\n<!-- image -->\n",
-		}})
+		}}); err != nil {
+			t.Errorf("json.NewEncoder(w).Encode: %v", err)
+		}
 	}))
 	tika = httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Path == "/version" {
-			w.Write([]byte("Apache Tika 3.1.0"))
+			if _, err := w.Write([]byte("Apache Tika 3.1.0")); err != nil {
+				t.Errorf("w.Write: %v", err)
+			}
 			return
 		}
 		hits.Add(1)
 		if r.Method != "PUT" || r.Header.Get("Accept") != "text/plain" {
-			http.Error(w, "no", 405)
+			http.Error(w, "no", http.StatusMethodNotAllowed)
 			return
 		}
 		b, _ := io.ReadAll(r.Body)
 		if strings.HasPrefix(string(b), "{\\rtf") {
-			w.Write([]byte("Minutes of the meeting, read by Tika."))
+			if _, err := w.Write([]byte("Minutes of the meeting, read by Tika.")); err != nil {
+				t.Errorf("w.Write: %v", err)
+			}
 			return
 		}
 		w.WriteHeader(422)
@@ -65,7 +75,9 @@ func fakeReaders(t *testing.T) (docling, tika *httptest.Server, hits *atomic.Int
 
 func TestDocReadersSettings(t *testing.T) {
 	svc, _ := filesService(t, &scripted{})
-	svc.SetSecretKey([]byte(strings.Repeat("k", 32)))
+	if err := svc.SetSecretKey([]byte(strings.Repeat("k", 32))); err != nil {
+		t.Fatalf("svc.SetSecretKey: %v", err)
+	}
 	ctx := t.Context()
 	dl, tk, _, _ := fakeReaders(t)
 	bad := [][]DocReader{
@@ -125,7 +137,9 @@ func TestReadingScans(t *testing.T) {
 	ctx := t.Context()
 	pdf, _ := os.ReadFile("../docs/testdata/scanned.pdf")
 	plain, _ := os.ReadFile("../docs/testdata/simple.pdf")
-	svc.SaveBot(ctx, Bot{Name: "kai", Backend: "fake"})
+	if _, err := svc.SaveBot(ctx, Bot{Name: "kai", Backend: "fake"}); err != nil {
+		t.Fatalf("svc.SaveBot: %v", err)
+	}
 	conv, _ := svc.CreateConversation(ctx, NewConversation{Users: []Participant{{ID: "ann"}}, Bots: []string{"kai"}})
 
 	// No readers: page 1's text is kept, and the note says page 2 wasn't read.
@@ -208,7 +222,9 @@ func TestCloudVisionNeedsSwitch(t *testing.T) {
 	var calls atomic.Int32
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		calls.Add(1)
-		json.NewEncoder(w).Encode(map[string]any{"choices": []any{map[string]any{"message": map[string]any{"role": "assistant", "content": "Cloud read: 42.00"}}}})
+		if err := json.NewEncoder(w).Encode(map[string]any{"choices": []any{map[string]any{"message": map[string]any{"role": "assistant", "content": "Cloud read: 42.00"}}}}); err != nil {
+			t.Errorf("json.NewEncoder(w).Encode: %v", err)
+		}
 	}))
 	defer srv.Close()
 	svc, _ := filesService(t, &scripted{})

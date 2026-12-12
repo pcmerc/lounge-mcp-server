@@ -261,7 +261,7 @@ func (g *Gateway) handleSpendRead(w http.ResponseWriter, r *http.Request, me *ch
 		fail(http.StatusBadRequest, "The upload didn't arrive in one piece (files can be up to 20 MB).")
 		return
 	}
-	defer r.MultipartForm.RemoveAll()
+	defer func() { _ = r.MultipartForm.RemoveAll() }()
 	files := r.MultipartForm.File["file"]
 	if len(files) != 1 {
 		fail(http.StatusBadRequest, "Choose one file.")

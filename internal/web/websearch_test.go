@@ -11,7 +11,9 @@ func TestWebSearchAdmin(t *testing.T) {
 	r := newRig(t)
 	ann, bo := r.signup(t, "ann"), r.signup(t, "bo")
 	brave := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, req *http.Request) {
-		json.NewEncoder(w).Encode(map[string]any{"results": []any{map[string]any{"title": "Hit", "url": "https://x.example", "content": "snippet"}}})
+		if err := json.NewEncoder(w).Encode(map[string]any{"results": []any{map[string]any{"title": "Hit", "url": "https://x.example", "content": "snippet"}}}); err != nil {
+			t.Errorf("json.NewEncoder(w).Encode: %v", err)
+		}
 	}))
 	defer brave.Close()
 	cfg := map[string]any{"provider": "searxng", "url": brave.URL, "results": 3, "pages": true}

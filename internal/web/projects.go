@@ -189,7 +189,7 @@ func (g *Gateway) handleProjectDownload(w http.ResponseWriter, r *http.Request, 
 		h.Set("Content-Type", "application/octet-stream")
 		h.Set("Content-Disposition", mime.FormatMediaType("attachment", map[string]string{"filename": path.Base(f.Path)}))
 		h.Set("Content-Length", strconv.Itoa(len(data)))
-		w.Write(data)
+		_, _ = w.Write(data)
 	case "zip":
 		var buf bytes.Buffer
 		zw := zip.NewWriter(&buf)
@@ -204,7 +204,10 @@ func (g *Gateway) handleProjectDownload(w http.ResponseWriter, r *http.Request, 
 				http.Error(w, "couldn't make the zip", http.StatusInternalServerError)
 				return
 			}
-			fw.Write(data)
+			if _, err := fw.Write(data); err != nil {
+				http.Error(w, "couldn't make the zip", http.StatusInternalServerError)
+				return
+			}
 		}
 		if err := zw.Close(); err != nil {
 			http.Error(w, "couldn't make the zip", http.StatusInternalServerError)
@@ -213,7 +216,7 @@ func (g *Gateway) handleProjectDownload(w http.ResponseWriter, r *http.Request, 
 		h.Set("Content-Type", "application/zip")
 		h.Set("Content-Disposition", mime.FormatMediaType("attachment", map[string]string{"filename": folder + ".zip"}))
 		h.Set("Content-Length", strconv.Itoa(buf.Len()))
-		w.Write(buf.Bytes())
+		_, _ = w.Write(buf.Bytes())
 	default:
 		http.NotFound(w, r)
 	}
@@ -246,7 +249,7 @@ func (g *Gateway) handleProjectUpload(w http.ResponseWriter, r *http.Request, me
 		fail(http.StatusBadRequest, "The upload didn't arrive in one piece. Try again.")
 		return
 	}
-	defer r.MultipartForm.RemoveAll()
+	defer func() { _ = r.MultipartForm.RemoveAll() }()
 	c, e := g.readable(r.Context(), me, r.FormValue("conversation_id"))
 	if e != nil {
 		fail(http.StatusNotFound, "That conversation doesn't exist.")
@@ -515,7 +518,7 @@ func (g *Gateway) servePreview(w http.ResponseWriter, r *http.Request) {
 	notFound := func(msg string) {
 		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
 		w.WriteHeader(http.StatusNotFound)
-		io.WriteString(w, msg)
+		_, _ = io.WriteString(w, msg)
 	}
 	convID, msgID, userID, ok := g.readPreviewToken(r.PathValue("token"))
 	if !ok {
@@ -584,7 +587,7 @@ func (g *Gateway) servePreview(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", previewType(f))
 	w.Header().Set("Content-Length", strconv.Itoa(len(data)))
 	if r.Method != http.MethodHead {
-		w.Write(data)
+		_, _ = w.Write(data)
 	}
 }
 
@@ -648,7 +651,7 @@ func fileIndex(w io.Writer, p *chat.Project) {
 	for _, n := range names {
 		fmt.Fprintf(w, `<li><a href="%s">%s</a>`, html.EscapeString(escapePath(n)), html.EscapeString(n))
 	}
-	io.WriteString(w, "</ul>")
+	_, _ = io.WriteString(w, "</ul>")
 }
 
 func escapePath(p string) string {

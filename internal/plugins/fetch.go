@@ -193,7 +193,7 @@ func (f *Fetcher) Resolve(ctx context.Context, src *Source) (string, error) {
 			return "", err
 		}
 		if !shaRe.MatchString(c.Hash) {
-			return "", errors.New("Bitbucket didn't say which commit that is")
+			return "", errors.New("Bitbucket didn't say which commit that is") //nolint:staticcheck // ST1005: a name
 		}
 		return c.Hash, nil
 	case "git": // which kind of host is it?

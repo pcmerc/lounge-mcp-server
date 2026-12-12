@@ -41,7 +41,9 @@ func waitReply(t *testing.T, events <-chan Event, kind string) Event {
 func redoSetup(t *testing.T, model *scripted) (*Service, context.Context, Conversation, <-chan Event) {
 	t.Helper()
 	svc, ctx := newService(t, model)
-	svc.SaveBot(ctx, Bot{Name: "kai", Backend: "fake"})
+	if _, err := svc.SaveBot(ctx, Bot{Name: "kai", Backend: "fake"}); err != nil {
+		t.Fatalf("svc.SaveBot: %v", err)
+	}
 	conv, _ := svc.CreateConversation(ctx, NewConversation{Users: []Participant{{ID: "ann"}, {ID: "bo"}}, Bots: []string{"kai"}})
 	events, stop := svc.Subscribe(conv.ID)
 	t.Cleanup(stop)
@@ -68,13 +70,17 @@ func TestRegenerate(t *testing.T) {
 		t.Error("the old reply is still there")
 	}
 	// Again: both earlier answers are kept, oldest first.
-	svc.Regenerate(ctx, conv.ID, second.ID)
+	if _, err := svc.Regenerate(ctx, conv.ID, second.ID); err != nil {
+		t.Fatalf("svc.Regenerate: %v", err)
+	}
 	third := waitReply(t, events, "message").Message
 	if vs, _ := third.Data["versions"].([]any); len(vs) != 2 || vs[1].(map[string]any)["content"] != "answer 2" {
 		t.Fatalf("versions after two: %v", third.Data["versions"])
 	}
 	// Not once the conversation has moved on.
-	svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "bo"}, Content: "thanks", Reply: new(bool)})
+	if _, err := svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "bo"}, Content: "thanks", Reply: new(bool)}); err != nil {
+		t.Fatalf("svc.Send: %v", err)
+	}
 	if _, err := svc.Regenerate(ctx, conv.ID, third.ID); err == nil || !strings.Contains(err.Error(), "latest") {
 		t.Errorf("regenerated an answer the conversation moved on from: %v", err)
 	}
@@ -125,7 +131,9 @@ func TestEditAndAskAgain(t *testing.T) {
 		t.Error("the old reply is still there")
 	}
 	// Once someone else has written, editing works but asking again doesn't.
-	svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "bo"}, Content: "nice", Reply: new(bool)})
+	if _, err := svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "bo"}, Content: "nice", Reply: new(bool)}); err != nil {
+		t.Fatalf("svc.Send: %v", err)
+	}
 	if _, _, err := svc.EditMessage(ctx, conv.ID, mine.ID, "ann", "what's 2+4?", true); err == nil {
 		t.Error("asked again after others wrote")
 	}

@@ -23,10 +23,16 @@ func tarOf(t *testing.T, files map[string]string, exec ...string) *bytes.Buffer 
 		if isExec[name] {
 			mode = 0o755
 		}
-		tw.WriteHeader(&tar.Header{Name: name, Mode: mode, Size: int64(len(body)), Typeflag: tar.TypeReg})
-		tw.Write([]byte(body))
+		if err := tw.WriteHeader(&tar.Header{Name: name, Mode: mode, Size: int64(len(body)), Typeflag: tar.TypeReg}); err != nil {
+			t.Fatalf("tw.WriteHeader: %v", err)
+		}
+		if _, err := tw.Write([]byte(body)); err != nil {
+			t.Fatalf("tw.Write: %v", err)
+		}
 	}
-	tw.WriteHeader(&tar.Header{Name: "link", Typeflag: tar.TypeSymlink, Linkname: "/etc/passwd"})
+	if err := tw.WriteHeader(&tar.Header{Name: "link", Typeflag: tar.TypeSymlink, Linkname: "/etc/passwd"}); err != nil {
+		t.Fatalf("tw.WriteHeader: %v", err)
+	}
 	tw.Close()
 	return &buf
 }
@@ -50,7 +56,9 @@ func TestCodeSync(t *testing.T) {
 		t.Fatalf("after upload: %q", ev.Output)
 	}
 	// Hashes match the contents; skipped folders aren't listed.
-	svc.CodeRun(ctx, conv.ID, "Ann", false, "mkdir -p node_modules/y && echo z > node_modules/y/z.js", 0)
+	if _, err := svc.CodeRun(ctx, conv.ID, "Ann", false, "mkdir -p node_modules/y && echo z > node_modules/y/z.js", 0); err != nil {
+		t.Fatalf("svc.CodeRun: %v", err)
+	}
 	hashes, err := svc.CodeHashes(ctx, conv.ID)
 	if err != nil || len(hashes) != 3 {
 		t.Fatalf("hashes: %+v %v", hashes, err)
@@ -87,7 +95,9 @@ func TestCodeSync(t *testing.T) {
 		t.Fatal(err)
 	}
 	// A link planted in the workspace can't redirect an upload.
-	svc.CodeRun(ctx, conv.ID, "Ann", false, "ln -s /tmp sneaky", 0)
+	if _, err := svc.CodeRun(ctx, conv.ID, "Ann", false, "ln -s /tmp sneaky", 0); err != nil {
+		t.Fatalf("svc.CodeRun: %v", err)
+	}
 	if _, err := svc.CodeUpload(ctx, conv.ID, "Ann", "demo", tarOf(t, map[string]string{"sneaky/x.txt": "x"}), false); err == nil || !strings.Contains(err.Error(), "outside") {
 		t.Fatalf("through a link: %v", err)
 	}

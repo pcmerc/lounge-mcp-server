@@ -22,12 +22,18 @@ func TestPagesKept(t *testing.T) {
 
 func TestTikaAsksForPages(t *testing.T) {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		io.Copy(io.Discard, r.Body)
+		if _, err := io.Copy(io.Discard, r.Body); err != nil {
+			t.Errorf("io.Copy: %v", err)
+		}
 		if r.Header.Get("Accept") == "text/html" {
-			w.Write([]byte(`<div class="page"><p>P1</p></div><div class="page"><p>P2</p></div>`))
+			if _, err := w.Write([]byte(`<div class="page"><p>P1</p></div><div class="page"><p>P2</p></div>`)); err != nil {
+				t.Errorf("w.Write: %v", err)
+			}
 			return
 		}
-		w.Write([]byte("plain"))
+		if _, err := w.Write([]byte("plain")); err != nil {
+			t.Errorf("w.Write: %v", err)
+		}
 	}))
 	defer srv.Close()
 	s := Server{Kind: Tika, URL: srv.URL}

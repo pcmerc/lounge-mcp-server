@@ -12,7 +12,9 @@ import (
 
 func TestFeedsAndWatchers(t *testing.T) {
 	svc, ctx := newService(t, counting(false))
-	svc.CreateUser(ctx, User{ID: "ann", DisplayName: "Ann"})
+	if _, err := svc.CreateUser(ctx, User{ID: "ann", DisplayName: "Ann"}); err != nil {
+		t.Fatalf("svc.CreateUser: %v", err)
+	}
 	if _, err := svc.SaveBot(ctx, Bot{Name: "news", Backend: "echo"}); err != nil {
 		t.Fatal(err)
 	}
@@ -69,11 +71,15 @@ func TestFeedsAndWatchers(t *testing.T) {
 	mu.Lock()
 	items = []string{"three", "two", "one"}
 	mu.Unlock()
-	svc.CheckWatch(ctx, w0.ID)
+	if err := svc.CheckWatch(ctx, w0.ID); err != nil {
+		t.Fatalf("svc.CheckWatch: %v", err)
+	}
 	if p := posts(); len(p) != 3 || !strings.Contains(p[1], "Post three") || !strings.Contains(p[2], "Post two") {
 		t.Fatalf("%q", p)
 	}
-	svc.CheckWatch(ctx, w0.ID) // nothing new
+	if err := svc.CheckWatch(ctx, w0.ID); err != nil {
+		t.Fatalf("svc.CheckWatch: %v", err)
+	} // nothing new
 	if len(posts()) != 3 {
 		t.Fatal("posted twice")
 	}
@@ -82,23 +88,31 @@ func TestFeedsAndWatchers(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	svc.CheckWatch(ctx, pw.ID)
+	if err := svc.CheckWatch(ctx, pw.ID); err != nil {
+		t.Fatalf("svc.CheckWatch: %v", err)
+	}
 	if len(posts()) != 3 {
 		t.Fatal("the first look posted")
 	}
 	mu.Lock()
 	page = "Welcome. Prices went up 5%."
 	mu.Unlock()
-	svc.CheckWatch(ctx, pw.ID)
+	if err := svc.CheckWatch(ctx, pw.ID); err != nil {
+		t.Fatalf("svc.CheckWatch: %v", err)
+	}
 	if p := posts(); len(p) != 4 || !strings.Contains(p[3], "changed") || !strings.Contains(p[3], "went up") {
 		t.Fatalf("%q", p)
 	}
 	ww, _ := svc.SaveWatch(ctx, Watch{Kind: "page", Mode: "words", Words: []string{"recall"}, ConvID: conv.ID, URL: srv.URL + "/page", Bot: "news", Every: 60}, "ann")
-	svc.CheckWatch(ctx, ww.ID)
+	if err := svc.CheckWatch(ctx, ww.ID); err != nil {
+		t.Fatalf("svc.CheckWatch: %v", err)
+	}
 	mu.Lock()
 	page = "Welcome. A recall was announced."
 	mu.Unlock()
-	svc.CheckWatch(ctx, ww.ID)
+	if err := svc.CheckWatch(ctx, ww.ID); err != nil {
+		t.Fatalf("svc.CheckWatch: %v", err)
+	}
 	if p := posts(); !strings.Contains(p[len(p)-1], "now mentions recall") {
 		t.Fatalf("%q", p[len(p)-1])
 	}
@@ -114,7 +128,9 @@ func TestFeedsAndWatchers(t *testing.T) {
 func TestKeywordAlerts(t *testing.T) {
 	svc, ctx := newService(t, counting(false))
 	for _, u := range []string{"ann", "bo"} {
-		svc.CreateUser(ctx, User{ID: u, DisplayName: u})
+		if _, err := svc.CreateUser(ctx, User{ID: u, DisplayName: u}); err != nil {
+			t.Fatalf("svc.CreateUser: %v", err)
+		}
 	}
 	conv, _ := svc.CreateConversation(ctx, NewConversation{Kind: ConvRoom, Title: "t", CreatedBy: "ann", Users: []Participant{{ID: "ann"}, {ID: "bo"}}})
 	if _, err := svc.SaveAlerts(ctx, "bo", []string{"launch date", "Q4"}); err != nil {
@@ -124,8 +140,12 @@ func TestKeywordAlerts(t *testing.T) {
 		t.Fatal("a long phrase accepted")
 	}
 	no := false
-	svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "The Launch Date moved to May", Reply: &no})
-	svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "q4x isn't a match", Reply: &no})
+	if _, err := svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "The Launch Date moved to May", Reply: &no}); err != nil {
+		t.Fatalf("svc.Send: %v", err)
+	}
+	if _, err := svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "q4x isn't a match", Reply: &no}); err != nil {
+		t.Fatalf("svc.Send: %v", err)
+	}
 	list, _ := svc.Activities("bo")
 	if len(list) != 1 || list[0].Kind != ActKeyword {
 		t.Fatalf("%+v", list)

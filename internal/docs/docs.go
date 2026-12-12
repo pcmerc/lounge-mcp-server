@@ -446,15 +446,17 @@ func pptxText(read func(string) ([]byte, error), files map[string]*zip.File) (Re
 		walkXML(b, func(tok xml.Token) {
 			switch t := tok.(type) {
 			case xml.StartElement:
-				if t.Name.Local == "t" {
+				switch t.Name.Local {
+				case "t":
 					inText = true
-				} else if t.Name.Local == "br" {
+				case "br":
 					sb.WriteByte('\n')
 				}
 			case xml.EndElement:
-				if t.Name.Local == "t" {
+				switch t.Name.Local {
+				case "t":
 					inText = false
-				} else if t.Name.Local == "p" {
+				case "p":
 					sb.WriteByte('\n')
 				}
 			case xml.CharData:

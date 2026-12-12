@@ -31,18 +31,24 @@ func newFakeRepo(t *testing.T) *fakeRepo {
 	r.srv = httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, q *http.Request) {
 		r.mu.Lock()
 		defer r.mu.Unlock()
-		switch {
-		case q.URL.Path == "/repos/o/r/commits/HEAD":
-			w.Write([]byte(r.sha))
-		case q.URL.Path == "/o/r/zip/"+r.sha:
+		switch q.URL.Path {
+		case "/repos/o/r/commits/HEAD":
+			if _, err := w.Write([]byte(r.sha)); err != nil {
+				t.Errorf("w.Write: %v", err)
+			}
+		case "/o/r/zip/" + r.sha:
 			var b bytes.Buffer
 			zw := zip.NewWriter(&b)
 			for n, text := range r.files {
 				f, _ := zw.Create("r-" + r.sha[:7] + "/" + n)
-				f.Write([]byte(text))
+				if _, err := f.Write([]byte(text)); err != nil {
+					t.Errorf("f.Write: %v", err)
+				}
 			}
 			zw.Close()
-			w.Write(b.Bytes())
+			if _, err := w.Write(b.Bytes()); err != nil {
+				t.Errorf("w.Write: %v", err)
+			}
 		default:
 			http.NotFound(w, q)
 		}
@@ -244,7 +250,9 @@ func TestPluginPrivateInstall(t *testing.T) {
 		t.Fatal("someone else uninstalled it")
 	}
 	// Turning people's installs off stops new ones.
-	svc.SetFeatures(ctx, map[string]bool{FeaturePluginsUsers: false})
+	if _, err := svc.SetFeatures(ctx, map[string]bool{FeaturePluginsUsers: false}); err != nil {
+		t.Fatalf("svc.SetFeatures: %v", err)
+	}
 	if _, err := svc.BrowsePlugins(ctx, "bo", false, "o/r"); err == nil {
 		t.Fatal("installed with the setting off")
 	}
@@ -347,7 +355,9 @@ func TestPluginLocalNetworkAdminsOnly(t *testing.T) {
 	if !svc.fetcher(true).AllowPrivate || svc.fetcher(false).AllowPrivate {
 		t.Fatal("a person's fetch may reach the local network")
 	}
-	svc.SavePluginConfig(ctx, PluginConfig{})
+	if err := svc.SavePluginConfig(ctx, PluginConfig{}); err != nil {
+		t.Fatalf("svc.SavePluginConfig: %v", err)
+	}
 	if svc.fetcher(true).AllowPrivate {
 		t.Fatal("admins reach the local network with it off")
 	}
@@ -369,8 +379,12 @@ func TestPluginAllowanceAndOneFetch(t *testing.T) {
 	files["eng/skills/big-two/SKILL.md"] = "---\nname: big-two\ndescription: Big too\n---\nBig."
 	files["eng/skills/big-two/notes.md"] = big
 	repo.set(strings.Repeat("7", 40), files)
-	svc.SetFeatures(ctx, map[string]bool{FeaturePluginsUsers: true})
-	svc.SavePluginConfig(ctx, PluginConfig{UserQuotaMB: 1})
+	if _, err := svc.SetFeatures(ctx, map[string]bool{FeaturePluginsUsers: true}); err != nil {
+		t.Fatalf("svc.SetFeatures: %v", err)
+	}
+	if err := svc.SavePluginConfig(ctx, PluginConfig{UserQuotaMB: 1}); err != nil {
+		t.Fatalf("svc.SavePluginConfig: %v", err)
+	}
 
 	if !startFetch("bo") {
 		t.Fatal()

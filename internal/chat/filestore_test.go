@@ -189,10 +189,14 @@ func TestFileStoreTornWrite(t *testing.T) {
 	dir := t.TempDir()
 	svc, fs := fileService(t, dir)
 	ctx := context.Background()
-	svc.Store().CreateUser(ctx, User{ID: "ann", DisplayName: "Ann"})
+	if _, err := svc.Store().CreateUser(ctx, User{ID: "ann", DisplayName: "Ann"}); err != nil {
+		t.Fatalf("svc.Store().CreateUser: %v", err)
+	}
 	fs.Close()
 	j, _ := os.OpenFile(filepath.Join(dir, journalName), os.O_APPEND|os.O_WRONLY, 0)
-	j.WriteString(`{"op":"user","k":"bo","v":{"id":"bo","display_na`)
+	if _, err := j.WriteString(`{"op":"user","k":"bo","v":{"id":"bo","display_na`); err != nil {
+		t.Fatalf("j.WriteString: %v", err)
+	}
 	j.Close()
 	_, again := fileService(t, dir)
 	if _, err := again.GetUser(ctx, "ann"); err != nil {
@@ -212,7 +216,9 @@ func TestFileStoreCompacts(t *testing.T) {
 	svc, fs := fileService(t, dir)
 	ctx := context.Background()
 	for i := 0; i < 40; i++ {
-		svc.Store().SetSetting(ctx, "x", time.Now().String())
+		if err := svc.Store().SetSetting(ctx, "x", time.Now().String()); err != nil {
+			t.Fatalf("svc.Store().SetSetting: %v", err)
+		}
 	}
 	if st, _ := os.Stat(filepath.Join(dir, journalName)); st.Size() > 2500 {
 		t.Errorf("journal %d bytes", st.Size())

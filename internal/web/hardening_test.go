@@ -31,7 +31,9 @@ func TestFirstAccountNeedsSetupToken(t *testing.T) {
 	var body []byte
 	var sess map[string]any
 	resp, _ := anon.c.Get(r.ts.URL + "/ui/auth/session")
-	json.NewDecoder(resp.Body).Decode(&sess)
+	if err := json.NewDecoder(resp.Body).Decode(&sess); err != nil {
+		t.Fatalf("json.NewDecoder(resp.Body).Decode: %v", err)
+	}
 	resp.Body.Close()
 	if sess["needs_setup"] != true {
 		t.Fatalf("session: %v", sess)
@@ -68,7 +70,9 @@ func TestRestrictedBotsAndRecall(t *testing.T) {
 	ann := r.signup(t, "ann") // admin
 	bo := r.signup(t, "bo")
 	reg := r.cfg.Tools
-	reg.Register(&tools.FuncTool{ToolName: "restart_service", Fn: func(context.Context, []string) (string, error) { return "done", nil }})
+	if err := reg.Register(&tools.FuncTool{ToolName: "restart_service", Fn: func(context.Context, []string) (string, error) { return "done", nil }}); err != nil {
+		t.Fatalf("reg.Register: %v", err)
+	}
 	ann.must("saveBot", map[string]any{"is_new": true, "bot": map[string]any{"name": "ops", "backend": "echo", "tools": []string{"restart_service"}}})
 	if _, e := bo.rpc("openDirect", map[string]any{"kind": "bot", "id": "ops"}); e == nil || e.Code != codeForbidden {
 		t.Fatalf("non-admin opened a restricted bot: %+v", e)
@@ -241,7 +245,9 @@ func TestUnconfirmedEmailsCantBeSquatted(t *testing.T) {
 		t.Fatal("the address didn't move to Eve")
 	}
 	// A confirmed address stays put.
-	r.svc.Store().SetUserEmail(context.Background(), "eve", "eve@example.com", true)
+	if err := r.svc.Store().SetUserEmail(context.Background(), "eve", "eve@example.com", true); err != nil {
+		t.Fatalf("r.svc.Store().SetUserEmail: %v", err)
+	}
 	if _, e := cy.rpc("setMyEmail", map[string]any{"email": "eve@example.com", "password": "correct horse"}); e == nil {
 		t.Fatal("took a confirmed address")
 	}

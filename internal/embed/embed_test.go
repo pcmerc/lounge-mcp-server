@@ -15,14 +15,18 @@ func TestOllamaAndOpenAI(t *testing.T) {
 			Model string   `json:"model"`
 			Input []string `json:"input"`
 		}
-		json.NewDecoder(r.Body).Decode(&req)
+		if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+			t.Errorf("json.NewDecoder(r.Body).Decode: %v", err)
+		}
 		vecs := make([][]float32, len(req.Input))
 		for i, s := range req.Input {
 			vecs[i] = []float32{float32(len(s)), 1, 0}
 		}
 		switch r.URL.Path {
 		case "/api/embed":
-			json.NewEncoder(w).Encode(map[string]any{"embeddings": vecs})
+			if err := json.NewEncoder(w).Encode(map[string]any{"embeddings": vecs}); err != nil {
+				t.Errorf("json.NewEncoder(w).Encode: %v", err)
+			}
 		case "/v1/embeddings":
 			if r.Header.Get("Authorization") != "Bearer k" {
 				w.WriteHeader(401)
@@ -32,7 +36,9 @@ func TestOllamaAndOpenAI(t *testing.T) {
 			for i := len(vecs) - 1; i >= 0; i-- { // out of order on purpose
 				data = append(data, map[string]any{"index": i, "embedding": vecs[i]})
 			}
-			json.NewEncoder(w).Encode(map[string]any{"data": data})
+			if err := json.NewEncoder(w).Encode(map[string]any{"data": data}); err != nil {
+				t.Errorf("json.NewEncoder(w).Encode: %v", err)
+			}
 		default:
 			w.WriteHeader(404)
 		}

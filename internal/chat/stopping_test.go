@@ -77,7 +77,9 @@ func TestStopReplies(t *testing.T) {
 	}
 
 	// Stopping one bot leaves the other.
-	svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "@ada @bea again", Async: true})
+	if _, err := svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "@ada @bea again", Async: true}); err != nil {
+		t.Fatalf("svc.Send: %v", err)
+	}
 	<-model.started
 	svc.StopReplies(conv.ID, "ada", "Ann")
 	<-model.started // bea starts
@@ -102,7 +104,9 @@ func TestStopPicture(t *testing.T) {
 	conv, _ := svc.CreateConversation(ctx, NewConversation{Kind: ConvRoom, Title: "art", Users: []Participant{{ID: "ann", Name: "Ann"}}})
 	events, stop := svc.Subscribe(conv.ID)
 	defer stop()
-	svc.Imagine(ctx, ImageParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Prompt: "slow", Async: true})
+	if _, err := svc.Imagine(ctx, ImageParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Prompt: "slow", Async: true}); err != nil {
+		t.Fatalf("svc.Imagine: %v", err)
+	}
 	waitFor(t, events, func(e Event) bool { return e.Type == "typing" && e.Activity == activityPainting && e.Active })
 	if svc.StopPicture(conv.ID, "bob", "Bob") != 0 {
 		t.Fatal("stopped someone else's picture")
@@ -172,7 +176,9 @@ func TestDeleteMessage(t *testing.T) {
 	// Archived conversations are read-only.
 	room, _ := svc.CreateConversation(ctx, NewConversation{Kind: ConvRoom, Title: "old", Users: []Participant{{ID: "ann", Name: "Ann"}}})
 	m, _ := svc.Send(ctx, SendParams{ConversationID: room.ID, User: Participant{ID: "ann"}, Content: "hello"})
-	svc.SetArchived(ctx, room.ID, Participant{ID: "ann"}, true)
+	if _, err := svc.SetArchived(ctx, room.ID, Participant{ID: "ann"}, true); err != nil {
+		t.Fatalf("svc.SetArchived: %v", err)
+	}
 	if _, err := svc.DeleteMessage(ctx, room.ID, m.Message.ID); err == nil {
 		t.Fatal("deleted in an archived room")
 	}

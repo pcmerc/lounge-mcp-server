@@ -164,7 +164,7 @@ func (g *Gateway) handleCodeRaw(w http.ResponseWriter, r *http.Request, me *chat
 	h.Set("X-Content-Type-Options", "nosniff")
 	h.Set("Content-Security-Policy", "sandbox; default-src 'none'")
 	h.Set("Cache-Control", "no-store")
-	io.Copy(w, rc)
+	_, _ = io.Copy(w, rc)
 }
 
 // codeChatFiles: the files a Code chat remembers (console_files.go).

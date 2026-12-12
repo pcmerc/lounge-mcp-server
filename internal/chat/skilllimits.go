@@ -38,7 +38,7 @@ func (l SkillLimits) withDefaults() SkillLimits {
 
 func (s *Service) SkillLimits() SkillLimits {
 	var l SkillLimits
-	json.Unmarshal([]byte(s.settingValues()[skillLimitsKey]), &l)
+	_ = json.Unmarshal([]byte(s.settingValues()[skillLimitsKey]), &l)
 	return l.withDefaults()
 }
 

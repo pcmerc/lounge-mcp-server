@@ -23,10 +23,14 @@ func streamServer(t *testing.T, path string, lines []string, plain string) (*htt
 		}
 		b, _ := io.ReadAll(r.Body)
 		var m map[string]any
-		json.Unmarshal(b, &m)
+		if err := json.Unmarshal(b, &m); err != nil {
+			t.Errorf("json.Unmarshal: %v", err)
+		}
 		bodies = append(bodies, m)
 		if m["stream"] != true {
-			io.WriteString(w, plain)
+			if _, err := io.WriteString(w, plain); err != nil {
+				t.Errorf("io.WriteString: %v", err)
+			}
 			return
 		}
 		fl := w.(http.Flusher)
@@ -105,13 +109,19 @@ func TestStreamRefused(t *testing.T) {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		calls++
 		var m map[string]any
-		json.NewDecoder(r.Body).Decode(&m)
+		if err := json.NewDecoder(r.Body).Decode(&m); err != nil {
+			t.Errorf("json.NewDecoder(r.Body).Decode: %v", err)
+		}
 		if m["stream"] == true {
 			w.WriteHeader(400)
-			io.WriteString(w, `{"error":{"message":"Unrecognized request argument supplied: stream_options"}}`)
+			if _, err := io.WriteString(w, `{"error":{"message":"Unrecognized request argument supplied: stream_options"}}`); err != nil {
+				t.Errorf("io.WriteString: %v", err)
+			}
 			return
 		}
-		io.WriteString(w, `{"model":"old","choices":[{"message":{"content":"fine"},"finish_reason":"stop"}]}`)
+		if _, err := io.WriteString(w, `{"model":"old","choices":[{"message":{"content":"fine"},"finish_reason":"stop"}]}`); err != nil {
+			t.Errorf("io.WriteString: %v", err)
+		}
 	}))
 	defer srv.Close()
 	o := &OpenAI{BaseURL: srv.URL}
@@ -165,7 +175,9 @@ func TestStreamIgnored(t *testing.T) {
 	calls := 0
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		calls++
-		io.WriteString(w, `{"model":"m","choices":[{"message":{"content":"all at once"},"finish_reason":"stop"}],"usage":{"prompt_tokens":3,"completion_tokens":4}}`)
+		if _, err := io.WriteString(w, `{"model":"m","choices":[{"message":{"content":"all at once"},"finish_reason":"stop"}],"usage":{"prompt_tokens":3,"completion_tokens":4}}`); err != nil {
+			t.Errorf("io.WriteString: %v", err)
+		}
 	}))
 	defer srv.Close()
 	on, _ := collect()

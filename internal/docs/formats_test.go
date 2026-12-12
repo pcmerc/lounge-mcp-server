@@ -13,7 +13,12 @@ import (
 func TestEPUB(t *testing.T) {
 	var buf bytes.Buffer
 	z := zip.NewWriter(&buf)
-	add := func(name, body string) { w, _ := z.Create(name); w.Write([]byte(body)) }
+	add := func(name, body string) {
+		w, _ := z.Create(name)
+		if _, err := w.Write([]byte(body)); err != nil {
+			t.Errorf("w.Write: %v", err)
+		}
+	}
 	add("mimetype", "application/epub+zip")
 	add("META-INF/container.xml", `<container><rootfiles><rootfile full-path="OEBPS/content.opf"/></rootfiles></container>`)
 	add("OEBPS/content.opf", `<package><manifest>

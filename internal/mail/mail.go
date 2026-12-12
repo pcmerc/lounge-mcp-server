@@ -176,7 +176,10 @@ func dial(ctx context.Context, c Config) (*smtp.Client, error) {
 		return nil, fmt.Errorf("can't reach the SMTP server at %s: %w", addr, err)
 	}
 	if dl, ok := ctx.Deadline(); ok {
-		conn.SetDeadline(dl)
+		if err := conn.SetDeadline(dl); err != nil {
+			conn.Close()
+			return nil, err
+		}
 	}
 	client, err := smtp.NewClient(conn, c.Host)
 	if err != nil {

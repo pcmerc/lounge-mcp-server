@@ -20,16 +20,24 @@ func TestConnectors(t *testing.T) {
 	fake := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, q *http.Request) {
 		switch q.URL.Path {
 		case "/token":
-			q.ParseForm()
+			if err := q.ParseForm(); err != nil {
+				t.Errorf("q.ParseForm: %v", err)
+			}
 			gotVerifier = q.Form.Get("code_verifier")
 			if q.Form.Get("code") != "good-code" || q.Form.Get("client_secret") != "shh" {
 				w.WriteHeader(400)
-				json.NewEncoder(w).Encode(map[string]string{"error": "invalid_grant"})
+				if err := json.NewEncoder(w).Encode(map[string]string{"error": "invalid_grant"}); err != nil {
+					t.Errorf("json.NewEncoder(w).Encode: %v", err)
+				}
 				return
 			}
-			json.NewEncoder(w).Encode(map[string]any{"access_token": "tok", "token_type": "bearer"})
+			if err := json.NewEncoder(w).Encode(map[string]any{"access_token": "tok", "token_type": "bearer"}); err != nil {
+				t.Errorf("json.NewEncoder(w).Encode: %v", err)
+			}
 		case "/user":
-			json.NewEncoder(w).Encode(map[string]string{"login": "bo-gh"})
+			if err := json.NewEncoder(w).Encode(map[string]string{"login": "bo-gh"}); err != nil {
+				t.Errorf("json.NewEncoder(w).Encode: %v", err)
+			}
 		default:
 			w.WriteHeader(404)
 		}

@@ -2,7 +2,6 @@ package web
 
 import (
 	"bytes"
-	"encoding/json"
 	"image"
 	"image/png"
 	"mime/multipart"
@@ -15,7 +14,9 @@ import (
 func testPNG(t *testing.T, w, h int) []byte {
 	t.Helper()
 	var b bytes.Buffer
-	png.Encode(&b, image.NewGray(image.Rect(0, 0, w, h)))
+	if err := png.Encode(&b, image.NewGray(image.Rect(0, 0, w, h))); err != nil {
+		t.Fatalf("png.Encode: %v", err)
+	}
 	return b.Bytes()
 }
 
@@ -24,11 +25,17 @@ func (c *client) share(convID, caption string, files map[string][]byte) (int, ma
 	c.t.Helper()
 	var body bytes.Buffer
 	mw := multipart.NewWriter(&body)
-	mw.WriteField("conversation_id", convID)
-	mw.WriteField("content", caption)
+	if err := mw.WriteField("conversation_id", convID); err != nil {
+		c.t.Fatal(err)
+	}
+	if err := mw.WriteField("content", caption); err != nil {
+		c.t.Fatal(err)
+	}
 	for name, data := range files {
 		fw, _ := mw.CreateFormFile("files", name)
-		fw.Write(data)
+		if _, err := fw.Write(data); err != nil {
+			c.t.Fatal(err)
+		}
 	}
 	mw.Close()
 	req, _ := http.NewRequest("POST", c.ts.URL+"/ui/upload", &body)
@@ -39,9 +46,11 @@ func (c *client) share(convID, caption string, files map[string][]byte) (int, ma
 		c.t.Fatal(err)
 	}
 	defer resp.Body.Close()
-	var out map[string]any
-	json.NewDecoder(resp.Body).Decode(&out)
-	return resp.StatusCode, out
+	var buf bytes.Buffer
+	if _, err := buf.ReadFrom(resp.Body); err != nil {
+		c.t.Fatal(err)
+	}
+	return resp.StatusCode, c.parseJSON(buf.Bytes())
 }
 
 func TestSharePictures(t *testing.T) {

@@ -137,14 +137,15 @@ func SkillZip(sk Skill) []byte {
 	var buf bytes.Buffer
 	zw := zip.NewWriter(&buf)
 	w, _ := zw.Create(sk.Name + "/SKILL.md")
-	io.WriteString(w, "---\nname: "+sk.Name+"\ndescription: "+strings.ReplaceAll(sk.Description, "\n", " ")+"\ntitle: "+sk.Title+"\n---\n\n"+sk.Instructions+"\n")
+	// Writes to a zip in memory don't fail.
+	_, _ = io.WriteString(w, "---\nname: "+sk.Name+"\ndescription: "+strings.ReplaceAll(sk.Description, "\n", " ")+"\ntitle: "+sk.Title+"\n---\n\n"+sk.Instructions+"\n")
 	for _, f := range sk.Files {
 		name := path.Clean("/" + f.Name)[1:]
 		if name == "" || strings.EqualFold(name, "SKILL.md") {
 			continue
 		}
 		w, _ := zw.Create(sk.Name + "/" + name)
-		io.WriteString(w, f.Text)
+		_, _ = io.WriteString(w, f.Text)
 	}
 	zw.Close()
 	return buf.Bytes()

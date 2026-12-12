@@ -40,10 +40,18 @@ func TestScheduleNext(t *testing.T) {
 func TestScheduledPosts(t *testing.T) {
 	model := counting(false)
 	svc, ctx := newService(t, model)
-	svc.SaveBot(ctx, Bot{Name: "kai", Backend: "fake"})
-	svc.SaveBot(ctx, Bot{Name: "ops", Backend: "fake"})
-	svc.Store().CreateUser(ctx, User{ID: "ann", DisplayName: "Ann"})
-	svc.Store().CreateUser(ctx, User{ID: "boss", DisplayName: "Boss", IsAdmin: true})
+	if _, err := svc.SaveBot(ctx, Bot{Name: "kai", Backend: "fake"}); err != nil {
+		t.Fatalf("svc.SaveBot: %v", err)
+	}
+	if _, err := svc.SaveBot(ctx, Bot{Name: "ops", Backend: "fake"}); err != nil {
+		t.Fatalf("svc.SaveBot: %v", err)
+	}
+	if _, err := svc.Store().CreateUser(ctx, User{ID: "ann", DisplayName: "Ann"}); err != nil {
+		t.Fatalf("svc.Store().CreateUser: %v", err)
+	}
+	if _, err := svc.Store().CreateUser(ctx, User{ID: "boss", DisplayName: "Boss", IsAdmin: true}); err != nil {
+		t.Fatalf("svc.Store().CreateUser: %v", err)
+	}
 	conv, _ := svc.CreateConversation(ctx, NewConversation{Kind: ConvRoom, Title: "team", Users: []Participant{{ID: "ann"}, {ID: "boss"}}, Bots: []string{"kai", "ops"}})
 	events, stop := svc.Subscribe(conv.ID)
 	defer stop()
@@ -112,7 +120,9 @@ func TestScheduledPosts(t *testing.T) {
 	}
 
 	// Ann leaves: it stops, and is switched off.
-	svc.Store().RemoveParticipant(ctx, conv.ID, KindUser, "ann")
+	if err := svc.Store().RemoveParticipant(ctx, conv.ID, KindUser, "ann"); err != nil {
+		t.Fatalf("svc.Store().RemoveParticipant: %v", err)
+	}
 	svc.RunDueSchedules(ctx, late.NextRun.Add(time.Minute))
 	for i := 0; i < 100; i++ {
 		late, _ = svc.ScheduleByID(sc.ID)

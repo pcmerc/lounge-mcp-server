@@ -296,8 +296,10 @@ func (s *Service) codeUpload(ctx context.Context, convID, by string, r io.Reader
 		}
 		for len(links) > 0 {
 			n := min(len(links), 400)
-			cl.Exec(ctx, cs.ContainerID, sandbox.ExecSpec{Cmd: append([]string{"sh", "-c", `for f; do [ -L "$f" ] && rm -f -- "$f"; done; true`, "sh"}, links[:n]...),
-				Timeout: 30 * time.Second, Limit: 4096})
+			if _, err := cl.Exec(ctx, cs.ContainerID, sandbox.ExecSpec{Cmd: append([]string{"sh", "-c", `for f; do [ -L "$f" ] && rm -f -- "$f"; done; true`, "sh"}, links[:n]...),
+				Timeout: 30 * time.Second, Limit: 4096}); err != nil {
+				return err // don't write through links that are still there
+			}
 			links = links[n:]
 		}
 		if err := cl.WriteFiles(ctx, cs.ContainerID, sandbox.Workspace, batch, uid, gid); err != nil {
@@ -314,7 +316,7 @@ func (s *Service) codeUpload(ctx context.Context, convID, by string, r io.Reader
 		if err != nil {
 			return res, inputErr("that isn't a tar file the Lounge can read (%v)", err)
 		}
-		if h.Typeflag != tar.TypeReg && h.Typeflag != tar.TypeRegA {
+		if h.Typeflag != tar.TypeReg {
 			continue // folders are made as needed; links and devices aren't copied
 		}
 		name := strings.TrimPrefix(path.Clean("/"+h.Name), "/")

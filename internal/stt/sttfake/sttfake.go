@@ -75,7 +75,7 @@ func (s *Server) handle(w http.ResponseWriter, r *http.Request) {
 	s.mu.Unlock()
 	if key != "" && r.Header.Get("Authorization") != "Bearer "+key {
 		w.WriteHeader(http.StatusUnauthorized)
-		w.Write([]byte(`{"error":{"message":"invalid api key"}}`))
+		_, _ = w.Write([]byte(`{"error":{"message":"invalid api key"}}`))
 		return
 	}
 	if r.URL.Path == "/v1/audio/transcriptions" && r.FormValue("model") == "" && r.FormValue("language") == "" {
@@ -83,7 +83,7 @@ func (s *Server) handle(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(map[string]string{"text": " " + text + "\n"})
+	_ = json.NewEncoder(w).Encode(map[string]string{"text": " " + text + "\n"})
 }
 
 // vosk plays vosk-server: config, audio chunks (a reply to each), eof.
@@ -99,9 +99,11 @@ func (s *Server) vosk(w http.ResponseWriter, r *http.Request) {
 	rw.Flush()
 	send := func(v any) {
 		b, _ := json.Marshal(v)
-		rw.Write([]byte{0x81, byte(len(b))}) // short replies only
-		rw.Write(b)
-		rw.Flush()
+		// Write errors stick in rw and come out of Flush, which has nobody to
+		// tell: a client that hung up stops the read loop below.
+		_, _ = rw.Write([]byte{0x81, byte(len(b))}) // short replies only
+		_, _ = rw.Write(b)
+		_ = rw.Flush()
 	}
 	s.mu.Lock()
 	words := strings.Fields(s.Text)
@@ -123,7 +125,7 @@ func (s *Server) vosk(w http.ResponseWriter, r *http.Request) {
 					SampleRate int `json:"sample_rate"`
 				} `json:"config"`
 			}
-			json.Unmarshal(payload, &c)
+			_ = json.Unmarshal(payload, &c) // unreadable: the rate shows as 0 in Requests
 			req.SampleRate = c.Config.SampleRate
 		case op == 1 && strings.Contains(string(payload), "eof"):
 			s.mu.Lock()
@@ -152,18 +154,24 @@ func readFrame(r *bufio.Reader) (byte, []byte, error) {
 	switch n {
 	case 126:
 		var b [2]byte
-		io.ReadFull(r, b[:])
+		if _, err := io.ReadFull(r, b[:]); err != nil {
+			return 0, nil, err
+		}
 		n = uint64(binary.BigEndian.Uint16(b[:]))
 	case 127:
 		var b [8]byte
-		io.ReadFull(r, b[:])
+		if _, err := io.ReadFull(r, b[:]); err != nil {
+			return 0, nil, err
+		}
 		n = binary.BigEndian.Uint64(b[:])
 	}
 	if h[1]&0x80 == 0 || n > 1<<20 {
 		return 0, nil, fmt.Errorf("bad client frame")
 	}
 	var mask [4]byte
-	io.ReadFull(r, mask[:])
+	if _, err := io.ReadFull(r, mask[:]); err != nil {
+		return 0, nil, err
+	}
 	p := make([]byte, n)
 	if _, err := io.ReadFull(r, p); err != nil {
 		return 0, nil, err

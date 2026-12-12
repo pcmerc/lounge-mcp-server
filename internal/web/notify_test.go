@@ -24,7 +24,9 @@ func TestAwayNotifications(t *testing.T) {
 	if _, e := bo.rpc("setMyNotifications", map[string]any{"email": true, "direct": true, "mentions": true}); e == nil {
 		t.Fatal("turned on without a confirmed email")
 	}
-	r.svc.Store().SetUserEmail(context.Background(), "bo", "bo@example.com", true)
+	if err := r.svc.Store().SetUserEmail(context.Background(), "bo", "bo@example.com", true); err != nil {
+		t.Fatalf("r.svc.Store().SetUserEmail: %v", err)
+	}
 	bo.must("setMyNotifications", map[string]any{"email": true, "direct": true, "mentions": true, "bots": false, "preview": false})
 	// Private to bo.
 	for _, u := range cy.must("listUsers", nil)["users"].([]any) {

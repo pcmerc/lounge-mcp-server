@@ -52,7 +52,9 @@ func TestSecretsAreEncryptedAtRest(t *testing.T) {
 	m, _ := media.New(t.TempDir())
 	svc.EnableImages(m)
 	// Saved before encryption was on (an older server).
-	svc.SaveProvider(ctx, Provider{Name: "old", Kind: "openai", APIKey: "sk-plain-old"})
+	if _, err := svc.SaveProvider(ctx, Provider{Name: "old", Kind: "openai", APIKey: "sk-plain-old"}); err != nil {
+		t.Fatalf("svc.SaveProvider: %v", err)
+	}
 	raw := svc.rawStore
 	if vals, _ := raw.Settings(ctx); !strings.Contains(vals["provider.old"], "sk-plain-old") {
 		t.Fatal("setup: expected a plain value")
@@ -66,8 +68,12 @@ func TestSecretsAreEncryptedAtRest(t *testing.T) {
 	if n, err := svc.SealExisting(ctx); err != nil || n != 1 {
 		t.Fatalf("seal existing: %d %v", n, err)
 	}
-	svc.SaveProvider(ctx, Provider{Name: "new", Kind: "anthropic", APIKey: "sk-ant-new"})
-	svc.SaveImageBackend(ctx, imagegen.Config{Name: "sd", URL: "http://10.0.0.6:7860", Username: "u", Password: "hunter2"})
+	if _, err := svc.SaveProvider(ctx, Provider{Name: "new", Kind: "anthropic", APIKey: "sk-ant-new"}); err != nil {
+		t.Fatalf("svc.SaveProvider: %v", err)
+	}
+	if _, err := svc.SaveImageBackend(ctx, imagegen.Config{Name: "sd", URL: "http://10.0.0.6:7860", Username: "u", Password: "hunter2"}); err != nil {
+		t.Fatalf("svc.SaveImageBackend: %v", err)
+	}
 	vals, _ := raw.Settings(ctx)
 	for _, k := range []string{"provider.old", "provider.new"} {
 		if !strings.HasPrefix(vals[k], sealedPrefix) || strings.Contains(vals[k], "sk-") {
@@ -86,7 +92,9 @@ func TestSecretsAreEncryptedAtRest(t *testing.T) {
 		t.Fatalf("generator password read back as %q", c.Password)
 	}
 	// With another key, secrets read as missing rather than garbage.
-	svc.SetSecretKey([]byte("another-key-another-key-another-key"))
+	if err := svc.SetSecretKey([]byte("another-key-another-key-another-key")); err != nil {
+		t.Fatalf("svc.SetSecretKey: %v", err)
+	}
 	svc.forgetSettings()
 	if p, _ := svc.provider("new"); p.APIKey != "" {
 		t.Fatalf("wrong key decrypted: %q", p.APIKey)

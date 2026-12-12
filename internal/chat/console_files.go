@@ -52,7 +52,7 @@ func (s *Service) consoleBlobDir(convID string) string {
 func (s *Service) consoleFiles(convID string) map[string]consoleFile {
 	out := map[string]consoleFile{}
 	if raw, ok := s.recGet(recConsoleFiles, convID); ok {
-		json.Unmarshal([]byte(raw), &out)
+		_ = json.Unmarshal([]byte(raw), &out)
 	}
 	return out
 }
@@ -238,7 +238,9 @@ func (s *Service) restoreConsoleFiles(ctx context.Context, convID string, who co
 		ops = ops[n:]
 	}
 	if len(exec) > 0 { // scripts stay runnable
-		s.CodeRun(ctx, convID, who.by, who.byBot, "chmod +x "+shellQuoteAll(exec), 0)
+		if _, err := s.CodeRun(ctx, convID, who.by, who.byBot, "chmod +x "+shellQuoteAll(exec), 0); err != nil {
+			return res, fmt.Errorf("the files were written, but making scripts runnable failed: %w", err)
+		}
 	}
 	return res, nil
 }

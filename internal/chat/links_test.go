@@ -58,8 +58,12 @@ func TestLinksInReplies(t *testing.T) {
 		return llm.ChatResponse{Content: reply}
 	}}
 	svc, ctx := newService(t, model)
-	svc.SaveWebSearchConfig(ctx, websearch.Config{Provider: websearch.ProviderSearXNG, URL: srv.URL}, false)
-	svc.SaveBot(ctx, Bot{Name: "kai", Backend: "fake", WebSearch: WebAuto})
+	if _, err := svc.SaveWebSearchConfig(ctx, websearch.Config{Provider: websearch.ProviderSearXNG, URL: srv.URL}, false); err != nil {
+		t.Fatalf("svc.SaveWebSearchConfig: %v", err)
+	}
+	if _, err := svc.SaveBot(ctx, Bot{Name: "kai", Backend: "fake", WebSearch: WebAuto}); err != nil {
+		t.Fatalf("svc.SaveBot: %v", err)
+	}
 	conv, _ := svc.OpenDirect(ctx, Participant{Kind: KindUser, ID: "ann"}, Participant{Kind: KindBot, ID: "kai"})
 
 	var checked []string
@@ -100,7 +104,9 @@ func TestLinksInReplies(t *testing.T) {
 	}
 
 	// Later replies still know the earlier search's links; checking can be off.
-	svc.SaveWebSearchConfig(ctx, websearch.Config{Provider: websearch.ProviderSearXNG, URL: srv.URL, NoLinkCheck: true}, false)
+	if _, err := svc.SaveWebSearchConfig(ctx, websearch.Config{Provider: websearch.ProviderSearXNG, URL: srv.URL, NoLinkCheck: true}, false); err != nil {
+		t.Fatalf("svc.SaveWebSearchConfig: %v", err)
+	}
 	checked = nil
 	reply = "Again: https://tides.example/santa  cruz and https://real.example/a"
 	res, _ = svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "thanks"})

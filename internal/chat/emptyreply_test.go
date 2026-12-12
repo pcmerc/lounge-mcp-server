@@ -18,7 +18,9 @@ func TestEmptyReplyIsRetriedOnce(t *testing.T) {
 		return llm.ChatResponse{Content: "here you go"}
 	}}
 	svc, ctx := newService(t, model)
-	svc.SaveBot(ctx, Bot{Name: "moe", Backend: "fake"})
+	if _, err := svc.SaveBot(ctx, Bot{Name: "moe", Backend: "fake"}); err != nil {
+		t.Fatalf("svc.SaveBot: %v", err)
+	}
 	conv, _ := svc.CreateConversation(ctx, NewConversation{Users: []Participant{{ID: "ann"}}, Bots: []string{"moe"}})
 	r, err := svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "hi"})
 	if err != nil || len(r.Replies) != 1 || r.Replies[0].Content != "here you go" {
@@ -43,10 +45,14 @@ func TestEmptyReplyExplained(t *testing.T) {
 	for _, c := range cases {
 		model := &scripted{reply: func(llm.ChatRequest, int) llm.ChatResponse { return c.resp }}
 		svc, ctx := newService(t, model)
-		svc.SaveBot(ctx, Bot{Name: "moe", Backend: "fake"})
+		if _, err := svc.SaveBot(ctx, Bot{Name: "moe", Backend: "fake"}); err != nil {
+			t.Fatalf("svc.SaveBot: %v", err)
+		}
 		conv, _ := svc.CreateConversation(ctx, NewConversation{Users: []Participant{{ID: "ann"}}, Bots: []string{"moe"}})
 		events, cancel := svc.Subscribe(conv.ID)
-		svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "hi", Async: true})
+		if _, err := svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "hi", Async: true}); err != nil {
+			t.Fatalf("svc.Send: %v", err)
+		}
 		timeout := time.After(3 * time.Second)
 	wait:
 		for {
@@ -93,7 +99,9 @@ func TestEmptyRepliesReloadTheModel(t *testing.T) {
 		return llm.ChatResponse{Content: "back again"}
 	}}}
 	svc, ctx := newService(t, model)
-	svc.SaveBot(ctx, Bot{Name: "moe", Backend: "fake", Model: "moe-coder-reload"})
+	if _, err := svc.SaveBot(ctx, Bot{Name: "moe", Backend: "fake", Model: "moe-coder-reload"}); err != nil {
+		t.Fatalf("svc.SaveBot: %v", err)
+	}
 	conv, _ := svc.CreateConversation(ctx, NewConversation{Users: []Participant{{ID: "ann"}}, Bots: []string{"moe"}})
 	r, err := svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "hi"})
 	if err != nil || len(r.Replies) != 1 || r.Replies[0].Content != "back again" {
@@ -108,7 +116,9 @@ func TestEmptyRepliesReloadTheModel(t *testing.T) {
 func TestEmptyReplyReloadCoolsDown(t *testing.T) {
 	model := &unloadable{scripted: &scripted{reply: func(llm.ChatRequest, int) llm.ChatResponse { return llm.ChatResponse{StopReason: "stop"} }}}
 	svc, ctx := newService(t, model)
-	svc.SaveBot(ctx, Bot{Name: "moe", Backend: "fake", Model: "moe-coder-broken"})
+	if _, err := svc.SaveBot(ctx, Bot{Name: "moe", Backend: "fake", Model: "moe-coder-broken"}); err != nil {
+		t.Fatalf("svc.SaveBot: %v", err)
+	}
 	conv, _ := svc.CreateConversation(ctx, NewConversation{Users: []Participant{{ID: "ann"}}, Bots: []string{"moe"}})
 	for i, want := range []string{"even after it was reloaded", "twice"} {
 		model.mu.Lock()
@@ -143,7 +153,9 @@ func TestEmptyReplyShorterPrompt(t *testing.T) {
 	}
 	conv, _ := svc.CreateConversation(ctx, NewConversation{Users: []Participant{{ID: "ann"}}, Bots: []string{"danae"}})
 	for i := 0; i < 6; i++ {
-		svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "hello", Reply: new(bool)})
+		if _, err := svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "hello", Reply: new(bool)}); err != nil {
+			t.Fatalf("svc.Send: %v", err)
+		}
 	}
 	events, cancel := svc.Subscribe(conv.ID)
 	defer cancel()

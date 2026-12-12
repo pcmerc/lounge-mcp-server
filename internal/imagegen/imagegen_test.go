@@ -83,7 +83,9 @@ func TestGenerate(t *testing.T) {
 func TestModels(t *testing.T) {
 	srv := FakeA1111(t, "", "")
 	cfg := Config{Name: "s", URL: srv.URL}
-	cfg.Validate()
+	if err := cfg.Validate(); err != nil {
+		t.Fatalf("cfg.Validate: %v", err)
+	}
 	ckpts, samplers, err := New(cfg).Models(context.Background())
 	if err != nil || len(ckpts) != 2 || len(samplers) != 2 {
 		t.Fatalf("%v %v %v", ckpts, samplers, err)
@@ -98,7 +100,9 @@ func TestInventoryRescan(t *testing.T) {
 	srv := FakeA1111(t, "", "")
 	srv.NewModel = "juggernautXL_v9.safetensors"
 	cfg := Config{Name: "s", URL: srv.URL}
-	cfg.Validate()
+	if err := cfg.Validate(); err != nil {
+		t.Fatalf("cfg.Validate: %v", err)
+	}
 	inv, err := New(cfg).Inventory(context.Background(), false)
 	if err != nil || len(inv.Checkpoints) != 2 || inv.Rescanned || inv.Loaded != "dreamshaper_8.safetensors [879db523c3]" {
 		t.Fatalf("before rescan: %+v %v", inv, err)
@@ -140,7 +144,9 @@ func TestAllOptions(t *testing.T) {
 		t.Fatalf("used: %+v", res.Used)
 	}
 	// Exact sizes, and limits.
-	c.Generate(context.Background(), Request{Prompt: "wide", Options: Options{Width: 1000, Height: 600}})
+	if _, err := c.Generate(context.Background(), Request{Prompt: "wide", Options: Options{Width: 1000, Height: 600}}); err != nil {
+		t.Fatalf("c.Generate: %v", err)
+	}
 	if b := sd.Requests()[1]; b["width"] != float64(1024) || b["height"] != float64(576) {
 		t.Fatalf("size: %v x %v", b["width"], b["height"])
 	}

@@ -190,29 +190,30 @@ func (c *Client) Transcribe(ctx context.Context, wav []byte, language string) (s
 	}
 	var body bytes.Buffer
 	mw := multipart.NewWriter(&body)
+	// The form is built in memory, where writes don't fail.
 	fw, _ := mw.CreateFormFile("file", "speech.wav")
-	fw.Write(wav)
+	_, _ = fw.Write(wav)
 	path := "/v1/audio/transcriptions"
 	switch c.cfg.Kind {
 	case KindWhisperCpp:
 		path = "/inference"
-		mw.WriteField("temperature", "0.0")
+		_ = mw.WriteField("temperature", "0.0")
 	case KindNVIDIA:
 		// A NIM needs a language (BCP-47) or a model; the model wins.
 		if c.cfg.Model != "" {
-			mw.WriteField("model", c.cfg.Model)
+			_ = mw.WriteField("model", c.cfg.Model)
 		}
 		if lang != "" || c.cfg.Model == "" {
-			mw.WriteField("language", BCP47(lang))
+			_ = mw.WriteField("language", BCP47(lang))
 		}
 		lang = ""
 	default:
-		mw.WriteField("model", c.cfg.Model)
-		mw.WriteField("temperature", "0")
+		_ = mw.WriteField("model", c.cfg.Model)
+		_ = mw.WriteField("temperature", "0")
 	}
-	mw.WriteField("response_format", "json")
+	_ = mw.WriteField("response_format", "json")
 	if lang != "" {
-		mw.WriteField("language", lang)
+		_ = mw.WriteField("language", lang)
 	}
 	mw.Close()
 
@@ -318,19 +319,19 @@ func TestWAV(d time.Duration) []byte {
 	n := int(d.Seconds() * rate)
 	var b bytes.Buffer
 	b.WriteString("RIFF")
-	binary.Write(&b, binary.LittleEndian, uint32(36+n*2))
+	_ = binary.Write(&b, binary.LittleEndian, uint32(36+n*2))
 	b.WriteString("WAVEfmt ")
 	for _, v := range []any{uint32(16), uint16(1), uint16(1), uint32(rate), uint32(rate * 2), uint16(2), uint16(16)} {
-		binary.Write(&b, binary.LittleEndian, v)
+		_ = binary.Write(&b, binary.LittleEndian, v)
 	}
 	b.WriteString("data")
-	binary.Write(&b, binary.LittleEndian, uint32(n*2))
+	_ = binary.Write(&b, binary.LittleEndian, uint32(n*2))
 	for i := 0; i < n; i++ {
 		v := int16(0)
 		if (i/40)%2 == 0 { // a faint 200 Hz square wave
 			v = 300
 		}
-		binary.Write(&b, binary.LittleEndian, v)
+		_ = binary.Write(&b, binary.LittleEndian, v)
 	}
 	return b.Bytes()
 }

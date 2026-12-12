@@ -31,7 +31,9 @@ func TestCodeConfigNormalize(t *testing.T) {
 		}
 	}
 	c = CodeConfig{User: "1001", MemoryMB: 1, CommandSec: 99999, Who: "admins", Groups: []string{"g"}}
-	c.Normalize()
+	if err := c.Normalize(); err != nil {
+		t.Fatalf("c.Normalize: %v", err)
+	}
 	if c.User != "1001:1001" || c.MemoryMB != 128 || c.CommandSec != 3600 || c.Groups != nil {
 		t.Fatalf("clamped: %+v", c)
 	}
@@ -50,20 +52,28 @@ func TestCodeAccess(t *testing.T) {
 	if svc.CanStartCode("u1", true) {
 		t.Fatal("allowed while turned off")
 	}
-	svc.SetFeatures(ctx, map[string]bool{FeatureCode: true})
+	if _, err := svc.SetFeatures(ctx, map[string]bool{FeatureCode: true}); err != nil {
+		t.Fatalf("svc.SetFeatures: %v", err)
+	}
 	if !svc.CanStartCode("u1", true) || svc.CanStartCode("u1", false) {
 		t.Fatal("default should be admins only")
 	}
-	svc.CreateUser(ctx, User{ID: "u2", DisplayName: "Bo"})
+	if _, err := svc.CreateUser(ctx, User{ID: "u2", DisplayName: "Bo"}); err != nil {
+		t.Fatalf("svc.CreateUser: %v", err)
+	}
 	g, err := svc.SaveGroup(ctx, Group{Name: "devs", Members: []string{"u2"}})
 	if err != nil {
 		t.Fatal(err)
 	}
-	svc.SaveCodeConfig(ctx, CodeConfig{Who: "groups", Groups: []string{g.ID}})
+	if _, err := svc.SaveCodeConfig(ctx, CodeConfig{Who: "groups", Groups: []string{g.ID}}); err != nil {
+		t.Fatalf("svc.SaveCodeConfig: %v", err)
+	}
 	if !svc.CanStartCode("u2", false) || svc.CanStartCode("u1", false) {
 		t.Fatal("groups")
 	}
-	svc.SaveCodeConfig(ctx, CodeConfig{Who: "everyone"})
+	if _, err := svc.SaveCodeConfig(ctx, CodeConfig{Who: "everyone"}); err != nil {
+		t.Fatalf("svc.SaveCodeConfig: %v", err)
+	}
 	if !svc.CanStartCode("u1", false) {
 		t.Fatal("everyone")
 	}
@@ -106,11 +116,15 @@ func TestCodeSession(t *testing.T) {
 	svc, ctx := newService(t, model)
 	m, _ := media.New(t.TempDir())
 	svc.EnableImages(m)
-	svc.SetFeatures(ctx, map[string]bool{FeatureCode: true, FeatureFiles: true})
+	if _, err := svc.SetFeatures(ctx, map[string]bool{FeatureCode: true, FeatureFiles: true}); err != nil {
+		t.Fatalf("svc.SetFeatures: %v", err)
+	}
 	if _, err := svc.SaveCodeConfig(ctx, CodeConfig{Endpoint: ep, Image: image, Who: "everyone", MemoryMB: 256, CPUs: 1, CommandSec: 20}); err != nil {
 		t.Fatal(err)
 	}
-	svc.SaveBot(ctx, Bot{Name: "dev", Backend: "fake", Code: true})
+	if _, err := svc.SaveBot(ctx, Bot{Name: "dev", Backend: "fake", Code: true}); err != nil {
+		t.Fatalf("svc.SaveBot: %v", err)
+	}
 	conv, _ := svc.CreateConversation(ctx, NewConversation{Users: []Participant{{ID: "u1", Name: "Ann"}}, Bots: []string{"dev"}})
 	// A project to start from.
 	up, _ := svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "u1"}, Content: "files", Async: true,
@@ -124,7 +138,11 @@ func TestCodeSession(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	t.Cleanup(func() { svc.DeleteCode(context.Background(), conv.ID) })
+	t.Cleanup(func() {
+		if err := svc.DeleteCode(context.Background(), conv.ID); err != nil {
+			t.Errorf("svc.DeleteCode: %v", err)
+		}
+	})
 	if _, err := svc.StartCode(ctx, StartCodeParams{UserID: "u1", ConversationID: conv.ID}); err == nil {
 		t.Fatal("a second session started")
 	}
@@ -140,7 +158,9 @@ func TestCodeSession(t *testing.T) {
 		evs, _ := svc.CodeEvents(cs, 0, 0)
 		t.Fatalf("status %s (%s): %+v", cs.Status, cs.Error, evs)
 	}
-	svc.SetCodeMode(ctx, conv.ID, CodeAuto, "Ann") // this test is about the tools, not the modes (code_modes_test.go)
+	if _, err := svc.SetCodeMode(ctx, conv.ID, CodeAuto, "Ann"); err != nil {
+		t.Fatalf("svc.SetCodeMode: %v", err)
+	} // this test is about the tools, not the modes (code_modes_test.go)
 	// People can run commands too; the project's files were copied in.
 	ev, err := svc.CodeRun(ctx, conv.ID, "Ann", false, "cat notes.txt && git init -q && git add -A && git -c user.name=a -c user.email=a@x commit -qm start && echo ok", 0)
 	if err != nil || *ev.Exit != 0 || !strings.Contains(ev.Output, "remember the milk") {
@@ -170,12 +190,16 @@ func TestCodeSession(t *testing.T) {
 	if _, err := svc.CodeWriteFile(ctx, conv.ID, "Ann", false, "../etc/x", []byte("x")); err == nil {
 		t.Fatal("wrote outside the workspace")
 	}
-	svc.CodeRun(ctx, conv.ID, "Ann", false, "ln -s /etc escape", 0)
+	if _, err := svc.CodeRun(ctx, conv.ID, "Ann", false, "ln -s /etc escape", 0); err != nil {
+		t.Fatalf("svc.CodeRun: %v", err)
+	}
 	if _, err := svc.CodeWriteFile(ctx, conv.ID, "Ann", false, "escape/evil", []byte("x")); err == nil || !strings.Contains(err.Error(), "outside") {
 		t.Fatalf("wrote through a link: %v", err)
 	}
 	// Changes: the diff shows the uncommitted edit.
-	svc.CodeWriteFile(ctx, conv.ID, "Ann", false, "notes.txt", []byte("remember the eggs\n"))
+	if _, err := svc.CodeWriteFile(ctx, conv.ID, "Ann", false, "notes.txt", []byte("remember the eggs\n")); err != nil {
+		t.Fatalf("svc.CodeWriteFile: %v", err)
+	}
 	time.Sleep(1500 * time.Millisecond)
 	if d := svc.CodeDiff(cs); !strings.Contains(d, "-remember the milk") || !strings.Contains(d, "+remember the eggs") {
 		t.Fatalf("diff: %q", d)

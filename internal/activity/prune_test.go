@@ -12,12 +12,18 @@ func TestPrune(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer l.Close()
-	l.Add(Entry{At: time.Now().Add(-48 * time.Hour), Action: "old"})
-	l.Add(Entry{Action: "new"})
+	if err := l.Add(Entry{At: time.Now().Add(-48 * time.Hour), Action: "old"}); err != nil {
+		t.Fatalf("l.Add: %v", err)
+	}
+	if err := l.Add(Entry{Action: "new"}); err != nil {
+		t.Fatalf("l.Add: %v", err)
+	}
 	if n, err := l.Prune(time.Now().Add(-24 * time.Hour)); err != nil || n != 1 {
 		t.Fatalf("%d %v", n, err)
 	}
-	l.Add(Entry{Action: "after"})
+	if err := l.Add(Entry{Action: "after"}); err != nil {
+		t.Fatalf("l.Add: %v", err)
+	}
 	got, _ := l.Read(Filter{})
 	if len(got) != 2 {
 		t.Fatalf("%+v", got)

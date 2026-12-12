@@ -126,5 +126,5 @@ func (g *Gateway) handleLibraryPage(w http.ResponseWriter, r *http.Request, me *
 	h.Set("Content-Security-Policy", "sandbox; default-src 'none'")
 	h.Set("Cache-Control", "private, max-age=3600")
 	h.Set("Content-Disposition", "inline")
-	w.Write(pic)
+	_, _ = w.Write(pic)
 }

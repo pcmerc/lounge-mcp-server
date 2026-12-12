@@ -76,7 +76,9 @@ func (p *pushService) messages(t *testing.T) []map[string]any {
 			t.Fatalf("can't decrypt: %v", err)
 		}
 		var m map[string]any
-		json.Unmarshal(plain[:len(plain)-1], &m)
+		if err := json.Unmarshal(plain[:len(plain)-1], &m); err != nil {
+			t.Fatalf("json.Unmarshal: %v", err)
+		}
 		out = append(out, m)
 	}
 	return out
@@ -176,7 +178,9 @@ func TestServiceWorkerAndManifest(t *testing.T) {
 	}
 	var man map[string]any
 	resp, _ := http.Get(r.ts.URL + "/manifest.webmanifest")
-	json.NewDecoder(resp.Body).Decode(&man)
+	if err := json.NewDecoder(resp.Body).Decode(&man); err != nil {
+		t.Fatalf("json.NewDecoder(resp.Body).Decode: %v", err)
+	}
 	resp.Body.Close()
 	for _, ic := range man["icons"].([]any) {
 		src := ic.(map[string]any)["src"].(string)

@@ -140,9 +140,7 @@ func (s *Service) Complete(ctx context.Context, req CompleteRequest) (CompleteRe
 		}
 		out.SourceCheck = checkSources(text, ev.String())
 	}
-	for _, q := range web.queries {
-		out.SearchQueries = append(out.SearchQueries, q)
-	}
+	out.SearchQueries = append(out.SearchQueries, web.queries...)
 	return out, nil
 }
 

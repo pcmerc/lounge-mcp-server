@@ -302,7 +302,7 @@ func (g *Gateway) docUpload(w http.ResponseWriter, r *http.Request, me *chat.Use
 		fail(http.StatusBadRequest, "The upload didn't arrive in one piece (files can be up to 20 MB).")
 		return
 	}
-	defer r.MultipartForm.RemoveAll()
+	defer func() { _ = r.MultipartForm.RemoveAll() }()
 	files := r.MultipartForm.File["files"]
 	if len(files) == 0 || len(files) > maxFilesPerMessage {
 		fail(http.StatusBadRequest, "Choose 1 to 10 documents.")

@@ -49,7 +49,9 @@ func zipOf(t *testing.T, files map[string]string) []byte {
 	w := zip.NewWriter(&b)
 	for n, c := range files {
 		f, _ := w.Create(n)
-		f.Write([]byte(c))
+		if _, err := f.Write([]byte(c)); err != nil {
+			t.Fatalf("f.Write: %v", err)
+		}
 	}
 	w.Close()
 	return b.Bytes()
@@ -149,9 +151,13 @@ func TestFetchGitHub(t *testing.T) {
 		asked = append(asked, r.URL.Path)
 		switch {
 		case r.URL.Path == "/repos/o/r/commits/HEAD" && r.Header.Get("Accept") == "application/vnd.github.sha":
-			w.Write([]byte(sha))
+			if _, err := w.Write([]byte(sha)); err != nil {
+				t.Errorf("w.Write: %v", err)
+			}
 		case r.URL.Path == "/o/r/zip/"+sha:
-			w.Write(data)
+			if _, err := w.Write(data); err != nil {
+				t.Errorf("w.Write: %v", err)
+			}
 		default:
 			http.NotFound(w, r)
 		}
@@ -180,7 +186,11 @@ func TestFetchGitHub(t *testing.T) {
 func TestFetchZipPinned(t *testing.T) {
 	data := zipOf(t, map[string]string{"one/SKILL.md": skillMD})
 	sum := sha256.Sum256(data)
-	srv := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { w.Write(data) }))
+	srv := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if _, err := w.Write(data); err != nil {
+			t.Errorf("w.Write: %v", err)
+		}
+	}))
 	defer srv.Close()
 	f := &Fetcher{AllowPrivate: true, TestTransport: srv.Client().Transport.(*http.Transport)}
 	src, _ := ParseSource(srv.URL + "/skills.zip")
@@ -196,7 +206,11 @@ func TestFetchZipPinned(t *testing.T) {
 
 // Local-network addresses are refused unless allowed.
 func TestFetchRefusesPrivate(t *testing.T) {
-	srv := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { w.Write([]byte("x")) }))
+	srv := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if _, err := w.Write([]byte("x")); err != nil {
+			t.Errorf("w.Write: %v", err)
+		}
+	}))
 	defer srv.Close()
 	f := &Fetcher{TestTransport: srv.Client().Transport.(*http.Transport)}
 	src, _ := ParseSource(srv.URL + "/x.zip")

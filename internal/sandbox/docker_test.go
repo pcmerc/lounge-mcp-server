@@ -44,13 +44,21 @@ func TestDockerSession(t *testing.T) {
 	if err := c.CreateVolume(ctx, name, image, "1000:1000", labels); err != nil {
 		t.Fatal(err)
 	}
-	t.Cleanup(func() { c.RemoveVolume(context.Background(), name) })
+	t.Cleanup(func() {
+		if err := c.RemoveVolume(context.Background(), name); err != nil {
+			t.Errorf("c.RemoveVolume: %v", err)
+		}
+	})
 	id, err := c.Create(ctx, Spec{Name: name, Image: image, User: "1000:1000", Volume: name, Labels: labels,
 		Limits: Limits{MemoryMB: 256, CPUs: 1, Pids: 128}, Env: []string{"HOME=/tmp"}})
 	if err != nil {
 		t.Fatal(err)
 	}
-	t.Cleanup(func() { c.Remove(context.Background(), id) })
+	t.Cleanup(func() {
+		if err := c.Remove(context.Background(), id); err != nil {
+			t.Errorf("c.Remove: %v", err)
+		}
+	})
 	if err := c.Start(ctx, id); err != nil {
 		t.Fatal(err)
 	}
@@ -126,7 +134,9 @@ func TestDockerSession(t *testing.T) {
 	if !strings.Contains(strings.Join(names, " "), "workspace/src/app/main.py") {
 		t.Fatalf("archive: %v", names)
 	}
-	c.Start(ctx, id)
+	if err := c.Start(ctx, id); err != nil {
+		t.Fatalf("c.Start: %v", err)
+	}
 	if res := run(`cat README.md`, 10*time.Second); res.Output != "# t" {
 		t.Fatalf("after restart: %q", res.Output)
 	}

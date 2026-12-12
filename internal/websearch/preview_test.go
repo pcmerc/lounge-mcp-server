@@ -12,11 +12,13 @@ func TestFetchPreview(t *testing.T) {
 	defer func() { AllowPrivate = false }()
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "text/html; charset=utf-8")
-		w.Write([]byte(`<html><head><title>Fallback</title>
+		if _, err := w.Write([]byte(`<html><head><title>Fallback</title>
 <meta content="Tides &amp; Times" property="og:title">
 <meta name="description" content="  Today's   tides ">
 <meta property='og:image' content='/img/card.png'>
-</head><body><meta property="og:title" content="not this"></body></html>`))
+</head><body><meta property="og:title" content="not this"></body></html>`)); err != nil {
+			t.Errorf("w.Write: %v", err)
+		}
 	}))
 	defer srv.Close()
 	p, err := FetchPreview(context.Background(), srv.URL+"/page")

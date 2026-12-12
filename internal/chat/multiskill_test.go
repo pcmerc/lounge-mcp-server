@@ -163,7 +163,9 @@ func TestSeveralSkillsInAReply(t *testing.T) {
 	}
 	b, _ := json.Marshal(res.Replies[0].Data["skills"])
 	var all []map[string]any
-	json.Unmarshal(b, &all)
+	if err := json.Unmarshal(b, &all); err != nil {
+		t.Fatalf("json.Unmarshal: %v", err)
+	}
 	if len(all) != 3 || all[2]["name"] != "tone-check" || all[2]["how"] != "loaded" {
 		t.Fatalf("%#v", res.Replies[0].Data["skills"])
 	}
