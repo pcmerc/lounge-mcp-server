@@ -32,9 +32,11 @@ jobs:
       - name: Vet
         run: go vet ./...
 
-      # Everything that needs no outside services (the README's "Testing").
-      - name: Test
-        run: go test ./...
+      # Everything that needs no outside services (the README's "Testing"),
+      # with the race detector: the server is full of goroutines (live
+      # updates, uploads, code sessions). It needs cgo, which the runner has.
+      - name: Test (race detector)
+        run: go test -race ./...
 
   mysql:
     name: ${{ matrix.name }} store tests
