@@ -38,6 +38,21 @@ func waitReply(t *testing.T, events <-chan Event, kind string) Event {
 	}
 }
 
+// settled waits until no reply is running in the conversation. A reply's
+// event goes out before the batch around it has finished (replyInBackground
+// marks it done after runBot returns), and Regenerate, ContinueReply and
+// asking again refuse while one runs.
+func settled(t *testing.T, svc *Service, convID string) {
+	t.Helper()
+	deadline := time.Now().Add(5 * time.Second)
+	for svc.replying(convID) {
+		if time.Now().After(deadline) {
+			t.Fatal("a reply is still running")
+		}
+		time.Sleep(time.Millisecond)
+	}
+}
+
 func redoSetup(t *testing.T, model *scripted) (*Service, context.Context, Conversation, <-chan Event) {
 	t.Helper()
 	svc, ctx := newService(t, model)
@@ -55,6 +70,7 @@ func TestRegenerate(t *testing.T) {
 	r, _ := svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "hi"})
 	first := r.Replies[0]
 	waitReply(t, events, "message") // that one
+	settled(t, svc, conv.ID)
 	if _, err := svc.Regenerate(ctx, conv.ID, first.ID); err != nil {
 		t.Fatal(err)
 	}
@@ -70,10 +86,12 @@ func TestRegenerate(t *testing.T) {
 		t.Error("the old reply is still there")
 	}
 	// Again: both earlier answers are kept, oldest first.
+	settled(t, svc, conv.ID)
 	if _, err := svc.Regenerate(ctx, conv.ID, second.ID); err != nil {
 		t.Fatalf("svc.Regenerate: %v", err)
 	}
 	third := waitReply(t, events, "message").Message
+	settled(t, svc, conv.ID)
 	if vs, _ := third.Data["versions"].([]any); len(vs) != 2 || vs[1].(map[string]any)["content"] != "answer 2" {
 		t.Fatalf("versions after two: %v", third.Data["versions"])
 	}
@@ -93,6 +111,7 @@ func TestContinueReply(t *testing.T) {
 	if cut.Data["cut_short"] != true {
 		t.Fatalf("not marked cut short: %v", cut.Data)
 	}
+	settled(t, svc, conv.ID)
 	if _, err := svc.ContinueReply(ctx, conv.ID, cut.ID); err != nil {
 		t.Fatal(err)
 	}
@@ -112,6 +131,7 @@ func TestEditAndAskAgain(t *testing.T) {
 	r, _ := svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "whats 2+2"})
 	mine, reply := r.Message, r.Replies[0]
 	waitReply(t, events, "message") // that one
+	settled(t, svc, conv.ID)
 	// Someone else can't edit it.
 	if _, _, err := svc.EditMessage(ctx, conv.ID, mine.ID, "bo", "hacked", false); err == nil {
 		t.Fatal("edited someone else's message")
