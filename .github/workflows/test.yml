@@ -37,6 +37,15 @@ jobs:
             exit 1
           fi
 
+      # go.mod and go.sum list exactly what the code needs; -diff prints the
+      # changes tidy would make, and fails, without writing them.
+      - name: go mod tidy
+        run: |
+          if ! go mod tidy -diff; then
+            echo "::error::go.mod or go.sum isn't tidy: run go mod tidy and commit the result"
+            exit 1
+          fi
+
       - name: Build
         run: go build ./...
 
