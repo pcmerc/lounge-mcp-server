@@ -71,6 +71,7 @@ var actClock struct {
 // activityTime is now, but always after the last one given out: on a
 // coarse clock (Windows can be) two activities would otherwise share a
 // time, and newest-first and "unread since" couldn't tell them apart.
+// Seen marks use it too, so a seen mark is after everything it saw.
 func activityTime() time.Time {
 	actClock.Lock()
 	defer actClock.Unlock()
@@ -121,7 +122,7 @@ func (s *Service) UnreadActivity(user string) int {
 
 // MarkActivitySeen: they've looked.
 func (s *Service) MarkActivitySeen(ctx context.Context, user string) error {
-	return s.recPut(ctx, recActSeen, user, time.Now().UTC().Format(time.RFC3339Nano))
+	return s.recPut(ctx, recActSeen, user, activityTime().Format(time.RFC3339Nano))
 }
 
 // activityOnMessage notes mentions and thread replies for a new message.
