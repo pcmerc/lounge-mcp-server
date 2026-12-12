@@ -240,7 +240,7 @@ func (s *MySQLStore) Load(ctx context.Context, d *Dump, replace bool) error {
 	}
 	for _, t := range d.Tokens {
 		if err := exec("tokens", `INSERT INTO chat_tokens (hash, kind, user_id, email, data, created_by, expires_at, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
-			t.Hash, t.Kind, t.UserID, t.Email, t.Token.Data, t.CreatedBy, t.ExpiresAt.UTC(), orNow(t.CreatedAt)); err != nil {
+			t.Hash, t.Kind, t.UserID, t.Email, t.Token.Data, t.CreatedBy, storedTime(t.ExpiresAt), orNow(t.CreatedAt)); err != nil {
 			return err
 		}
 	}
@@ -285,7 +285,7 @@ func (s *MySQLStore) Load(ctx context.Context, d *Dump, replace bool) error {
 		}
 		if err := exec("conversations", `INSERT INTO chat_conversations (id, kind, visibility, title, description, created_by, direct_key, metadata, archived_at, archived_by, created_at, updated_at)
 			VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-			c.ID, c.Kind, c.Visibility, c.Title, desc, c.CreatedBy, direct, meta, c.ArchivedAt, c.ArchivedBy, orNow(c.CreatedAt), orNow(c.UpdatedAt)); err != nil {
+			c.ID, c.Kind, c.Visibility, c.Title, desc, c.CreatedBy, direct, meta, storedTimePtr(c.ArchivedAt), c.ArchivedBy, orNow(c.CreatedAt), orNow(c.UpdatedAt)); err != nil {
 			return err
 		}
 		for _, p := range c.Participants {
@@ -346,11 +346,19 @@ func (s *MySQLStore) Load(ctx context.Context, d *Dump, replace bool) error {
 	return nil
 }
 
+// storedTimePtr is storedTime for a time that may be absent.
+func storedTimePtr(t *time.Time) any {
+	if t == nil {
+		return nil
+	}
+	return storedTime(*t)
+}
+
 func orNow(t time.Time) time.Time {
 	if t.IsZero() {
 		return now()
 	}
-	return t.UTC()
+	return storedTime(t)
 }
 
 var (

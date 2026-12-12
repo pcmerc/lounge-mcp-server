@@ -435,6 +435,7 @@ func (s *MemStore) SaveToken(_ context.Context, t Token) error {
 		}
 	}
 	t.CreatedAt = now()
+	t.ExpiresAt = storedTime(t.ExpiresAt)
 	s.tokens[t.Hash] = t
 	return nil
 }
@@ -760,7 +761,7 @@ func (s *MemStore) SetConversationArchived(_ context.Context, id string, at *tim
 	if at == nil {
 		c.ArchivedAt, c.ArchivedBy = nil, ""
 	} else {
-		t := *at
+		t := storedTime(*at)
 		c.ArchivedAt, c.ArchivedBy = &t, by
 	}
 	return nil

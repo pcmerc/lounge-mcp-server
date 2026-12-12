@@ -636,6 +636,11 @@ type Store interface {
 
 func now() time.Time { return time.Now().UTC().Truncate(time.Microsecond) }
 
+// storedTime is t as the stores keep it: UTC, to the microsecond (MySQL's
+// DATETIME(6) holds no more, and the driver drops the rest), so every
+// store, and a backup moved between them, gives back the same time.
+func storedTime(t time.Time) time.Time { return t.UTC().Truncate(time.Microsecond) }
+
 func clampLimit(n, def, max int) int {
 	if n <= 0 {
 		return def
