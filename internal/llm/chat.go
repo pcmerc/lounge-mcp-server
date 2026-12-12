@@ -261,7 +261,8 @@ type openAIUsage struct {
 	PromptTokens        int `json:"prompt_tokens"`
 	CompletionTokens    int `json:"completion_tokens"`
 	PromptTokensDetails struct {
-		CachedTokens int `json:"cached_tokens"`
+		CachedTokens     int `json:"cached_tokens"`
+		CacheWriteTokens int `json:"cache_write_tokens"` // GPT-5.6 and later
 	} `json:"prompt_tokens_details"`
 }
 
@@ -355,8 +356,8 @@ func (o *OpenAI) chat(ctx context.Context, req ChatRequest) (ChatResponse, error
 	}
 	m := out.Choices[0].Message
 	resp := ChatResponse{Model: orStr(out.Model, model), InputTokens: out.Usage.PromptTokens, OutputTokens: out.Usage.CompletionTokens,
-		CacheReadTokens: out.Usage.PromptTokensDetails.CachedTokens,
-		Thinking:        orStr(m.ReasoningContent, m.Reasoning), StopReason: out.Choices[0].FinishReason}
+		CacheReadTokens: out.Usage.PromptTokensDetails.CachedTokens, CacheWriteTokens: out.Usage.PromptTokensDetails.CacheWriteTokens,
+		Thinking: orStr(m.ReasoningContent, m.Reasoning), StopReason: out.Choices[0].FinishReason}
 	if m.Content != nil {
 		resp.Content, resp.RanOn = cutAtTurnEnd(*m.Content)              // turnend.go
 		if reply, thinking := splitThink(resp.Content); thinking != "" { // think.go

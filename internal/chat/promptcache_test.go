@@ -149,15 +149,28 @@ func TestPromptCacheSettingsChecked(t *testing.T) {
 
 // The OpenAI cache key says nothing about whose it is.
 func TestCacheKeyOpaque(t *testing.T) {
-	k := cacheKey("openai", "bot:kai")
-	if !strings.HasPrefix(k, "lounge-") || strings.Contains(k, "kai") || k == cacheKey("openai", "bot:ada") || k != cacheKey("openai", "bot:kai") {
+	k := cacheKey("openai", "bot:kai", "c1")
+	if !strings.HasPrefix(k, "lounge-") || strings.Contains(k, "kai") || k != cacheKey("openai", "bot:kai", "c1") {
 		t.Errorf("key %q", k)
 	}
-	if cacheOptions(&Provider{Kind: llm.KindOllama}, "bot:kai", llm.ChatRequest{Messages: []llm.ChatMessage{{CacheBreak: true}}}) != nil {
+	if k == cacheKey("openai", "bot:ada", "c1") || k == cacheKey("openai", "bot:kai", "c2") {
+		t.Error("two bots, or two conversations, share a cache key") // OpenAI: keeps one conversation from probing another's cache
+	}
+	ctx := withCacheScope(t.Context(), "c1")
+	marked := llm.ChatRequest{Messages: []llm.ChatMessage{{CacheBreak: true}}}
+	if o := cacheOptions(ctx, &Provider{Name: "openai", Kind: llm.KindOpenAI}, "bot:kai", marked); o == nil || o.Key != k {
+		t.Errorf("options %+v", o)
+	}
+	if cacheOptions(ctx, &Provider{Kind: llm.KindOllama}, "bot:kai", marked) != nil {
 		t.Error("Ollama doesn't cache")
 	}
-	if cacheOptions(&Provider{Kind: llm.KindOpenAI}, "bot:kai", llm.ChatRequest{Messages: []llm.ChatMessage{{Content: "x"}}}) != nil {
+	if cacheOptions(ctx, &Provider{Kind: llm.KindOpenAI}, "bot:kai", llm.ChatRequest{Messages: []llm.ChatMessage{{Content: "x"}}}) != nil {
 		t.Error("no marks, no caching")
+	}
+	// OpenAI writes (GPT-5.6 on) are priced at 1.25× by default.
+	p := Provider{Kind: llm.KindOpenAI, PriceIn: 2}
+	if got, want := p.Cost(UsageRow{InputTokens: 1000, CacheReadTokens: 500, CacheWriteTokens: 300}), (200*2+500*1.0+300*2.5)/1e6; abs(got-want) > 1e-12 {
+		t.Errorf("OpenAI cost %v, want %v", got, want)
 	}
 }
 

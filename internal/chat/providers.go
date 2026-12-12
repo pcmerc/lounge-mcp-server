@@ -61,7 +61,7 @@ type Provider struct {
 	Cache string `json:"cache,omitempty"`
 	// The prices of cached input, per million tokens; 0 = the usual share
 	// of PriceIn (reads 10%, or 50% for OpenAI; writes 125%, or 200% for
-	// an hour's cache, Anthropic only).
+	// an hour's Anthropic cache; OpenAI reports writes from GPT-5.6 on).
 	PriceCacheRead  float64 `json:"price_cache_read,omitempty"`
 	PriceCacheWrite float64 `json:"price_cache_write,omitempty"`
 	// TimeoutSec is how long one request may take, in seconds (0 = the
@@ -499,12 +499,9 @@ func (p Provider) Cost(r UsageRow) float64 {
 		}
 	}
 	if write == 0 {
-		write = p.PriceIn // OpenAI: no charge for writing
-		if p.Kind == llm.KindAnthropic {
-			write = p.PriceIn * 1.25
-			if p.Cache == ProviderCacheLong {
-				write = p.PriceIn * 2
-			}
+		write = p.PriceIn * 1.25 // OpenAI too, from GPT-5.6 on (earlier models report no writes)
+		if p.Kind == llm.KindAnthropic && p.Cache == ProviderCacheLong {
+			write = p.PriceIn * 2
 		}
 	}
 	plain := max(r.InputTokens-r.CacheReadTokens-r.CacheWriteTokens, 0)
@@ -538,7 +535,7 @@ func (m *meter) Chat(ctx context.Context, req llm.ChatRequest) (resp llm.ChatRes
 	}
 	if req.Cache == nil {
 		who, _ := ctx.Value(usageWhoKey{}).(string)
-		req.Cache = cacheOptions(m.limits, who, req) // promptcache.go
+		req.Cache = cacheOptions(ctx, m.limits, who, req) // promptcache.go
 	}
 	resp, err = m.call(ctx, req)
 	if err != nil && m.limits != nil && ctx.Err() == nil && isTimeout(err) {

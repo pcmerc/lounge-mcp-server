@@ -23,11 +23,14 @@ package chat
 // Safety: nothing new is sent anywhere. The provider keeps the start of a
 // prompt it was sent anyway, for five minutes (or an hour, if the provider
 // is set to), for the same API key only; the OpenAI cache key is a salted
-// hash, never a name or an ID. End-to-end encrypted conversations are never
+// hash, never a name or an ID, and differs for every bot and conversation,
+// so one conversation's requests can't hit (and so probe for) another's
+// cache there, as OpenAI recommends. End-to-end encrypted conversations are never
 // cached. The background stays fenced as material, never instructions, and
 // instructions (a skill, plan mode) always stay in the system part.
 
 import (
+	"context"
 	"crypto/rand"
 	"crypto/sha256"
 	"encoding/hex"
@@ -153,18 +156,26 @@ var cacheSalt = func() []byte {
 	return b
 }()
 
-// cacheKey groups one bot's requests on one provider (OpenAI routes
-// requests with the same key and start to the same cache).
-func cacheKey(provider, who string) string {
+type cacheScopeKey struct{}
+
+// withCacheScope: the conversation a reply's requests belong to.
+func withCacheScope(ctx context.Context, convID string) context.Context {
+	return context.WithValue(ctx, cacheScopeKey{}, convID)
+}
+
+// cacheKey groups one bot's requests in one conversation on one provider
+// (OpenAI routes requests with the same key and start to the same cache,
+// and keeps caches with different keys apart).
+func cacheKey(provider, who, scope string) string {
 	h := sha256.New()
 	h.Write(cacheSalt)
-	h.Write([]byte(provider + "\x00" + who))
+	h.Write([]byte(provider + "\x00" + who + "\x00" + scope))
 	return "lounge-" + hex.EncodeToString(h.Sum(nil))[:24]
 }
 
 // cacheOptions: what a request to provider p asks for; nil when p doesn't
 // cache or the request has no cache marks.
-func cacheOptions(p *Provider, who string, req llm.ChatRequest) *llm.CacheOptions {
+func cacheOptions(ctx context.Context, p *Provider, who string, req llm.ChatRequest) *llm.CacheOptions {
 	if p == nil || p.Cache == ProviderCacheOff || (p.Kind != llm.KindAnthropic && p.Kind != llm.KindOpenAI) {
 		return nil
 	}
@@ -175,5 +186,6 @@ func cacheOptions(p *Provider, who string, req llm.ChatRequest) *llm.CacheOption
 	if !marked {
 		return nil
 	}
-	return &llm.CacheOptions{Long: p.Cache == ProviderCacheLong, Key: cacheKey(p.Name, who)}
+	scope, _ := ctx.Value(cacheScopeKey{}).(string)
+	return &llm.CacheOptions{Long: p.Cache == ProviderCacheLong, Key: cacheKey(p.Name, who, scope)}
 }

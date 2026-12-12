@@ -102,7 +102,7 @@ func TestAnthropicStreamCacheUsage(t *testing.T) {
 // cached share is read, and the cache key goes to OpenAI's own API only.
 func TestOpenAICache(t *testing.T) {
 	srv, bodies := fakeAPI(t, "/v1/chat/completions",
-		`{"choices":[{"message":{"content":"ok"},"finish_reason":"stop"}],"usage":{"prompt_tokens":2000,"completion_tokens":3,"prompt_tokens_details":{"cached_tokens":1536}}}`)
+		`{"choices":[{"message":{"content":"ok"},"finish_reason":"stop"}],"usage":{"prompt_tokens":2000,"completion_tokens":3,"prompt_tokens_details":{"cached_tokens":1536,"cache_write_tokens":400}}}`)
 	o := &OpenAI{BaseURL: srv.URL, Model: "m"}
 	resp, err := o.Chat(context.Background(), ChatRequest{Cache: &CacheOptions{Key: "lounge-abc"}, Messages: []ChatMessage{
 		{Role: RoleSystem, Content: "fixed", CachePrefix: 5},
@@ -112,7 +112,7 @@ func TestOpenAICache(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if resp.InputTokens != 2000 || resp.CacheReadTokens != 1536 {
+	if resp.InputTokens != 2000 || resp.CacheReadTokens != 1536 || resp.CacheWriteTokens != 400 {
 		t.Errorf("usage: %+v", resp)
 	}
 	b := (*bodies)[0]

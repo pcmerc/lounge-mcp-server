@@ -325,6 +325,7 @@ func (o *OpenAI) stream(ctx context.Context, body map[string]any, model string, 
 		if c.Usage != nil {
 			resp.InputTokens, resp.OutputTokens = c.Usage.PromptTokens, c.Usage.CompletionTokens
 			resp.CacheReadTokens = c.Usage.PromptTokensDetails.CachedTokens
+			resp.CacheWriteTokens = c.Usage.PromptTokensDetails.CacheWriteTokens
 		}
 		for _, ch := range c.Choices {
 			if ch.Delta.Content != nil {

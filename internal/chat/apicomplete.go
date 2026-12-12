@@ -76,6 +76,7 @@ func (s *Service) Complete(ctx context.Context, req CompleteRequest) (CompleteRe
 		history = history[len(history)-n:]
 	}
 	ctx = withUsageWho(ctx, "bot:"+b.Name)
+	ctx = withCacheScope(ctx, conv.ID)
 	web := &webTurn{}
 	ctx = context.WithValue(ctx, webTurnKey{}, web)
 	ctx = WithUntrusted(ctx)

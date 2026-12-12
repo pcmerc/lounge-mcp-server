@@ -782,7 +782,8 @@ bill for the real figure.
 **Prompt caching.** Anthropic and OpenAI bill the start of a prompt that
 matches one they saw moments ago at a fraction of the input price: Anthropic
 charges a tenth or less to read it (and 1.25× the input price to write it, or
-2× for an hour's cache), OpenAI half or less. Every reply sends the bot's
+2× for an hour's cache); OpenAI half or less to read it, and from GPT-5.6 on
+1.25× to write it. Every reply sends the bot's
 tools and instructions again, so the Lounge lays its prompts out with what
 stays the same first and, for Anthropic, marks where that part ends. It's on
 for both by default; under **Limits** in a provider's editor:
@@ -819,7 +820,9 @@ count every input token, cached ones included.
 Nothing new is sent anywhere: a provider keeps the start of a prompt it was
 sent anyway, for five minutes (or an hour), for requests with the same API
 key only. The cache key sent to OpenAI is a salted hash that names no bot or
-person, and goes only to `api.openai.com`, not to compatible servers.
+person and differs for every bot and conversation, so one conversation can't
+probe whether another's prompt is cached; it goes only to `api.openai.com`,
+not to compatible servers.
 End-to-end encrypted chats are never cached (bots can't join them anyway).
 Local models aren't affected; their system message is sent as one message,
 as before.

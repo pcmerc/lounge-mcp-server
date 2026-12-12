@@ -775,6 +775,7 @@ func (s *Service) runTurn(ctx context.Context, conv *Conversation, b Bot) (Messa
 		s.typing(conv.ID, b, true) // back to "thinking" after looking at photos
 	}
 	ctx = withUsageWho(ctx, "bot:"+b.Name) // token usage counts toward this bot
+	ctx = withCacheScope(ctx, conv.ID)     // promptcache.go
 	web := &webTurn{}                      // what this reply looks up on the web
 	ctx = context.WithValue(ctx, webTurnKey{}, web)
 	files := &filesTurn{} // what this reply writes
