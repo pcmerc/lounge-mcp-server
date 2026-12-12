@@ -484,7 +484,9 @@ func (s *Service) DecideCode(ctx context.Context, convID, id, by string, allow, 
 		s.codeEvent(cs, CodeEvent{Kind: "note", By: by, Text: "Allowed for this session: " + strings.Join(p.Programs, ", ") + " commands."})
 	case allow && always:
 		if codeModeOf(cs) == CodeAsk {
-			s.SetCodeMode(ctx, convID, CodeEdits, by)
+			if _, err := s.SetCodeMode(ctx, convID, CodeEdits, by); err != nil {
+				s.log.Printf("code: conversation %s: switching to accept edits: %v", convID, err) // this request is still allowed
+			}
 		}
 	}
 	verb := "Allowed"

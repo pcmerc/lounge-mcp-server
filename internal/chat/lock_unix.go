@@ -23,5 +23,5 @@ func lockDir(dir string) (func(), error) {
 		}
 		return nil, err
 	}
-	return func() { syscall.Flock(int(f.Fd()), syscall.LOCK_UN); f.Close() }, nil
+	return func() { _ = syscall.Flock(int(f.Fd()), syscall.LOCK_UN); f.Close() }, nil // closing unlocks too
 }

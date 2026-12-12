@@ -24,6 +24,7 @@ import (
 	"net/http"
 	"slices"
 	"sort"
+	"strconv"
 	"strings"
 	"sync"
 	"time"
@@ -505,8 +506,7 @@ func (t *appReadTool) RunJSON(ctx context.Context, raw json.RawMessage) (tools.R
 	}
 	t.turn.taint()
 	n, id, ok := strings.Cut(strings.TrimSpace(p.ID), ":")
-	idx := 0
-	fmt.Sscan(n, &idx)
+	idx, _ := strconv.Atoi(n)
 	if !ok || idx < 1 || idx > len(t.conns) {
 		return tools.Result{}, errors.New("use an id from app_search, like 1:abc123")
 	}

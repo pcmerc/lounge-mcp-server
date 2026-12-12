@@ -167,7 +167,9 @@ func (s *Service) recordChanges(id string, cs []CodeChange) error {
 	if p == "" {
 		return fmt.Errorf("no media folder for snapshots")
 	}
-	os.MkdirAll(filepath.Dir(p), 0o700)
+	if err := os.MkdirAll(filepath.Dir(p), 0o700); err != nil {
+		return err
+	}
 	f, err := os.OpenFile(p, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0o600)
 	if err != nil {
 		return err

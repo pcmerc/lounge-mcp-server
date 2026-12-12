@@ -114,14 +114,15 @@ func (s Server) docling(ctx context.Context, name string, data []byte) (string, 
 	h := textproto.MIMEHeader{}
 	h.Set("Content-Disposition", fmt.Sprintf(`form-data; name="files"; filename=%q`, safeName(name)))
 	h.Set("Content-Type", "application/octet-stream")
+	// The form is built in memory, where writes don't fail.
 	fw, _ := mw.CreatePart(h)
-	fw.Write(data)
+	_, _ = fw.Write(data)
 	for k, v := range map[string]string{"to_formats": "md", "do_ocr": "true", "md_page_break_placeholder": pageMark, "image_export_mode": "placeholder", "abort_on_error": "false"} {
-		mw.WriteField(k, v)
+		_ = mw.WriteField(k, v)
 	}
 	if s.Language != "" {
 		for _, l := range strings.Split(s.Language, "+") {
-			mw.WriteField("ocr_lang", l)
+			_ = mw.WriteField("ocr_lang", l)
 		}
 	}
 	mw.Close()

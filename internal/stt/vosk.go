@@ -37,7 +37,7 @@ func (c *Client) transcribeVosk(ctx context.Context, wav []byte) (string, error)
 		return "", fmt.Errorf("can't reach %s: %w", c.cfg.Name, err)
 	}
 	defer ws.Close()
-	stop := context.AfterFunc(ctx, func() { ws.Conn.SetDeadline(time.Now()) })
+	stop := context.AfterFunc(ctx, func() { _ = ws.Conn.SetDeadline(time.Now()) }) // ends a blocked read
 	defer stop()
 
 	var phrases []string

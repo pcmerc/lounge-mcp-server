@@ -98,19 +98,19 @@ func (s *Server) speak(w http.ResponseWriter, text, speaker string) {
 		return
 	}
 	w.Header().Set("Content-Type", "audio/wav")
-	w.Write(WAV(8000, len(text)*80)) // ~10ms of silence per character
+	_, _ = w.Write(WAV(8000, len(text)*80)) // ~10ms of silence per character
 }
 
 func jsonError(w http.ResponseWriter, status int, detail string) {
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(status)
-	json.NewEncoder(w).Encode(map[string]any{"status_code": status, "detail": detail})
+	_ = json.NewEncoder(w).Encode(map[string]any{"status_code": status, "detail": detail})
 }
 
 func (s *Server) handle(w http.ResponseWriter, r *http.Request) {
 	switch r.URL.Path {
 	case "/tts/speakers": // silero-api-server
-		json.NewEncoder(w).Encode([]map[string]string{
+		_ = json.NewEncoder(w).Encode([]map[string]string{
 			{"name": "en_0", "voice_id": "en_0", "preview_url": "/samples/en_0.wav"},
 			{"name": "en_21", "voice_id": "en_21", "preview_url": "/samples/en_21.wav"},
 			{"name": "random", "voice_id": "random", "preview_url": "/samples/random.wav"},
@@ -120,16 +120,19 @@ func (s *Server) handle(w http.ResponseWriter, r *http.Request) {
 			Text, Speaker string
 			Session       *string
 		}
-		json.NewDecoder(r.Body).Decode(&body)
+		if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+			http.Error(w, "bad JSON: "+err.Error(), http.StatusBadRequest)
+			return
+		}
 		if body.Session != nil && *body.Session != "" {
 			// What the real server does: the exception object is returned, not raised.
-			json.NewEncoder(w).Encode(map[string]any{"status_code": 500,
+			_ = json.NewEncoder(w).Encode(map[string]any{"status_code": 500,
 				"detail": body.Speaker + " generation failed: Session not initialized. Call /tts/init_session"})
 			return
 		}
 		s.speak(w, body.Text, body.Speaker)
 	case "/speakers": // silero-tts-api-server
-		json.NewEncoder(w).Encode(map[string][]string{"en": {"en_0", "en_1", "en_10", "en_2"}, "ru": {"aidar", "baya"}})
+		_ = json.NewEncoder(w).Encode(map[string][]string{"en": {"en_0", "en_1", "en_10", "en_2"}, "ru": {"aidar", "baya"}})
 	case "/generate":
 		q := r.URL.Query()
 		text, speaker := q.Get("text"), q.Get("speaker")
@@ -144,24 +147,27 @@ func (s *Server) handle(w http.ResponseWriter, r *http.Request) {
 			s.speak(w, text, speaker)
 		}
 	case "/config": // VibeVoice realtime
-		json.NewEncoder(w).Encode(map[string]any{"voices": []string{"en-Carter_man", "en-Emma_woman", "in-Samuel_man", "de-Spk0_man"}, "default_voice": "en-Carter_man"})
+		_ = json.NewEncoder(w).Encode(map[string]any{"voices": []string{"en-Carter_man", "en-Emma_woman", "in-Samuel_man", "de-Spk0_man"}, "default_voice": "en-Carter_man"})
 	case "/stream":
 		s.vibeStream(w, r)
 	case "/v1/audio/voices", "/v1/audio/speech":
 		if s.APIKey != "" && r.Header.Get("Authorization") != "Bearer "+s.APIKey {
 			w.WriteHeader(http.StatusUnauthorized)
-			json.NewEncoder(w).Encode(map[string]any{"error": map[string]string{"message": "Invalid API key"}})
+			_ = json.NewEncoder(w).Encode(map[string]any{"error": map[string]string{"message": "Invalid API key"}})
 			return
 		}
 		if r.URL.Path == "/v1/audio/voices" {
-			json.NewEncoder(w).Encode(map[string]any{"voices": []map[string]string{{"id": "Carter", "name": "Carter"}, {"id": "Emma", "name": "Emma"}}})
+			_ = json.NewEncoder(w).Encode(map[string]any{"voices": []map[string]string{{"id": "Carter", "name": "Carter"}, {"id": "Emma", "name": "Emma"}}})
 			return
 		}
 		var body struct{ Model, Input, Voice, ResponseFormat string }
-		json.NewDecoder(r.Body).Decode(&body)
+		if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+			http.Error(w, "bad JSON: "+err.Error(), http.StatusBadRequest)
+			return
+		}
 		if body.Voice == "Nobody" {
 			w.WriteHeader(http.StatusBadRequest)
-			json.NewEncoder(w).Encode(map[string]any{"error": map[string]string{"message": "Voice not found: Nobody"}})
+			_ = json.NewEncoder(w).Encode(map[string]any{"error": map[string]string{"message": "Voice not found: Nobody"}})
 			return
 		}
 		s.speak(w, body.Input, body.Voice)
@@ -189,7 +195,8 @@ func (s *Server) vibeStream(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	defer conn.Close()
-	rw.WriteString("HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Accept: " +
+	// Write errors stick in rw.Writer; a client that hung up ends the read below.
+	_, _ = rw.WriteString("HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Accept: " +
 		base64.StdEncoding.EncodeToString(sum[:]) + "\r\n\r\n")
 	send := func(op byte, b []byte) { writeFrame(rw.Writer, op, b) }
 	send(1, []byte(`{"type":"log","event":"backend_request_received","data":{}}`))
@@ -209,23 +216,25 @@ func (s *Server) vibeStream(w http.ResponseWriter, r *http.Request) {
 		send(1, []byte(`{"type":"log","event":"backend_stream_complete","data":{}}`))
 	}
 	send(8, []byte{0x03, 0xE8})
-	rw.Flush()
-	io.Copy(io.Discard, bufio.NewReader(conn)) // until the client hangs up
+	_ = rw.Flush()
+	_, _ = io.Copy(io.Discard, bufio.NewReader(conn)) // until the client hangs up
 }
 
+// writeFrame sends one unmasked frame. A bufio.Writer keeps its first error
+// for Flush, so the separate writes aren't checked.
 func writeFrame(w *bufio.Writer, op byte, b []byte) {
-	w.WriteByte(0x80 | op)
+	_ = w.WriteByte(0x80 | op)
 	switch n := len(b); {
 	case n < 126:
-		w.WriteByte(byte(n))
+		_ = w.WriteByte(byte(n))
 	case n <= 0xFFFF:
-		w.WriteByte(126)
-		binary.Write(w, binary.BigEndian, uint16(n))
+		_ = w.WriteByte(126)
+		_ = binary.Write(w, binary.BigEndian, uint16(n))
 	default:
-		w.WriteByte(127)
-		binary.Write(w, binary.BigEndian, uint64(n))
+		_ = w.WriteByte(127)
+		_ = binary.Write(w, binary.BigEndian, uint64(n))
 	}
-	w.Write(b)
+	_, _ = w.Write(b)
 }
 
 func hasCyrillic(s string) bool {
@@ -242,13 +251,13 @@ func WAV(rate, n int) []byte {
 	var b bytes.Buffer
 	data := n * 2
 	b.WriteString("RIFF")
-	binary.Write(&b, binary.LittleEndian, uint32(36+data))
+	_ = binary.Write(&b, binary.LittleEndian, uint32(36+data))
 	b.WriteString("WAVEfmt ")
 	for _, v := range []any{uint32(16), uint16(1), uint16(1), uint32(rate), uint32(rate * 2), uint16(2), uint16(16)} {
-		binary.Write(&b, binary.LittleEndian, v)
+		_ = binary.Write(&b, binary.LittleEndian, v)
 	}
 	b.WriteString("data")
-	binary.Write(&b, binary.LittleEndian, uint32(data))
+	_ = binary.Write(&b, binary.LittleEndian, uint32(data))
 	b.Write(make([]byte, data))
 	return b.Bytes()
 }

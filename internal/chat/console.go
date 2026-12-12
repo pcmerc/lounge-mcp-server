@@ -104,8 +104,8 @@ func (c *ConsoleConfig) Normalize() error {
 
 func (s *Service) ConsoleConfig() ConsoleConfig {
 	var c ConsoleConfig
-	json.Unmarshal([]byte(s.settingValues()[consoleConfigKey]), &c)
-	c.Normalize()
+	_ = json.Unmarshal([]byte(s.settingValues()[consoleConfigKey]), &c)
+	_ = c.Normalize() // checked when it was saved; this fills in defaults
 	return c
 }
 
@@ -240,7 +240,9 @@ func (s *Service) NewConsoleChat(ctx context.Context, user Participant, backend,
 	}
 	c := ConsoleChat{ID: conv.ID, Owner: user.ID, Backend: backend, Model: model, CreatedAt: time.Now().UTC()}
 	if err := s.putConsoleChat(ctx, c); err != nil {
-		s.DeleteConversation(ctx, conv.ID)
+		if derr := s.DeleteConversation(ctx, conv.ID); derr != nil {
+			s.log.Printf("console: removing half-made chat %s: %v", conv.ID, derr)
+		}
 		return Conversation{}, ConsoleChat{}, err
 	}
 	return conv, c, nil

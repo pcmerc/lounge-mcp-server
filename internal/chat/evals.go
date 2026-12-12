@@ -27,6 +27,7 @@ import (
 	"fmt"
 	"regexp"
 	"sort"
+	"strconv"
 	"strings"
 	"sync"
 	"time"
@@ -469,8 +470,11 @@ func (s *Service) evalCheck(ctx context.Context, judge Bot, prompt, reply string
 		}
 		cr.Pass = re.MatchString(reply) == (k.Kind == "regex")
 	case "max_words":
-		var w int
-		fmt.Sscan(k.Value, &w)
+		w, err := strconv.Atoi(strings.TrimSpace(k.Value))
+		if err != nil {
+			cr.Note = "not a whole number"
+			return cr
+		}
 		n := len(strings.Fields(reply))
 		cr.Pass = n <= w
 		cr.Note = fmt.Sprintf("%d words", n)

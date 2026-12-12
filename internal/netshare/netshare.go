@@ -209,7 +209,7 @@ func openSMB(ctx context.Context, c Config, root string) (FS, error) {
 	}
 	share, err := session.WithContext(ctx).Mount(c.Share)
 	if err != nil {
-		session.Logoff()
+		_ = session.Logoff()
 		conn.Close()
 		return nil, fmt.Errorf("couldn't open the share %q: %w", c.Share, err)
 	}
@@ -305,9 +305,11 @@ func (f *smbFS) Mkdir(ctx context.Context, p string) (err error) {
 }
 
 func (f *smbFS) Close() error {
-	defer func() { recover() }()
-	f.share.Umount()
-	f.session.Logoff()
+	// Signing off is a courtesy: closing the connection is what counts, and a
+	// broken session can panic on the way out.
+	defer func() { _ = recover() }()
+	_ = f.share.Umount()
+	_ = f.session.Logoff()
 	return f.conn.Close()
 }
 
@@ -455,8 +457,8 @@ func (f *nfsFS) Mkdir(ctx context.Context, p string) (err error) {
 }
 
 func (f *nfsFS) Close() error {
-	defer func() { recover() }()
+	defer func() { _ = recover() }() // a broken mount can panic on the way out
 	f.target.Close()
-	f.mount.Unmount()
+	_ = f.mount.Unmount() // a courtesy: closing is what counts
 	return f.mount.Close()
 }

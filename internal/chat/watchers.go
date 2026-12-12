@@ -276,7 +276,7 @@ func (s *Service) RunDueWatches(ctx context.Context, now time.Time) {
 			}
 			cctx, cancel := context.WithTimeout(ctx, 5*time.Minute)
 			defer cancel()
-			s.CheckWatch(cctx, w.ID)
+			_ = s.CheckWatch(cctx, w.ID) // a failure is kept on the watch and shown under Feeds
 		}(w)
 	}
 }

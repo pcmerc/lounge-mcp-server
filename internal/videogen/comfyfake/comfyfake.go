@@ -89,7 +89,7 @@ func (s *Server) handle(w http.ResponseWriter, r *http.Request) {
 	}
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	reply := func(v any) { w.Header().Set("Content-Type", "application/json"); json.NewEncoder(w).Encode(v) }
+	reply := func(v any) { w.Header().Set("Content-Type", "application/json"); _ = json.NewEncoder(w).Encode(v) }
 	switch {
 	case r.URL.Path == "/system_stats":
 		reply(map[string]any{"system": map[string]any{"comfyui_version": "0.3.60"},
@@ -130,14 +130,20 @@ func (s *Server) handle(w http.ResponseWriter, r *http.Request) {
 			http.Error(w, "no image", 400)
 			return
 		}
-		io.Copy(io.Discard, f)
+		if _, err := io.Copy(io.Discard, f); err != nil {
+			http.Error(w, "couldn't read the image", 400)
+			return
+		}
 		s.Uploads = append(s.Uploads, h.Filename)
 		reply(map[string]any{"name": h.Filename, "subfolder": "", "type": "input"})
 	case r.URL.Path == "/prompt" && r.Method == http.MethodPost:
 		var body struct {
 			Prompt map[string]map[string]any `json:"prompt"`
 		}
-		json.NewDecoder(r.Body).Decode(&body)
+		if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+			http.Error(w, "bad JSON: "+err.Error(), http.StatusBadRequest)
+			return
+		}
 		raw := map[string]any{}
 		for k, v := range body.Prompt {
 			raw[k] = v
@@ -204,7 +210,10 @@ func (s *Server) handle(w http.ResponseWriter, r *http.Request) {
 		var body struct {
 			Delete []string `json:"delete"`
 		}
-		json.NewDecoder(r.Body).Decode(&body)
+		if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+			http.Error(w, "bad JSON: "+err.Error(), http.StatusBadRequest)
+			return
+		}
 		s.Deleted = append(s.Deleted, body.Delete...)
 		reply(map[string]any{})
 	case r.URL.Path == "/queue" && r.Method == http.MethodGet:
@@ -219,7 +228,10 @@ func (s *Server) handle(w http.ResponseWriter, r *http.Request) {
 		var body struct {
 			Delete []string `json:"delete"`
 		}
-		json.NewDecoder(r.Body).Decode(&body)
+		if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+			http.Error(w, "bad JSON: "+err.Error(), http.StatusBadRequest)
+			return
+		}
 		s.Canceled = append(s.Canceled, body.Delete...)
 		reply(map[string]any{})
 	case r.URL.Path == "/interrupt", r.URL.Path == "/free":
@@ -233,7 +245,7 @@ func (s *Server) handle(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		w.Header().Set("Content-Type", "video/mp4")
-		w.Write(Clip)
+		_, _ = w.Write(Clip)
 	default:
 		http.NotFound(w, r)
 	}

@@ -60,7 +60,7 @@ func (c *Client) speakVibeVoice(ctx context.Context, speaker, text string) ([]by
 		return nil, fmt.Errorf("can't reach %s: %w", c.cfg.Name, err)
 	}
 	defer ws.Close()
-	stop := context.AfterFunc(ctx, func() { ws.Conn.SetDeadline(time.Now()) })
+	stop := context.AfterFunc(ctx, func() { _ = ws.Conn.SetDeadline(time.Now()) }) // ends a blocked read
 	defer stop()
 
 	var pcm bytes.Buffer
@@ -126,7 +126,7 @@ func (c *Client) vibeVoiceEvent(msg []byte) (bool, error) {
 				Message string `json:"message"`
 				Error   string `json:"error"`
 			}
-			json.Unmarshal(e.Data, &d)
+			_ = json.Unmarshal(e.Data, &d) // unreadable: the event's name is used
 			why = d.Message + d.Error
 		}
 		if why == "" {
@@ -158,13 +158,13 @@ func clipText(s string, n int) string {
 func pcmWAV(pcm []byte, rate int) []byte {
 	var b bytes.Buffer
 	b.WriteString("RIFF")
-	binary.Write(&b, binary.LittleEndian, uint32(36+len(pcm)))
+	_ = binary.Write(&b, binary.LittleEndian, uint32(36+len(pcm)))
 	b.WriteString("WAVEfmt ")
 	for _, v := range []any{uint32(16), uint16(1), uint16(1), uint32(rate), uint32(rate * 2), uint16(2), uint16(16)} {
-		binary.Write(&b, binary.LittleEndian, v)
+		_ = binary.Write(&b, binary.LittleEndian, v)
 	}
 	b.WriteString("data")
-	binary.Write(&b, binary.LittleEndian, uint32(len(pcm)))
+	_ = binary.Write(&b, binary.LittleEndian, uint32(len(pcm)))
 	b.Write(pcm)
 	return b.Bytes()
 }

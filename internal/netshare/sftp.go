@@ -147,7 +147,7 @@ func openSFTP(ctx context.Context, c Config, root string) (fs FS, err error) {
 	}
 	// The handshake and every request after it end with ctx.
 	stop := context.AfterFunc(ctx, func() { raw.Close() })
-	raw.SetDeadline(time.Now().Add(30 * time.Second))
+	_ = raw.SetDeadline(time.Now().Add(30 * time.Second)) // fails only on a closed connection, which the handshake reports
 	sc, chans, reqs, err := ssh.NewClientConn(raw, addr, cfg)
 	if err != nil {
 		stop()
@@ -161,7 +161,7 @@ func openSFTP(ctx context.Context, c Config, root string) (fs FS, err error) {
 		}
 		return nil, fmt.Errorf("couldn't connect over SSH: %w", err)
 	}
-	raw.SetDeadline(time.Time{})
+	_ = raw.SetDeadline(time.Time{}) // as above
 	client := ssh.NewClient(sc, chans, reqs)
 	f := &sftpFS{conn: client}
 	fail := func(e error) (FS, error) { f.Close(); stop(); return nil, e }
@@ -434,7 +434,7 @@ func (f *sftpFS) List(ctx context.Context, dir string) (out []Entry, err error) 
 	if err != nil {
 		return nil, err
 	}
-	defer f.closeHandle(ctx, h)
+	defer func() { _ = f.closeHandle(ctx, h) }() // only read from
 	for len(out) < MaxList {
 		typ, r, err := f.call(ctx, fxReaddir, buf(nil).str(h))
 		if isEOF(err) {
@@ -491,7 +491,7 @@ func (f *sftpFS) Read(ctx context.Context, p string, max int64) (data []byte, er
 	if err != nil {
 		return nil, err
 	}
-	defer f.closeHandle(ctx, h)
+	defer func() { _ = f.closeHandle(ctx, h) }() // only read from
 	var off uint64
 	for {
 		typ, r, err := f.call(ctx, fxRead, buf(nil).str(h).u64(off).u32(chunk))
@@ -532,7 +532,7 @@ func (f *sftpFS) Write(ctx context.Context, p string, data []byte) (err error) {
 	for off := 0; off < len(data); off += chunk {
 		end := min(off+chunk, len(data))
 		if _, _, err := f.call(ctx, fxWrite, buf(nil).str(h).u64(uint64(off)).str(string(data[off:end]))); err != nil {
-			f.closeHandle(ctx, h)
+			_ = f.closeHandle(ctx, h) // the write's error is the one to report
 			return err
 		}
 	}

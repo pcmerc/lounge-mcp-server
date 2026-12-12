@@ -53,7 +53,10 @@ func (s *Server) handle(w http.ResponseWriter, r *http.Request) {
 	switch r.URL.Path {
 	case "/sdapi/v1/txt2img":
 		var body map[string]any
-		json.NewDecoder(r.Body).Decode(&body)
+		if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+			http.Error(w, "bad JSON: "+err.Error(), http.StatusBadRequest)
+			return
+		}
 		s.mu.Lock()
 		s.requests = append(s.requests, body)
 		fail := s.Fail
@@ -87,7 +90,7 @@ func (s *Server) handle(w http.ResponseWriter, r *http.Request) {
 		}
 		info, _ := json.Marshal(map[string]any{"seed": int64(seed), "subseed": int64(sub), "subseed_strength": body["subseed_strength"],
 			"steps": steps, "cfg_scale": cfg, "sampler_name": sampler, "sd_model_name": "dreamshaper_8", "extra_generation_params": extra})
-		json.NewEncoder(w).Encode(map[string]any{
+		_ = json.NewEncoder(w).Encode(map[string]any{
 			"images": []string{base64.StdEncoding.EncodeToString(PNG(int(wd)/8, int(ht)/8))},
 			"info":   string(info),
 		})
@@ -98,7 +101,7 @@ func (s *Server) handle(w http.ResponseWriter, r *http.Request) {
 			list = append(list, map[string]string{"title": s.NewModel, "model_name": s.NewModel})
 		}
 		s.mu.Unlock()
-		json.NewEncoder(w).Encode(list)
+		_ = json.NewEncoder(w).Encode(list)
 	case "/sdapi/v1/refresh-checkpoints":
 		if r.Method != http.MethodPost {
 			w.WriteHeader(http.StatusMethodNotAllowed)
@@ -107,19 +110,19 @@ func (s *Server) handle(w http.ResponseWriter, r *http.Request) {
 		s.mu.Lock()
 		s.refreshed = true
 		s.mu.Unlock()
-		w.Write([]byte("null"))
+		_, _ = w.Write([]byte("null"))
 	case "/sdapi/v1/options":
-		w.Write([]byte(`{"sd_model_checkpoint":"dreamshaper_8.safetensors [879db523c3]"}`))
+		_, _ = w.Write([]byte(`{"sd_model_checkpoint":"dreamshaper_8.safetensors [879db523c3]"}`))
 	case "/sdapi/v1/samplers":
-		w.Write([]byte(`[{"name":"Euler a"},{"name":"DPM++ 2M"}]`))
+		_, _ = w.Write([]byte(`[{"name":"Euler a"},{"name":"DPM++ 2M"}]`))
 	case "/sdapi/v1/schedulers":
-		w.Write([]byte(`[{"name":"automatic","label":"Automatic"},{"name":"karras","label":"Karras"}]`))
+		_, _ = w.Write([]byte(`[{"name":"automatic","label":"Automatic"},{"name":"karras","label":"Karras"}]`))
 	case "/sdapi/v1/latent-upscale-modes":
-		w.Write([]byte(`[{"name":"Latent"}]`))
+		_, _ = w.Write([]byte(`[{"name":"Latent"}]`))
 	case "/sdapi/v1/upscalers":
-		w.Write([]byte(`[{"name":"None"},{"name":"R-ESRGAN 4x+"}]`))
+		_, _ = w.Write([]byte(`[{"name":"None"},{"name":"R-ESRGAN 4x+"}]`))
 	case "/sdapi/v1/sd-vae":
-		w.Write([]byte(`[{"model_name":"sdxl_vae.safetensors"}]`))
+		_, _ = w.Write([]byte(`[{"model_name":"sdxl_vae.safetensors"}]`))
 	default:
 		http.NotFound(w, r)
 	}
@@ -140,6 +143,6 @@ func PNG(w, h int) []byte {
 		}
 	}
 	var buf bytes.Buffer
-	png.Encode(&buf, img)
+	_ = png.Encode(&buf, img) // to memory, and the image is valid
 	return buf.Bytes()
 }

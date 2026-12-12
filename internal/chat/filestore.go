@@ -339,9 +339,10 @@ func writeFileAtomic(path string, v any) error {
 	return nil
 }
 
+// syncDir makes a rename in dir durable where it can; it's best effort.
 func syncDir(dir string) {
 	if d, err := os.Open(dir); err == nil {
-		d.Sync()
+		_ = d.Sync()
 		d.Close()
 	}
 }

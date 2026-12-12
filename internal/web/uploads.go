@@ -43,7 +43,7 @@ func (g *Gateway) handleUpload(w http.ResponseWriter, r *http.Request, me *chat.
 		fail(http.StatusBadRequest, "The upload didn't arrive in one piece. Try again.")
 		return
 	}
-	defer r.MultipartForm.RemoveAll()
+	defer func() { _ = r.MultipartForm.RemoveAll() }()
 
 	convID := r.FormValue("conversation_id")
 	c, e := g.readable(r.Context(), me, convID)

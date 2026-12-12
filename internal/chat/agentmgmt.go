@@ -15,6 +15,7 @@ import (
 	"fmt"
 	"regexp"
 	"sort"
+	"strconv"
 	"strings"
 	"sync"
 	"time"
@@ -534,9 +535,8 @@ func (s *Service) AgentEvents(agent string, before time.Time, limit int) []Agent
 
 // AgentLogDays: how long agents' logs are kept.
 func (s *Service) AgentLogDays() int {
-	n := 0
-	fmt.Sscan(s.settingValues()[agentLogDaysKey], &n)
-	if n <= 0 {
+	n, _ := strconv.Atoi(strings.TrimSpace(s.settingValues()[agentLogDaysKey]))
+	if n <= 0 { // unset or not a number
 		return defaultAgentLogDays
 	}
 	return n

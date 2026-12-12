@@ -70,7 +70,7 @@ func (s *Server) serve() {
 func (s *Server) session(c net.Conn) {
 	defer c.Close()
 	r := bufio.NewReader(c)
-	say := func(line string) { io.WriteString(c, line+"\r\n") }
+	say := func(line string) { _, _ = io.WriteString(c, line+"\r\n") } // a client that left fails the next read
 	say("220 fake ESMTP")
 	var m Message
 	s.mu.Lock()

@@ -223,7 +223,7 @@ func (g *Gateway) handleSkillExport(w http.ResponseWriter, r *http.Request, me *
 	w.Header().Set("Content-Type", "application/zip")
 	w.Header().Set("Content-Disposition", `attachment; filename="`+sk.Name+`.zip"`)
 	w.Header().Set("X-Content-Type-Options", "nosniff")
-	w.Write(chat.SkillZip(sk))
+	_, _ = w.Write(chat.SkillZip(sk))
 }
 
 // listedSkill: a skill for lists, its files' text left out (installed skills

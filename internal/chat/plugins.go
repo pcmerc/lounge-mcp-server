@@ -71,7 +71,7 @@ const (
 
 func (s *Service) PluginConfig() PluginConfig {
 	var c PluginConfig
-	json.Unmarshal([]byte(s.settingValues()[pluginConfigKey]), &c)
+	_ = json.Unmarshal([]byte(s.settingValues()[pluginConfigKey]), &c)
 	if c.UserQuotaMB <= 0 {
 		c.UserQuotaMB = defaultUserQuotaMB
 	}
