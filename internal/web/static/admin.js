@@ -60,11 +60,13 @@ export async function showProviders() {
     const limit = [p.daily_tokens ? `${fmtTokens(used(sc, today))} of ${fmtTokens(p.daily_tokens)} today` : `${fmtTokens(used(sc, today))} today`,
       p.monthly_tokens ? `${fmtTokens(used(sc, month))} of ${fmtTokens(p.monthly_tokens)} this month` : `${fmtTokens(used(sc, month))} this month`];
     const c = cost(sc, month);
+    const mu = month.get(sc);
+    const cached = mu?.input_tokens && mu.cache_read_tokens ? ` · ${Math.round(100 * mu.cache_read_tokens / mu.input_tokens)}% of input from cache` : "";
     const bots = res.bots_per_backend?.[p.name] || 0;
     return h(managed ? "button" : "div", managed ? { class: "pick", type: "button", onclick: () => editProvider(p) } : { class: "pick static" },
       h("span", { class: "room-glyph", style: "background:var(--felt);color:var(--felt-ink)" }, p.cloud ? "☁" : "⌂"),
       h("span", { class: "who" }, h("strong", {}, p.name, " ", h("span", { class: "badge" }, p.label || p.kind), managed ? null : h("span", { class: "badge" }, "set at startup")),
-        h("small", {}, `${bots} bot${bots === 1 ? "" : "s"} · tokens: ${limit.join(", ")}${c ? ` · about $${c.toFixed(2)} this month` : ""}`)));
+        h("small", {}, `${bots} bot${bots === 1 ? "" : "s"} · tokens: ${limit.join(", ")}${c ? ` · about $${c.toFixed(2)} this month` : ""}${cached}`)));
   };
   const clearAll = action("Clear all token counts", async () => {
     if (!confirmInline(clearAll, "Click again: clears every provider's, bot's and person's counts, and restarts all limits")) return;
@@ -213,7 +215,14 @@ export function editProvider(p) {
     timeout: h("input", { type: "number", min: "10", max: "3600", step: "10", value: p.timeout_seconds || "", placeholder: "300 (default)" }),
     concurrent: h("input", { type: "number", min: "1", max: "64", step: "1", value: p.max_concurrent || "", placeholder: "no limit" }),
     ctx: h("input", { type: "number", min: "512", max: "1048576", step: "1024", value: p.context_length || "", placeholder: "the server's own" }),
+    cache: h("select", { id: "prov-cache" },
+      h("option", { value: "" }, "On: kept 5 minutes"),
+      h("option", { value: "long" }, "On: kept 1 hour (Anthropic; writing it costs more)"),
+      h("option", { value: "off" }, "Off")),
+    priceRead: h("input", { type: "number", min: "0", step: "0.001", value: p.price_cache_read || "", placeholder: "the usual share" }),
+    priceWrite: h("input", { type: "number", min: "0", step: "0.01", value: p.price_cache_write || "", placeholder: "the usual share" }),
   };
+  f.cache.value = p.cache || "";
   let models = p.models || [];
   // Default model: a drop-down of every model the server has (refreshed with
   // ↻, and whenever the address or key changes), plus "Other…" to type one.
@@ -242,12 +251,21 @@ export function editProvider(p) {
     h("label", {}, h("span", {}, "Context length ", h("span", { class: "sub" }, "tokens the model works with (num_ctx), e.g. 8192")), f.ctx),
     h("p", { class: "subtle" }, "Ollama loads models with a small window unless told otherwise (often 2048 or 4096 tokens). A bot's instructions, skills and a long conversation " +
       "can be longer than that; Ollama then cuts the start, and the model may answer nothing. More needs more memory (the model reloads with it)."));
+  const cacheRow = h("div", { class: "stack-tight" },
+    h("label", { for: "prov-cache" }, h("span", {}, "Prompt caching ", h("span", { class: "sub" }, "cheaper repeats of the start of a prompt"))), f.cache,
+    h("div", { class: "grid-2" },
+      h("label", {}, h("span", {}, "Price of cached input ", h("span", { class: "sub" }, "$ per million tokens read")), f.priceRead),
+      h("label", {}, h("span", {}, "Price of caching ", h("span", { class: "sub" }, "$ per million tokens written")), f.priceWrite)),
+    h("p", { class: "subtle" }, "The service bills the start of a prompt it saw moments ago at a fraction of the input price (Anthropic: a tenth or less, and 1.25× to write it; OpenAI: half or less). " +
+      "Bots' instructions and tools are cached; a bot can also cache the conversation (its Model settings). Nothing new is sent: the service keeps what it was sent anyway for a few minutes, for this API key only. " +
+      "Encrypted chats are never cached. OpenAI caches on its own either way; Off only stops Lounge from grouping a bot's requests. Leave the prices empty to estimate them from Price in."));
   const keyRow = h("label", {}, "API key", f.key);
   const status = h("div", { class: "subtle probe", role: "status" });
   const applyPreset = (fill) => {
     const x = PROVIDER_PRESETS.find((y) => y.id === preset.value);
     f.kind = x.kind;
     ctxRow.hidden = x.kind !== "ollama";
+    cacheRow.hidden = x.kind !== "anthropic" && x.kind !== "openai";
     help.textContent = x.help;
     keyRow.querySelector("input").placeholder = p.has_api_key ? "unchanged" : x.key ? "" : "only if the server needs one";
     if (fill) {
@@ -272,6 +290,7 @@ export function editProvider(p) {
     price_in: Number(f.priceIn.value) || 0, price_out: Number(f.priceOut.value) || 0,
     timeout_seconds: Number(f.timeout.value) || 0, max_concurrent: Number(f.concurrent.value) || 0,
     context_length: f.kind === "ollama" ? Number(f.ctx.value) || 0 : 0,
+    cache: f.cache.value, price_cache_read: Number(f.priceRead.value) || 0, price_cache_write: Number(f.priceWrite.value) || 0,
   });
   let checking = 0;
   // check asks the server (with the settings on screen) for its models.
@@ -345,7 +364,9 @@ export function editProvider(p) {
         "When a service says it's busy, requests are retried a few times by themselves."),
       h("div", { class: "grid-2" }, h("label", {}, h("span", {}, "Tokens per day ", h("span", { class: "sub" }, "in + out, UTC days")), f.daily), h("label", {}, "Tokens per month", f.monthly)),
       h("div", { class: "grid-2" }, h("label", {}, h("span", {}, "Price in ", h("span", { class: "sub" }, "$ per million input tokens")), f.priceIn), h("label", {}, h("span", {}, "Price out ", h("span", { class: "sub" }, "$ per million output tokens")), f.priceOut)),
-      h("p", { class: "subtle" }, "Prices are only for the estimate on this screen; check the provider's price list. When a limit is reached, its bots say so instead of replying until the day or month turns over.")] },
+      h("p", { class: "subtle" }, "Prices are only for the estimate on this screen; check the provider's price list. When a limit is reached, its bots say so instead of replying until the day or month turns over. " +
+        "Limits count every input token, cached ones included."),
+      cacheRow] },
     ],
   });
   if (!isNew) check({ quiet: true }); // the server's models now, not the ones saved last time

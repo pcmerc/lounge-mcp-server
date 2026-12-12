@@ -3,6 +3,8 @@ package web
 import (
 	"context"
 	"testing"
+
+	"mcpserver/internal/chat"
 )
 
 func TestClearAndPruneUsage(t *testing.T) {
@@ -14,10 +16,10 @@ func TestClearAndPruneUsage(t *testing.T) {
 	ann.must("saveBot", map[string]any{"is_new": true, "bot": map[string]any{"name": "kai", "backend": "echo"}})
 	day, month := "2026-11-06", "2026-11"
 	for _, sc := range []string{"provider:claude", "bot:kai", "bot:ghost", "user:bo", "user:nobody"} {
-		if err := st.AddUsage(ctx, sc, day, 10, 5); err != nil {
+		if err := st.AddUsage(ctx, sc, day, chat.TokenCount{In: 10, Out: 5}); err != nil {
 			t.Fatalf("st.AddUsage: %v", err)
 		}
-		if err := st.AddUsage(ctx, sc, month, 10, 5); err != nil {
+		if err := st.AddUsage(ctx, sc, month, chat.TokenCount{In: 10, Out: 5}); err != nil {
 			t.Fatalf("st.AddUsage: %v", err)
 		}
 	}
@@ -50,7 +52,7 @@ func TestClearAndPruneUsage(t *testing.T) {
 	if _, e := ann.rpc("adminClearUsage", map[string]any{"scope": "everything"}); e == nil {
 		t.Fatal("bad scope accepted")
 	}
-	if err := st.AddUsage(ctx, "provider:x", day, 1, 1); err != nil {
+	if err := st.AddUsage(ctx, "provider:x", day, chat.TokenCount{In: 1, Out: 1}); err != nil {
 		t.Fatalf("st.AddUsage: %v", err)
 	}
 	ann.must("adminClearUsage", map[string]any{"scope": ""})

@@ -93,16 +93,17 @@ func (s *Service) Complete(ctx context.Context, req CompleteRequest) (CompleteRe
 	use := s.pickSkill(ctx, b, cm, history)
 	switch {
 	case webOK && b.webMode() != WebOff && (use.Research || b.webMode() == WebResearch):
-		msgs[0].Content += s.research(ctx, conv, &b, cm, history, use.Research)
+		msgs[sysBackground].Content += s.research(ctx, conv, &b, cm, history, use.Research)
 	default:
-		msgs[0].Content += s.autoWebSearch(ctx, conv, b, cm, history)
+		msgs[sysBackground].Content += s.autoWebSearch(ctx, conv, b, cm, history)
 	}
 	if use.Skill != nil {
-		msgs[0].Content += skillPrompt(use)
+		msgs[sysTurn].Content += skillPrompt(use)
 	}
 	abilities := s.abilitiesNote(ctx, b, nil, webOK, s.botSkills(b))
 	msgs[0].Content += abilities
 	leak := newSetupLeak(s.setupParts(ctx, conv, b, abilities)...)
+	msgs, _ = s.cacheLayout(conv, b, msgs) // promptcache.go
 
 	temp := b.Temperature
 	if req.Temperature != nil {
@@ -133,7 +134,7 @@ func (s *Service) Complete(ctx context.Context, req CompleteRequest) (CompleteRe
 	if resp.CutShort() {
 		out.FinishReason = "length"
 	}
-	if turnHadSources(web, msgs[0].Content) {
+	if turnHadSources(web, systemText(msgs)) {
 		var ev strings.Builder
 		for _, m := range msgs {
 			ev.WriteString(m.Content + "\n")

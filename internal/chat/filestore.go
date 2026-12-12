@@ -821,10 +821,10 @@ func (f *FileStore) DeleteRecords(ctx context.Context, kind, prefix string) erro
 	return f.del("recs-", kind, prefix)
 }
 
-func (f *FileStore) AddUsage(ctx context.Context, scope, period string, in, out int) error {
+func (f *FileStore) AddUsage(ctx context.Context, scope, period string, t TokenCount) error {
 	f.mu.Lock()
 	defer f.mu.Unlock()
-	if err := f.MemStore.AddUsage(ctx, scope, period, in, out); err != nil {
+	if err := f.MemStore.AddUsage(ctx, scope, period, t); err != nil {
 		return err
 	}
 	r, _ := f.MemStore.GetUsage(ctx, scope, period)

@@ -417,10 +417,10 @@ func loungeContract(t *testing.T, s Store) {
 		sc := "bot:usage-test-" + fmt.Sprint(time.Now().UnixNano())
 		other := sc + "-other"
 		for _, x := range []string{sc, other} {
-			if err := s.AddUsage(ctx, x, "2026-11-06", 10, 5); err != nil {
+			if err := s.AddUsage(ctx, x, "2026-11-06", TokenCount{In: 10, Out: 5}); err != nil {
 				t.Fatal(err)
 			}
-			if err := s.AddUsage(ctx, x, "2026-11", 10, 5); err != nil {
+			if err := s.AddUsage(ctx, x, "2026-11", TokenCount{In: 10, Out: 5}); err != nil {
 				t.Fatalf("s.AddUsage: %v", err)
 			}
 		}
@@ -436,6 +436,23 @@ func loungeContract(t *testing.T, s Store) {
 		}
 		if u, _ := s.GetUsage(ctx, other, "2026-11"); u.InputTokens != 10 {
 			t.Fatal("deleted the wrong scope")
+		}
+		if err := s.AddUsage(ctx, other, "2026-11", TokenCount{In: 100, Out: 1, CacheRead: 60, CacheWrite: 30}); err != nil {
+			t.Fatal(err)
+		}
+		if err := s.AddUsage(ctx, other, "2026-11", TokenCount{In: 100, CacheRead: 60}); err != nil {
+			t.Fatal(err)
+		}
+		u, _ := s.GetUsage(ctx, other, "2026-11")
+		rows, _ := s.ListUsage(ctx, "2026-11")
+		listed := UsageRow{}
+		for _, r := range rows {
+			if r.Scope == other {
+				listed = r
+			}
+		}
+		if u.InputTokens != 210 || u.CacheReadTokens != 120 || u.CacheWriteTokens != 30 || u.Calls != 3 || listed != u {
+			t.Fatalf("cache counts: %+v listed %+v", u, listed)
 		}
 		if err := s.DeleteUsage(ctx, other); err != nil {
 			t.Fatalf("s.DeleteUsage: %v", err)

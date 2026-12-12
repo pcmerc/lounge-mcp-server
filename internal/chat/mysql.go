@@ -148,6 +148,8 @@ var chatSchema = []string{
 		input_tokens  BIGINT       NOT NULL DEFAULT 0,
 		output_tokens BIGINT       NOT NULL DEFAULT 0,
 		calls         BIGINT       NOT NULL DEFAULT 0,
+		cache_read_tokens  BIGINT  NOT NULL DEFAULT 0,
+		cache_write_tokens BIGINT  NOT NULL DEFAULT 0,
 		PRIMARY KEY (scope, period),
 		KEY idx_chat_usage_period (period)
 	) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`,
@@ -184,6 +186,8 @@ var chatUpgrades = []string{
 	`ALTER TABLE chat_conversations ADD COLUMN archived_at DATETIME(6) NULL`,
 	`ALTER TABLE chat_conversations ADD COLUMN archived_by VARCHAR(191) NOT NULL DEFAULT ''`,
 	`ALTER TABLE chat_users ADD COLUMN email VARCHAR(254) NULL`,
+	`ALTER TABLE chat_usage ADD COLUMN cache_read_tokens BIGINT NOT NULL DEFAULT 0`,
+	`ALTER TABLE chat_usage ADD COLUMN cache_write_tokens BIGINT NOT NULL DEFAULT 0`,
 	`ALTER TABLE chat_users ADD COLUMN email_verified TINYINT(1) NOT NULL DEFAULT 0`,
 	`ALTER TABLE chat_users ADD UNIQUE KEY uq_chat_users_email (email)`,
 }
@@ -726,18 +730,20 @@ func (s *MySQLStore) DeleteUser(ctx context.Context, id string) error {
 	return tx.Commit()
 }
 
-func (s *MySQLStore) AddUsage(ctx context.Context, scope, period string, in, out int) error {
+func (s *MySQLStore) AddUsage(ctx context.Context, scope, period string, t TokenCount) error {
 	_, err := s.db.ExecContext(ctx,
-		`INSERT INTO chat_usage (scope, period, input_tokens, output_tokens, calls) VALUES (?, ?, ?, ?, 1)
+		`INSERT INTO chat_usage (scope, period, input_tokens, output_tokens, calls, cache_read_tokens, cache_write_tokens) VALUES (?, ?, ?, ?, 1, ?, ?)
 		 ON DUPLICATE KEY UPDATE input_tokens = input_tokens + VALUES(input_tokens),
-		   output_tokens = output_tokens + VALUES(output_tokens), calls = calls + 1`, scope, period, in, out)
+		   output_tokens = output_tokens + VALUES(output_tokens), calls = calls + 1,
+		   cache_read_tokens = cache_read_tokens + VALUES(cache_read_tokens),
+		   cache_write_tokens = cache_write_tokens + VALUES(cache_write_tokens)`, scope, period, t.In, t.Out, t.CacheRead, t.CacheWrite)
 	return err
 }
 
 func (s *MySQLStore) GetUsage(ctx context.Context, scope, period string) (UsageRow, error) {
 	r := UsageRow{Scope: scope, Period: period}
-	err := s.db.QueryRowContext(ctx, `SELECT input_tokens, output_tokens, calls FROM chat_usage WHERE scope = ? AND period = ?`, scope, period).
-		Scan(&r.InputTokens, &r.OutputTokens, &r.Calls)
+	err := s.db.QueryRowContext(ctx, `SELECT input_tokens, output_tokens, calls, cache_read_tokens, cache_write_tokens FROM chat_usage WHERE scope = ? AND period = ?`, scope, period).
+		Scan(&r.InputTokens, &r.OutputTokens, &r.Calls, &r.CacheReadTokens, &r.CacheWriteTokens)
 	if errors.Is(err, sql.ErrNoRows) {
 		return r, nil
 	}
@@ -745,7 +751,7 @@ func (s *MySQLStore) GetUsage(ctx context.Context, scope, period string) (UsageR
 }
 
 func (s *MySQLStore) ListUsage(ctx context.Context, period string) ([]UsageRow, error) {
-	rows, err := s.db.QueryContext(ctx, `SELECT scope, period, input_tokens, output_tokens, calls FROM chat_usage WHERE period = ? ORDER BY scope`, period)
+	rows, err := s.db.QueryContext(ctx, `SELECT scope, period, input_tokens, output_tokens, calls, cache_read_tokens, cache_write_tokens FROM chat_usage WHERE period = ? ORDER BY scope`, period)
 	if err != nil {
 		return nil, err
 	}
@@ -753,7 +759,7 @@ func (s *MySQLStore) ListUsage(ctx context.Context, period string) ([]UsageRow, 
 	out := []UsageRow{}
 	for rows.Next() {
 		var r UsageRow
-		if err := rows.Scan(&r.Scope, &r.Period, &r.InputTokens, &r.OutputTokens, &r.Calls); err != nil {
+		if err := rows.Scan(&r.Scope, &r.Period, &r.InputTokens, &r.OutputTokens, &r.Calls, &r.CacheReadTokens, &r.CacheWriteTokens); err != nil {
 			return nil, err
 		}
 		out = append(out, r)

@@ -630,6 +630,10 @@ export function editBot(bot) {
     model: h("input", { value: b.model || "", name: "bot-model", list: "bot-models", spellcheck: "false" }),
     temp: h("input", { type: "number", min: "0", max: "2", step: "0.1", value: b.temperature ?? "", placeholder: "default" }),
     history: h("input", { type: "number", min: "1", max: "500", value: b.history_limit || 30 }),
+    cache: h("select", {},
+      h("option", { value: "", selected: !b.prompt_cache }, "Instructions and tools"),
+      h("option", { value: "latest", selected: b.prompt_cache === "latest" }, "Instructions, tools and the conversation"),
+      h("option", { value: "off", selected: b.prompt_cache === "off" }, "Nothing")),
     recall: h("input", { type: "number", min: "0", max: "50", value: b.recall || 0 }),
     scope: h("select", {}, h("option", { value: "conversation", selected: b.recall_scope !== "user" }, "This conversation"), h("option", { value: "user", selected: b.recall_scope === "user" }, "All of the person's conversations")),
   };
@@ -682,6 +686,9 @@ export function editBot(bot) {
         modelList, cloudNote, techf.el,
         h("div", { class: "grid-2" }, h("label", {}, "Temperature", f.temp), h("label", {}, "Messages of context", f.history)),
         h("div", { class: "grid-2" }, h("label", {}, "Recall older messages", f.recall), h("label", {}, "Recall from", f.scope)),
+        h("label", {}, h("span", {}, "Prompt caching ", h("span", { class: "sub" }, "what a cloud provider may bill at its cheaper cached price")), f.cache),
+        h("p", { class: "subtle" }, "With the conversation cached, background for each reply (recalled messages, web results, files) goes after the conversation, as a note in the newest message, " +
+          "instead of with the instructions. That saves the most, but the model may weigh it a little differently. Only for providers with prompt caching on; never for encrypted chats."),
         backups.el],
       summary: () => f.model.value.trim() || f.backend.value },
     { id: "voice", label: "Voice", els: voice.el },
@@ -719,7 +726,7 @@ export function editBot(bot) {
       bot: {
         name: f.name.value.trim(), display_name: f.display.value.trim(), ...prof.read(), ...voice.read(),
         system_prompt: f.system.value.trim(), backend: f.backend.value, model: f.model.value.trim(),
-        temperature: temp, history_limit: Number(f.history.value) || 30, recall: Number(f.recall.value) || 0,
+        temperature: temp, history_limit: Number(f.history.value) || 30, recall: Number(f.recall.value) || 0, prompt_cache: f.cache.value,
         recall_scope: f.scope.value, tools: toolBoxes.map((l) => l.querySelector("input")).filter((x) => x.checked).map((x) => x.value),
         // keep fields the form doesn't show
         max_tokens: b.max_tokens, max_tool_rounds: b.max_tool_rounds,

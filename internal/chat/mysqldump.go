@@ -80,9 +80,9 @@ func (s *MySQLStore) Dump(ctx context.Context) (*Dump, error) {
 	}); err != nil {
 		return nil, fmt.Errorf("tokens: %w", err)
 	}
-	if err := each(`SELECT scope, period, input_tokens, output_tokens, calls FROM chat_usage`, func(r scanner) error {
+	if err := each(`SELECT scope, period, input_tokens, output_tokens, calls, cache_read_tokens, cache_write_tokens FROM chat_usage`, func(r scanner) error {
 		var u UsageRow
-		if err := r.Scan(&u.Scope, &u.Period, &u.InputTokens, &u.OutputTokens, &u.Calls); err != nil {
+		if err := r.Scan(&u.Scope, &u.Period, &u.InputTokens, &u.OutputTokens, &u.Calls, &u.CacheReadTokens, &u.CacheWriteTokens); err != nil {
 			return err
 		}
 		d.Usage = append(d.Usage, u)
@@ -245,8 +245,8 @@ func (s *MySQLStore) Load(ctx context.Context, d *Dump, replace bool) error {
 		}
 	}
 	for _, u := range d.Usage {
-		if err := exec("usage", `INSERT INTO chat_usage (scope, period, input_tokens, output_tokens, calls) VALUES (?, ?, ?, ?, ?)`,
-			u.Scope, u.Period, u.InputTokens, u.OutputTokens, u.Calls); err != nil {
+		if err := exec("usage", `INSERT INTO chat_usage (scope, period, input_tokens, output_tokens, calls, cache_read_tokens, cache_write_tokens) VALUES (?, ?, ?, ?, ?, ?, ?)`,
+			u.Scope, u.Period, u.InputTokens, u.OutputTokens, u.Calls, u.CacheReadTokens, u.CacheWriteTokens); err != nil {
 			return err
 		}
 	}

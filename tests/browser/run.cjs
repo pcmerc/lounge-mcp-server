@@ -2443,6 +2443,40 @@ test("monitoring", async ({ ann }, server) => {
   await ann.keyboard.press("Escape");
 });
 
+test("prompt caching settings", async ({ ann }, server) => {
+  const prov = "cachy" + RUN.toString(36).slice(-4);
+  const bot = "cacher" + RUN;
+  await ann.goto(server.url); await ann.waitForSelector("#app:not([hidden])");
+  check(!(await ann.api("adminSaveProvider", { name: prov, kind: "anthropic", api_key: "k", base_url: "http://127.0.0.1:9", cloud: true, cache: "long" })).error, "adminSaveProvider");
+  check(!(await ann.api("saveBot", { is_new: true, bot: { name: bot, backend: "echo" } })).error, "saveBot");
+  await ann.reload(); await ann.waitForSelector("#app:not([hidden])");
+  // The provider editor shows the setting, and saves a change to it.
+  await adminClick(ann, "#btn-providers");
+  await ann.click(`#dialog button.pick:has-text("${prov}")`);
+  await ann.click('#dialog .sect-tab:has-text("Limits")');
+  check(await ann.locator("#prov-cache").isVisible(), "no prompt caching on an Anthropic provider");
+  check(await ann.inputValue("#prov-cache") === "long", "the saved setting isn't shown");
+  await ann.selectOption("#prov-cache", "off");
+  await ann.fill('#dialog label:has-text("Price of cached input") input', "0.3");
+  await ann.click('#dialog button.btn-primary:has-text("Save")');
+  await ann.waitForSelector('#dialog h2:has-text("Model providers")');
+  const saved = (await ann.api("adminProviders")).result.providers.find((x) => x.name === prov);
+  check(saved.cache === "off" && saved.price_cache_read === 0.3, "provider not saved: " + JSON.stringify(saved));
+  // The bot editor: where the background goes.
+  await ann.click("#dialog-close");
+  await ann.click("#btn-bots");
+  await ann.click(`#dialog button:has-text("${bot}")`);
+  await ann.click('#dialog button:has-text("Edit bot")');
+  await ann.click('#dialog .sect-tab:has-text("Model")');
+  await ann.selectOption('#sect-model label:has-text("Prompt caching") select', "latest");
+  await ann.click('#dialog button:has-text("Save bot")');
+  await ann.waitForFunction(() => !document.querySelector("#sect-model"));
+  const b = (await ann.api("listBots")).result.bots.find((x) => x.name === bot);
+  check(b?.prompt_cache === "latest", "bot not saved: " + JSON.stringify(b));
+  await ann.api("deleteBot", { name: bot });
+  await ann.api("adminDeleteProvider", { name: prov });
+});
+
 test("bot evaluations", async ({ ann }, server) => {
   await ann.goto(server.url); await ann.waitForSelector("#app:not([hidden])");
   await ann.api("saveBot", { is_new: true, bot: { name: "parrot" + RUN, backend: "echo" } });

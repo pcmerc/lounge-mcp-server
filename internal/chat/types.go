@@ -221,6 +221,10 @@ type Bot struct {
 	Tools []string `json:"tools,omitempty"`
 	// HistoryLimit is how many recent messages are sent as context (default 30).
 	HistoryLimit int `json:"history_limit,omitempty"`
+	// PromptCache: where the background for a reply goes, for providers
+	// that cache prompts: "" with the instructions, "latest" in the newest
+	// message (caches the conversation too), "off" (promptcache.go).
+	PromptCache string `json:"prompt_cache,omitempty"`
 	// Recall adds up to this many older, relevant messages to the context.
 	Recall int `json:"recall,omitempty"`
 	// RecallScope: "conversation" (default) or "user" (all of the speaking
@@ -351,6 +355,11 @@ func (b *Bot) validateShape() error {
 	}
 	if b.HistoryLimit < 0 || b.Recall < 0 || b.MaxToolRounds < 0 || b.MaxTokens < 0 {
 		return inputErr("bot %s: limits must not be negative", b.Name)
+	}
+	switch b.PromptCache {
+	case PromptCacheSystem, PromptCacheLatest, PromptCacheOff:
+	default:
+		return inputErr("bot %s: prompt caching must be \"\", latest or off", b.Name)
 	}
 	if len(b.DisplayName) > 80 {
 		return inputErr("bot %s: display name must be at most 80 characters", b.Name)
@@ -591,7 +600,7 @@ type Store interface {
 
 	// Token usage, added up per scope ("provider:claude", "bot:kai",
 	// "user:ann") and period ("2026-10-27" for a day, "2026-10" for a month).
-	AddUsage(ctx context.Context, scope, period string, in, out int) error
+	AddUsage(ctx context.Context, scope, period string, t TokenCount) error
 	GetUsage(ctx context.Context, scope, period string) (UsageRow, error) // zero row if none
 	ListUsage(ctx context.Context, period string) ([]UsageRow, error)
 	// DeleteUsage removes a scope's counts for every period ("" = everything).
@@ -670,4 +679,13 @@ type UsageRow struct {
 	InputTokens  int64  `json:"input_tokens"`
 	OutputTokens int64  `json:"output_tokens"`
 	Calls        int64  `json:"calls"`
+	// The parts of InputTokens read from and written to a provider's
+	// prompt cache (promptcache.go).
+	CacheReadTokens  int64 `json:"cache_read_tokens,omitempty"`
+	CacheWriteTokens int64 `json:"cache_write_tokens,omitempty"`
+}
+
+// TokenCount is one call's tokens, as usage adds them up.
+type TokenCount struct {
+	In, Out, CacheRead, CacheWrite int
 }
