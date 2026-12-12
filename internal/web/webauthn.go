@@ -13,7 +13,6 @@ package web
 
 import (
 	"crypto"
-	"crypto/ecdh"
 	"crypto/ecdsa"
 	"crypto/ed25519"
 	"crypto/elliptic"
@@ -241,11 +240,11 @@ func parseCOSEKey(b []byte) (crypto.PublicKey, int, error) {
 		if crv != 1 || len(x) != 32 || len(y) != 32 {
 			return nil, 0, errors.New("unsupported EC key")
 		}
-		pt := append(append([]byte{4}, x...), y...)
-		if _, err := ecdh.P256().NewPublicKey(pt); err != nil { // on the curve
+		pub, err := ecdsa.ParseUncompressedPublicKey(elliptic.P256(), append(append([]byte{4}, x...), y...)) // on the curve
+		if err != nil {
 			return nil, 0, errors.New("invalid EC key")
 		}
-		return &ecdsa.PublicKey{Curve: elliptic.P256(), X: new(big.Int).SetBytes(x), Y: new(big.Int).SetBytes(y)}, coseES256, nil
+		return pub, coseES256, nil
 	case kty == 1 && alg == coseEdDSA: // OKP, Ed25519
 		crv, _ := intOf(m[int64(-1)])
 		x, _ := m[int64(-2)].([]byte)

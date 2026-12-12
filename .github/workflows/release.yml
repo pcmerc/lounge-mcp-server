@@ -137,6 +137,11 @@ jobs:
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
           push: true
+          # Every release starts from the newest alpine:3.x and installs
+          # its packages afresh, so their security fixes get in; only the
+          # Go build comes from the cache.
+          pull: true
+          no-cache-filters: runtime
           cache-from: type=gha
           cache-to: type=gha,mode=max
 

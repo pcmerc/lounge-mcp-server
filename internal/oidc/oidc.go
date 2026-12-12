@@ -23,7 +23,6 @@ import (
 	"bytes"
 	"context"
 	"crypto"
-	"crypto/ecdh"
 	"crypto/ecdsa"
 	"crypto/elliptic"
 	"crypto/rand"
@@ -576,11 +575,11 @@ func (p *Provider) fetchKeys(ctx context.Context) error {
 			if err1 != nil || err2 != nil || len(x) != 32 || len(y) != 32 {
 				continue
 			}
-			// crypto/ecdh checks the point is on the curve.
-			if _, err := ecdh.P256().NewPublicKey(append(append([]byte{4}, x...), y...)); err != nil {
+			// It checks the point is on the curve.
+			pub, err := ecdsa.ParseUncompressedPublicKey(elliptic.P256(), append(append([]byte{4}, x...), y...))
+			if err != nil {
 				continue
 			}
-			pub := &ecdsa.PublicKey{Curve: elliptic.P256(), X: new(big.Int).SetBytes(x), Y: new(big.Int).SetBytes(y)}
 			keys[k.Kid] = pub
 		}
 	}

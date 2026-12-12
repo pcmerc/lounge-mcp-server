@@ -1,6 +1,6 @@
 # Third-party code
 
-Copied here (unchanged except for import paths, removed tests and a generator, keyed fields in one struct literal so go vet passes, and, in nfs/rpc, time limits on connecting and on each reply, a 64 MB cap on a reply and a hook to refuse addresses; in nfs, "host:port" dials one port directly (no portmapper) and addresses are joined so IPv6 works; in xdr2 and nfs/xdr, lengths longer than the rest of a reply are refused before allocating; in smb2, a malformed packet ends the connection (recovered panic, length checks) instead of crashing the program; each change is marked "Lounge") so the
+Copied here (unchanged except for import paths, removed tests and a generator, keyed fields in one struct literal so go vet passes, and, in nfs/rpc, time limits on connecting and on each reply, a 64 MB cap on a reply and a hook to refuse addresses, and two debug messages given their missing argument; in nfs, "host:port" dials one port directly (no portmapper) and addresses are joined so IPv6 works; in xdr2 and nfs/xdr, lengths longer than the rest of a reply are refused before allocating; in smb2, a malformed packet ends the connection (recovered panic, length checks) instead of crashing the program; each change is marked "Lounge") so the
 Lounge builds with no downloads beyond its own module. Each folder keeps its
 license.
 

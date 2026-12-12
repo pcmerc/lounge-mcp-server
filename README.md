@@ -17,7 +17,7 @@ MCP clients can connect to it over stdio.
 
 The only dependency is the MySQL driver (`go-sql-driver/mysql`), used only when
 a MySQL DSN is configured. The web UI is plain HTML/CSS/JS embedded in the
-binary, with its fonts bundled, so there's no build step and no CDN. Go 1.24+.
+binary, with its fonts bundled, so there's no build step and no CDN. Go 1.27+.
 
 ## Quick start
 

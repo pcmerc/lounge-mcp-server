@@ -1,0 +1,27 @@
+# Weekly pull requests for out-of-date dependencies: Go modules, the
+# Dockerfile's and docker-compose.yml's images, and GitHub Actions. Each
+# one runs the usual checks; merging one makes a release like any other.
+version: 2
+updates:
+  - package-ecosystem: gomod
+    directory: /
+    schedule:
+      interval: weekly
+
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly
+
+  - package-ecosystem: docker-compose
+    directory: /
+    schedule:
+      interval: weekly
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ['*']
