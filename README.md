@@ -52,6 +52,7 @@ Default is `claude` if its key is set, else `openai`, else `echo`. Override with
 | Flag | Default | |
 |---|---|---|
 | `-mode` | `stdio` | `stdio` or `http` |
+| `-version` | — | Print the version and exit (see [Versions](#versions)) |
 | `-addr` | `127.0.0.1:8080` | HTTP listen address |
 | `-prompts` | `prompts` | Template directory; falls back to the built-in prompts if missing |
 | `-tools` | — | JSON file of allowlisted shell tools (see `examples/tools.json`) |
@@ -106,6 +107,29 @@ between servers). If the file can't be written, the key is derived from the
 secret key, as before, and the log says so.
 `MCP_SECRET_KEY` (32+ characters) encrypts saved API keys and passwords
 instead of `-secret-key-file`. See [Security](#security) for what to keep safe.
+
+## Versions
+
+Every merge to `main` is a release: the [release workflow](.github/workflows/release.yml)
+tags it `vX.Y.Z` and publishes a GitHub release listing the pull requests in
+it. That's the next patch version, unless the pull request has the label
+`release:minor` or `release:major`.
+
+The server takes its version from those tags when it's built, so nothing is
+edited by hand. `mcp-server -version` prints it, and the admin dashboard and
+the `lounge_build_info` metric show it:
+
+| Built from | Version |
+|---|---|
+| A tagged commit | `0.69.2` |
+| A later commit | `0.69.3-dev+58ce08b` (the next version, and the commit) |
+| Uncommitted changes | `0.69.2+dirty` |
+| No git checkout, or no tags (a shallow clone) | `dev` |
+
+`go build` reads the tags itself. Docker builds do too (`git describe`, so the
+build context includes `.git`). Without a checkout, set the version yourself:
+`docker compose build --build-arg LOUNGE_VERSION=0.70.0`, or
+`go build -ldflags "-X main.versionOverride=0.70.0" ./cmd/mcp-server`.
 
 ## Running with Docker Compose
 

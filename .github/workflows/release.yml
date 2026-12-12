@@ -1,0 +1,70 @@
+name: Release
+
+# Every merge to main gets the next version: a vX.Y.Z tag and a GitHub
+# release with notes listing the pull requests since the last one. The
+# server takes its version from the tag when it's built (see
+# cmd/mcp-server/version.go), so nothing is edited by hand.
+#
+# A patch release by default. Label the pull request "release:minor" or
+# "release:major" to bump more.
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# One at a time, so each counts up from the one before. (If several merges
+# land while one runs, GitHub keeps only the newest waiting: it gets the next
+# number, and the release notes still list every pull request.)
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Tag and release
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write        # the tag and the release
+      pull-requests: read    # the merged pull request's labels
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SHA: ${{ github.sha }}
+      # The version before the first tag: 0.69.1 was set by hand in main.go.
+      FIRST_PREVIOUS: 0.69.1
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0   # all tags, to find the latest version
+
+      - name: Work out the next version
+        id: next
+        run: |
+          tagged=$(git tag --points-at "$SHA" | grep '^v[0-9]' || true)
+          if [ -n "$tagged" ]; then
+            echo "$SHA already has a version: $tagged"
+            exit 0
+          fi
+          last=$(git tag -l 'v[0-9]*.[0-9]*.[0-9]*' --sort=-v:refname | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | head -n1 || true)
+          last=${last:-v$FIRST_PREVIOUS}
+          IFS=. read -r major minor patch <<<"${last#v}"
+          labels=$(gh api "repos/$GITHUB_REPOSITORY/commits/$SHA/pulls" \
+            --jq '[.[] | select(.merged_at != null) | .labels[].name] | join(" ")')
+          case " $labels " in
+            *" release:major "*) major=$((major + 1)); minor=0; patch=0; bump=major ;;
+            *" release:minor "*) minor=$((minor + 1)); patch=0; bump=minor ;;
+            *) patch=$((patch + 1)); bump=patch ;;
+          esac
+          echo "$last → v$major.$minor.$patch ($bump)"
+          echo "version=$major.$minor.$patch" >> "$GITHUB_OUTPUT"
+
+      - name: Tag and publish the release
+        if: steps.next.outputs.version != ''
+        env:
+          VERSION: ${{ steps.next.outputs.version }}
+        run: |
+          gh release create "v$VERSION" --target "$SHA" --title "Lounge $VERSION" --generate-notes
+          echo "Released [v$VERSION]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/tag/v$VERSION)" >> "$GITHUB_STEP_SUMMARY"
