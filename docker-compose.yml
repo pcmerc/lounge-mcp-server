@@ -22,7 +22,9 @@ name: lounge
 
 x-lounge: &lounge
   build: .
-  image: lounge:local
+  # Built here by default. To run a published release instead, set
+  # LOUNGE_IMAGE in .env (see .env.example) and use pull, not --build.
+  image: ${LOUNGE_IMAGE:-lounge:local}
   restart: unless-stopped
   depends_on:
     mysql:
