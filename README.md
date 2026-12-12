@@ -1,4 +1,4 @@
-# go-mcp-server
+# lounge-mcp-server
 
 A dependency-free Go MCP server built from the architecture in Davin Hills'
 [*Building an MCP Server from Scratch*](https://dshills.medium.com/building-an-mcp-server-from-scratch-432f700b5e68):
