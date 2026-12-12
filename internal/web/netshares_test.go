@@ -2,6 +2,7 @@ package web
 
 import (
 	"os"
+	"path/filepath"
 	"strconv"
 	"strings"
 	"testing"
@@ -48,7 +49,7 @@ func TestNetSharesWeb(t *testing.T) {
 	if rep := checkStorage(StorageDir{Name: "media", Path: dir}); !rep.Writable || rep.Error != "" || rep.Path != dir {
 		t.Fatalf("storage check: %+v", rep)
 	}
-	if rep := checkStorage(StorageDir{Name: "backups", Path: dir + "/later"}); !rep.Missing || !rep.Writable || rep.Path != dir+"/later" {
+	if rep := checkStorage(StorageDir{Name: "backups", Path: dir + "/later"}); !rep.Missing || !rep.Writable || rep.Path != filepath.Join(dir, "later") {
 		t.Fatalf("not made yet: %+v", rep)
 	}
 	if rep := checkStorage(StorageDir{Name: "media", Path: dir + "/no/such"}); rep.Writable || rep.Error == "" {

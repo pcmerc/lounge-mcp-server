@@ -13,6 +13,11 @@ name: Release
 # one again for an existing release, run this workflow by hand with its
 # version.
 #
+# And it gets the program itself for Linux, macOS and Windows (amd64 and
+# arm64), as archives with SHA256SUMS and build attestations (check one with
+# gh attestation verify <file> -R <owner>/<repo>). Built by
+# .github/scripts/build-binaries.sh; a manual run attaches them again.
+#
 # (Both happen here because a release made by a workflow doesn't start other
 # workflows.)
 
@@ -22,7 +27,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: Build and publish the image of this existing release (e.g. 0.69.2)
+        description: Build the image and programs of this existing release again (e.g. 0.69.2)
         required: true
 
 permissions:
@@ -152,4 +157,52 @@ jobs:
           {
             echo "Published for linux/amd64 and linux/arm64:"
             echo "$TAGS" | sed 's/^/- /'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  binaries:
+    name: Attach the programs
+    needs: release
+    if: ${{ !cancelled() && !failure() && (needs.release.outputs.version != '' || inputs.version != '') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write      # attach files to the release
+      id-token: write      # sign the build attestations
+      attestations: write
+    env:
+      VERSION: ${{ needs.release.outputs.version || inputs.version }}
+    steps:
+      # The script from this workflow's own commit; the code from the tag,
+      # which may be older than the script.
+      - uses: actions/checkout@v7
+        with:
+          path: ci
+      - uses: actions/checkout@v7
+        with:
+          ref: v${{ env.VERSION }}
+          path: src
+
+      - uses: actions/setup-go@v7
+        with:
+          go-version: '1.27.x'
+          check-latest: true
+          cache-dependency-path: src/go.sum
+
+      - name: Build
+        env:
+          SRC: src
+        run: ci/.github/scripts/build-binaries.sh "$VERSION" dist
+
+      - uses: actions/attest-build-provenance@v4
+        with:
+          subject-path: dist/lounge-*
+
+      - name: Attach to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release upload "v$VERSION" dist/* --clobber --repo "$GITHUB_REPOSITORY"
+          {
+            echo "Attached to [v$VERSION]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/tag/v$VERSION):"
+            (cd dist && ls) | sed 's/^/- /'
           } >> "$GITHUB_STEP_SUMMARY"

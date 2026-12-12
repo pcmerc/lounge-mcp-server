@@ -7,6 +7,7 @@ import (
 	"net"
 	"os"
 	"path/filepath"
+	"runtime"
 	"testing"
 	"time"
 )
@@ -25,7 +26,7 @@ func TestAutoCertificates(t *testing.T) {
 			t.Errorf("%s: %v", name, err)
 		}
 	}
-	if fi, _ := os.Stat(filepath.Join(dir, "lounge-ca.key")); fi == nil || fi.Mode().Perm() != 0o600 {
+	if fi, _ := os.Stat(filepath.Join(dir, "lounge-ca.key")); fi == nil || runtime.GOOS != "windows" && fi.Mode().Perm() != 0o600 { // Windows: no Unix modes
 		t.Error("CA key should be private (0600)")
 	}
 

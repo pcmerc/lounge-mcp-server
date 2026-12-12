@@ -163,6 +163,7 @@ func TestAgentMCP(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	t.Cleanup(func() { log.Close() })
 	r.gw.activity = log
 	ann, bo := r.signup(t, "ann"), r.signup(t, "bo")
 	if _, err := r.svc.SetFeatures(context.Background(), map[string]bool{chat.FeatureAPI: true}); err != nil {

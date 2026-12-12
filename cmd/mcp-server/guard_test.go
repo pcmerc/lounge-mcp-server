@@ -5,6 +5,7 @@ import (
 	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"testing"
 )
@@ -15,7 +16,7 @@ func TestAPIKeyFile(t *testing.T) {
 	if err != nil || !created || len(k1) < 40 {
 		t.Fatalf("create: %q %v %v", k1, created, err)
 	}
-	if st, _ := os.Stat(path); st.Mode().Perm() != 0o600 {
+	if st, _ := os.Stat(path); runtime.GOOS != "windows" && st.Mode().Perm() != 0o600 { // Windows: no Unix modes
 		t.Fatalf("mode %v", st.Mode().Perm())
 	}
 	k2, created, err := loadOrCreateKey(path)

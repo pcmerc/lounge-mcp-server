@@ -118,6 +118,7 @@ func TestActivityLog(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	t.Cleanup(func() { log.Close() })
 	r.gw.activity = log
 	ann := r.signup(t, "ann") // admin
 	bo := r.signup(t, "bo")

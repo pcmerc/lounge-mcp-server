@@ -407,7 +407,12 @@ func (s *Service) SearchMessages(ctx context.Context, q SearchQuery) ([]Message,
 	}
 	pool := s.searchPool(ctx, q, filtered, words)
 	if q.Query == "" { // filters only: the newest that fit
-		sort.SliceStable(pool, func(i, j int) bool { return pool[i].CreatedAt.After(pool[j].CreatedAt) })
+		sort.SliceStable(pool, func(i, j int) bool {
+			if !pool[i].CreatedAt.Equal(pool[j].CreatedAt) {
+				return pool[i].CreatedAt.After(pool[j].CreatedAt)
+			}
+			return pool[i].Seq > pool[j].Seq // the same time (a coarse clock): the later one
+		})
 		return pool[:min(limit, len(pool))], nil
 	}
 	var qv []float32
