@@ -35,3 +35,44 @@ jobs:
       # Everything that needs no outside services (the README's "Testing").
       - name: Test
         run: go test ./...
+
+  mysql:
+    name: MySQL store tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      mysql:
+        image: mysql:8.4   # the version docker-compose.yml runs
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: lounge_test
+          MYSQL_USER: lounge
+          MYSQL_PASSWORD: test
+        ports:
+          - 3306:3306
+        # Over TCP: during its first start MySQL runs a temporary server
+        # without networking, which a socket ping would take for ready.
+        options: >-
+          --health-cmd "mysqladmin ping -h 127.0.0.1 -u lounge -ptest --silent"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 30
+    env:
+      # A scratch database: the tests empty their tables.
+      MCP_TEST_MYSQL_DSN: lounge:test@tcp(127.0.0.1:3306)/lounge_test
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+
+      # The MySQL tests skip themselves without a database, so a skip here
+      # means the job isn't testing anything: fail instead.
+      - name: Test against MySQL
+        run: |
+          go test -count=1 -v -run MySQL ./internal/chat ./internal/memory | tee mysql-tests.log
+          if grep -q -- '--- SKIP' mysql-tests.log; then
+            echo "::error::MySQL tests were skipped: is MCP_TEST_MYSQL_DSN reaching them?"
+            exit 1
+          fi
