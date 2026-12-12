@@ -319,7 +319,7 @@ func (g *Gateway) Handler() http.Handler {
 	mux.HandleFunc("GET /ui/avatars/{file}", g.withUser(g.handleAvatar))
 	mux.HandleFunc("GET /ui/projects/{conv}/{msg}/{what}", g.withUser(g.feature(chat.FeatureFiles, "Files", g.handleProjectDownload)))
 	mux.HandleFunc("GET /ui/code/{conv}/workspace.tar", g.withUser(g.feature(chat.FeatureCode, "Code sessions", g.handleCodeDownload)))
-	mux.HandleFunc("POST /ui/code/{conv}/upload", g.withUser(g.feature(chat.FeatureCode, "Code sessions", g.handleCodeUpload))) // codesync.go
+	mux.HandleFunc("POST /ui/code/{conv}/upload", g.withUser(g.feature(chat.FeatureCode, "Code sessions", g.handleCodeUpload)))        // codesync.go
 	mux.HandleFunc("POST /ui/code/{conv}/upload-zip", g.withUser(g.feature(chat.FeatureCode, "Code sessions", g.handleCodeUploadZip))) // codesync.go
 	mux.HandleFunc("GET /ui/code/{conv}/raw", g.withUser(g.feature(chat.FeatureCode, "Code sessions", g.handleCodeRaw)))
 	mux.HandleFunc("POST /ui/projects/upload", g.withUser(g.feature(chat.FeatureFiles, "Files", g.handleProjectUpload)))

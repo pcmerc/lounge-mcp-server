@@ -26,6 +26,17 @@ jobs:
         with:
           go-version-file: go.mod   # the Go version the module asks for
 
+      # Copied upstream code (internal/third_party) is left as it came.
+      - name: gofmt
+        run: |
+          unformatted=$(git ls-files '*.go' | grep -v '^internal/third_party/' | xargs gofmt -l)
+          if [ -n "$unformatted" ]; then
+            echo "::error::Not gofmt-formatted (run gofmt -w on them):"
+            echo "$unformatted"
+            echo "$unformatted" | xargs gofmt -d
+            exit 1
+          fi
+
       - name: Build
         run: go build ./...
 
