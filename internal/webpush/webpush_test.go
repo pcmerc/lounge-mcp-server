@@ -112,7 +112,10 @@ func TestSend(t *testing.T) {
 		t.Errorf("claims %v", claims)
 	}
 	pub := must(t, keys.Public)
-	pk := &ecdsa.PublicKey{Curve: elliptic.P256(), X: new(big.Int).SetBytes(pub[1:33]), Y: new(big.Int).SetBytes(pub[33:])}
+	pk, err := ecdsa.ParseUncompressedPublicKey(elliptic.P256(), pub)
+	if err != nil {
+		t.Fatalf("public key: %v", err)
+	}
 	sig := must(t, parts[2])
 	h := sha256.Sum256([]byte(parts[0] + "." + parts[1]))
 	if !ecdsa.Verify(pk, h[:], new(big.Int).SetBytes(sig[:32]), new(big.Int).SetBytes(sig[32:])) || !strings.Contains(authz, "k="+keys.Public) {

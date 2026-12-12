@@ -1,0 +1,39 @@
+name: Vulnerabilities
+
+# govulncheck: known vulnerabilities in the Go standard library and the
+# modules in go.mod that the code actually calls. Weekly as well, since new
+# advisories arrive without any change here.
+#
+# It doesn't see internal/third_party (copied code, not a module): see its
+# README for where each part came from.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  govulncheck:
+    name: govulncheck
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-go@v7
+        with:
+          go-version: '1.27.x'   # what the releases are built with
+          check-latest: true
+
+      - name: govulncheck
+        run: go run golang.org/x/vuln/cmd/govulncheck@latest ./...

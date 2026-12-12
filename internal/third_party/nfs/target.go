@@ -323,7 +323,7 @@ func (v *Target) Mkdir(path string, perm os.FileMode) ([]byte, error) {
 	mkdirres := new(MkdirOk)
 	if err := xdr.Read(res, mkdirres); err != nil {
 		util.Errorf("mkdir(%s) failed to parse return: %s", path, err)
-		util.Debugf("mkdir(%s) partial response: %+v", mkdirres)
+		util.Debugf("mkdir(%s) partial response: %+v", path, mkdirres) // Lounge: path was missing (go vet)
 		return nil, err
 	}
 

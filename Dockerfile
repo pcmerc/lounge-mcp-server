@@ -3,7 +3,7 @@
 #   docker compose build
 # The Go stage runs on the machine building, and compiles for the platform
 # asked for (docker buildx build --platform linux/arm64): no emulation needed.
-FROM --platform=$BUILDPLATFORM golang:1.24-alpine AS build
+FROM --platform=$BUILDPLATFORM golang:1.27-alpine AS build
 # git: the version comes from the checkout's tags (.git is in the build
 # context for this, and stays in this stage).
 RUN apk add --no-cache git
@@ -21,7 +21,9 @@ ARG TARGETOS TARGETARCH
 RUN v="${LOUNGE_VERSION:-$(git describe --tags --match 'v[0-9]*.[0-9]*.[0-9]*' 2>/dev/null || true)}" \
  && CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH go build -buildvcs=false -trimpath -ldflags="-s -w -X main.versionOverride=$v" -o /out/mcp-server ./cmd/mcp-server
 
-FROM alpine:3.21
+# The image that ships. Keep it on a supported Alpine release: it reads
+# untrusted PDFs and photos with C programs (poppler, libheif).
+FROM alpine:3.25 AS runtime
 # Optional: iPhone (HEIC) photos, converted to JPEG when they arrive
 # (docker compose build --build-arg LOUNGE_HEIC=1). Off by default: HEIC
 # decoders are large C programs reading untrusted files. Admins also have to

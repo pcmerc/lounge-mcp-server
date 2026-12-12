@@ -24,7 +24,6 @@ import (
 	"errors"
 	"fmt"
 	"io"
-	"math/big"
 	"net/http"
 	"net/url"
 	"strconv"
@@ -56,13 +55,7 @@ func (k Keys) signer() (*ecdsa.PrivateKey, error) {
 	if err != nil || len(d) != 32 {
 		return nil, errors.New("bad VAPID private key")
 	}
-	priv, err := ecdh.P256().NewPrivateKey(d)
-	if err != nil {
-		return nil, err
-	}
-	pub := priv.PublicKey().Bytes()
-	return &ecdsa.PrivateKey{PublicKey: ecdsa.PublicKey{Curve: elliptic.P256(), X: new(big.Int).SetBytes(pub[1:33]), Y: new(big.Int).SetBytes(pub[33:])},
-		D: new(big.Int).SetBytes(d)}, nil
+	return ecdsa.ParseRawPrivateKey(elliptic.P256(), d)
 }
 
 // Subscription is what the browser's PushManager.subscribe() gives.

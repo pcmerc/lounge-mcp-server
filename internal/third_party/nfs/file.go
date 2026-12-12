@@ -177,7 +177,7 @@ func (f *File) Write(p []byte) (int, error) {
 		}
 
 		if writeres.Count != writeSize {
-			util.Debugf("write(%x) did not write full data payload: sent: %d, written: %d", writeSize, writeres.Count)
+			util.Debugf("write(%x) did not write full data payload: sent: %d, written: %d", f.fh, writeSize, writeres.Count) // Lounge: f.fh was missing (go vet)
 		}
 
 		f.curr += uint64(writeres.Count)
