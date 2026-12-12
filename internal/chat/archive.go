@@ -2,7 +2,6 @@ package chat
 
 import (
 	"context"
-	"time"
 )
 
 // Archiving, two ways:
@@ -42,7 +41,7 @@ func (s *Service) SetArchived(ctx context.Context, convID string, by Participant
 	}
 	if archived {
 		s.event(ctx, convID, name+" archived this room. It's read-only now.", map[string]any{"event": "archived", "id": by.ID})
-		t := time.Now().UTC()
+		t := now()
 		if err := s.store.SetConversationArchived(ctx, convID, &t, by.ID); err != nil {
 			return Conversation{}, err
 		}

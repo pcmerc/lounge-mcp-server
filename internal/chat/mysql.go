@@ -878,7 +878,7 @@ func (s *MySQLStore) SaveToken(ctx context.Context, t Token) error {
 	_, _ = s.db.ExecContext(ctx, `DELETE FROM chat_tokens WHERE expires_at < ?`, now()) // tidy up
 	_, err := s.db.ExecContext(ctx,
 		`INSERT INTO chat_tokens (hash, kind, user_id, email, data, created_by, expires_at, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
-		t.Hash, t.Kind, t.UserID, t.Email, t.Data, t.CreatedBy, t.ExpiresAt.UTC(), now())
+		t.Hash, t.Kind, t.UserID, t.Email, t.Data, t.CreatedBy, storedTime(t.ExpiresAt), now())
 	return err
 }
 
@@ -1165,7 +1165,7 @@ func (s *MySQLStore) DeleteConversation(ctx context.Context, id string) error {
 func (s *MySQLStore) SetConversationArchived(ctx context.Context, id string, at *time.Time, by string) error {
 	var when sql.NullTime
 	if at != nil {
-		when = sql.NullTime{Time: at.UTC(), Valid: true}
+		when = sql.NullTime{Time: storedTime(*at), Valid: true}
 	} else {
 		by = ""
 	}

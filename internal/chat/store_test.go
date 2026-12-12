@@ -499,3 +499,69 @@ func TestMySQLDumpLoad(t *testing.T) {
 		t.Errorf("load over data: %v", err)
 	}
 }
+
+// Times the stores keep are to the microsecond, in every store, so a token's
+// expiry or a room's archiving time is the same whichever store holds it and
+// after a backup moves it from one to another. (Before, a time with
+// nanoseconds kept them in the file store and lost them in MySQL.)
+func TestStoredTimesToTheMicrosecond(t *testing.T) {
+	ctx := context.Background()
+	at := time.Date(2030, 5, 6, 7, 8, 9, 123456999, time.UTC) // 999 ns past the microsecond
+	want := time.Date(2030, 5, 6, 7, 8, 9, 123456000, time.UTC)
+
+	check := func(t *testing.T, s Store) {
+		t.Helper()
+		if err := s.SaveToken(ctx, Token{Hash: "precise-" + t.Name(), Kind: "reset", UserID: "ann", ExpiresAt: at}); err != nil {
+			t.Fatal(err)
+		}
+		tok, err := s.GetToken(ctx, "precise-"+t.Name())
+		if err != nil {
+			t.Fatal(err)
+		}
+		if !tok.ExpiresAt.Equal(want) {
+			t.Errorf("token expires %s, want %s", tok.ExpiresAt.Format(time.RFC3339Nano), want.Format(time.RFC3339Nano))
+		}
+		c, err := s.CreateConversation(ctx, Conversation{Title: "precise", Participants: []Participant{{Kind: KindUser, ID: "ann"}}})
+		if err != nil {
+			t.Fatal(err)
+		}
+		if err := s.SetConversationArchived(ctx, c.ID, &at, "ann"); err != nil {
+			t.Fatal(err)
+		}
+		c, err = s.GetConversation(ctx, c.ID)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if c.ArchivedAt == nil || !c.ArchivedAt.Equal(want) {
+			t.Errorf("archived at %v, want %s", c.ArchivedAt, want.Format(time.RFC3339Nano))
+		}
+	}
+
+	t.Run("memory", func(t *testing.T) { check(t, NewMemStore(nil)) })
+	_, fs := fileService(t, t.TempDir())
+	t.Run("file", func(t *testing.T) { check(t, fs) })
+
+	dsn := os.Getenv("MCP_TEST_MYSQL_DSN")
+	if dsn == "" {
+		return
+	}
+	mem, err := memory.NewMySQL(ctx, dsn, memory.MySQLOptions{Migrate: true})
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer mem.Close()
+	my, err := NewMySQLStore(ctx, mem.DB(), nil, true)
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Run("mysql", func(t *testing.T) { check(t, my) })
+
+	// A backup from the file store, loaded into MySQL, gives the same times.
+	d, _ := fs.Dump(ctx)
+	if err := my.Load(ctx, d, true); err != nil {
+		t.Fatal(err)
+	}
+	if got, want := dumpJSON(t, my), dumpJSON(t, fs); got != want {
+		t.Fatalf("MySQL round trip differs:\n%s", firstDiff(want, got))
+	}
+}
