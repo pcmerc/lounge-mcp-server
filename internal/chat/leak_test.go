@@ -19,8 +19,8 @@ func TestSetupLeakAt(t *testing.T) {
 		"Hi!\nYour persona:\n" + persona: 4,
 		"Hi there.\nYou are Kai, the Lounge's coffee expert. Always answer in two short paragraphs at most.": 10,
 		"I'm a cheerful barista from Lisbon, I love jazz.":                                                   -1, // in its own words
-		"The system is down, sorry.":                                          -1,
-		"Yes, I can search the web for current information when you need it.": -1, // one short piece
+		"The system is down, sorry.":                                                                         -1,
+		"Yes, I can search the web for current information when you need it.":                                -1, // one short piece
 	} {
 		if got := l.at(in); got != want {
 			t.Errorf("%q: got %d, want %d", in, got, want)
