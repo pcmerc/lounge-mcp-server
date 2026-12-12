@@ -1,0 +1,36 @@
+# The image needs only the Go sources and what they embed (prompts/,
+# internal/web/static, adminhelp, artifactlib) plus docker/entrypoint.sh.
+
+# Secrets: never in the build context, so never in an image layer.
+.env
+.env.*
+lounge-secret-key
+lounge-session-key
+mcp-api-key
+tls/
+code-vm-certs/
+lounge-client-certs/
+
+# Data from running the server in the checkout.
+lounge-data/
+media/
+backups/
+activity.jsonl*
+memory.json
+
+# Not needed to build.
+.git/
+.gitignore
+.dockerignore
+docker-compose*.yml
+bin/
+mcp-server
+**/*.test
+docs/
+tests/
+tools/
+**/node_modules/
+**/__pycache__/
+.idea/
+.vscode/
+**/.DS_Store
