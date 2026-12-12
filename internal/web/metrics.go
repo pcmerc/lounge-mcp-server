@@ -241,14 +241,14 @@ func (g *Gateway) HealthHandler() http.Handler {
 func (g *Gateway) handleMetrics(w http.ResponseWriter, r *http.Request) {
 	ip := g.clientIP(r)
 	w.Header().Set("Cache-Control", "no-store")
-	if g.metricsIPs.blocked(ip) {
+	if g.metricsIPs.blocked(g.limitKey(r)) {
 		w.Header().Set("Retry-After", "600")
 		http.Error(w, "too many tries", http.StatusTooManyRequests)
 		return
 	}
 	token, ok := strings.CutPrefix(r.Header.Get("Authorization"), "Bearer ")
 	if !ok || !g.chat.CheckMetricsToken(r.Context(), strings.TrimSpace(token), ip) {
-		g.metricsIPs.fail(ip)
+		g.metricsIPs.fail(g.limitKey(r))
 		g.metrics.mu.Lock()
 		g.metrics.scrapeFails++
 		g.metrics.mu.Unlock()

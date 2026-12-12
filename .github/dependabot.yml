@@ -17,6 +17,12 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    ignore:
+      # Stay on MySQL 8.4, the long-term-support line: a newer server would
+      # upgrade the data in place, which can't be undone. Moving to the next
+      # LTS is a decision for a person, with a backup first.
+      - dependency-name: mysql
+        versions: ['>= 9']
 
   - package-ecosystem: github-actions
     directory: /

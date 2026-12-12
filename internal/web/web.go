@@ -414,7 +414,7 @@ func (g *Gateway) handleSignup(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 	}
-	if !first && g.signups.blocked(g.clientIP(r)) {
+	if !first && g.signups.blocked(g.limitKey(r)) {
 		writeJSON(w, http.StatusTooManyRequests, map[string]string{"error": "Too many new accounts from your network. Try again later."})
 		return
 	}
@@ -448,7 +448,7 @@ func (g *Gateway) handleSignup(w http.ResponseWriter, r *http.Request) {
 			g.log.Printf("web: confirmation email for %s: %v", u.ID, err)
 		}
 	}
-	g.signups.fail(g.clientIP(r))
+	g.signups.fail(g.limitKey(r))
 	if first {
 		g.setup.token = "" // used up
 		g.log.Printf("web: %s created the first account (admin)", u.ID)
@@ -527,9 +527,12 @@ func (g *Gateway) handleLogin(w http.ResponseWriter, r *http.Request) {
 	}
 	c.Username = strings.ToLower(strings.TrimSpace(c.Username))
 	// Lockouts are per username *and* address, so someone elsewhere can't
-	// lock you out; a looser per-username limit slows guessing from many places.
-	pair := c.Username + "|" + g.clientIP(r)
-	if g.limiter.blocked(pair) || g.userGuard.blocked(c.Username) {
+	// lock you out; a looser per-username limit slows guessing from many
+	// places, except from a browser that has signed in to the account
+	// before, which has a limit of its own (knowndevice.go).
+	pair := c.Username + "|" + g.limitKey(r)
+	guard := g.guardKey(r, c.Username)
+	if g.limiter.blocked(pair) || g.userGuard.blocked(guard) {
 		g.note(r, "", "sign-in", c.Username, false, "locked out after too many tries", "how", "password")
 		writeJSON(w, http.StatusTooManyRequests, map[string]string{"error": "Too many failed sign-ins. Try again in 15 minutes."})
 		return
@@ -541,7 +544,7 @@ func (g *Gateway) handleLogin(w http.ResponseWriter, r *http.Request) {
 	}
 	if !checkPassword(c.Password, hash) || err != nil || u.PasswordHash == "" {
 		g.limiter.fail(pair)
-		g.userGuard.fail(c.Username)
+		g.userGuard.fail(guard)
 		g.note(r, "", "sign-in", c.Username, false, "wrong username or password", "how", "password")
 		writeJSON(w, http.StatusUnauthorized, map[string]string{"error": "That username and password don't match."})
 		return
@@ -676,6 +679,7 @@ func (g *Gateway) startSession(w http.ResponseWriter, r *http.Request, userID, p
 		g.log.Printf("web: session epoch for %s: %v", userID, err)
 	}
 	g.sess.issue(w, r, userID, passwordHash, epoch, authAt, sid)
+	g.rememberDevice(w, r, userID)
 }
 
 type authAtKey struct{}

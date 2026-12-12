@@ -403,7 +403,7 @@ func (g *Gateway) handleForgot(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	login := strings.ToLower(strings.TrimSpace(p.Login))
-	ip := g.clientIP(r)
+	ip := g.limitKey(r)
 	if login == "" || g.resets.blocked("ip:"+ip) || g.resets.blocked("login:"+login) {
 		writeJSON(w, http.StatusTooManyRequests, map[string]string{"error": "Too many reset requests. Try again later."})
 		return
