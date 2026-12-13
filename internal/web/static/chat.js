@@ -683,6 +683,17 @@ export function wireComposer() {
       catch (err) { input.value = content; autosize(); fail(err); }
       return;
     }
+    const kcmd = /^\/compact(?:\s+([\s\S]*))?$/i.exec(content);
+    if (kcmd) {
+      const m = /^@([A-Za-z0-9_.-]+)\s*([\s\S]*)$/.exec((kcmd[1] || "").trim());
+      input.value = ""; autosize();
+      try {
+        const res = await rpc("compactConversation", { conversation_id: state.current.id, bot: m ? m[1] : "", focus: (m ? m[2] : kcmd[1] || "").trim() });
+        const n = (res?.bots || []).length;
+        toast(`Compacting for ${n === 1 ? profileOf("bot", res.bots[0]).name : n + " bots"}… a note appears when it's done.`);
+      } catch (err) { input.value = content; autosize(); fail(err); }
+      return;
+    }
     const pcmd = /^\/poll\b\s*([\s\S]*)$/i.exec(content);
     if (pcmd) {
       const parts = pcmd[1].split("|").map((x) => x.trim()).filter(Boolean);
@@ -747,6 +758,9 @@ function currentSlash() {
 function updateSlash(pop) {
   const cur = state.current && currentSlash();
   const builtIn = cur?.before ? [] : [{ name: "code", description: "Send what follows as code, spacing kept (/code python …)" }];
+  if (!cur?.before && state.current?.participants?.some((p) => p.kind === "bot") && !e2eOn(state.current.id)) {
+    builtIn.push({ name: "compact", description: "Fold the conversation so far into the bots' summaries, so their prompts start short (/compact @bot keep …)" });
+  }
   const taken = new Set((cur?.before || "").match(/[a-z0-9-]+/g) || []);
   const opts = cur ? [...builtIn, ...(state.skillsHere || [])].filter((s) => s.name.startsWith(cur.prefix) && !taken.has(s.name)).slice(0, 8) : [];
   if (!opts.length) return false;

@@ -225,6 +225,12 @@ type Bot struct {
 	// that cache prompts: "" with the instructions, "latest" in the newest
 	// message (caches the conversation too), "off" (promptcache.go).
 	PromptCache string `json:"prompt_cache,omitempty"`
+	// CompactKeep: the messages kept when the ones before them are folded
+	// into the summary (0 = two-thirds of HistoryLimit; compact.go).
+	CompactKeep int `json:"compact_keep,omitempty"`
+	// ShortenOver: older messages longer than this many characters are sent
+	// shortened (0 = 8000, -1 = never; compact.go).
+	ShortenOver int `json:"shorten_over,omitempty"`
 	// Recall adds up to this many older, relevant messages to the context.
 	Recall int `json:"recall,omitempty"`
 	// RecallScope: "conversation" (default) or "user" (all of the speaking
@@ -355,6 +361,9 @@ func (b *Bot) validateShape() error {
 	}
 	if b.HistoryLimit < 0 || b.Recall < 0 || b.MaxToolRounds < 0 || b.MaxTokens < 0 {
 		return inputErr("bot %s: limits must not be negative", b.Name)
+	}
+	if b.CompactKeep < 0 || b.CompactKeep > 500 || b.ShortenOver < -1 {
+		return inputErr("bot %s: compaction settings out of range", b.Name)
 	}
 	switch b.PromptCache {
 	case PromptCacheSystem, PromptCacheLatest, PromptCacheOff:

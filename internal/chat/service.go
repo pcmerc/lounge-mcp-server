@@ -759,15 +759,11 @@ func (s *Service) runTurn(ctx context.Context, conv *Conversation, b Bot) (Messa
 			s.typing(conv.ID, b, true)
 		}
 	})
-	history, err := s.store.ListMessages(ctx, conv.ID, MessageQuery{Limit: b.historyLimit()})
+	// The messages since its summary, folded in bigger steps when there are
+	// too many or they're too big (compact.go, summaries.go).
+	history, err := s.contextWindow(withCacheScope(ctx, conv.ID), conv, b, cm)
 	if err != nil {
 		return Message{}, err
-	}
-	// Too big for its model: fewer recent messages; what falls out goes into
-	// its running summary (summaries.go).
-	history = s.fitHistory(b, history)
-	if threadFrom(ctx) == "" && len(history) > 0 {
-		s.updateSummary(withUsageWho(ctx, "bot:"+b.Name), conv, b, cm, history[0].Seq)
 	}
 	history = s.fitHistory(b, s.threadView(ctx, conv.ID, threadFrom(ctx), history))
 	photoDesc, photoImages := s.visionContext(ctx, conv, b, cm, history)
@@ -1247,6 +1243,7 @@ func (s *Service) buildContext(ctx context.Context, conv *Conversation, b Bot, h
 		turn.WriteString(t.instruction())
 	}
 
+	over, shortenBefore := b.shortenOver(), len(history)-shortenKeepNewest // older long messages: shortened (compact.go)
 	msgs := []llm.ChatMessage{
 		sysFixed:      {Role: llm.RoleSystem, Content: sys.String()},
 		sysSummary:    {Role: llm.RoleSystem, Content: summary.String()},
@@ -1268,6 +1265,9 @@ func (s *Service) buildContext(ctx context.Context, conv *Conversation, b Bot, h
 			if n := s.pollNote(ctx, own); n != "" {
 				text = "(I started a poll.) " + n
 			}
+			if i < shortenBefore {
+				text = shortened(text, over)
+			}
 			msgs = append(msgs, llm.ChatMessage{Role: llm.RoleAssistant, Content: text})
 			continue
 		}
@@ -1277,6 +1277,9 @@ func (s *Service) buildContext(ctx context.Context, conv *Conversation, b Bot, h
 		}
 		if n := s.pollNote(ctx, m); n != "" {
 			content = n
+		}
+		if i < shortenBefore {
+			content = shortened(content, over)
 		}
 		if r := replyContext(m, b.Name); r != "" {
 			content = r + content

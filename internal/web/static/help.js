@@ -476,11 +476,22 @@ Then nobody sees when you're online or what you've read, and how far you'd read 
 ## How it works
 
 1. You chat as usual. As long as the whole conversation fits, the bot reads all of it.
-2. When older messages no longer fit, the bot's own model folds them into a running summary: decisions, facts, names, numbers, dates, files, preferences and open questions. While it does, you'll see the bot "**is catching up on earlier messages**". This takes a few seconds and happens only now and then.
+2. When older messages no longer fit, the bot's own model folds them into a running summary: decisions, facts, names, numbers, dates, files, preferences and open questions. It folds several at once, keeping the newest (two-thirds of what it reads, unless its maker set **Keep after folding**), so this happens only now and then and the start of what it reads stays the same in between, which cloud providers bill for less. While it does, you'll see the bot "**is catching up on earlier messages**". This takes a few seconds.
 3. From then on, each of that bot's replies comes with the summary as background, plus the recent messages in full.
 4. Older details can still come up through **Recall older messages**, a bot setting that searches the earlier messages for ones related to your question. [[make-bot|Making a bot]]
 
 Each bot keeps **its own** summary of each conversation. In a room with several bots, one bot never sees another's summary.
+
+Very long older messages (over 8,000 characters, except the newest four) go to the bot shortened, their start and end, with a note saying so. Its maker can change that or turn it off under **Shorten older messages**.
+
+## Compacting now: /compact
+
+When a conversation has grown long and you're moving on to something new, type **/compact** in the message box and send it. Each bot in the conversation folds everything but the newest few messages into its summary at once, so its next replies read less (and, on a cloud provider, cost less). A note in the conversation says when it's done.
+
+- **/compact @Kai** compacts for one bot only.
+- Add a few words to say what the summary should keep in particular: **/compact the budget figures and who agreed to them**. That's a request about what to keep, nothing more.
+
+Anyone in the conversation can compact it, once in a while (not twice within half a minute). The messages themselves stay where they are; only what the bots read changes. It isn't available in end-to-end encrypted chats, or when your admin has turned summaries off.
 
 ## Reading the summary
 
@@ -511,6 +522,7 @@ In a room, the room's moderators and admins can clear summaries; in direct chats
 ## Troubleshooting
 
 - **The bot forgot something from earlier.** Summaries keep the gist, not every word. Remind it, or quote the message (reply to it). For details that matter, pin the message so it's easy to find. [[pins|Mentions, pins, saved messages and search]]
+- **A bot seems to have lost the thread after /compact.** Its summary keeps the gist. Remind it, or clear its summary (it then reads the latest messages again and builds a new one).
 - **There's no Summary button.** The conversation still fits in full, the feature is off on your server, or the chat is end-to-end encrypted.
 - **The summary says something that was deleted.** It's dropped as soon as a message it covers is deleted; reopen **Summary** to see the current state.`,
   },
