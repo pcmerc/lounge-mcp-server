@@ -15,6 +15,7 @@ import (
 func init() {
 	methods["conversationSummaries"] = (*Gateway).conversationSummaries
 	methods["clearConversationSummary"] = (*Gateway).clearConversationSummary
+	methods["compactConversation"] = (*Gateway).compactConversation
 }
 
 // canClearSummary: in rooms its moderators (and admins); elsewhere the
@@ -74,4 +75,29 @@ func (g *Gateway) clearConversationSummary(ctx context.Context, me *chat.User, r
 	}
 	g.log.Printf("web: %s cleared the summaries in %s (bot %q)", me.ID, c.ID, p.Bot)
 	return map[string]any{"ok": true}, nil
+}
+
+// compactConversation: /compact, for anyone in the conversation (chat/compact.go).
+func (g *Gateway) compactConversation(ctx context.Context, me *chat.User, raw json.RawMessage) (any, *mcp.Error) {
+	var p struct {
+		ConversationID string `json:"conversation_id"`
+		Bot            string `json:"bot"`
+		Focus          string `json:"focus"`
+	}
+	if e := decode(raw, &p); e != nil {
+		return nil, e
+	}
+	c, e := g.readable(ctx, me, p.ConversationID)
+	if e != nil {
+		return nil, e
+	}
+	if !c.IsMember(chat.KindUser, me.ID) {
+		return nil, forbidden("Only people in the conversation can compact it.")
+	}
+	res, err := g.chat.Compact(ctx, c.ID, chat.Participant{Kind: chat.KindUser, ID: me.ID}, p.Bot, p.Focus)
+	if e := inputOrInternal(err); e != nil {
+		return nil, e
+	}
+	g.log.Printf("web: %s compacted %s (%d bots)", me.ID, c.ID, len(res.Bots))
+	return res, nil
 }

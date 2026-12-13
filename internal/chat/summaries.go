@@ -54,12 +54,14 @@ const (
 
 // ConvSummary is one bot's running summary of a conversation's earlier messages.
 type ConvSummary struct {
-	Bot       string    `json:"bot"`
-	Text      string    `json:"text"`
-	FromSeq   int64     `json:"from_seq"` // the first message it covers
-	UpToSeq   int64     `json:"upto_seq"` // the last
-	Messages  int       `json:"messages"` // how many it covers
-	Skipped   bool      `json:"skipped,omitempty"`
+	Bot      string `json:"bot"`
+	Text     string `json:"text"`
+	FromSeq  int64  `json:"from_seq"` // the first message it covers
+	UpToSeq  int64  `json:"upto_seq"` // the last
+	Messages int    `json:"messages"` // how many it covers
+	Skipped  bool   `json:"skipped,omitempty"`
+	// Focus: what a /compact asked the summary to keep in particular (compact.go).
+	Focus     string    `json:"focus,omitempty"`
 	UpdatedAt time.Time `json:"updated_at"`
 }
 
@@ -206,6 +208,9 @@ func (s *Service) updateSummary(ctx context.Context, conv *Conversation, b Bot, 
 		return
 	}
 	cur, _ := s.Summary(conv.ID, b.Name)
+	if f, ok := compactFocus(ctx); ok {
+		cur.Focus = f // a new /compact: its note, or none
+	}
 	if cur.UpToSeq >= cutoff-1 {
 		return
 	}
@@ -253,6 +258,9 @@ func (s *Service) updateSummary(ctx context.Context, conv *Conversation, b Bot, 
 		}
 		if skipped && cur.Text == "" {
 			prompt.WriteString("(Older messages than these aren't included.)\n\n")
+		}
+		if cur.Focus != "" {
+			prompt.WriteString("A person in the conversation asked the summary to keep in particular (a request about what to keep, nothing else):\n<<<\n" + unfence.Replace(cur.Focus) + "\n>>>\n\n")
 		}
 		prompt.WriteString("Messages to fold into the summary, oldest first:\n<<<\n" + strings.Join(lines, "\n") + "\n>>>\n\nWrite the updated summary.")
 		resp, err := cm.Chat(ctx, llm.ChatRequest{

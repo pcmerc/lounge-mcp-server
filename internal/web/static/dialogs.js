@@ -630,6 +630,11 @@ export function editBot(bot) {
     model: h("input", { value: b.model || "", name: "bot-model", list: "bot-models", spellcheck: "false" }),
     temp: h("input", { type: "number", min: "0", max: "2", step: "0.1", value: b.temperature ?? "", placeholder: "default" }),
     history: h("input", { type: "number", min: "1", max: "500", value: b.history_limit || 30 }),
+    keep: h("input", { type: "number", min: "2", max: "499", value: b.compact_keep || "", placeholder: "two-thirds" }),
+    shorten: h("select", {},
+      h("option", { value: "", selected: !b.shorten_over }, "Over 8,000 characters"),
+      ...[4000, 16000, 32000].map((n) => h("option", { value: String(n), selected: b.shorten_over === n }, `Over ${n.toLocaleString("en-US")} characters`)),
+      h("option", { value: "-1", selected: b.shorten_over === -1 }, "Never")),
     cache: h("select", {},
       h("option", { value: "", selected: !b.prompt_cache }, "Instructions and tools"),
       h("option", { value: "latest", selected: b.prompt_cache === "latest" }, "Instructions, tools and the conversation"),
@@ -686,6 +691,11 @@ export function editBot(bot) {
         modelList, cloudNote, techf.el,
         h("div", { class: "grid-2" }, h("label", {}, "Temperature", f.temp), h("label", {}, "Messages of context", f.history)),
         h("div", { class: "grid-2" }, h("label", {}, "Recall older messages", f.recall), h("label", {}, "Recall from", f.scope)),
+        h("div", { class: "grid-2" },
+          h("label", {}, h("span", {}, "Keep after folding ", h("span", { class: "sub" }, "messages, when there are more than its context")), f.keep),
+          h("label", {}, h("span", {}, "Shorten older messages ", h("span", { class: "sub" }, "except the newest 4")), f.shorten)),
+        h("p", { class: "subtle" }, "When a conversation has more messages than it sees, the older ones are folded into its summary in one go, keeping the newest (two-thirds of its context unless set), " +
+          "so its prompt starts the same for several replies and the summary isn't rewritten on every one. Very long older messages go to it as their start and end. Anyone in a chat can type /compact to fold it now."),
         h("label", {}, h("span", {}, "Prompt caching ", h("span", { class: "sub" }, "what a cloud provider may bill at its cheaper cached price")), f.cache),
         h("p", { class: "subtle" }, "With the conversation cached, background for each reply (recalled messages, web results, files) goes after the conversation, as a note in the newest message, " +
           "instead of with the instructions. That saves the most, but the model may weigh it a little differently. Only for providers with prompt caching on; never for encrypted chats."),
@@ -727,6 +737,7 @@ export function editBot(bot) {
         name: f.name.value.trim(), display_name: f.display.value.trim(), ...prof.read(), ...voice.read(),
         system_prompt: f.system.value.trim(), backend: f.backend.value, model: f.model.value.trim(),
         temperature: temp, history_limit: Number(f.history.value) || 30, recall: Number(f.recall.value) || 0, prompt_cache: f.cache.value,
+        compact_keep: Number(f.keep.value) || 0, shorten_over: Number(f.shorten.value) || 0,
         recall_scope: f.scope.value, tools: toolBoxes.map((l) => l.querySelector("input")).filter((x) => x.checked).map((x) => x.value),
         // keep fields the form doesn't show
         max_tokens: b.max_tokens, max_tool_rounds: b.max_tool_rounds,

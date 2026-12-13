@@ -828,6 +828,32 @@ person and differs for every bot and conversation, so one conversation can't
 probe whether another's prompt is cached; it goes only to `api.openai.com`,
 not to compatible servers.
 End-to-end encrypted chats are never cached (bots can't join them anyway).
+
+**Long conversations and /compact.** A bot reads its newest messages (its
+**Messages of context**) plus a running summary of the earlier ones. When
+there are more than it reads, everything but the newest is folded into the
+summary in one go, so the start of its prompt, and the cache, stays the same
+for several replies, and the summary is written once every several replies
+instead of on every one. In each bot's Model settings:
+
+- **Keep after folding**: how many messages it keeps when it folds (empty:
+  two-thirds of its Messages of context). Fewer means rarer folds but less
+  read word for word; more means the opposite.
+- **Shorten older messages**: messages longer than this (8,000 characters
+  by default; or 4,000, 16,000, 32,000, or *Never*) go to it as their start
+  and end, with a note saying so, except the newest four.
+
+Anyone in a conversation can type `/compact` to fold it now, keeping only
+the newest four messages, for every bot in it or `/compact @bot` for one;
+words after it (`/compact the budget figures`) ask the summary to keep
+something in particular. It's for when a long conversation moves on to
+something new. A note in the conversation says when it's done. One at a
+time per conversation, and not twice within 30 seconds, since it costs a
+summary call per bot. The focus note is passed to the summarizer fenced, as
+a request about what to keep: it can't add to what the summary says.
+Compacting uses the summaries' own path: sealed at rest, dropped when a
+message it covers is edited or deleted, never in end-to-end encrypted chats,
+and unavailable when an admin has turned summaries off.
 Local models aren't affected; their system message is sent as one message,
 as before.
 

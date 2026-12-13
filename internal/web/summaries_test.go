@@ -50,4 +50,28 @@ func TestConversationSummaries(t *testing.T) {
 	if got, _ := cy.must("conversationSummaries", map[string]any{"conversation_id": room})["summaries"].([]any); len(got) != 0 {
 		t.Errorf("still there after clearing: %v", got)
 	}
+
+	// Any member may compact it, at once; outsiders can't.
+	if _, e := di.rpc("compactConversation", map[string]any{"conversation_id": room}); e == nil {
+		t.Fatal("an outsider compacted a private room")
+	}
+	if _, e := cy.rpc("compactConversation", map[string]any{"conversation_id": room, "bot": "@nobody"}); e == nil {
+		t.Fatal("compacted for a bot that isn't there")
+	}
+	if got := cy.must("compactConversation", map[string]any{"conversation_id": room, "bot": "@sam", "focus": "point 2"}); fmt.Sprint(got["bots"]) != "[sam]" {
+		t.Errorf("compact: %v", got)
+	}
+	for wait := 0; wait < 100; wait++ {
+		list, _ = cy.must("conversationSummaries", map[string]any{"conversation_id": room})["summaries"].([]any)
+		if len(list) > 0 {
+			break
+		}
+		time.Sleep(50 * time.Millisecond)
+	}
+	if len(list) != 1 {
+		t.Fatalf("no summary after /compact: %v", list)
+	}
+	if _, e := cy.rpc("compactConversation", map[string]any{"conversation_id": room}); e == nil {
+		t.Error("compacted again moments later")
+	}
 }

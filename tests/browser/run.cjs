@@ -2469,12 +2469,32 @@ test("prompt caching settings", async ({ ann }, server) => {
   await ann.click('#dialog button:has-text("Edit bot")');
   await ann.click('#dialog .sect-tab:has-text("Model")');
   await ann.selectOption('#sect-model label:has-text("Prompt caching") select', "latest");
+  await ann.fill('#sect-model label:has-text("Keep after folding") input', "12");
+  await ann.selectOption('#sect-model label:has-text("Shorten older messages") select', "-1");
   await ann.click('#dialog button:has-text("Save bot")');
   await ann.waitForFunction(() => !document.querySelector("#sect-model"));
   const b = (await ann.api("listBots")).result.bots.find((x) => x.name === bot);
-  check(b?.prompt_cache === "latest", "bot not saved: " + JSON.stringify(b));
+  check(b?.prompt_cache === "latest" && b.compact_keep === 12 && b.shorten_over === -1, "bot not saved: " + JSON.stringify(b));
   await ann.api("deleteBot", { name: bot });
   await ann.api("adminDeleteProvider", { name: prov });
+});
+
+test("compact", async ({ ann }, server) => {
+  const room = (await ann.api("createRoom", { title: "Long " + RUN, visibility: "private", bots: ["parrot"] })).result;
+  for (let i = 1; i <= 3; i++) check(!(await ann.api("send", { conversation_id: room.id, content: "@parrot point " + i })).error, "send");
+  await openConv(ann, server, room.id);
+  await ann.reload(); await ann.waitForSelector("#timeline:not([hidden])"); // (no dialog left from before)
+  // In the slash menu, and done from the composer.
+  await ann.fill("#input", "/comp");
+  await ann.waitForSelector('text=/compact');
+  await ann.fill("#input", "");
+  await ann.waitForFunction(() => document.querySelectorAll("li.msg").length >= 6);
+  await send(ann, "/compact @parrot the points");
+  await ann.waitForFunction(() => document.querySelector("#messages").textContent.includes("compacted the conversation"), null, { timeout: 15000 });
+  check((await ann.inputValue("#input")) === "", "the command stayed in the box");
+  check(!(await ann.locator("#messages").textContent()).includes("/compact @parrot"), "/compact was sent as a message");
+  const sums = (await ann.api("conversationSummaries", { conversation_id: room.id })).result.summaries;
+  check(sums.length === 1 && sums[0].bot === "parrot", "no summary: " + JSON.stringify(sums));
 });
 
 test("bot evaluations", async ({ ann }, server) => {
