@@ -34,6 +34,7 @@ import html
 import json
 import os
 import re
+import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -244,8 +245,20 @@ def write_manual(kind, secs, title, intro, version):
     open(os.path.join(ROOT, "docs", "manual", f"lounge-{kind}-manual.html"), "w", encoding="utf-8").write(doc)
 
 
+def latest_version():
+    """The newest release tag (vX.Y.Z → X.Y.Z): versions come from git tags
+    (see cmd/mcp-server/version.go). Without git or tags: dev."""
+    try:
+        out = subprocess.run(["git", "describe", "--tags", "--abbrev=0", "--match", "v[0-9]*"], cwd=ROOT,
+                             capture_output=True, text=True, timeout=20).stdout.strip()
+    except (OSError, subprocess.SubprocessError):
+        out = ""
+    m = re.fullmatch(r"v(\d+\.\d+\.\d+)", out)
+    return m.group(1) if m else "dev"
+
+
 def main():
-    version = re.search(r'const version = "([^"]+)"', open(os.path.join(ROOT, "cmd", "mcp-server", "main.go")).read()).group(1)
+    version = latest_version()
     user, admin = load("user"), load("admin")
     check("user", user, USER_IMG)
     check("admin", admin, ADMIN_IMG)
