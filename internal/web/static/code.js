@@ -358,6 +358,46 @@ export async function openCode(convId, tab) {
 
 export const CODE_STATUS = { starting: "Starting…", running: "Running", stopped: "Paused", failed: "Couldn't start" };
 
+// imageLabel: an image's name as admins listed it ("Python 3.12 (python:3.12)").
+function imageLabel(images, image) {
+  const im = (images || []).find((x) => x.image === image);
+  return im && im.name !== im.image ? `${im.name} (${im.image})` : image;
+}
+
+// changeImageDialog: make the session's container again on another image;
+// /workspace stays, anything installed elsewhere goes.
+function changeImageDialog(a, cs, images) {
+  const { root, body, foot } = overlay("Change the session's image?", "code-image");
+  const others = images.filter((x) => x.image !== cs.image);
+  const pick = h("select", { "aria-label": "New image" }, others.map((x) => h("option", { value: x.image }, imageLabel(images, x.image))));
+  const status = h("p", { class: "subtle", role: "status" });
+  body.append(
+    h("p", {}, "Now: ", h("strong", {}, imageLabel(images, cs.image)), "."),
+    h("label", {}, "Change to", pick),
+    h("p", {}, "The container is made again on the new image. It keeps:"),
+    h("ul", { class: "bullets" },
+      h("li", {}, "every file in ", h("code", {}, "/workspace"), ", with Git history and uncommitted work"),
+      h("li", {}, "the session page, its log, and the Changes tab with undo")),
+    h("p", { class: "warn-note" }, "Anything installed or saved outside /workspace (system packages, tools in the home folder, files in /tmp) is gone. A command that's running finishes first."),
+    status);
+  const go = h("button", { type: "button", class: "btn btn-primary" }, "Change image");
+  go.addEventListener("click", async () => {
+    go.disabled = true;
+    status.textContent = "Changing…";
+    try {
+      await rpc("codeChangeImage", { conversation_id: a.convId, image: pick.value });
+      root.close();
+      toast("Changing the image; the session page shows how it goes");
+      a.tab = "page";
+      await renderCodePanel();
+    } catch (err) { go.disabled = false; status.textContent = err.message; }
+  });
+  const cancel = h("button", { type: "button", class: "btn btn-quiet" }, "Cancel");
+  cancel.addEventListener("click", () => root.close());
+  foot.append(h("span", { class: "spacer" }), cancel, go);
+  pick.focus();
+}
+
 // confirmCodeDelete: deleting a session can't be undone, so a window says
 // what goes, and offers the workspace's download first.
 function confirmCodeDelete(a, cs, tarURL) {
@@ -433,6 +473,8 @@ export async function renderCodePanel() {
       await renderCodePanel();
     }) } : null,
     cs.status === "stopped" ? { label: "Resume", onSelect: run(async () => { await rpc("codeResume", { conversation_id: a.convId }); await renderCodePanel(); }) } : null,
+    cs.can_manage && (cs.status === "running" || cs.status === "stopped") && (st.images || []).some((x) => x.image !== cs.image)
+      ? { label: "Change image…", onSelect: () => changeImageDialog(a, cs, st.images) } : null,
     cs.can_manage ? { label: "Delete the session…", danger: true, onSelect: () => confirmCodeDelete(a, cs, tarURL) } : null,
   ] }));
   const sub = h("small", { class: "subtle code-sub" }, pill, " ", cs.source.kind === "git" ? cs.source.url.replace(/^https?:\/\//, "") + (cs.source.branch ? " @ " + cs.source.branch : "") : cs.source.kind === "project" ? "from " + (cs.source.project || "files") : cs.source.kind === "local" ? "from your folder " + (cs.source.project || "") : cs.source.kind === "zip" ? "from " + (cs.source.project || "a .zip") : "empty workspace");
@@ -465,7 +507,7 @@ export async function renderCodePanel() {
     if (state.art !== a) return;
   }
   const foot = h("footer", { class: "art-foot subtle" },
-    h("span", {}, `${cs.image} · ${cs.network === "none" ? "no network" : "network: " + cs.network} · commands up to ${cs.command_seconds}s · pauses after ${cs.idle_minutes} min unused`),
+    h("span", {}, `${imageLabel(st.images, cs.image)} · ${cs.network === "none" ? "no network" : "network: " + cs.network} · commands up to ${cs.command_seconds}s · pauses after ${cs.idle_minutes} min unused`),
     h("span", {}, "started by " + (cs.started_by || "?")));
   el.replaceChildren(headOf(sub, acts), bar, waiting || "", body, foot);
   refreshApprovalBar(a.convId).catch(() => {}); // (the panel shows them now)
@@ -531,6 +573,12 @@ export function codeStartForm(a, st) {
       putBackRow.hidden = false;
     }).catch(() => {});
   }
+  // Images the admins offer this person: a choice when there's more than one.
+  const images = st.images || [];
+  const imagePick = h("select", {}, images.map((x) => h("option", { value: x.image, selected: x.image === st.image }, imageLabel(images, x.image))));
+  const imageRow = images.length > 1
+    ? h("label", {}, h("span", {}, "Image ", h("span", { class: "sub" }, "the tools and languages in the container; it can be changed later")), imagePick)
+    : null;
   const start = h("button", { type: "button", class: "btn btn-primary" }, inConsole ? "Start the workspace" : "Start code session");
   start.onclick = async () => {
     const k = $("#artifact input[name=codesrc]:checked").value;
@@ -547,7 +595,7 @@ export function codeStartForm(a, st) {
     start.disabled = true;
     status.textContent = "Starting…";
     try {
-      await rpc("startCode", { conversation_id: a.convId, source, token: k === "git" ? token.value : "" });
+      await rpc("startCode", { conversation_id: a.convId, source, token: k === "git" ? token.value : "", image: imageRow ? imagePick.value : "" });
       token.value = "";
       if (putBack.checked && !putBackRow.hidden) {
         await waitRunning(a.convId, status);
@@ -582,8 +630,9 @@ export function codeStartForm(a, st) {
       canLinkFolders() ? kind("local", "A folder on this computer", "(you pick it next; changes can be written back to it)") : null,
       kind("zip", "A .zip file", "(you pick it next; up to 300 MB)"),
       kind("empty", "An empty workspace")),
-    gitBox, putBackRow,
-    h("p", { class: "subtle" }, `Runs in ${st.image}${st.network === "none" ? ", with no network (cloning has its own step)" : ""}.`),
+    gitBox, putBackRow, imageRow,
+    imageRow ? (st.network === "none" ? h("p", { class: "subtle" }, "Commands have no network (cloning has its own step).") : null)
+      : h("p", { class: "subtle" }, `Runs in ${imageLabel(images, st.image)}${st.network === "none" ? ", with no network (cloning has its own step)" : ""}.`),
     h("div", { class: "row" }, start), status);
   form.addEventListener("change", sync);
   queueMicrotask(sync);
@@ -700,7 +749,8 @@ export async function codeRefresh() {
   codeRefreshing = (async () => {
     const d = await rpc("codeEvents", { conversation_id: a.convId, after: a.last });
     if (state.art !== a) return;
-    const changed = d.session.status !== a.status.session.status || (d.session.report?.title || "") !== (a.status.session.report?.title || "");
+    const changed = d.session.status !== a.status.session.status || d.session.image !== a.status.session.image ||
+      (d.session.report?.title || "") !== (a.status.session.report?.title || "");
     if (changed) return renderCodePanel();
     a.last = d.last;
     if (d.events?.length && a.tab === "terminal" && a.logEl) {
@@ -939,7 +989,6 @@ export async function showCodeAdmin() {
     on: h("input", { type: "checkbox", checked: r.enabled }),
     endpoint: h("input", { value: c.endpoint, spellcheck: "false" }),
     tls: h("input", { value: c.tls_dir || "", placeholder: "only for tcp:// (folder with ca.pem, cert.pem, key.pem)", spellcheck: "false" }),
-    image: h("input", { value: c.image, spellcheck: "false" }),
     user: h("input", { value: c.user, spellcheck: "false" }),
     network: h("input", { value: c.network, spellcheck: "false", list: "code-nets" }),
     clone: h("input", { value: c.clone_network, spellcheck: "false", list: "code-nets" }),
@@ -955,11 +1004,61 @@ export async function showCodeAdmin() {
   const groups = h("div", { class: "stack-tight" }, (r.groups || []).map((g) => h("label", { class: "pick-check" },
     h("input", { type: "checkbox", value: g.id, checked: (c.groups || []).includes(g.id) }), h("span", {}, g.name))));
   if (!(r.groups || []).length) groups.append(h("p", { class: "subtle" }, "No groups yet (Admin → Groups)."));
+  // The images people pick from: a name, the image, the default, and
+  // optionally only some groups (admins can always use every one).
+  const imageRows = h("div", { class: "stack-tight code-images" });
+  let ed = null;
+  const addImage = (im = { name: "", image: "", groups: [] }, isDefault = false) => {
+    const name = h("input", { value: im.name && im.name !== im.image ? im.name : "", placeholder: "e.g. Python 3.12", maxlength: "60", "aria-label": "Name people see" });
+    const ref = h("input", { value: im.image, placeholder: "e.g. python:3.12-bookworm", spellcheck: "false", "aria-label": "Image" });
+    const def = h("input", { type: "radio", name: "code-default-image", checked: isDefault });
+    const limit = h("input", { type: "checkbox", checked: (im.groups || []).length > 0 });
+    const gbox = h("div", { class: "stack-tight" }, (r.groups || []).map((g) => h("label", { class: "pick-check" },
+      h("input", { type: "checkbox", value: g.id, checked: (im.groups || []).includes(g.id) }), h("span", {}, g.name))));
+    if (!(r.groups || []).length) gbox.append(h("p", { class: "subtle" }, "No groups yet (Admin → Groups)."));
+    const syncLimit = () => { gbox.hidden = !limit.checked; };
+    limit.addEventListener("change", syncLimit);
+    syncLimit();
+    const remove = h("button", { type: "button", class: "btn btn-danger-quiet btn-sm" }, "Remove");
+    const row = h("fieldset", { class: "stack-tight code-image-row" },
+      h("div", { class: "grid-2" }, h("label", {}, "Name people see", name), h("label", {}, "Image", ref)),
+      h("div", { class: "row" }, h("label", { class: "pick-check" }, def, h("span", {}, "Default")),
+        h("label", { class: "pick-check" }, limit, h("span", {}, "Only for some groups")), h("span", { class: "spacer" }), remove),
+      gbox);
+    row.readImage = () => ({ name: name.value.trim(), image: ref.value.trim(), default: def.checked,
+      groups: limit.checked ? [...gbox.querySelectorAll("input:checked")].map((x) => x.value) : [] });
+    remove.addEventListener("click", () => {
+      if (imageRows.children.length <= 1) { toast("Keep at least one image"); return; }
+      const wasDefault = def.checked;
+      row.remove();
+      if (wasDefault) imageRows.querySelector("input[type=radio]").checked = true;
+      ed?.dirty.mark();
+    });
+    imageRows.append(row);
+    return row;
+  };
+  const listed = c.images?.length ? c.images : [{ name: c.image, image: c.image }];
+  listed.forEach((im) => addImage(im, im.image === c.image));
+  const addBtn = h("button", { type: "button", class: "btn btn-quiet btn-sm" }, "Add an image");
+  addBtn.addEventListener("click", () => {
+    const row = addImage();
+    row.querySelector("input").focus();
+    ed?.dirty.mark();
+  });
+  const readImages = () => {
+    const list = [...imageRows.children].map((x) => x.readImage()).filter((x) => x.image);
+    if (!list.length) throw new Error("List at least one image.");
+    for (const [i, row] of [...imageRows.children].entries()) {
+      const x = row.readImage();
+      if (x.image && row.querySelector("input[type=checkbox]").checked && !x.groups.length) throw new Error(`Pick a group for ${x.name || x.image} (image ${i + 1}), or untick "Only for some groups".`);
+    }
+    return { image: (list.find((x) => x.default) || list[0]).image, images: list.map(({ name, image, groups }) => ({ name, image, groups })) };
+  };
   const syncWho = () => { groups.hidden = f.who.value !== "groups"; };
   f.who.addEventListener("change", syncWho);
   syncWho();
   const read = () => ({
-    endpoint: f.endpoint.value.trim(), tls_dir: f.tls.value.trim(), image: f.image.value.trim(), user: f.user.value.trim(),
+    endpoint: f.endpoint.value.trim(), tls_dir: f.tls.value.trim(), ...readImages(), user: f.user.value.trim(),
     network: f.network.value.trim(), clone_network: f.clone.value.trim(), runtime: f.runtime.value.trim(),
     memory_mb: Number(f.mem.value) || 0, cpus: Number(f.cpus.value) || 0, pids: Number(f.pids.value) || 0,
     command_seconds: Number(f.cmd.value) || 0, idle_minutes: Number(f.idle.value) || 0, max_running: Number(f.max.value) || 0,
@@ -970,13 +1069,16 @@ export async function showCodeAdmin() {
     probe.replaceChildren("Checking…");
     const x = await rpc("adminCheckDocker", { config: read() });
     if (!x.ok) { probe.replaceChildren(h("p", { class: "warn" }, "Couldn't reach Docker: " + x.error)); return; }
-    const pull = !x.image_present ? action(`Download ${x.image}`, async () => {
-      probe.append(h("p", {}, "Downloading (this can take minutes)…"));
-      const p = await rpc("adminPullCodeImage", {});
+    const pull = (image) => action(`Download ${image}`, async () => {
+      probe.append(h("p", {}, `Downloading ${image} (this can take minutes)…`));
+      const p = await rpc("adminPullCodeImage", { image });
       if (p.ok) { toast("Image downloaded"); await check(); } else probe.append(h("p", { class: "warn" }, p.error));
-    }, "btn btn-quiet") : null;
+    }, "btn btn-quiet btn-sm");
+    const images = x.images || [{ image: x.image, present: x.image_present }];
+    const missing = images.filter((im) => !im.present);
     probe.replaceChildren(h("p", {}, `Connected: Docker ${x.version} (API ${x.api_version}, ${x.os}/${x.arch}). `,
-      x.image_present ? `${x.image} is there.` : `${x.image} isn't downloaded yet; sessions download it when they first start, or `, pull),
+      missing.length ? `${images.length - missing.length} of ${images.length} images downloaded. The others download when a session first uses them, or now (save the settings first):` : `All ${images.length === 1 ? "of the image" : images.length + " images"} downloaded.`),
+      ...missing.map((im) => h("div", { class: "row" }, h("code", {}, im.image), pull(im.image))),
       ...(x.warning ? [h("p", { class: "warn" }, x.warning)] : []));
   };
   const sessions = h("div", { class: "stack-tight" });
@@ -987,13 +1089,13 @@ export async function showCodeAdmin() {
       del.onclick = async () => { if (!confirmInline(del, "Click again")) return; await rpc("codeDelete", { conversation_id: x.conversation_id }); await loadSessions(); };
       return h("div", { class: "pub-row" },
         h("div", { class: "pub-main" }, h("strong", {}, x.conversation || "?"), " ", h("span", { class: "code-pill code-" + x.status }, CODE_STATUS[x.status] || x.status),
-          h("small", { class: "subtle" }, `${x.source.kind === "git" ? x.source.url : x.source.kind} · started by ${x.started_by} · last used ${new Date(x.last_used).toLocaleString()}`)),
+          h("small", { class: "subtle" }, `${x.source.kind === "git" ? x.source.url : x.source.kind} · ${x.image} · started by ${x.started_by} · last used ${new Date(x.last_used).toLocaleString()}`)),
         h("div", { class: "pub-acts" },
           x.status === "running" ? action("Pause", async () => { await rpc("codeStop", { conversation_id: x.conversation_id }); await loadSessions(); }, "btn btn-quiet") : null, del));
     }) : [h("p", { class: "subtle" }, "No code sessions.")]));
   };
   loadSessions().catch(() => {});
-  const ed = editorDialog({
+  ed = editorDialog({
     title: "Code sessions",
     what: "settings",
     sections: [
@@ -1003,8 +1105,12 @@ export async function showCodeAdmin() {
           h("p", { class: "subtle" }, "The Lounge needs access to Docker, which is root-level access to that machine: prefer a separate Docker host, or rootless Docker. See the README."),
           h("label", { class: "pick-check" }, f.on, h("span", {}, "Turn on code sessions")),
           h("div", { class: "grid-2" }, h("label", {}, "Address", f.endpoint), h("label", {}, "TLS folder", f.tls)),
-          h("div", { class: "grid-2" }, h("label", {}, h("span", {}, "Image ", h("span", { class: "sub" }, "needs sh, coreutils and git")), f.image), h("label", {}, h("span", {}, "Runs as ", h("span", { class: "sub" }, "uid:gid, never root")), f.user)),
+          h("div", { class: "grid-2" }, h("label", {}, h("span", {}, "Runs as ", h("span", { class: "sub" }, "uid:gid, never root")), f.user)),
           h("div", { class: "row" }, action("Check Docker", check, "btn btn-quiet")), probe] },
+      { id: "images", label: "Images", hint: "What people pick from when they start a session, like Go, Python or Node. Each needs sh, coreutils and git.",
+        summary: () => `${imageRows.children.length}`,
+        els: [h("p", { class: "subtle" }, "People choose from these only; they can't type an image of their own. Use images from publishers you trust, and keep them updated. An image only for some groups is still open to admins."),
+          imageRows, h("div", { class: "row" }, addBtn)] },
       { id: "limits", label: "Isolation & limits", hint: "What a session's commands can reach and use.",
         els: [h("div", { class: "grid-2" }, h("label", {}, h("span", {}, "Network ", h("span", { class: "sub" }, "none: no internet for commands")), f.network), h("label", {}, h("span", {}, "Network for cloning ", h("span", { class: "sub" }, "only the clone step")), f.clone)),
       h("div", { class: "grid-2" }, h("label", {}, "Runtime", f.runtime), h("label", {}, "Memory (MB)", f.mem)),

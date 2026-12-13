@@ -1240,11 +1240,21 @@ while it's still happening.
      controls the Lounge's process controls the machine. If the Lounge runs
      in a container, that means mounting the socket into it.
 2. **Admin → Code sessions**: the Docker address, then **Check Docker**. It
-   shows the version and whether the image is there; **Download** fetches it.
-3. **The image** needs `sh`, coreutils (`timeout`, `find`, `realpath`) and
-   `git`. The default is `node:22-bookworm`, which has Node, Python 3 and Git
-   and a user 1000. Use your own build image for your stack (Go, Java, …);
-   tools can't be installed during a session unless the network is on.
+   shows the version and which images are there; **Download** fetches one.
+3. **Images** (Admin → Code sessions → *Images*): the list people pick from
+   when they start a session, each with a name people see (*Go 1.20*,
+   *Python 3.12*, …) and the image (`golang:1.20`, `python:3.12-bookworm`,
+   `ghcr.io/your-org/dev:latest`). One is the **default**. An image can be
+   **only for some groups** (a large data-science image for one team, say);
+   admins can use every one. People pick from the list only: they can't
+   type an image of their own, so nothing else is downloaded onto the
+   Docker host. Each image needs `sh`, coreutils (`timeout`, `find`,
+   `realpath`) and `git`; an entrypoint, if it has one, must run the command
+   it's given (`alpine/git`, whose entrypoint is `git`, won't do). The default list is `node:22-bookworm`, which has
+   Node, Python 3 and Git and a user 1000. Tools can't be installed during a
+   session unless the network is on, so bake them into the images. Settings
+   saved before 0.69.18 had one image: it's the list's one entry, and the
+   default.
 4. **Who can start sessions:** admins only (the default), admins and some
    groups, or everyone. Then tick **Turn on code sessions** and **Save**
    (it asks for your password again).
@@ -1262,8 +1272,9 @@ while it's still happening.
 
 ### Using it
 
-- **Code** in a conversation's header opens the Code panel. Choose where the
-  workspace starts:
+- **Code** in a conversation's header opens the Code panel. With more than
+  one image offered to you, pick the **Image** (the default is picked).
+  Choose where the workspace starts:
   - **A Git repository**: an address and optional branch. For a private
     repository, paste an access token. It goes only to the clone step as an
     HTTP header, isn't saved, and isn't shown to bots; use a read-only one
@@ -1272,6 +1283,14 @@ while it's still happening.
   - **A folder on this computer** (Chrome and Edge): you pick a folder and
     the Lounge copies it in (see *Your folder* below).
   - **An empty workspace**.
+- **Change image…** (the ⋯ menu; whoever started the session, and admins)
+  makes the container again on another image offered to you, on the same
+  workspace volume: the files in `/workspace` (Git history and uncommitted
+  work included), the log and the Changes tab stay; anything installed or
+  saved outside `/workspace` goes. A command that's running finishes first;
+  a new image is downloaded while the session keeps working. If the new
+  image won't start, the session goes back to the one it had. A session
+  keeps its image when admins change the list or the default later.
 - **Session page**: the live page, as everyone sees it.
 - **Terminal**: everything run so far. Type a command and press Enter; it
   runs in `/workspace` as the session's user. Commands run one at a time.
@@ -1392,8 +1411,9 @@ while it's still happening.
 
 | Method / path | |
 |---|---|
-| `codeStatus` `{conversation_id}` | Whether code sessions are on, whether I can start one, and the session with its log, changes and page link |
-| `startCode` `{conversation_id, source: {kind: empty\|git\|project\|local, url?, branch?, message_id?, project?}, token?}` | Start a session (`local`: `project` is the folder's name; send the files next) |
+| `codeStatus` `{conversation_id}` | Whether code sessions are on, whether I can start one, the images offered to me (`images`: `name`, `image`; `image`: my default), and the session with its log, changes and page link |
+| `startCode` `{conversation_id, source: {kind: empty\|git\|project\|local, url?, branch?, message_id?, project?}, token?, image?}` | Start a session (`local`: `project` is the folder's name; send the files next). `image`: one of `codeStatus`'s `images` (default: its `image`) |
+| `codeChangeImage` `{conversation_id, image}` | Make the container again on another offered image, keeping `/workspace` (whoever started the session, and admins) |
 | `codeEvents` `{conversation_id, after}` | What happened after event *n* |
 | `codeRun` `{conversation_id, command}` · `codeList` `{…, path?, depth?}` · `codeRead` `{…, path}` | Use the session |
 | `codeStop` · `codeResume` · `codeDelete` `{conversation_id}` | Pause, resume, delete |
@@ -1413,7 +1433,9 @@ while it's still happening.
 Tests that need Docker run when `LOUNGE_TEST_DOCKER` (e.g.
 `unix:///var/run/docker.sock`) and `LOUNGE_TEST_IMAGE` (an image with sh,
 coreutils, git and python3, already pulled) are set:
-`go test ./internal/sandbox ./internal/chat -run 'Docker|Code'`.
+`go test ./internal/sandbox ./internal/chat -run 'Docker|Code'`. Changing a
+session's image is tested too when `LOUNGE_TEST_IMAGE2` is another image
+with sh (e.g. `alpine:3`).
 
 ## Code
 
@@ -3573,7 +3595,7 @@ Feature *Skill scripts* (off by default). During a reply that uses a skill
 with `.py` or `.sh` files, the bot gets a `run_skill_script` tool:
 
 - **Throwaway container** (default): the Docker set up under *Admin → Code
-  sessions*, the code image (or one set in the plugin settings; it needs
+  sessions*, the default code image (or one set in the plugin settings; it needs
   `python3`), **no network**, a memory limit (512 MB), 128 processes, a time
   limit (60 s), the ordinary user from the code settings, all capabilities
   dropped and `no-new-privileges`. The skill's files are at `/skill`,

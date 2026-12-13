@@ -21,7 +21,12 @@ With Docker Compose, the `code` profile starts a Docker-in-Docker engine (`COMPO
 ## Setting it up (Admin → Code sessions)
 
 1. **Docker address**: as above. Press **Check Docker**.
-2. **Image**: needs `sh`, coreutils and `git` (the default is `node:22-bookworm`). **Download** fetches it. You can offer several images.
+2. **Images**: the list people pick from when they start a session, like *Go 1.20* (`golang:1.20`) and *Python 3.12* (`python:3.12-bookworm`).
+   - Each has a **name people see** and the **image**. One is the **default**.
+   - **Only for some groups** keeps an image for those groups; admins can use every image.
+   - People pick from this list only; they can't type an image of their own.
+   - Each needs `sh`, coreutils and `git` (the first default is `node:22-bookworm`). Put the tools in the image: with network `none`, sessions can't install them.
+   - **Check Docker** shows which are downloaded; **Download** fetches one (save first).
 3. **Runs as**: a numeric user, **never root** (default `1000:1000`).
 4. **Network**:
    - `none` (**recommended**): commands get no network at all.
@@ -34,7 +39,8 @@ With Docker Compose, the `code` profile starts a Docker-in-Docker engine (`COMPO
 
 ## Running sessions
 
-- **Admin → Code sessions → Sessions** lists every session, with its conversation, who started it, and **Pause** and **Delete**.
+- **Admin → Code sessions → Sessions** lists every session, with its conversation, its image, who started it, and **Pause** and **Delete**.
+- A session keeps its image when you change the list or the default. Whoever started it, and admins, can move it to another image with **⋯ → Change image…** in the Code panel: the files in `/workspace` stay, anything installed elsewhere goes.
 - Deleting removes the container, workspace and log.
 - Sessions of deleted conversations are removed by themselves.
 
@@ -55,7 +61,7 @@ People can start a session from a `.zip`, or upload one into a running session (
 - **Never root.** Keep `Runs as` numeric and non-zero.
 - **Limit who can start sessions** to groups who need them.
 - **Git tokens** people paste for private repositories are used once and not saved, but command output can still print secrets: published session pages show it.
-- Keep images updated; pull new versions from trusted publishers only.
+- Keep images updated; list images from trusted publishers only. Pin a version (`python:3.12-bookworm`, not `python:latest`) so everyone gets what you checked.
 
 ## Troubleshooting
 
@@ -63,3 +69,5 @@ People can start a session from a `.zip`, or upload one into a running session (
 - **Image download is slow.** Large images take a while the first time; later sessions reuse it.
 - **"Too many sessions".** The limit on sessions at once is reached; pause or delete unused ones, or raise it.
 - **Commands can't install packages.** Network is `none`. Use an image with the tools preinstalled (safer), or switch to `bridge`.
+- **Someone can't pick an image.** It's only for some groups, and they aren't in one. Someone offered no image at all can't start sessions.
+- **A session won't start in an image, or chown fails.** The image's entrypoint must run the command it's given (`alpine/git`'s is `git`).

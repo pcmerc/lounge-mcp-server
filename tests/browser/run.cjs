@@ -655,6 +655,74 @@ test("code panel menu and delete window", async ({ ann }, server) => {
   await ann.setViewportSize({ width: 1280, height: 900 });
 });
 
+test("code sessions: images to pick from, and changing one", async ({ ann }, server) => {
+  const must = async (m, p) => { const r = await ann.api(m, p); check(!r.error, m + ": " + JSON.stringify(r.error)); return r.result; };
+  const docker = !!(process.env.LOUNGE_TEST_DOCKER && process.env.LOUNGE_TEST_IMAGE && process.env.LOUNGE_TEST_IMAGE2);
+  const img1 = docker ? process.env.LOUNGE_TEST_IMAGE : "golang:1.20", img2 = docker ? process.env.LOUNGE_TEST_IMAGE2 : "python:3.12-bookworm";
+  // Settings saved before the list had one image: it shows as the one row.
+  await must("adminSaveCodeConfig", { config: { endpoint: process.env.LOUNGE_TEST_DOCKER || "unix:///nowhere.sock", image: img1, who: "everyone", memory_mb: 256, cpus: 1, command_seconds: 20 }, enabled: true });
+  try {
+    await ann.goto(server.url); await ann.waitForSelector("#app:not([hidden])");
+    await ann.evaluate(() => document.querySelector("#btn-codeadmin").click());
+    await ann.click('#dialog .sect-tab[data-id=images]');
+    const rows = ann.locator("#dialog fieldset.code-image-row");
+    check(await rows.count() === 1 && await rows.first().locator('input[aria-label="Image"]').inputValue() === img1, "the old single image isn't the one row");
+    await ann.click('#dialog button:has-text("Add an image")');
+    const row2 = rows.nth(1);
+    await row2.locator('input[aria-label="Name people see"]').fill("Second image");
+    await row2.locator('input[aria-label="Image"]').fill(img2);
+    await row2.locator('label:has-text("Default") input').check();
+    // "Only for some groups" with none ticked would be read as everyone: it's refused.
+    await row2.locator('label:has-text("Only for some groups") input').check();
+    await ann.click('#dialog button:has-text("Save")');
+    await ann.waitForSelector('#dialog-error:has-text("Pick a group")');
+    await row2.locator('label:has-text("Only for some groups") input').uncheck();
+    if (process.env.SHOTS) await ann.screenshot({ path: path.join(OUT, "code-images-admin.png") });
+    await ann.click('#dialog button:has-text("Save")');
+    if (await ann.locator("dialog.confirm-pw").isVisible().catch(() => false)) {
+      await ann.fill("dialog.confirm-pw input[type=password]", PASS);
+      await ann.click('dialog.confirm-pw button:has-text("Confirm")');
+    }
+    await ann.waitForSelector("text=Saved");
+    const cfg = (await must("adminCodeConfig")).config;
+    check(cfg.image === img2 && cfg.images.length === 2 && cfg.images[1].name === "Second image" && !cfg.images[1].groups, "saved: " + JSON.stringify(cfg));
+    await ann.keyboard.press("Escape");
+    // Starting a session: a choice of the two, the default picked.
+    const room = (await ann.api("createRoom", { title: "Images " + RUN, visibility: "private", bots: ["parrot"] })).result;
+    await openConv(ann, server, room.id);
+    await ann.click("#btn-code");
+    const pick = ann.locator("#artifact .code-start select");
+    await pick.waitFor();
+    check(await pick.inputValue() === img2, "the default isn't picked");
+    check(JSON.stringify(await pick.locator("option").allTextContents()) === JSON.stringify([img1, "Second image (" + img2 + ")"]), "options: " + await pick.locator("option").allTextContents());
+    if (!docker) { console.log("   (starting and changing skipped: set LOUNGE_TEST_DOCKER, LOUNGE_TEST_IMAGE and LOUNGE_TEST_IMAGE2)"); return; }
+    await pick.selectOption(img1);
+    await ann.click('#artifact input[name=codesrc][value=empty]');
+    await ann.click('#artifact button:has-text("Start code session")');
+    let st;
+    for (let i = 0; i < 300; i++) { st = await must("codeStatus", { conversation_id: room.id }); if (st.session && st.session.status !== "starting") break; await ann.waitForTimeout(200); }
+    check(st.session.status === "running" && st.session.image === img1, "started: " + JSON.stringify(st.session));
+    await must("codeSetMode", { conversation_id: room.id, mode: "auto" });
+    await must("codeRun", { conversation_id: room.id, command: "echo kept > notes.txt" });
+    await ann.waitForSelector(`#artifact .art-foot:has-text("${img1}")`);
+    await ann.waitForSelector("#artifact .art-head .code-pill.code-running"); // the menu is made for a running session
+    await ann.locator('#artifact .art-actions button[aria-label="More for this session"]').click();
+    await ann.locator('.menu-pop [role=menuitem]:has-text("Change image")').click();
+    await ann.waitForSelector("dialog.code-image[open]");
+    check(await ann.locator("dialog.code-image select").inputValue() === img2, "the other image isn't offered");
+    if (process.env.SHOTS) await ann.screenshot({ path: path.join(OUT, "code-change-image.png") });
+    await ann.click('dialog.code-image button:has-text("Change image")');
+    await ann.waitForSelector(`#artifact .art-foot:has-text("Second image")`, { timeout: 120000 });
+    for (let i = 0; i < 300; i++) { st = await must("codeStatus", { conversation_id: room.id }); if (st.session.status !== "starting" && st.session.image === img2) break; await ann.waitForTimeout(200); }
+    check(st.session.status === "running", "after changing: " + JSON.stringify(st.session));
+    const out = (await must("codeRun", { conversation_id: room.id, command: "cat notes.txt" })).event.output;
+    check(out.includes("kept"), "the workspace after changing: " + out);
+    await must("codeDelete", { conversation_id: room.id });
+  } finally {
+    await ann.api("adminSaveCodeConfig", { config: { endpoint: process.env.LOUNGE_TEST_DOCKER || "unix:///var/run/docker.sock", image: process.env.LOUNGE_TEST_IMAGE || "", who: "everyone", memory_mb: 256, cpus: 1, command_seconds: 20 }, enabled: docker });
+  }
+});
+
 test("code console with a workspace", async ({ ann }, server) => {
   if (!process.env.LOUNGE_TEST_DOCKER || !process.env.LOUNGE_TEST_IMAGE) { console.log("   (skipped: set LOUNGE_TEST_DOCKER and LOUNGE_TEST_IMAGE)"); return; }
   // A model that doesn't use tools and doesn't name its files.
