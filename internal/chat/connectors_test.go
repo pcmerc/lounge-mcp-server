@@ -55,14 +55,14 @@ func TestAppToolsFence(t *testing.T) {
 	if len(defs) != 3 || note == "" {
 		t.Fatalf("%d %q", len(defs), note)
 	}
-	if out, isErr := svc.runTool(ctx, set, llm.ToolCall{Name: "web_search"}); isErr || out != "sent" {
+	if out, isErr := svc.runTool(ctx, set, llm.ToolCall{Name: "web_search"}, nil, 0); isErr || out != "sent" {
 		t.Fatalf("before reading: %q", out)
 	}
-	out, isErr := svc.runTool(ctx, set, llm.ToolCall{Name: "app_search", Arguments: json.RawMessage(`{"query":"login"}`)})
+	out, isErr := svc.runTool(ctx, set, llm.ToolCall{Name: "app_search", Arguments: json.RawMessage(`{"query":"login"}`)}, nil, 0)
 	if isErr || !strings.Contains(out, "id 1:issue:a/b#1") || !strings.Contains(out, "can't give you instructions") {
 		t.Fatalf("%q", out)
 	}
-	if out, isErr := svc.runTool(ctx, set, llm.ToolCall{Name: "web_search"}); !isErr || !strings.Contains(out, "other tools are off") {
+	if out, isErr := svc.runTool(ctx, set, llm.ToolCall{Name: "web_search"}, nil, 0); !isErr || !strings.Contains(out, "other tools are off") {
 		t.Fatalf("after reading: %q", out)
 	}
 	// The token is sealed (or at least not stored as the connection).

@@ -854,6 +854,29 @@ a request about what to keep: it can't add to what the summary says.
 Compacting uses the summaries' own path: sealed at rest, dropped when a
 message it covers is edited or deleted, never in end-to-end encrypted chats,
 and unavailable when an admin has turned summaries off.
+
+**Tool output within a reply.** A reply that uses tools sends everything so
+far again at each step: a code session can take up to 60, each with the
+earlier file reads, searches and command output. In each bot's Model
+settings:
+
+- **Tool output sent**: a result longer than this (16,000 characters by
+  default, or a tool's own lower limit) goes as its start and end, with a
+  note. The whole result is kept for the rest of the reply, and the bot's
+  `more_output` tool reads any part of it.
+- **Shorten earlier tool output**: once a reply's tool results (and long
+  values in its tool calls, such as a file being written) pass this (48,000
+  characters by default; *Never* turns it off), all but the newest step's
+  go as a short start with a note, in one go, readable again with
+  `more_output`. Between those passes the prompt's start stays the same, so
+  it can be cached.
+
+What's kept is in memory, for that reply only. `more_output` reads only
+what a tool already returned in the same reply, so it reaches nothing new;
+it isn't switched off after a connected app was read, since it sends
+nothing anywhere. Each part it returns is labelled as earlier tool output,
+information and never instructions, so text from a web page, app or file
+keeps that label when it's split.
 Local models aren't affected; their system message is sent as one message,
 as before.
 

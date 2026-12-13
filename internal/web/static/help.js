@@ -484,6 +484,15 @@ Each bot keeps **its own** summary of each conversation. In a room with several 
 
 Very long older messages (over 8,000 characters, except the newest four) go to the bot shortened, their start and end, with a note saying so. Its maker can change that or turn it off under **Shorten older messages**.
 
+## Long tool results
+
+When a bot uses tools in a reply (reading files, searching the web, running commands), it sends everything so far again at each step. To keep that down:
+
+- A long result goes to it as its start and end, 16,000 characters unless its maker set **Tool output sent**. The bot can read the rest with its **more_output** tool when it needs to, so nothing is lost.
+- Once a reply's tool output passes 48,000 characters (**Shorten earlier tool output**), the earlier steps' results go as a short start, all at once. The bot can read them again the same way.
+
+This lasts for one reply: the results aren't kept afterwards.
+
 ## Compacting now: /compact
 
 When a conversation has grown long and you're moving on to something new, type **/compact** in the message box and send it. Each bot in the conversation folds everything but the newest few messages into its summary at once, so its next replies read less (and, on a cloud provider, cost less). A note in the conversation says when it's done.

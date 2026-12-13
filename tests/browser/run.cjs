@@ -2471,10 +2471,12 @@ test("prompt caching settings", async ({ ann }, server) => {
   await ann.selectOption('#sect-model label:has-text("Prompt caching") select', "latest");
   await ann.fill('#sect-model label:has-text("Keep after folding") input', "12");
   await ann.selectOption('#sect-model label:has-text("Shorten older messages") select', "-1");
+  await ann.selectOption('#sect-model label:has-text("Tool output sent") select', "8000");
+  await ann.selectOption('#sect-model label:has-text("Shorten earlier tool output") select', "-1");
   await ann.click('#dialog button:has-text("Save bot")');
   await ann.waitForFunction(() => !document.querySelector("#sect-model"));
   const b = (await ann.api("listBots")).result.bots.find((x) => x.name === bot);
-  check(b?.prompt_cache === "latest" && b.compact_keep === 12 && b.shorten_over === -1, "bot not saved: " + JSON.stringify(b));
+  check(b?.prompt_cache === "latest" && b.compact_keep === 12 && b.shorten_over === -1 && b.tool_output_max === 8000 && b.tool_history_max === -1, "bot not saved: " + JSON.stringify(b));
   await ann.api("deleteBot", { name: bot });
   await ann.api("adminDeleteProvider", { name: prov });
 });
