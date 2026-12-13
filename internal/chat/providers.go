@@ -64,6 +64,11 @@ type Provider struct {
 	// an hour's Anthropic cache; OpenAI reports writes from GPT-5.6 on).
 	PriceCacheRead  float64 `json:"price_cache_read,omitempty"`
 	PriceCacheWrite float64 `json:"price_cache_write,omitempty"`
+	// Reusing answers to identical requests (reuse.go): "" an hour, "10m",
+	// "24h", "off"; kept in memory ("") or sealed in the database
+	// ("stored").
+	Reuse      string `json:"reuse,omitempty"`
+	ReuseStore string `json:"reuse_store,omitempty"`
 	// TimeoutSec is how long one request may take, in seconds (0 = the
 	// default, 5 minutes). Slow local models on big prompts may need more;
 	// a lower limit fails fast when a service hangs.
@@ -140,6 +145,16 @@ func (p *Provider) normalize() error {
 	default:
 		return inputErr("prompt caching must be on, long or off")
 	}
+	switch p.Reuse {
+	case ReuseHour, ReuseShort, ReuseDay, ReuseOff:
+	default:
+		return inputErr("reusing answers must be 10m, 24h, off, or empty for an hour")
+	}
+	switch p.ReuseStore {
+	case ReuseInMemory, ReuseStored:
+	default:
+		return inputErr("answers are kept in memory or stored")
+	}
 	if p.MaxConcurrent < 0 || p.MaxConcurrent > 64 {
 		return inputErr("requests at once must be between 1 and 64 (or empty for no limit)")
 	}
@@ -213,7 +228,8 @@ func (s *Service) provider(name string) (Provider, bool) {
 
 // SaveProvider adds or changes a provider. An empty API key keeps the saved one.
 func (s *Service) SaveProvider(ctx context.Context, p Provider) (Provider, error) {
-	if old, ok := s.provider(strings.ToLower(strings.TrimSpace(p.Name))); ok && p.APIKey == "" && old.Kind == p.Kind && sameServer(old.BaseURL, strings.TrimSuffix(strings.TrimRight(strings.TrimSpace(p.BaseURL), "/"), "/v1")) {
+	old, had := s.provider(strings.ToLower(strings.TrimSpace(p.Name)))
+	if had && p.APIKey == "" && old.Kind == p.Kind && sameServer(old.BaseURL, strings.TrimSuffix(strings.TrimRight(strings.TrimSpace(p.BaseURL), "/"), "/v1")) {
 		p.APIKey = old.APIKey
 	}
 	if err := p.normalize(); err != nil {
@@ -225,6 +241,9 @@ func (s *Service) SaveProvider(ctx context.Context, p Provider) (Provider, error
 		return Provider{}, err
 	}
 	s.forgetSettings()
+	if had && (old.Reuse != p.Reuse || old.ReuseStore != p.ReuseStore) {
+		s.ClearReusedAnswers(ctx) // turned off, or kept elsewhere: none left behind (reuse.go)
+	}
 	return p, nil
 }
 
@@ -254,6 +273,7 @@ func (s *Service) DeleteProvider(ctx context.Context, name string) error {
 		return err
 	}
 	s.forgetSettings()
+	s.ClearReusedAnswers(ctx) // reuse.go
 	return nil
 }
 
@@ -514,6 +534,9 @@ func periods(t time.Time) (day, month string) {
 }
 
 func (m *meter) Chat(ctx context.Context, req llm.ChatRequest) (resp llm.ChatResponse, err error) {
+	if r, ok := m.reused(ctx, req); ok { // the same request again: no tokens (reuse.go)
+		return r, nil
+	}
 	started := time.Now()
 	defer func() {
 		m.svc.observeModel(m.name, llmModelName(req.Model), started, resp.InputTokens, resp.OutputTokens, err, ctx)
@@ -544,6 +567,9 @@ func (m *meter) Chat(ctx context.Context, req llm.ChatRequest) (resp llm.ChatRes
 		m.svc.log.Printf("chat: provider %s timed out after %s: %v", m.name, m.limits.Timeout(), err)
 		return resp, timeoutError{msg: fmt.Sprintf("%s didn't answer within %s (an admin can raise its time limit under Model providers)",
 			orLabel(m.limits.Label, m.limits.Kind), friendlyDuration(m.limits.Timeout())), err: err}
+	}
+	if err == nil {
+		m.keepAnswer(ctx, req, resp)
 	}
 	if err == nil && (resp.InputTokens > 0 || resp.OutputTokens > 0) {
 		rec, cancel := context.WithTimeout(context.WithoutCancel(ctx), 5*time.Second)

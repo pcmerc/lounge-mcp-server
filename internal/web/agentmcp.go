@@ -443,7 +443,7 @@ func toolAskBot(g *Gateway, r *http.Request, c *apiCaller, raw json.RawMessage) 
 		if g.limitHit(c.user, "send") {
 			return nil, mcp.NewError(codeTooMany, "That's a lot in a short time. Wait a moment and try again.")
 		}
-		res, err := g.chat.Complete(g.apiContext(r, c), chat.CompleteRequest{User: *c.user, Bot: bot, Key: c.token.ID,
+		res, err := g.chat.Complete(chat.WithReuse(g.apiContext(r, c), "key:"+c.token.ID), chat.CompleteRequest{User: *c.user, Bot: bot, Key: c.token.ID,
 			Messages: []llm.ChatMessage{{Role: llm.RoleUser, Content: p.Message}}})
 		g.chat.AddAgentTokens(r.Context(), c.user.ID, res.InputTokens+res.OutputTokens)
 		if err != nil {

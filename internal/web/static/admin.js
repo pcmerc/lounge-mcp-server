@@ -219,10 +219,20 @@ export function editProvider(p) {
       h("option", { value: "" }, "On: kept 5 minutes"),
       h("option", { value: "long" }, "On: kept 1 hour (Anthropic; writing it costs more)"),
       h("option", { value: "off" }, "Off")),
+    reuse: h("select", { id: "prov-reuse" },
+      h("option", { value: "10m" }, "For 10 minutes"),
+      h("option", { value: "" }, "For 1 hour"),
+      h("option", { value: "24h" }, "For 24 hours"),
+      h("option", { value: "off" }, "Off")),
+    reuseStore: h("select", { id: "prov-reuse-store" },
+      h("option", { value: "" }, "In memory (gone on restart)"),
+      h("option", { value: "stored" }, "In the database, encrypted")),
     priceRead: h("input", { type: "number", min: "0", step: "0.001", value: p.price_cache_read || "", placeholder: "the usual share" }),
     priceWrite: h("input", { type: "number", min: "0", step: "0.01", value: p.price_cache_write || "", placeholder: "the usual share" }),
   };
   f.cache.value = p.cache || "";
+  f.reuse.value = p.reuse || "";
+  f.reuseStore.value = p.reuse_store || "";
   let models = p.models || [];
   // Default model: a drop-down of every model the server has (refreshed with
   // ↻, and whenever the address or key changes), plus "Other…" to type one.
@@ -259,6 +269,13 @@ export function editProvider(p) {
     h("p", { class: "subtle" }, "The service bills the start of a prompt it saw moments ago at a fraction of the input price (Anthropic: a tenth or less, and 1.25× to write it; OpenAI: half or less, and 1.25× to write it from GPT-5.6 on). " +
       "Bots' instructions and tools are cached; a bot can also cache the conversation (its Model settings). Nothing new is sent: the service keeps what it was sent anyway for a few minutes, for this API key only. " +
       "Encrypted chats are never cached. OpenAI caches on its own either way; Off only stops Lounge from marking what to cache (GPT-5.6 and later) and grouping a conversation's requests. Leave the prices empty to estimate them from Price in."));
+  const reuseRow = h("div", { class: "stack-tight" },
+    h("div", { class: "grid-2" },
+      h("label", { for: "prov-reuse" }, h("span", {}, "Reuse answers ", h("span", { class: "sub" }, "to the same request again")), f.reuse),
+      h("label", { for: "prov-reuse-store" }, h("span", {}, "Keep them ", h("span", { class: "sub" }, "until they expire")), f.reuseStore)),
+    h("p", { class: "subtle" }, "When an app or agent using the API, or background work (draft translations, feed summaries, the evaluation grader), sends exactly the same request again at temperature 0, " +
+      "the answer it got is returned without asking the model, so it costs nothing. Only to the same API key or person, never someone else's. Never for replies in conversations: Regenerate always gets a new answer. " +
+      "In the database, answers are encrypted and outlast a restart (this needs the server's secret key; without one they stay in memory). Changing either setting forgets what was kept."));
   const keyRow = h("label", {}, "API key", f.key);
   const status = h("div", { class: "subtle probe", role: "status" });
   const applyPreset = (fill) => {
@@ -290,7 +307,7 @@ export function editProvider(p) {
     price_in: Number(f.priceIn.value) || 0, price_out: Number(f.priceOut.value) || 0,
     timeout_seconds: Number(f.timeout.value) || 0, max_concurrent: Number(f.concurrent.value) || 0,
     context_length: f.kind === "ollama" ? Number(f.ctx.value) || 0 : 0,
-    cache: f.cache.value, price_cache_read: Number(f.priceRead.value) || 0, price_cache_write: Number(f.priceWrite.value) || 0,
+    cache: f.cache.value, reuse: f.reuse.value, reuse_store: f.reuseStore.value, price_cache_read: Number(f.priceRead.value) || 0, price_cache_write: Number(f.priceWrite.value) || 0,
   });
   let checking = 0;
   // check asks the server (with the settings on screen) for its models.
@@ -366,7 +383,7 @@ export function editProvider(p) {
       h("div", { class: "grid-2" }, h("label", {}, h("span", {}, "Price in ", h("span", { class: "sub" }, "$ per million input tokens")), f.priceIn), h("label", {}, h("span", {}, "Price out ", h("span", { class: "sub" }, "$ per million output tokens")), f.priceOut)),
       h("p", { class: "subtle" }, "Prices are only for the estimate on this screen; check the provider's price list. When a limit is reached, its bots say so instead of replying until the day or month turns over. " +
         "Limits count every input token, cached ones included."),
-      cacheRow] },
+      cacheRow, reuseRow] },
     ],
   });
   if (!isNew) check({ quiet: true }); // the server's models now, not the ones saved last time
