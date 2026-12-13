@@ -643,9 +643,9 @@ export function editBot(bot) {
       ...[16000, 24000, 96000, 200000].map((n) => h("option", { value: String(n), selected: b.tool_history_max === n }, `Over ${n.toLocaleString("en-US")} characters`)),
       h("option", { value: "-1", selected: b.tool_history_max === -1 }, "Never")),
     cache: h("select", {},
-      h("option", { value: "", selected: !b.prompt_cache }, "Instructions and tools"),
-      h("option", { value: "latest", selected: b.prompt_cache === "latest" }, "Instructions, tools and the conversation"),
-      h("option", { value: "off", selected: b.prompt_cache === "off" }, "Nothing")),
+      h("option", { value: "", selected: !b.prompt_cache || b.prompt_cache === "off" }, "Nothing"), // "off": saved before Nothing was the default
+      h("option", { value: "system", selected: b.prompt_cache === "system" }, "Instructions and tools"),
+      h("option", { value: "latest", selected: b.prompt_cache === "latest" }, "Instructions, tools and the conversation")),
     recall: h("input", { type: "number", min: "0", max: "50", value: b.recall || 0 }),
     scope: h("select", {}, h("option", { value: "conversation", selected: b.recall_scope !== "user" }, "This conversation"), h("option", { value: "user", selected: b.recall_scope === "user" }, "All of the person's conversations")),
   };
@@ -708,8 +708,8 @@ export function editBot(bot) {
           h("label", {}, h("span", {}, "Shorten earlier tool output ", h("span", { class: "sub" }, "within one reply")), f.toolHist)),
         h("p", { class: "subtle" }, "A reply that uses tools sends everything so far again at each step. A long result (a file, a web page, a command's output) goes as its start and end, and the bot can read the rest with more_output. " +
           "When a reply's tool output grows past the second setting, the earlier steps' go as a short start, all at once, so the prompt's start stays the same in between and can be cached."),
-        h("label", {}, h("span", {}, "Prompt caching ", h("span", { class: "sub" }, "what a cloud provider may bill at its cheaper cached price")), f.cache),
-        h("p", { class: "subtle" }, "With the conversation cached, background for each reply (recalled messages, web results, files) goes after the conversation, as a note in the newest message, " +
+        h("label", {}, h("span", {}, "Prompt caching ", h("span", { class: "sub" }, "Nothing unless set; and only when an admin turns caching on for its provider")), f.cache),
+        h("p", { class: "subtle" }, "A cloud provider bills what's cached at a cheaper price when it's sent again. With the conversation cached, background for each reply (recalled messages, web results, files) goes after the conversation, as a note in the newest message, " +
           "instead of with the instructions. That saves the most, but the model may weigh it a little differently. Only for providers with prompt caching on; never for encrypted chats."),
         backups.el],
       summary: () => f.model.value.trim() || f.backend.value },

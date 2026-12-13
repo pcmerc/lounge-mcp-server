@@ -404,18 +404,21 @@ func (s *Service) trimEvalRuns(ctx context.Context, setID string) {
 func (s *Service) runEval(ctx context.Context, cancel context.CancelFunc, e EvalSet, b, judge Bot, runner User, r EvalRun) {
 	defer func() {
 		cancel()
+		if p := recover(); p != nil {
+			r.Status, r.Error = "failed", "something went wrong while running it"
+			s.log.Printf("evals: run %s panicked: %v", r.ID, p)
+		}
+		r.Finished = time.Now().UTC()
+		// The result first, then off the running list: in between, a look at
+		// the run would find its last progress ("running") and, with it no
+		// longer running, call it stopped.
+		s.putEvalRun(context.Background(), r)
 		evalRunsMu.Lock()
 		delete(evalRunning, r.ID)
 		if evalRunnerOf[runner.ID] == r.ID {
 			delete(evalRunnerOf, runner.ID)
 		}
 		evalRunsMu.Unlock()
-		if p := recover(); p != nil {
-			r.Status, r.Error = "failed", "something went wrong while running it"
-			s.log.Printf("evals: run %s panicked: %v", r.ID, p)
-		}
-		r.Finished = time.Now().UTC()
-		s.putEvalRun(context.Background(), r)
 	}()
 	ctx = withUsageWho(ctx, "eval:"+b.Name)
 	for _, c := range e.Cases {

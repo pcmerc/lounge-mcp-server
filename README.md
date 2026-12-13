@@ -792,12 +792,12 @@ tools and instructions again, so the Lounge lays its prompts out with what
 stays the same first and marks where that part ends (Anthropic, and OpenAI
 from GPT-5.6 on, where the marks also stop OpenAI writing, and charging for,
 the end of every prompt, which changes with every reply; older OpenAI models
-refuse the marks, and are asked again without them). It's on
-for both by default; under **Limits** in a provider's editor:
+refuse the marks, and are asked again without them). It's off by default;
+an admin turns it on per provider, under **Limits** in its editor:
 
-- **Prompt caching**: *On: kept 5 minutes* (the default), *On: kept 1 hour*
-  (Anthropic only: worth it for bots used less often than every few minutes,
-  since writing it costs more), or *Off*. OpenAI caches on its own either way
+- **Prompt caching**: *Off* (the default), *On: kept 5 minutes*, or *On:
+  kept 1 hour* (Anthropic only: worth it for bots used less often than every
+  few minutes, since writing it costs more). OpenAI caches on its own either way
   (for at least 30 minutes from GPT-5.6 on); *Off* stops the Lounge sending
   its marks and a cache key, which keeps each conversation's requests together
   on OpenAI's side.
@@ -806,10 +806,12 @@ for both by default; under **Limits** in a provider's editor:
   the usual share of **Price in**; check the provider's price list, which
   differs by model.
 
-Each bot chooses what may be cached, under **Prompt caching** in its Model
-settings:
+Each bot also chooses what may be cached, under **Prompt caching** in its
+Model settings, and it's off there too by default: a bot's prompts are
+cached only when its provider has caching on and the bot is set to one of
+the first two:
 
-- *Instructions and tools* (the default): the background for each reply
+- *Instructions and tools*: the background for each reply
   (recalled messages, web results, files, documents) goes with the
   instructions, as before, so the conversation is cached only between one
   reply's tool calls.
@@ -819,7 +821,11 @@ settings:
   chats, but the model may weigh the background a little differently, so try
   it per bot. It's still marked as material, not instructions, and
   instructions for one reply (a skill, plan mode) stay with the others.
-- *Nothing*: no cache marks at all.
+- *Nothing* (the default): no cache marks at all.
+
+Providers and bots saved while caching was on by default (before 0.69.17)
+are off now, unless they had *On: kept 1 hour* or *Instructions, tools and
+the conversation* chosen.
 
 The Model providers screen shows how much of each provider's input this month
 came from its cache, and the usage counts keep cached tokens apart. Limits
