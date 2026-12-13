@@ -476,31 +476,11 @@ Then nobody sees when you're online or what you've read, and how far you'd read 
 ## How it works
 
 1. You chat as usual. As long as the whole conversation fits, the bot reads all of it.
-2. When older messages no longer fit, the bot's own model folds them into a running summary: decisions, facts, names, numbers, dates, files, preferences and open questions. It folds several at once, keeping the newest (two-thirds of what it reads, unless its maker set **Keep after folding**), so this happens only now and then and the start of what it reads stays the same in between, which cloud providers bill for less. While it does, you'll see the bot "**is catching up on earlier messages**". This takes a few seconds.
+2. When older messages no longer fit, the bot's own model folds them into a running summary: decisions, facts, names, numbers, dates, files, preferences and open questions. While it does, you'll see the bot "**is catching up on earlier messages**". This takes a few seconds and happens only now and then.
 3. From then on, each of that bot's replies comes with the summary as background, plus the recent messages in full.
 4. Older details can still come up through **Recall older messages**, a bot setting that searches the earlier messages for ones related to your question. [[make-bot|Making a bot]]
 
 Each bot keeps **its own** summary of each conversation. In a room with several bots, one bot never sees another's summary.
-
-Very long older messages (over 8,000 characters, except the newest four) go to the bot shortened, their start and end, with a note saying so. Its maker can change that or turn it off under **Shorten older messages**.
-
-## Long tool results
-
-When a bot uses tools in a reply (reading files, searching the web, running commands), it sends everything so far again at each step. To keep that down:
-
-- A long result goes to it as its start and end, 16,000 characters unless its maker set **Tool output sent**. The bot can read the rest with its **more_output** tool when it needs to, so nothing is lost.
-- Once a reply's tool output passes 48,000 characters (**Shorten earlier tool output**), the earlier steps' results go as a short start, all at once. The bot can read them again the same way.
-
-This lasts for one reply: the results aren't kept afterwards.
-
-## Compacting now: /compact
-
-When a conversation has grown long and you're moving on to something new, type **/compact** in the message box and send it. Each bot in the conversation folds everything but the newest few messages into its summary at once, so its next replies read less (and, on a cloud provider, cost less). A note in the conversation says when it's done.
-
-- **/compact @Kai** compacts for one bot only.
-- Add a few words to say what the summary should keep in particular: **/compact the budget figures and who agreed to them**. That's a request about what to keep, nothing more.
-
-Anyone in the conversation can compact it, once in a while (not twice within half a minute). The messages themselves stay where they are; only what the bots read changes. It isn't available in end-to-end encrypted chats, or when your admin has turned summaries off.
 
 ## Reading the summary
 
@@ -531,7 +511,6 @@ In a room, the room's moderators and admins can clear summaries; in direct chats
 ## Troubleshooting
 
 - **The bot forgot something from earlier.** Summaries keep the gist, not every word. Remind it, or quote the message (reply to it). For details that matter, pin the message so it's easy to find. [[pins|Mentions, pins, saved messages and search]]
-- **A bot seems to have lost the thread after /compact.** Its summary keeps the gist. Remind it, or clear its summary (it then reads the latest messages again and builds a new one).
 - **There's no Summary button.** The conversation still fits in full, the feature is off on your server, or the chat is end-to-end encrypted.
 - **The summary says something that was deleted.** It's dropped as soon as a message it covers is deleted; reopen **Summary** to see the current state.`,
   },
@@ -1220,7 +1199,7 @@ Ask for a script, a page or a program and the files it writes appear under the r
    - **A folder on this computer** (Chrome and Edge): copies a folder from your computer in.
    - **A .zip file**: a project you've zipped, or downloaded as a .zip (from GitHub, say). You pick it after pressing Start. See **Projects from a .zip** below.
    - **Empty**.
-3. If offered, pick an **Image** (the kind of computer: Python, Node and so on).
+3. If offered, pick an **Image**: the kind of computer, with the languages and tools in it (Go, Python, Node and so on). The admins' default is picked.
 4. Press **Start code session**. It takes a few seconds (longer the first time an image is used); then the panel shows the session.
 
 ## The Code panel
@@ -1232,7 +1211,15 @@ The tabs across the top:
 - **Changes**: every file change, with its diff, **Undo** and **Restore this file**.
 - **Your folder**: keep a folder on your computer in step with the session (see below).
 
-In the title of the panel: **Publish** shares the session page; **⋯** has **Download the workspace (.tar)**, **Pause** or **Resume**, and **Delete the session…**.
+In the title of the panel: **Publish** shares the session page; **⋯** has **Download the workspace (.tar)**, **Pause** or **Resume**, **Change image…** and **Delete the session…**.
+
+## Changing the image
+
+Started in the wrong image, or need another language? **⋯ → Change image…** (whoever started the session, and admins) makes the container again on another image:
+- **Kept**: every file in \`/workspace\`, with its Git history and uncommitted work; the session page, its log, and **Changes** with undo.
+- **Gone**: anything installed or saved outside \`/workspace\`.
+
+A command that's running finishes first. If the new image won't start, the session goes back to the one it had.
 
 ## Working with bots that code
 

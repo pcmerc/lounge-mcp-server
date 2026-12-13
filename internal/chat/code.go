@@ -50,23 +50,36 @@ const (
 	maxDiff         = 400 << 10
 )
 
+// CodeImage is one image people can pick for a session.
+type CodeImage struct {
+	Name   string   `json:"name"`             // what people see, e.g. Python 3.12
+	Image  string   `json:"image"`            // e.g. python:3.12-bookworm
+	Groups []string `json:"groups,omitempty"` // only these groups (and admins); none: everyone who may start sessions
+}
+
+const (
+	maxCodeImages    = 30
+	maxCodeImageName = 60
+)
+
 // CodeConfig is how sessions run. Admins set it (Admin → Code sessions).
 type CodeConfig struct {
-	Endpoint     string   `json:"endpoint"`          // Docker: unix:///var/run/docker.sock or tcp://host:2376
-	TLSDir       string   `json:"tls_dir,omitempty"` // for tcp: ca.pem, cert.pem, key.pem
-	Image        string   `json:"image"`             // needs sh, coreutils and git
-	User         string   `json:"user"`              // uid:gid commands run as
-	Network      string   `json:"network"`           // none, bridge or a network's name
-	CloneNetwork string   `json:"clone_network"`     // network for cloning (default bridge)
-	Runtime      string   `json:"runtime,omitempty"` // e.g. runsc (gVisor)
-	MemoryMB     int      `json:"memory_mb"`
-	CPUs         float64  `json:"cpus"`
-	Pids         int      `json:"pids"`
-	CommandSec   int      `json:"command_seconds"` // longest one command may run
-	IdleMinutes  int      `json:"idle_minutes"`    // stop the container after this long unused
-	MaxRunning   int      `json:"max_running"`     // sessions running at once
-	Who          string   `json:"who"`             // admins, groups or everyone
-	Groups       []string `json:"groups,omitempty"`
+	Endpoint     string      `json:"endpoint"`          // Docker: unix:///var/run/docker.sock or tcp://host:2376
+	TLSDir       string      `json:"tls_dir,omitempty"` // for tcp: ca.pem, cert.pem, key.pem
+	Image        string      `json:"image"`             // the default of Images
+	Images       []CodeImage `json:"images,omitempty"`  // what people can pick; each needs sh, coreutils and git
+	User         string      `json:"user"`              // uid:gid commands run as
+	Network      string      `json:"network"`           // none, bridge or a network's name
+	CloneNetwork string      `json:"clone_network"`     // network for cloning (default bridge)
+	Runtime      string      `json:"runtime,omitempty"` // e.g. runsc (gVisor)
+	MemoryMB     int         `json:"memory_mb"`
+	CPUs         float64     `json:"cpus"`
+	Pids         int         `json:"pids"`
+	CommandSec   int         `json:"command_seconds"` // longest one command may run
+	IdleMinutes  int         `json:"idle_minutes"`    // stop the container after this long unused
+	MaxRunning   int         `json:"max_running"`     // sessions running at once
+	Who          string      `json:"who"`             // admins, groups or everyone
+	Groups       []string    `json:"groups,omitempty"`
 }
 
 var (
@@ -85,12 +98,8 @@ func (c *CodeConfig) Normalize() error {
 		return inputErr("the Docker address must start with unix:// or tcp://")
 	}
 	c.TLSDir = strings.TrimSpace(c.TLSDir)
-	c.Image = strings.TrimSpace(c.Image)
-	if c.Image == "" {
-		c.Image = "node:22-bookworm"
-	}
-	if !imageRe.MatchString(c.Image) {
-		return inputErr("that doesn't look like an image name (like node:22-bookworm or ghcr.io/org/dev:latest)")
+	if err := c.normalizeImages(); err != nil {
+		return err
 	}
 	if c.User == "" {
 		c.User = "1000:1000"
@@ -147,6 +156,66 @@ func (c *CodeConfig) Normalize() error {
 		c.Groups = nil
 	}
 	return nil
+}
+
+// normalizeImages checks the list of images. Settings saved before there
+// was a list have only Image: it becomes the one image, for everyone.
+func (c *CodeConfig) normalizeImages() error {
+	c.Image = strings.TrimSpace(c.Image)
+	var list []CodeImage
+	for _, im := range c.Images {
+		im.Image = strings.TrimSpace(im.Image)
+		if im.Image == "" {
+			continue
+		}
+		if !imageRe.MatchString(im.Image) {
+			return inputErr("%q doesn't look like an image name (like node:22-bookworm or ghcr.io/org/dev:latest)", truncate(im.Image, 80))
+		}
+		if slices.ContainsFunc(list, func(x CodeImage) bool { return x.Image == im.Image }) {
+			return inputErr("%s is listed twice", im.Image)
+		}
+		im.Name = strings.Join(strings.Fields(im.Name), " ") // one line
+		if im.Name == "" {
+			im.Name = im.Image
+		}
+		if r := []rune(im.Name); len(r) > maxCodeImageName {
+			im.Name = string(r[:maxCodeImageName])
+		}
+		var groups []string
+		for _, g := range im.Groups {
+			if g = strings.TrimSpace(g); g != "" && !slices.Contains(groups, g) && len(groups) < 100 {
+				groups = append(groups, g)
+			}
+		}
+		im.Groups = groups
+		list = append(list, im)
+	}
+	if len(list) > maxCodeImages {
+		return inputErr("at most %d images", maxCodeImages)
+	}
+	if len(list) == 0 {
+		if c.Image == "" {
+			c.Image = "node:22-bookworm"
+		}
+		if !imageRe.MatchString(c.Image) {
+			return inputErr("that doesn't look like an image name (like node:22-bookworm or ghcr.io/org/dev:latest)")
+		}
+		list = []CodeImage{{Name: c.Image, Image: c.Image}}
+	}
+	if !slices.ContainsFunc(list, func(x CodeImage) bool { return x.Image == c.Image }) {
+		c.Image = list[0].Image
+	}
+	c.Images = list
+	return nil
+}
+
+// imageNamed finds a listed image.
+func (c CodeConfig) imageNamed(image string) (CodeImage, bool) {
+	i := slices.IndexFunc(c.Images, func(x CodeImage) bool { return x.Image == image })
+	if i < 0 {
+		return CodeImage{}, false
+	}
+	return c.Images[i], true
 }
 
 func (c CodeConfig) limits() sandbox.Limits {
@@ -241,6 +310,8 @@ type codeState struct {
 	reaper sync.Once
 
 	approvals approvalSet // what bots are waiting to be allowed (code_modes.go)
+
+	changing map[string]bool // sessions whose image is being changed, by id
 }
 
 // ---------------------------------------------------------------- config and access
@@ -291,6 +362,66 @@ func (s *Service) CanStartCode(userID string, admin bool) bool {
 	return false
 }
 
+// CodeImagesFor lists the images someone may pick, in the admins' order.
+// Admins may pick any; others those open to everyone and those of their groups.
+func (s *Service) CodeImagesFor(userID string, admin bool) []CodeImage {
+	return s.codeImagesFor(s.CodeConfig(), userID, admin)
+}
+
+func (s *Service) codeImagesFor(c CodeConfig, userID string, admin bool) []CodeImage {
+	if admin {
+		return c.Images
+	}
+	var mine map[string]bool
+	var out []CodeImage
+	for _, im := range c.Images {
+		if len(im.Groups) == 0 {
+			out = append(out, im)
+			continue
+		}
+		if mine == nil {
+			mine = map[string]bool{}
+			for _, g := range s.cachedGroups() {
+				if slices.Contains(g.Members, userID) {
+					mine[g.ID] = true
+				}
+			}
+		}
+		if slices.ContainsFunc(im.Groups, func(g string) bool { return mine[g] }) {
+			out = append(out, im)
+		}
+	}
+	return out
+}
+
+// DefaultCodeImage is what someone's sessions start in unless they pick
+// another: the admins' default when they may use it, else their first.
+func DefaultCodeImage(c CodeConfig, mine []CodeImage) string {
+	if slices.ContainsFunc(mine, func(x CodeImage) bool { return x.Image == c.Image }) {
+		return c.Image
+	}
+	if len(mine) > 0 {
+		return mine[0].Image
+	}
+	return ""
+}
+
+// pickCodeImage checks that someone may use an image ("" = their default).
+func (s *Service) pickCodeImage(c CodeConfig, userID string, admin bool, want string) (string, error) {
+	mine := s.codeImagesFor(c, userID, admin)
+	if len(mine) == 0 {
+		return "", inputErr("no image is offered to you yet; ask an admin")
+	}
+	want = strings.TrimSpace(want)
+	if want == "" {
+		return DefaultCodeImage(c, mine), nil
+	}
+	if !slices.ContainsFunc(mine, func(x CodeImage) bool { return x.Image == want }) {
+		return "", inputErr("that image isn't one offered to you")
+	}
+	return want, nil
+}
+
 // docker returns a client for the configured Docker Engine.
 func (s *Service) docker() (*sandbox.Client, CodeConfig, error) {
 	c := s.CodeConfig()
@@ -324,23 +455,37 @@ func (s *Service) CheckDocker(ctx context.Context, c CodeConfig) (map[string]any
 		return map[string]any{"ok": false, "error": err.Error()}, nil
 	}
 	has, _ := cl.HasImage(ctx, c.Image)
+	images := make([]map[string]any, 0, len(c.Images))
+	for _, im := range c.Images {
+		present := has
+		if im.Image != c.Image {
+			present, _ = cl.HasImage(ctx, im.Image)
+		}
+		images = append(images, map[string]any{"name": im.Name, "image": im.Image, "present": present})
+	}
 	out := map[string]any{"ok": true, "version": info.Version, "api_version": info.APIVersion, "os": info.OS, "arch": info.Arch,
-		"runtimes": info.Runtimes, "image": c.Image, "image_present": has}
+		"runtimes": info.Runtimes, "image": c.Image, "image_present": has, "images": images}
 	if c.Runtime != "" && !slices.Contains(info.Runtimes, c.Runtime) {
 		out["warning"] = fmt.Sprintf("Docker doesn't have the %s runtime; sessions won't start until it's installed or the runtime is cleared.", c.Runtime)
 	}
 	return out, nil
 }
 
-// PullCodeImage downloads the configured image.
-func (s *Service) PullCodeImage(ctx context.Context) error {
+// PullCodeImage downloads one of the listed images ("" = the default).
+func (s *Service) PullCodeImage(ctx context.Context, image string) error {
 	cl, c, err := s.docker()
 	if err != nil {
 		return err
 	}
+	if image = strings.TrimSpace(image); image == "" {
+		image = c.Image
+	}
+	if _, ok := c.imageNamed(image); !ok {
+		return inputErr("only listed images can be downloaded here; save the settings first")
+	}
 	ctx, cancel := context.WithTimeout(ctx, 20*time.Minute)
 	defer cancel()
-	return cl.PullImage(ctx, c.Image)
+	return cl.PullImage(ctx, image)
 }
 
 // ---------------------------------------------------------------- sessions
@@ -402,8 +547,10 @@ var branchRe = regexp.MustCompile(`^[A-Za-z0-9._/-]{1,200}$`)
 // StartCodeParams starts a session.
 type StartCodeParams struct {
 	UserID, UserName string
+	Admin            bool // admins may pick any listed image
 	ConversationID   string
 	Source           CodeSource
+	Image            string // one of the images offered to the user; "" = their default
 	Token            string // Git access token, for this clone only
 }
 
@@ -417,6 +564,10 @@ func (s *Service) StartCode(ctx context.Context, p StartCodeParams) (CodeSession
 		return old, inputErr("this conversation already has a code session; delete it to start another")
 	}
 	cfg := s.CodeConfig()
+	image, err := s.pickCodeImage(cfg, p.UserID, p.Admin, p.Image)
+	if err != nil {
+		return CodeSession{}, err
+	}
 	src := p.Source
 	switch src.Kind {
 	case "", "empty":
@@ -463,12 +614,12 @@ func (s *Service) StartCode(ctx context.Context, p StartCodeParams) (CodeSession
 	id := newCodeID()
 	now := time.Now().UTC()
 	cs := CodeSession{ID: id, ConversationID: p.ConversationID, StartedBy: p.UserID, Status: "starting",
-		Volume: "lounge-code-" + id, Image: cfg.Image, Network: cfg.Network, Source: src, CreatedAt: now, LastUsed: now,
+		Volume: "lounge-code-" + id, Image: image, Network: cfg.Network, Source: src, CreatedAt: now, LastUsed: now,
 		Mode: CodeEdits} // new sessions accept edits and ask before commands (code_modes.go)
 	if err := s.saveCodeSession(ctx, cs); err != nil {
 		return cs, err
 	}
-	s.codeEvent(cs, CodeEvent{Kind: "status", By: p.UserName, Text: "Starting a code session (" + describeSource(src) + ") in " + cfg.Image})
+	s.codeEvent(cs, CodeEvent{Kind: "status", By: p.UserName, Text: "Starting a code session (" + describeSource(src) + ") in " + image})
 	s.startReaper()
 	go s.provision(cs, cfg, p.Token, p.UserName)
 	return cs, nil
@@ -516,18 +667,12 @@ func (s *Service) provision(cs CodeSession, cfg CodeConfig, token, by string) {
 		fail(err)
 		return
 	}
-	if has, err := cl.HasImage(ctx, cfg.Image); err != nil {
+	if err := s.ensureImage(ctx, cl, cs, cs.Image); err != nil {
 		fail(err)
 		return
-	} else if !has {
-		s.codeEvent(cs, CodeEvent{Kind: "status", Text: "Downloading " + cfg.Image + " (first time only)…"})
-		if err := cl.PullImage(ctx, cfg.Image); err != nil {
-			fail(fmt.Errorf("couldn't download %s: %w", cfg.Image, err))
-			return
-		}
 	}
 	labels := codeLabels(cs)
-	if err := cl.CreateVolume(ctx, cs.Volume, cfg.Image, cfg.User, labels); err != nil {
+	if err := cl.CreateVolume(ctx, cs.Volume, cs.Image, cfg.User, labels); err != nil {
 		fail(err)
 		return
 	}
@@ -563,8 +708,27 @@ func (s *Service) provision(cs CodeSession, cfg CodeConfig, token, by string) {
 	s.refreshDiff(cs)
 }
 
+// ensureImage downloads an image the Docker host doesn't have yet.
+func (s *Service) ensureImage(ctx context.Context, cl *sandbox.Client, cs CodeSession, image string) error {
+	has, err := cl.HasImage(ctx, image)
+	if err != nil || has {
+		return err
+	}
+	s.codeEvent(cs, CodeEvent{Kind: "status", Text: "Downloading " + image + " (first time only)…"})
+	if err := cl.PullImage(ctx, image); err != nil {
+		return fmt.Errorf("couldn't download %s: %w", image, err)
+	}
+	return nil
+}
+
+// codeSpec: the session's container, in the session's own image (chosen
+// when it started, or changed since), whatever the default is now.
 func (s *Service) codeSpec(cs CodeSession, cfg CodeConfig) sandbox.Spec {
-	return sandbox.Spec{Name: "lounge-code-" + cs.ID, Image: cfg.Image, User: cfg.User, Volume: cs.Volume, Network: cfg.Network,
+	image := cs.Image
+	if image == "" {
+		image = cfg.Image
+	}
+	return sandbox.Spec{Name: "lounge-code-" + cs.ID, Image: image, User: cfg.User, Volume: cs.Volume, Network: cfg.Network,
 		Runtime: cfg.Runtime, Limits: cfg.limits(), Labels: codeLabels(cs),
 		Env: []string{"HOME=/tmp", "LOUNGE_SESSION=" + cs.ID, "GIT_TERMINAL_PROMPT=0", "PAGER=cat", "TERM=dumb"}}
 }
@@ -909,6 +1073,144 @@ func (s *Service) StopCode(ctx context.Context, convID, by string) error {
 		s.codeEvent(cs, CodeEvent{Kind: "status", By: by, Text: "Stopped. The workspace is kept; it starts again when used."})
 	}
 	return nil
+}
+
+// ChangeCodeImage moves a session to another image: its container is made
+// again on that image, on the same /workspace volume. Files in the
+// workspace, the log and the changes stay; anything installed elsewhere
+// in the old container is gone. It goes on in the background; the log and
+// status show how it goes. Whoever may manage the session checks first.
+func (s *Service) ChangeCodeImage(ctx context.Context, convID, userID, userName string, admin bool, image string) (CodeSession, error) {
+	cs, ok := s.CodeSessionOf(convID)
+	if !ok {
+		return cs, ErrNotFound
+	}
+	if cs.Status != "running" && cs.Status != "stopped" {
+		return cs, inputErr("the image can be changed once the session is running or paused")
+	}
+	if strings.TrimSpace(image) == "" {
+		return cs, inputErr("pick an image")
+	}
+	cfg := s.CodeConfig()
+	image, err := s.pickCodeImage(cfg, userID, admin, image)
+	if err != nil {
+		return cs, err
+	}
+	if image == cs.Image {
+		return cs, inputErr("the session already runs in %s", image)
+	}
+	s.code.mu.Lock()
+	if s.code.changing[cs.ID] {
+		s.code.mu.Unlock()
+		return cs, inputErr("the image is already being changed; wait for that to finish")
+	}
+	if s.code.changing == nil {
+		s.code.changing = map[string]bool{}
+	}
+	s.code.changing[cs.ID] = true
+	s.code.mu.Unlock()
+	s.codeEvent(cs, CodeEvent{Kind: "status", By: userName, Text: "Changing the image from " + cs.Image + " to " + image + "…"})
+	s.log.Printf("code: session %s: %s is changing the image from %s to %s", cs.ID, userID, cs.Image, image)
+	go s.rebuildCode(cs, image)
+	return cs, nil
+}
+
+func (s *Service) rebuildCode(cs CodeSession, image string) {
+	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Minute)
+	defer cancel()
+	defer func() {
+		s.code.mu.Lock()
+		delete(s.code.changing, cs.ID)
+		s.code.mu.Unlock()
+	}()
+	stillThere := func() bool { // not deleted (or started again) meanwhile
+		now, ok := s.CodeSessionOf(cs.ConversationID)
+		return ok && now.ID == cs.ID
+	}
+	note := func(text string) { s.codeEvent(cs, CodeEvent{Kind: "status", Text: text}) }
+	cl, cfg, err := s.docker()
+	if err != nil {
+		note("Couldn't change the image: " + err.Error())
+		return
+	}
+	// Download first: the session keeps working meanwhile.
+	if err := s.ensureImage(ctx, cl, cs, image); err != nil {
+		note("Couldn't change the image: " + err.Error() + ". The session still runs in " + cs.Image + ".")
+		return
+	}
+	unlock := s.code.locks.lock("run:" + cs.ID) // after the command running now, if any
+	defer unlock()
+	if !stillThere() {
+		return
+	}
+	cs, err = s.updateCodeSession(ctx, cs.ConversationID, func(c *CodeSession) { c.Status = "starting" })
+	if err != nil {
+		return
+	}
+	old := cs.Image
+	if err := cl.Remove(ctx, cs.ContainerID); err != nil {
+		s.log.Printf("code: session %s: removing its container: %v", cs.ID, err)
+		if _, uerr := s.updateCodeSession(ctx, cs.ConversationID, func(c *CodeSession) { c.Status = "stopped" }); uerr != nil {
+			s.log.Printf("code: session %s: saving its state: %v", cs.ID, uerr)
+		}
+		note("Couldn't change the image: " + err.Error() + ". The session still runs in " + old + "; resume it to go on.")
+		return
+	}
+	// up makes and starts the container on an image.
+	up := func(img string) (string, error) {
+		next := cs
+		next.Image = img
+		id, err := cl.Create(ctx, s.codeSpec(next, cfg))
+		if err != nil {
+			return "", err
+		}
+		if !stillThere() { // deleted while it was being made: so is its workspace
+			_ = cl.Remove(context.WithoutCancel(ctx), id)
+			_ = cl.RemoveVolume(context.WithoutCancel(ctx), cs.Volume)
+			return "", errors.New("the session was deleted")
+		}
+		if err := cl.Start(ctx, id); err != nil {
+			_ = cl.Remove(context.WithoutCancel(ctx), id)
+			return "", err
+		}
+		return id, nil
+	}
+	id, err := up(image)
+	if err != nil {
+		if !stillThere() {
+			return
+		}
+		s.log.Printf("code: session %s: starting it in %s: %v", cs.ID, image, err)
+		// Back to the image it had, on the same workspace.
+		back, berr := up(old)
+		if berr != nil {
+			s.log.Printf("code: session %s: going back to %s: %v", cs.ID, old, berr)
+			if _, uerr := s.updateCodeSession(ctx, cs.ConversationID, func(c *CodeSession) {
+				c.Status, c.ContainerID, c.Error = "failed", "", "couldn't start it in "+image+" or "+old+" again: "+berr.Error()
+			}); uerr != nil {
+				s.log.Printf("code: session %s: saving its state: %v", cs.ID, uerr)
+			}
+			note("Couldn't start it in " + image + " (" + err.Error() + "), nor in " + old + " again. The workspace is kept: download it, then delete the session.")
+			return
+		}
+		if _, uerr := s.updateCodeSession(ctx, cs.ConversationID, func(c *CodeSession) {
+			c.Status, c.ContainerID, c.Error, c.LastUsed = "running", back, "", time.Now().UTC()
+		}); uerr != nil {
+			s.log.Printf("code: session %s: saving its state: %v", cs.ID, uerr)
+		}
+		note("Couldn't start it in " + image + " (" + err.Error() + "). It runs in " + old + " again, with the same workspace.")
+		return
+	}
+	cs, err = s.updateCodeSession(ctx, cs.ConversationID, func(c *CodeSession) {
+		c.Status, c.ContainerID, c.Image, c.Error, c.LastUsed = "running", id, image, "", time.Now().UTC()
+	})
+	if err != nil {
+		s.log.Printf("code: session %s: saving its state: %v", cs.ID, err)
+		return
+	}
+	s.log.Printf("code: session %s now runs in %s (was %s)", cs.ID, image, old)
+	note("Now running in " + image + ". The files in " + sandbox.Workspace + " are as they were; anything installed outside it in " + old + " is gone.")
+	s.refreshDiff(cs)
 }
 
 // ResumeCode starts a stopped session again.

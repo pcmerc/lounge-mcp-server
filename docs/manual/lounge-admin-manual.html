@@ -21,7 +21,7 @@ figcaption { font-size: 9pt; color: #5b6863; margin-top: 1.5mm; }
 .toc .g { font-weight: 700; margin: 3mm 0 1mm; color: #2f6b55; }
 a { color: #23463a; text-decoration: none; }
 .note { font-size: 9.5pt; color: #5b6863; }
-</style><div class="cover"><h1>Lounge admin guide</h1><p>How to set up, run and secure a Lounge server.</p><p class="note">Lounge 0.69.0. Some features appear only when your server has them turned on.</p></div><nav class="toc"><h2>Contents</h2><p class="note">Click a title to go to it.</p><ul><li class="g">Getting started</li><li><a href="#admin-start">Getting started as an admin</a></li><li><a href="#admin-settings">Settings: switching features on and off</a></li><li class="g">People and access</li><li><a href="#admin-users">Users</a></li><li><a href="#admin-groups">Groups</a></li><li><a href="#admin-email">Email</a></li><li><a href="#admin-activity">Activity, devices and push</a></li><li><a href="#admin-sso">Single sign-on</a></li><li><a href="#admin-lockout">Locked out: resetting from the server</a></li><li><a href="#admin-agents">Agents</a></li><li><a href="#admin-api">API access</a></li><li class="g">Bots and models</li><li><a href="#admin-providers">Model providers</a></li><li><a href="#admin-bots">Managing bots</a></li><li><a href="#admin-skills">Skills and plugins</a></li><li><a href="#admin-mcp">MCP servers</a></li><li><a href="#admin-web">Web search</a></li><li><a href="#admin-artifacts">Artifacts and published links</a></li><li><a href="#admin-code">Code sessions</a></li><li><a href="#admin-console">Code (chats with a model)</a></li><li><a href="#admin-evals">Evaluations</a></li><li><a href="#admin-connectors">Connected apps</a></li><li><a href="#admin-translation">Translation</a></li><li class="g">Media and documents</li><li><a href="#admin-pictures">Image generators</a></li><li><a href="#admin-videos">Video generators</a></li><li><a href="#admin-voices">Voices</a></li><li><a href="#admin-speech">Speech recognition</a></li><li><a href="#admin-docs">Shared documents, pictures and link previews</a></li><li><a href="#admin-docreaders">Document readers</a></li><li><a href="#admin-documents">Document types and collections</a></li><li><a href="#admin-netshares">Network shares</a></li><li><a href="#admin-spending">Spending and the document lab</a></li><li class="g">Conversations</li><li><a href="#admin-schedules">Scheduled posts, polls and pins</a></li><li><a href="#admin-feeds">Feeds, watched pages and word alerts</a></li><li><a href="#admin-memory">People&#x27;s memory</a></li><li><a href="#admin-summaries">Summaries of long conversations</a></li><li class="g">Privacy and security</li><li><a href="#admin-monitoring">Monitoring</a></li><li><a href="#admin-data">Data controls: retention, legal holds and exports</a></li><li><a href="#admin-proxy">Outbound proxy</a></li><li><a href="#admin-security">Security</a></li><li><a href="#admin-privacy">Privacy</a></li><li><a href="#admin-backups">Backups, off-site copies and restoring</a></li><li><a href="#admin-storage">Storage</a></li></ul></nav><section id="admin-start"><p class="group">Getting started</p><h2 class="topic">Getting started as an admin</h2><p>Admins run the Lounge for everyone: who can sign in, which features are on, which models and servers bots use, what people may share, and how the server is protected and backed up. This guide explains every admin screen step by step, with the security consequences of each choice.</p>
+</style><div class="cover"><h1>Lounge admin guide</h1><p>How to set up, run and secure a Lounge server.</p><p class="note">Lounge 0.69.17. Some features appear only when your server has them turned on.</p></div><nav class="toc"><h2>Contents</h2><p class="note">Click a title to go to it.</p><ul><li class="g">Getting started</li><li><a href="#admin-start">Getting started as an admin</a></li><li><a href="#admin-settings">Settings: switching features on and off</a></li><li class="g">People and access</li><li><a href="#admin-users">Users</a></li><li><a href="#admin-groups">Groups</a></li><li><a href="#admin-email">Email</a></li><li><a href="#admin-activity">Activity, devices and push</a></li><li><a href="#admin-sso">Single sign-on</a></li><li><a href="#admin-lockout">Locked out: resetting from the server</a></li><li><a href="#admin-agents">Agents</a></li><li><a href="#admin-api">API access</a></li><li class="g">Bots and models</li><li><a href="#admin-providers">Model providers</a></li><li><a href="#admin-bots">Managing bots</a></li><li><a href="#admin-skills">Skills and plugins</a></li><li><a href="#admin-mcp">MCP servers</a></li><li><a href="#admin-web">Web search</a></li><li><a href="#admin-artifacts">Artifacts and published links</a></li><li><a href="#admin-code">Code sessions</a></li><li><a href="#admin-console">Code (chats with a model)</a></li><li><a href="#admin-evals">Evaluations</a></li><li><a href="#admin-connectors">Connected apps</a></li><li><a href="#admin-translation">Translation</a></li><li class="g">Media and documents</li><li><a href="#admin-pictures">Image generators</a></li><li><a href="#admin-videos">Video generators</a></li><li><a href="#admin-voices">Voices</a></li><li><a href="#admin-speech">Speech recognition</a></li><li><a href="#admin-docs">Shared documents, pictures and link previews</a></li><li><a href="#admin-docreaders">Document readers</a></li><li><a href="#admin-documents">Document types and collections</a></li><li><a href="#admin-netshares">Network shares</a></li><li><a href="#admin-spending">Spending and the document lab</a></li><li class="g">Conversations</li><li><a href="#admin-schedules">Scheduled posts, polls and pins</a></li><li><a href="#admin-feeds">Feeds, watched pages and word alerts</a></li><li><a href="#admin-memory">People&#x27;s memory</a></li><li><a href="#admin-summaries">Summaries of long conversations</a></li><li class="g">Privacy and security</li><li><a href="#admin-monitoring">Monitoring</a></li><li><a href="#admin-data">Data controls: retention, legal holds and exports</a></li><li><a href="#admin-proxy">Outbound proxy</a></li><li><a href="#admin-security">Security</a></li><li><a href="#admin-privacy">Privacy</a></li><li><a href="#admin-backups">Backups, off-site copies and restoring</a></li><li><a href="#admin-storage">Storage</a></li></ul></nav><section id="admin-start"><p class="group">Getting started</p><h2 class="topic">Getting started as an admin</h2><p>Admins run the Lounge for everyone: who can sign in, which features are on, which models and servers bots use, what people may share, and how the server is protected and backed up. This guide explains every admin screen step by step, with the security consequences of each choice.</p>
 <p>This guide is only shown to admins, and its pictures are only served to signed-in admins. The <strong>Help for everyone</strong> guide (the button at the bottom of this window) explains what people can do; it's worth reading too, since people will ask you.</p>
 <h3>Where things are</h3>
 <p>The <strong>Admin</strong> section of the sidebar groups its screens in drop-downs. Click a heading to open it; the Lounge remembers which are open on each device. Items are listed A to Z:</p>
@@ -975,7 +975,18 @@ If something sensitive was published, <strong>Take down</strong> first; then fin
 <ol><li>
 <strong>Docker address</strong>: as above. Press <strong>Check Docker</strong>.
 </li><li>
-<strong>Image</strong>: needs <code>sh</code>, coreutils and <code>git</code> (the default is <code>node:22-bookworm</code>). <strong>Download</strong> fetches it. You can offer several images.
+<strong>Images</strong>: the list people pick from when they start a session, like <em>Go 1.20</em> (<code>golang:1.20</code>) and <em>Python 3.12</em> (<code>python:3.12-bookworm</code>).
+<ul><li>
+Each has a <strong>name people see</strong> and the <strong>image</strong>. One is the <strong>default</strong>.
+</li><li>
+<strong>Only for some groups</strong> keeps an image for those groups; admins can use every image.
+</li><li>
+People pick from this list only; they can't type an image of their own.
+</li><li>
+Each needs <code>sh</code>, coreutils and <code>git</code> (the first default is <code>node:22-bookworm</code>). Put the tools in the image: with network <code>none</code>, sessions can't install them.
+</li><li>
+<strong>Check Docker</strong> shows which are downloaded; <strong>Download</strong> fetches one (save first).
+</li></ul>
 </li><li>
 <strong>Runs as</strong>: a numeric user, <strong>never root</strong> (default <code>1000:1000</code>).
 </li><li>
@@ -998,7 +1009,9 @@ Tick <strong>Turn on code sessions</strong> and <strong>Save</strong> (asks for 
 </li></ol>
 <h3>Running sessions</h3>
 <ul><li>
-<strong>Admin → Code sessions → Sessions</strong> lists every session, with its conversation, who started it, and <strong>Pause</strong> and <strong>Delete</strong>.
+<strong>Admin → Code sessions → Sessions</strong> lists every session, with its conversation, its image, who started it, and <strong>Pause</strong> and <strong>Delete</strong>.
+</li><li>
+A session keeps its image when you change the list or the default. Whoever started it, and admins, can move it to another image with <strong>⋯ → Change image…</strong> in the Code panel: the files in <code>/workspace</code> stay, anything installed elsewhere goes.
 </li><li>
 Deleting removes the container, workspace and log.
 </li><li>
@@ -1026,7 +1039,7 @@ Bots' file changes are saved first, so they can be undone (<strong>Changes</stro
 </li><li>
 <strong>Git tokens</strong> people paste for private repositories are used once and not saved, but command output can still print secrets: published session pages show it.
 </li><li>
-Keep images updated; pull new versions from trusted publishers only.
+Keep images updated; list images from trusted publishers only. Pin a version (<code>python:3.12-bookworm</code>, not <code>python:latest</code>) so everyone gets what you checked.
 </li></ul>
 <h3>Troubleshooting</h3>
 <ul><li>
@@ -1037,6 +1050,10 @@ Keep images updated; pull new versions from trusted publishers only.
 <strong>"Too many sessions".</strong> The limit on sessions at once is reached; pause or delete unused ones, or raise it.
 </li><li>
 <strong>Commands can't install packages.</strong> Network is <code>none</code>. Use an image with the tools preinstalled (safer), or switch to <code>bridge</code>.
+</li><li>
+<strong>Someone can't pick an image.</strong> It's only for some groups, and they aren't in one. Someone offered no image at all can't start sessions.
+</li><li>
+<strong>A session won't start in an image, or chown fails.</strong> The image's entrypoint must run the command it's given (<code>alpine/git</code>'s is <code>git</code>).
 </li></ul></section><section id="admin-console"><h2 class="topic">Code (chats with a model)</h2><p><strong>Code</strong> lets people chat straight with a model, in chats of their own, outside rooms and direct chats. They pick a model from a menu, can write their own instructions, and can give a chat a workspace (a code session). It's off until you turn it on.</p>
 <figure><img src="../../internal/web/adminhelp-img/admin-console.webp" alt="Admin → Code."><figcaption>Admin → Code.</figcaption></figure>
 <h3>Setting it up (Admin → Code)</h3>

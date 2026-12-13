@@ -35,6 +35,7 @@ func init() {
 	methods["codeStop"] = (*Gateway).codeStop
 	methods["codeResume"] = (*Gateway).codeResume
 	methods["codeDelete"] = (*Gateway).codeDelete
+	methods["codeChangeImage"] = (*Gateway).codeChangeImage
 	methods["codeSetMode"] = (*Gateway).codeSetMode
 	methods["codeDecide"] = (*Gateway).codeDecide
 	methods["codeCheckpoints"] = (*Gateway).codeCheckpoints
@@ -113,8 +114,13 @@ func (g *Gateway) codeStatus(ctx context.Context, me *chat.User, raw json.RawMes
 	}
 	member := c.IsMember(chat.KindUser, me.ID)
 	cfg := g.chat.CodeConfig()
-	out := map[string]any{"enabled": true, "member": member, "can_start": member && g.chat.CanStartCode(me.ID, me.IsAdmin),
-		"image": cfg.Image, "network": cfg.Network, "files": g.chat.FilesOn()}
+	mine := g.chat.CodeImagesFor(me.ID, me.IsAdmin)
+	images := make([]map[string]string, 0, len(mine))
+	for _, im := range mine { // not who else may use them
+		images = append(images, map[string]string{"name": im.Name, "image": im.Image})
+	}
+	out := map[string]any{"enabled": true, "member": member, "can_start": member && len(mine) > 0 && g.chat.CanStartCode(me.ID, me.IsAdmin),
+		"image": chat.DefaultCodeImage(cfg, mine), "images": images, "network": cfg.Network, "files": g.chat.FilesOn()}
 	cs, ok := g.chat.CodeSessionOf(c.ID)
 	if !ok || !member {
 		return out, nil
@@ -150,6 +156,7 @@ func (g *Gateway) startCode(ctx context.Context, me *chat.User, raw json.RawMess
 		ConversationID string          `json:"conversation_id"`
 		Source         chat.CodeSource `json:"source"`
 		Token          string          `json:"token"`
+		Image          string          `json:"image"`
 	}
 	if e := decode(raw, &p); e != nil {
 		return nil, e
@@ -175,11 +182,12 @@ func (g *Gateway) startCode(ctx context.Context, me *chat.User, raw json.RawMess
 	if len(p.Token) > 500 {
 		return nil, mcp.NewError(mcp.CodeInvalidParams, "That access token is too long.")
 	}
-	cs, err := g.chat.StartCode(ctx, chat.StartCodeParams{UserID: me.ID, UserName: me.Label(), ConversationID: c.ID, Source: p.Source, Token: p.Token})
+	cs, err := g.chat.StartCode(ctx, chat.StartCodeParams{UserID: me.ID, UserName: me.Label(), Admin: me.IsAdmin,
+		ConversationID: c.ID, Source: p.Source, Token: p.Token, Image: p.Image})
 	if err != nil {
 		return nil, inputOrInternal(err)
 	}
-	g.log.Printf("web: %s started code session %s in %s (%s)", me.ID, cs.ID, c.ID, cs.Source.Kind)
+	g.log.Printf("web: %s started code session %s in %s (%s, %s)", me.ID, cs.ID, c.ID, cs.Source.Kind, cs.Image)
 	return map[string]any{"session": g.codeView(ctx, me, cs)}, nil
 }
 
@@ -279,7 +287,7 @@ func (g *Gateway) codeManage(ctx context.Context, me *chat.User, raw json.RawMes
 		return c, cs, e
 	}
 	if !me.IsAdmin && cs.StartedBy != me.ID {
-		return c, cs, forbidden("Only whoever started this session (or an admin) can stop or delete it.")
+		return c, cs, forbidden("Only whoever started this session (or an admin) can stop, delete or change it.")
 	}
 	return c, cs, nil
 }
@@ -320,6 +328,31 @@ func (g *Gateway) codeDelete(ctx context.Context, me *chat.User, raw json.RawMes
 	}
 	g.log.Printf("web: %s deleted code session %s (%s)", me.ID, cs.ID, c.ID)
 	return map[string]any{"deleted": true}, nil
+}
+
+// codeChangeImage makes the session's container again on another image,
+// keeping /workspace. Whoever started the session, or an admin.
+func (g *Gateway) codeChangeImage(ctx context.Context, me *chat.User, raw json.RawMessage) (any, *mcp.Error) {
+	var p struct {
+		ConversationID string `json:"conversation_id"`
+		Image          string `json:"image"`
+	}
+	if e := decode(raw, &p); e != nil {
+		return nil, e
+	}
+	c, cs, e := g.codeManage(ctx, me, raw)
+	if e != nil {
+		return nil, e
+	}
+	if c.ArchivedAt != nil {
+		return nil, forbidden("This conversation is archived.")
+	}
+	cs, err := g.chat.ChangeCodeImage(ctx, c.ID, me.ID, me.Label(), me.IsAdmin, p.Image)
+	if err != nil {
+		return nil, inputOrInternal(err)
+	}
+	g.log.Printf("web: %s is changing the image of code session %s (%s) to %s", me.ID, cs.ID, c.ID, p.Image)
+	return map[string]any{"session": g.codeView(ctx, me, cs)}, nil
 }
 
 // handleCodeDownload streams the workspace: GET /ui/code/{conv}/workspace.tar.
@@ -495,7 +528,7 @@ func (g *Gateway) adminSaveCodeConfig(ctx context.Context, me *chat.User, raw js
 			return nil, inputOrInternal(err)
 		}
 	}
-	g.log.Printf("web: %s saved the code session settings (docker %s, image %s, network %s, who %s)", me.ID, cfg.Endpoint, cfg.Image, cfg.Network, cfg.Who)
+	g.log.Printf("web: %s saved the code session settings (docker %s, image %s of %d, network %s, who %s)", me.ID, cfg.Endpoint, cfg.Image, len(cfg.Images), cfg.Network, cfg.Who)
 	return map[string]any{"config": cfg, "enabled": g.chat.FeatureOn(chat.FeatureCode)}, nil
 }
 
@@ -514,7 +547,13 @@ func (g *Gateway) adminCheckDocker(ctx context.Context, me *chat.User, raw json.
 }
 
 func (g *Gateway) adminPullCodeImage(ctx context.Context, me *chat.User, raw json.RawMessage) (any, *mcp.Error) {
-	if err := g.chat.PullCodeImage(ctx); err != nil {
+	var p struct {
+		Image string `json:"image"`
+	}
+	if e := decode(raw, &p); e != nil {
+		return nil, e
+	}
+	if err := g.chat.PullCodeImage(ctx, p.Image); err != nil {
 		return map[string]any{"ok": false, "error": err.Error()}, nil
 	}
 	return map[string]any{"ok": true}, nil

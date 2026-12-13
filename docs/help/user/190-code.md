@@ -16,7 +16,7 @@ A **code session** is a private Linux computer (a container) attached to a conve
    - **A folder on this computer** (Chrome and Edge): copies a folder from your computer in.
    - **A .zip file**: a project you've zipped, or downloaded as a .zip (from GitHub, say). You pick it after pressing Start. See **Projects from a .zip** below.
    - **Empty**.
-3. If offered, pick an **Image** (the kind of computer: Python, Node and so on).
+3. If offered, pick an **Image**: the kind of computer, with the languages and tools in it (Go, Python, Node and so on). The admins' default is picked.
 4. Press **Start code session**. It takes a few seconds (longer the first time an image is used); then the panel shows the session.
 
 ## The Code panel
@@ -28,7 +28,15 @@ The tabs across the top:
 - **Changes**: every file change, with its diff, **Undo** and **Restore this file**.
 - **Your folder**: keep a folder on your computer in step with the session (see below).
 
-In the title of the panel: **Publish** shares the session page; **⋯** has **Download the workspace (.tar)**, **Pause** or **Resume**, and **Delete the session…**.
+In the title of the panel: **Publish** shares the session page; **⋯** has **Download the workspace (.tar)**, **Pause** or **Resume**, **Change image…** and **Delete the session…**.
+
+## Changing the image
+
+Started in the wrong image, or need another language? **⋯ → Change image…** (whoever started the session, and admins) makes the container again on another image:
+- **Kept**: every file in `/workspace`, with its Git history and uncommitted work; the session page, its log, and **Changes** with undo.
+- **Gone**: anything installed or saved outside `/workspace`.
+
+A command that's running finishes first. If the new image won't start, the session goes back to the one it had.
 
 ## Working with bots that code
 

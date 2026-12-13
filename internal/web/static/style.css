@@ -1167,6 +1167,8 @@ fieldset.stack-tight legend { font-weight: 700; margin-bottom: 6px; padding: 0; 
 .code-failed { background: #fde7e4; color: #9d2a1c; border-color: #f3bfb7; }
 .code-start { max-width: 40rem; }
 .code-start fieldset legend { font-weight: 700; }
+fieldset.code-image-row { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+fieldset.code-image-row .row { align-items: center; gap: 14px; flex-wrap: wrap; }
 .code-body { padding: 0; }
 .code-term { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 .code-log { flex: 1; min-height: 0; overflow: auto; padding: 10px 12px; display: grid; align-content: start; gap: 8px; background: #10141a; color: #d7dde8; }
