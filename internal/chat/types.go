@@ -231,6 +231,12 @@ type Bot struct {
 	// ShortenOver: older messages longer than this many characters are sent
 	// shortened (0 = 8000, -1 = never; compact.go).
 	ShortenOver int `json:"shorten_over,omitempty"`
+	// ToolOutputMax: the characters of one tool result sent (0 = 16000;
+	// the rest is read with more_output). ToolHistoryMax: a reply's tool
+	// output before the earlier rounds' is shortened (0 = 48000, -1 =
+	// never; tooloutput.go).
+	ToolOutputMax  int `json:"tool_output_max,omitempty"`
+	ToolHistoryMax int `json:"tool_history_max,omitempty"`
 	// Recall adds up to this many older, relevant messages to the context.
 	Recall int `json:"recall,omitempty"`
 	// RecallScope: "conversation" (default) or "user" (all of the speaking
@@ -364,6 +370,9 @@ func (b *Bot) validateShape() error {
 	}
 	if b.CompactKeep < 0 || b.CompactKeep > 500 || b.ShortenOver < -1 {
 		return inputErr("bot %s: compaction settings out of range", b.Name)
+	}
+	if b.ToolOutputMax < 0 || b.ToolOutputMax > 200000 || b.ToolHistoryMax < -1 || b.ToolHistoryMax > 2000000 {
+		return inputErr("bot %s: tool output settings out of range", b.Name)
 	}
 	switch b.PromptCache {
 	case PromptCacheSystem, PromptCacheLatest, PromptCacheOff:

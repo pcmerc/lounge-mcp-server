@@ -635,6 +635,13 @@ export function editBot(bot) {
       h("option", { value: "", selected: !b.shorten_over }, "Over 8,000 characters"),
       ...[4000, 16000, 32000].map((n) => h("option", { value: String(n), selected: b.shorten_over === n }, `Over ${n.toLocaleString("en-US")} characters`)),
       h("option", { value: "-1", selected: b.shorten_over === -1 }, "Never")),
+    toolOut: h("select", {},
+      h("option", { value: "", selected: !b.tool_output_max }, "16,000 characters"),
+      ...[4000, 8000, 32000, 60000].map((n) => h("option", { value: String(n), selected: b.tool_output_max === n }, `${n.toLocaleString("en-US")} characters`))),
+    toolHist: h("select", {},
+      h("option", { value: "", selected: !b.tool_history_max }, "Over 48,000 characters"),
+      ...[16000, 24000, 96000, 200000].map((n) => h("option", { value: String(n), selected: b.tool_history_max === n }, `Over ${n.toLocaleString("en-US")} characters`)),
+      h("option", { value: "-1", selected: b.tool_history_max === -1 }, "Never")),
     cache: h("select", {},
       h("option", { value: "", selected: !b.prompt_cache }, "Instructions and tools"),
       h("option", { value: "latest", selected: b.prompt_cache === "latest" }, "Instructions, tools and the conversation"),
@@ -696,6 +703,11 @@ export function editBot(bot) {
           h("label", {}, h("span", {}, "Shorten older messages ", h("span", { class: "sub" }, "except the newest 4")), f.shorten)),
         h("p", { class: "subtle" }, "When a conversation has more messages than it sees, the older ones are folded into its summary in one go, keeping the newest (two-thirds of its context unless set), " +
           "so its prompt starts the same for several replies and the summary isn't rewritten on every one. Very long older messages go to it as their start and end. Anyone in a chat can type /compact to fold it now."),
+        h("div", { class: "grid-2" },
+          h("label", {}, h("span", {}, "Tool output sent ", h("span", { class: "sub" }, "of one result, its start and end")), f.toolOut),
+          h("label", {}, h("span", {}, "Shorten earlier tool output ", h("span", { class: "sub" }, "within one reply")), f.toolHist)),
+        h("p", { class: "subtle" }, "A reply that uses tools sends everything so far again at each step. A long result (a file, a web page, a command's output) goes as its start and end, and the bot can read the rest with more_output. " +
+          "When a reply's tool output grows past the second setting, the earlier steps' go as a short start, all at once, so the prompt's start stays the same in between and can be cached."),
         h("label", {}, h("span", {}, "Prompt caching ", h("span", { class: "sub" }, "what a cloud provider may bill at its cheaper cached price")), f.cache),
         h("p", { class: "subtle" }, "With the conversation cached, background for each reply (recalled messages, web results, files) goes after the conversation, as a note in the newest message, " +
           "instead of with the instructions. That saves the most, but the model may weigh it a little differently. Only for providers with prompt caching on; never for encrypted chats."),
@@ -738,6 +750,7 @@ export function editBot(bot) {
         system_prompt: f.system.value.trim(), backend: f.backend.value, model: f.model.value.trim(),
         temperature: temp, history_limit: Number(f.history.value) || 30, recall: Number(f.recall.value) || 0, prompt_cache: f.cache.value,
         compact_keep: Number(f.keep.value) || 0, shorten_over: Number(f.shorten.value) || 0,
+        tool_output_max: Number(f.toolOut.value) || 0, tool_history_max: Number(f.toolHist.value) || 0,
         recall_scope: f.scope.value, tools: toolBoxes.map((l) => l.querySelector("input")).filter((x) => x.checked).map((x) => x.value),
         // keep fields the form doesn't show
         max_tokens: b.max_tokens, max_tool_rounds: b.max_tool_rounds,

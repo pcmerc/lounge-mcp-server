@@ -481,7 +481,7 @@ func (s *Service) consoleBlocksToWorkspace(ctx context.Context, toolset map[stri
 	var failed, saved []string
 	for i, f := range blocks {
 		raw, _ := json.Marshal(map[string]string{"path": f.Path, "content": string(f.Data)})
-		if out, isErr := s.runTool(ctx, toolset, llm.ToolCall{ID: fmt.Sprintf("block%d", i), Name: "workspace_write", Arguments: raw}); isErr {
+		if out, isErr := s.runTool(ctx, toolset, llm.ToolCall{ID: fmt.Sprintf("block%d", i), Name: "workspace_write", Arguments: raw}, nil, 0); isErr {
 			failed = append(failed, f.Path+": "+truncate(out, 200))
 		} else {
 			saved = append(saved, "`"+f.Path+"`")

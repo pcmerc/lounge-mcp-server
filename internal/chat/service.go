@@ -840,6 +840,8 @@ func (s *Service) runTurn(ctx context.Context, conv *Conversation, b Bot) (Messa
 	msgs[sysBackground].Content += docNote
 	defs, appNote := s.appTools(b, conv, toolset, defs) // connected apps; fences the others (connectors.go)
 	msgs[0].Content += appNote
+	outs := &toolOutputs{}
+	defs = outputTool(outs, b, toolset, defs) // more_output; not fenced: it only reads what this reply was given (tooloutput.go)
 	abilities := s.abilitiesNote(ctx, b, defs, webOK, s.botSkills(b))
 	msgs[0].Content += abilities
 	leak := newSetupLeak(s.setupParts(ctx, conv, b, abilities)...) // leak.go
@@ -870,8 +872,12 @@ func (s *Service) runTurn(ctx context.Context, conv *Conversation, b Bot) (Messa
 		speakers = nil // one person and a model: "Name:" lines are just text (code, logs)
 	}
 	defer dr.end()
+	turnStart := len(msgs) // this reply's tool rounds start here
 	for round := 0; ; round++ {
 		final := round >= rounds
+		if round > 0 && outs.trimToolRounds(msgs, turnStart, b.toolHistoryMax()) {
+			s.log.Printf("chat: bot=%s conv=%s round=%d: earlier tool output shortened", b.Name, conv.ID, round)
+		}
 		callMsgs := msgs
 		if retryNote != "" { // last time it only repeated its setup, or wrote as someone else
 			callMsgs = append(msgs[:len(msgs):len(msgs)], llm.ChatMessage{Role: llm.RoleUser, Content: retryNote})
@@ -1109,7 +1115,7 @@ func (s *Service) runTurn(ctx context.Context, conv *Conversation, b Bot) (Messa
 			}); err != nil {
 				return Message{}, err
 			}
-			out, isErr := s.runTool(ctx, toolset, tc)
+			out, isErr := s.runTool(ctx, toolset, tc, outs, b.toolOutputMax())
 			if _, err := s.append(ctx, Message{
 				ConversationID: conv.ID, AuthorKind: KindBot, AuthorID: b.Name, AuthorName: b.Label(),
 				Kind: MsgToolResult, Content: out,
@@ -1122,7 +1128,9 @@ func (s *Service) runTurn(ctx context.Context, conv *Conversation, b Bot) (Messa
 	}
 }
 
-func (s *Service) runTool(ctx context.Context, toolset map[string]tools.Tool, tc llm.ToolCall) (string, bool) {
+// runTool runs a tool call; output over limit (or the tool's own lower
+// one) is cut to its start and end, the whole kept in outs (tooloutput.go).
+func (s *Service) runTool(ctx context.Context, toolset map[string]tools.Tool, tc llm.ToolCall, outs *toolOutputs, limit int) (string, bool) {
 	t, ok := toolset[tc.Name]
 	if !ok {
 		return fmt.Sprintf("error: tool %q is not available to you", tc.Name), true
@@ -1130,11 +1138,14 @@ func (s *Service) runTool(ctx context.Context, toolset map[string]tools.Tool, tc
 	ctx, cancel := context.WithTimeout(ctx, toolCallTimeout)
 	defer cancel()
 	res, err := tools.Invoke(ctx, t, tc.Arguments)
-	limit := maxToolOutput
+	own := maxToolOutput
 	if lt, ok := t.(interface{ MaxOutput() int }); ok {
-		limit = lt.MaxOutput()
+		own = lt.MaxOutput()
 	}
-	out := truncate(res.Output, limit)
+	if limit <= 0 || own < limit {
+		limit = own
+	}
+	out := outs.cutOutput(tc.Name, res.Output, limit)
 	if err != nil {
 		if out != "" {
 			return out + "\nerror: " + err.Error(), true

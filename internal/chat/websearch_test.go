@@ -99,7 +99,7 @@ func TestWebSearchTool(t *testing.T) {
 			for _, d := range req.Tools {
 				names = append(names, d.Name)
 			}
-			if strings.Join(names, ",") != "web_search,suggest_memory" { // pages not allowed in this config; a private chat (usermemory.go)
+			if strings.Join(names, ",") != "web_search,suggest_memory,more_output" { // pages not allowed in this config; a private chat (usermemory.go)
 				t.Errorf("tools offered: %v", names)
 			}
 			return llm.ChatResponse{ToolCalls: []llm.ToolCall{{ID: "c1", Name: "web_search", Arguments: []byte(`{"query":"tides santa cruz"}`)}}}
