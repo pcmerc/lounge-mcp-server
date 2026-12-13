@@ -137,7 +137,7 @@ func (g *Gateway) handleOpenAIChat(w http.ResponseWriter, r *http.Request) {
 		return map[string]any{"id": id, "object": "chat.completion.chunk", "created": created, "model": req.Model,
 			"choices": []any{map[string]any{"index": 0, "delta": delta, "finish_reason": finish}}}
 	}
-	ctx := g.apiContext(r, c)
+	ctx := chat.WithReuse(g.apiContext(r, c), "key:"+c.token.ID)              // an identical request from the same token, at temperature 0 (chat/reuse.go)
 	if err := g.chat.UseAgentAllowance(ctx, c.user.ID, "model"); err != nil { // an agent's model budget (agents.go)
 		g.agentNote(r, c, "v1_chat", "", mcp.NewError(codeTooMany, "%s", err.Error()))
 		openAIError(w, http.StatusTooManyRequests, "rate_limit_error", capitalize(err.Error())+".")

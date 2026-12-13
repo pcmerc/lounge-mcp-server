@@ -2458,10 +2458,13 @@ test("prompt caching settings", async ({ ann }, server) => {
   check(await ann.inputValue("#prov-cache") === "long", "the saved setting isn't shown");
   await ann.selectOption("#prov-cache", "off");
   await ann.fill('#dialog label:has-text("Price of cached input") input', "0.3");
+  check(await ann.inputValue("#prov-reuse") === "", "reusing answers isn't on for an hour by default");
+  await ann.selectOption("#prov-reuse", "24h");
+  await ann.selectOption("#prov-reuse-store", "stored");
   await ann.click('#dialog button.btn-primary:has-text("Save")');
   await ann.waitForSelector('#dialog h2:has-text("Model providers")');
   const saved = (await ann.api("adminProviders")).result.providers.find((x) => x.name === prov);
-  check(saved.cache === "off" && saved.price_cache_read === 0.3, "provider not saved: " + JSON.stringify(saved));
+  check(saved.cache === "off" && saved.price_cache_read === 0.3 && saved.reuse === "24h" && saved.reuse_store === "stored", "provider not saved: " + JSON.stringify(saved));
   // The bot editor: where the background goes.
   await ann.click("#dialog-close");
   await ann.click("#btn-bots");

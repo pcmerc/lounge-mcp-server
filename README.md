@@ -829,6 +829,35 @@ probe whether another's prompt is cached; it goes only to `api.openai.com`,
 not to compatible servers.
 End-to-end encrypted chats are never cached (bots can't join them anyway).
 
+**Reusing answers.** When the same request is sent again exactly, within
+a while, the Lounge can return the answer it got without asking the model,
+so it costs nothing. Under **Limits** in each provider's editor:
+
+- **Reuse answers**: *For 1 hour* (the default), *For 10 minutes*, *For 24
+  hours*, or *Off*.
+- **Keep them**: *In memory* (the default; gone on restart) or *In the
+  database, encrypted* (outlasts a restart; it needs the server's secret
+  key, `MCP_SECRET_KEY` or a key file, and without one answers stay in
+  memory).
+
+It applies only to the OpenAI-style endpoint (`/v1/chat/completions`), a
+bot asked privately over the agent API, and background work: draft
+translations, feed summaries and the evaluation grader. Never to replies in
+conversations, so Regenerate always gets a new answer, nor to the bot's
+replies in evaluations. Only for requests at temperature 0, where the caller
+wants the same answer to the same input; a request that asks for variety
+always reaches the model. Feed summaries are written at temperature 0 for
+this.
+
+An answer is reused only for the same API key, person, bot (feed summaries)
+or evaluation set, never someone else's, so a quick, free reply can't tell
+anyone that someone else asked the same thing. The lookup key is a keyed
+hash (HMAC-SHA256) of the provider, the caller and the whole request, and a
+saved change to the provider starts afresh. In the database answers are
+sealed (AES-256-GCM) and pruned when they expire; memory holds at most
+4,000 (32 MB). Changing either setting, or deleting a provider, forgets
+every kept answer.
+
 **Long conversations and /compact.** A bot reads its newest messages (its
 **Messages of context**) plus a running summary of the earlier ones. When
 there are more than it reads, everything but the newest is folded into the

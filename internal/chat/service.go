@@ -111,6 +111,9 @@ type Service struct {
 	searches searchGate // see searchgate.go
 	recOnce  sync.Once  // see records.go
 	recs     *recordCache
+
+	reuseOnce sync.Once // reused answers (reuse.go)
+	reuses    *reuseStore
 }
 
 func NewService(store Store, models map[string]llm.Model, reg *tools.Registry, mem memory.Store, logger *log.Logger) *Service {
