@@ -1,6 +1,7 @@
 package main
 
 import (
+	_ "embed"
 	"regexp"
 	"runtime/debug"
 	"strconv"
@@ -16,23 +17,58 @@ import (
 //	go build -ldflags "-X main.versionOverride=0.70.0" ./cmd/mcp-server
 //
 // or, with Docker, --build-arg LOUNGE_VERSION=0.70.0.
+//
+// A source download from GitHub (its zip or tarball) has no .git, but
+// git archive fills in archive-version.txt (export-subst in .gitattributes)
+// with the version tag and commit, so it knows its version too.
 var versionOverride string
+
+//go:embed archive-version.txt
+var archiveVersion string
 
 func stampVersion() string {
 	if versionOverride != "" {
 		return formatDescribe(versionOverride)
 	}
-	info, ok := debug.ReadBuildInfo()
-	if !ok {
-		return "dev"
+	v := "dev"
+	if info, ok := debug.ReadBuildInfo(); ok {
+		var rev string
+		for _, s := range info.Settings {
+			if s.Key == "vcs.revision" {
+				rev = s.Value
+			}
+		}
+		v = formatVersion(info.Main.Version, rev)
 	}
-	var rev string
-	for _, s := range info.Settings {
-		if s.Key == "vcs.revision" {
-			rev = s.Value
+	if v == "dev" { // no git: a source download, if GitHub made it
+		if a := fromArchive(archiveVersion); a != "" {
+			return a
 		}
 	}
-	return formatVersion(info.Main.Version, rev)
+	return v
+}
+
+var (
+	archiveTagRe    = regexp.MustCompile(`^v\d+\.\d+\.\d+(-\d+-g[0-9a-f]{7,40})?$`)
+	archiveCommitRe = regexp.MustCompile(`^[0-9a-f]{40}$`)
+)
+
+// fromArchive reads archive-version.txt as git archive filled it in: the
+// tag (git describe), then the commit. In a checkout it still holds its
+// placeholders, and then (or for anything unexpected) it says nothing.
+func fromArchive(text string) string {
+	lines := strings.Split(strings.TrimRight(text, "\r\n "), "\n")
+	if len(lines) != 2 {
+		return ""
+	}
+	tag, commit := strings.TrimSpace(lines[0]), strings.TrimSpace(lines[1])
+	if archiveTagRe.MatchString(tag) {
+		return formatDescribe(tag)
+	}
+	if archiveCommitRe.MatchString(commit) {
+		return "dev+" + commit[:7]
+	}
+	return ""
 }
 
 // pseudoRe matches Go's pseudo-versions, which a build of a commit after the
