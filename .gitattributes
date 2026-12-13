@@ -1,0 +1,4 @@
+# GitHub's source downloads (zip, tarball) fill in this file's placeholders
+# with the version tag and commit, so a build without .git knows its version
+# (cmd/mcp-server/version.go).
+cmd/mcp-server/archive-version.txt export-subst

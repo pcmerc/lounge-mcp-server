@@ -18,7 +18,11 @@ ARG TARGETOS TARGETARCH
 # git describe rather than go build's own stamping, which would call the
 # build "dirty" for the files .dockerignore leaves out. Static, no cgo: the
 # MySQL driver and everything else are pure Go.
+# A source download from GitHub has no .git: the version then comes from
+# cmd/mcp-server/archive-version.txt, which GitHub fills in.
 RUN v="${LOUNGE_VERSION:-$(git describe --tags --match 'v[0-9]*.[0-9]*.[0-9]*' 2>/dev/null || true)}" \
+ && if [ -z "$v" ] && grep -q 'Format:' cmd/mcp-server/archive-version.txt; then \
+      echo "warning: no version found (no git tags, and not a source download from GitHub); the server will report 'dev'. Set it with --build-arg LOUNGE_VERSION=x.y.z" >&2; fi \
  && CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH go build -buildvcs=false -trimpath -ldflags="-s -w -X main.versionOverride=$v" -o /out/mcp-server ./cmd/mcp-server
 
 # The image that ships. Keep it on a supported Alpine release: it reads

@@ -124,10 +124,14 @@ the `lounge_build_info` metric show it:
 | A tagged commit | `0.69.2` |
 | A later commit | `0.69.3-dev+58ce08b` (the next version, and the commit) |
 | Uncommitted changes | `0.69.2+dirty` |
-| No git checkout, or no tags (a shallow clone) | `dev` |
+| A source download from GitHub (zip or tarball) | `0.69.2`, as for a checkout |
+| No git checkout, or no tags (a shallow clone), and not GitHub's download | `dev` |
 
 `go build` reads the tags itself. Docker builds do too (`git describe`, so the
-build context includes `.git`). Without a checkout, set the version yourself:
+build context includes `.git`). GitHub's source downloads have no `.git`, but
+GitHub fills in `cmd/mcp-server/archive-version.txt` with the tag and commit
+when it makes them, and the server reads that instead. Otherwise (a copy
+without `.git`), the Docker build warns, and you can set the version yourself:
 `docker compose build --build-arg LOUNGE_VERSION=0.70.0`, or
 `go build -ldflags "-X main.versionOverride=0.70.0" ./cmd/mcp-server`.
 
