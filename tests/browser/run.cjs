@@ -590,25 +590,31 @@ test("code panel menu and delete window", async ({ ann }, server) => {
   await ann.goto(server.url); await ann.waitForSelector("#app:not([hidden])");
   // A long click-twice explanation: "Click again" on the button, the rest in a bubble inside the window.
   await ann.setViewportSize({ width: 420, height: 800 });
-  const bubble = await ann.evaluate(async () => {
-    const m = await import("/static/dialogs.js");
-    const b = document.createElement("button");
-    b.textContent = "Delete";
-    b.style.cssText = "position:fixed;right:2px;top:40px;width:70px";
-    document.body.append(b);
-    m.confirmInline(b, "Click again: deletes the container and workspace");
-    await new Promise((r) => setTimeout(r, 50));
-    const el = document.querySelector(".confirm-bubble");
-    const r = el.getBoundingClientRect();
-    const out = { btn: b.textContent, text: el.textContent, left: r.left, right: r.right, w: innerWidth };
-    m.disarm(b, "Delete");
-    await new Promise((r) => setTimeout(r, 50));
-    out.after = !!document.querySelector(".confirm-bubble");
-    b.remove();
-    return out;
-  });
+  let bubble;
+  try {
+    bubble = await ann.evaluate(async () => {
+      const m = await import("/static/dialogs.js");
+      // Wait for the page to show (or drop) the bubble, rather than a fixed pause: a busy machine can take longer.
+      const until = async (ok) => { for (let i = 0; i < 100 && !ok(); i++) await new Promise((r) => setTimeout(r, 20)); };
+      const b = document.createElement("button");
+      b.textContent = "Delete";
+      b.style.cssText = "position:fixed;right:2px;top:40px;width:70px";
+      document.body.append(b);
+      m.confirmInline(b, "Click again: deletes the container and workspace");
+      await until(() => document.querySelector(".confirm-bubble"));
+      const el = document.querySelector(".confirm-bubble");
+      const r = el?.getBoundingClientRect();
+      const out = { btn: b.textContent, text: el?.textContent, left: r?.left, right: r?.right, w: innerWidth };
+      m.disarm(b, "Delete");
+      await until(() => !document.querySelector(".confirm-bubble"));
+      out.after = !!document.querySelector(".confirm-bubble");
+      b.remove();
+      return out;
+    });
+  } finally {
+    await ann.setViewportSize({ width: 1280, height: 900 }); // even when it fails, so the tests after it aren't on a phone-sized page
+  }
   check(bubble.btn === "Click again" && bubble.text === "Deletes the container and workspace" && bubble.left >= 0 && bubble.right <= bubble.w && !bubble.after, "bubble: " + JSON.stringify(bubble));
-  await ann.setViewportSize({ width: 1280, height: 900 });
   if (!process.env.LOUNGE_TEST_DOCKER || !process.env.LOUNGE_TEST_IMAGE) { console.log("   (the Code panel part skipped: set LOUNGE_TEST_DOCKER and LOUNGE_TEST_IMAGE)"); return; }
   const must = async (m, p) => { const r = await ann.api(m, p); check(!r.error, m + ": " + JSON.stringify(r.error)); return r.result; };
   await must("adminSaveCodeConfig", { config: { endpoint: process.env.LOUNGE_TEST_DOCKER, image: process.env.LOUNGE_TEST_IMAGE, who: "everyone", memory_mb: 256, cpus: 1, command_seconds: 20 }, enabled: true });
@@ -2800,6 +2806,8 @@ if (process.env.HELPSHOTS) {
       const started = Date.now();
       ann.errors.length = 0; bo.errors.length = 0;
       try {
+        // Each test starts at the desktop size, whatever the one before it left (a test that failed on a phone-sized page).
+        for (const p of [ann, bo]) await p.setViewportSize({ width: 1280, height: 900 });
         await t.fn({ ann, bo }, server, browser, cookies);
         const errs = [...ann.errors, ...bo.errors];
         check(!errs.length, "errors in the page: " + errs.join("; "));
