@@ -3,6 +3,7 @@ package chat
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"os"
 	"strings"
 	"testing"
@@ -138,8 +139,8 @@ func TestCodeSession(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	t.Cleanup(func() {
-		if err := svc.DeleteCode(context.Background(), conv.ID); err != nil {
+	t.Cleanup(func() { // if the test stopped before its own delete at the end
+		if err := svc.DeleteCode(context.Background(), conv.ID); err != nil && !errors.Is(err, ErrNotFound) {
 			t.Errorf("svc.DeleteCode: %v", err)
 		}
 	})
