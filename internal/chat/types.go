@@ -221,9 +221,10 @@ type Bot struct {
 	Tools []string `json:"tools,omitempty"`
 	// HistoryLimit is how many recent messages are sent as context (default 30).
 	HistoryLimit int `json:"history_limit,omitempty"`
-	// PromptCache: where the background for a reply goes, for providers
-	// that cache prompts: "" with the instructions, "latest" in the newest
-	// message (caches the conversation too), "off" (promptcache.go).
+	// PromptCache: what may be cached, for providers with caching on: ""
+	// nothing (the default), "system" instructions and tools (background
+	// with the instructions), "latest" the conversation too (background in
+	// the newest message); promptcache.go.
 	PromptCache string `json:"prompt_cache,omitempty"`
 	// CompactKeep: the messages kept when the ones before them are folded
 	// into the summary (0 = two-thirds of HistoryLimit; compact.go).
@@ -375,9 +376,9 @@ func (b *Bot) validateShape() error {
 		return inputErr("bot %s: tool output settings out of range", b.Name)
 	}
 	switch b.PromptCache {
-	case PromptCacheSystem, PromptCacheLatest, PromptCacheOff:
+	case PromptCacheOff, PromptCacheSystem, PromptCacheLatest, promptCacheOldOff:
 	default:
-		return inputErr("bot %s: prompt caching must be \"\", latest or off", b.Name)
+		return inputErr("bot %s: prompt caching must be system, latest, or empty for nothing", b.Name)
 	}
 	if len(b.DisplayName) > 80 {
 		return inputErr("bot %s: display name must be at most 80 characters", b.Name)

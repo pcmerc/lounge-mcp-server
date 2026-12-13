@@ -216,9 +216,9 @@ export function editProvider(p) {
     concurrent: h("input", { type: "number", min: "1", max: "64", step: "1", value: p.max_concurrent || "", placeholder: "no limit" }),
     ctx: h("input", { type: "number", min: "512", max: "1048576", step: "1024", value: p.context_length || "", placeholder: "the server's own" }),
     cache: h("select", { id: "prov-cache" },
-      h("option", { value: "" }, "On: kept 5 minutes"),
-      h("option", { value: "long" }, "On: kept 1 hour (Anthropic; writing it costs more)"),
-      h("option", { value: "off" }, "Off")),
+      h("option", { value: "" }, "Off"),
+      h("option", { value: "on" }, "On: kept 5 minutes"),
+      h("option", { value: "long" }, "On: kept 1 hour (Anthropic; writing it costs more)")),
     reuse: h("select", { id: "prov-reuse" },
       h("option", { value: "10m" }, "For 10 minutes"),
       h("option", { value: "" }, "For 1 hour"),
@@ -230,7 +230,7 @@ export function editProvider(p) {
     priceRead: h("input", { type: "number", min: "0", step: "0.001", value: p.price_cache_read || "", placeholder: "the usual share" }),
     priceWrite: h("input", { type: "number", min: "0", step: "0.01", value: p.price_cache_write || "", placeholder: "the usual share" }),
   };
-  f.cache.value = p.cache || "";
+  f.cache.value = p.cache === "off" ? "" : p.cache || ""; // "off": saved before Off was the default
   f.reuse.value = p.reuse || "";
   f.reuseStore.value = p.reuse_store || "";
   let models = p.models || [];
@@ -267,8 +267,8 @@ export function editProvider(p) {
       h("label", {}, h("span", {}, "Price of cached input ", h("span", { class: "sub" }, "$ per million tokens read")), f.priceRead),
       h("label", {}, h("span", {}, "Price of caching ", h("span", { class: "sub" }, "$ per million tokens written")), f.priceWrite)),
     h("p", { class: "subtle" }, "The service bills the start of a prompt it saw moments ago at a fraction of the input price (Anthropic: a tenth or less, and 1.25× to write it; OpenAI: half or less, and 1.25× to write it from GPT-5.6 on). " +
-      "Bots' instructions and tools are cached; a bot can also cache the conversation (its Model settings). Nothing new is sent: the service keeps what it was sent anyway for a few minutes, for this API key only. " +
-      "Encrypted chats are never cached. OpenAI caches on its own either way; Off only stops Lounge from marking what to cache (GPT-5.6 and later) and grouping a conversation's requests. Leave the prices empty to estimate them from Price in."));
+      "Each bot also chooses what's cached, under Prompt caching in its Model settings (Nothing unless set): its instructions and tools, or the conversation too. Nothing new is sent: the service keeps what it was sent anyway for a few minutes, for this API key only. " +
+      "Off unless turned on here. Encrypted chats are never cached. OpenAI caches on its own either way; Off only stops Lounge from marking what to cache (GPT-5.6 and later) and grouping a conversation's requests. Leave the prices empty to estimate them from Price in."));
   const reuseRow = h("div", { class: "stack-tight" },
     h("div", { class: "grid-2" },
       h("label", { for: "prov-reuse" }, h("span", {}, "Reuse answers ", h("span", { class: "sub" }, "to the same request again")), f.reuse),

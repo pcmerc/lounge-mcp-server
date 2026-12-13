@@ -55,9 +55,9 @@ type Provider struct {
 	// Prices in dollars per million tokens, only for the usage estimate.
 	PriceIn  float64 `json:"price_in,omitempty"`
 	PriceOut float64 `json:"price_out,omitempty"`
-	// Prompt caching (promptcache.go): "" on (five minutes), "long" (an
-	// hour, Anthropic), "off". OpenAI caches on its own either way; "off"
-	// only stops sending the cache key.
+	// Prompt caching (promptcache.go): "" off (the default), "on" (five
+	// minutes), "long" (an hour, Anthropic). OpenAI caches on its own
+	// either way; off only stops sending the cache marks and key.
 	Cache string `json:"cache,omitempty"`
 	// The prices of cached input, per million tokens; 0 = the usual share
 	// of PriceIn (reads 10%, or 50% for OpenAI; writes 125%, or 200% for
@@ -140,10 +140,13 @@ func (p *Provider) normalize() error {
 	if p.DailyTokens < 0 || p.MonthlyTokens < 0 || p.PriceIn < 0 || p.PriceOut < 0 || p.PriceCacheRead < 0 || p.PriceCacheWrite < 0 {
 		return inputErr("limits and prices can't be negative")
 	}
+	if p.Cache == providerCacheOldOff {
+		p.Cache = ProviderCacheOff
+	}
 	switch p.Cache {
-	case ProviderCacheOn, ProviderCacheLong, ProviderCacheOff:
+	case ProviderCacheOff, ProviderCacheOn, ProviderCacheLong:
 	default:
-		return inputErr("prompt caching must be on, long or off")
+		return inputErr("prompt caching must be on, long, or empty for off")
 	}
 	switch p.Reuse {
 	case ReuseHour, ReuseShort, ReuseDay, ReuseOff:

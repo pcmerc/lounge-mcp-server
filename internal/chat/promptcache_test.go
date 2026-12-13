@@ -28,8 +28,15 @@ func TestCacheLayout(t *testing.T) {
 	svc, _ := newService(t, &scripted{})
 	conv := &Conversation{ID: "c1"}
 
-	// The default: background with the instructions; only the fixed part is marked.
-	out, cached := svc.cacheLayout(conv, Bot{}, layoutInput())
+	// The default: nothing cached.
+	for _, b := range []Bot{{}, {PromptCache: promptCacheOldOff}} {
+		if out, cached := svc.cacheLayout(conv, b, layoutInput()); cached || out[0].CachePrefix != 0 || out[0].CacheBreak || out[3].CacheBreak {
+			t.Fatalf("default %q: %+v", b.PromptCache, out)
+		}
+	}
+
+	// "system": background with the instructions; only the fixed part is marked.
+	out, cached := svc.cacheLayout(conv, Bot{PromptCache: PromptCacheSystem}, layoutInput())
 	if !cached || len(out) != 4 || out[0].Content != "You are kai.\n\nSummary: earlier.\n\nRecalled: older." ||
 		out[0].CachePrefix != len("You are kai.") || out[0].CacheBreak || out[3].CacheBreak {
 		t.Fatalf("system layout: %+v", out)
@@ -56,7 +63,7 @@ func TestCacheLayout(t *testing.T) {
 	// Nothing but the fixed part: the whole system message is marked.
 	in := layoutInput()
 	in[sysSummary].Content, in[sysBackground].Content = "", ""
-	out, _ = svc.cacheLayout(conv, Bot{}, in)
+	out, _ = svc.cacheLayout(conv, Bot{PromptCache: PromptCacheSystem}, in)
 	if !out[0].CacheBreak || out[0].CachePrefix != 0 {
 		t.Fatalf("fixed only: %+v", out[0])
 	}
@@ -132,6 +139,28 @@ func TestPromptCacheEndToEnd(t *testing.T) {
 	if strings.Contains(string(raw), "cache_control") {
 		t.Fatalf("marks with caching off: %s", raw)
 	}
+	if got, _ := svc.provider("claude"); got.Cache != ProviderCacheOff {
+		t.Errorf("off by default: %q", got.Cache)
+	}
+	// "off", as saved before Off was the default, still reads as off.
+	p.Cache = providerCacheOldOff
+	if saved, err := svc.SaveProvider(ctx, p); err != nil || saved.Cache != ProviderCacheOff {
+		t.Fatalf("old off: %q %v", saved.Cache, err)
+	}
+	// On: five minutes.
+	p.Cache = ProviderCacheOn
+	if _, err := svc.SaveProvider(ctx, p); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "u1"}, Content: "once more"}); err != nil {
+		t.Fatal(err)
+	}
+	mu.Lock()
+	raw, _ = json.Marshal(bodies[len(bodies)-1])
+	mu.Unlock()
+	if !strings.Contains(string(raw), `"cache_control":{"type":"ephemeral"}`) {
+		t.Fatalf("no five-minute marks with caching on: %s", raw)
+	}
 }
 
 func TestPromptCacheSettingsChecked(t *testing.T) {
@@ -158,13 +187,16 @@ func TestCacheKeyOpaque(t *testing.T) {
 	}
 	ctx := withCacheScope(t.Context(), "c1")
 	marked := llm.ChatRequest{Messages: []llm.ChatMessage{{CacheBreak: true}}}
-	if o := cacheOptions(ctx, &Provider{Name: "openai", Kind: llm.KindOpenAI}, "bot:kai", marked); o == nil || o.Key != k {
+	if o := cacheOptions(ctx, &Provider{Name: "openai", Kind: llm.KindOpenAI, Cache: ProviderCacheOn}, "bot:kai", marked); o == nil || o.Key != k {
 		t.Errorf("options %+v", o)
 	}
-	if cacheOptions(ctx, &Provider{Kind: llm.KindOllama}, "bot:kai", marked) != nil {
+	if o := cacheOptions(ctx, &Provider{Name: "openai", Kind: llm.KindOpenAI}, "bot:kai", marked); o != nil {
+		t.Errorf("cached with the default (off): %+v", o)
+	}
+	if cacheOptions(ctx, &Provider{Kind: llm.KindOllama, Cache: ProviderCacheOn}, "bot:kai", marked) != nil {
 		t.Error("Ollama doesn't cache")
 	}
-	if cacheOptions(ctx, &Provider{Kind: llm.KindOpenAI}, "bot:kai", llm.ChatRequest{Messages: []llm.ChatMessage{{Content: "x"}}}) != nil {
+	if cacheOptions(ctx, &Provider{Kind: llm.KindOpenAI, Cache: ProviderCacheOn}, "bot:kai", llm.ChatRequest{Messages: []llm.ChatMessage{{Content: "x"}}}) != nil {
 		t.Error("no marks, no caching")
 	}
 	// OpenAI writes (GPT-5.6 on) are priced at 1.25× by default.
