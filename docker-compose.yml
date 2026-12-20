@@ -141,15 +141,40 @@ services:
   #
   # Its networks keep sessions (and the clone step) away from the rest of
   # this stack: it isn't on "lounge", so they can't reach MySQL; the Lounge
-  # reaches it on "code-engine", which has nothing else on it; and they go
-  # out to the internet (and your LAN, with network bridge) through
-  # "code-net". --icc=false: sessions on the engine's bridge network can't
-  # reach each other's containers either (someone else's dev server, say).
+  # reaches it on "code-engine", which has nothing else on it and sessions
+  # can't use (see entrypoint); and they go out to the internet (and your
+  # LAN, with network bridge) through "code-net". --icc=false: sessions on
+  # the engine's bridge network can't reach each other's containers either
+  # (someone else's dev server, say).
   docker:
     image: docker:28-dind
     profiles: [code]
     restart: unless-stopped
     privileged: true
+    # Before the engine starts: sessions may only leave through its default
+    # route (code-net). A routing rule refuses what they'd send onto its
+    # other networks (code-engine, where the Lounge is), so they can't reach
+    # the Lounge directly, around Caddy or a port published on 127.0.0.1
+    # only. The engine's own traffic (its API on 2376) routes as usual.
+    entrypoint:
+      - /bin/sh
+      - -euc
+      - |
+        out=$$(ip route show default | awk '{ for (i = 1; i < NF; i++) if ($$i == "dev") { print $$(i + 1); exit } }')
+        ip route flush table 100 2>/dev/null || true
+        while ip rule del pref 100 2>/dev/null; do :; done
+        while ip rule del pref 101 2>/dev/null; do :; done
+        for d in /sys/class/net/*; do
+          n=$${d##*/}
+          [ "$$n" = lo ] || [ "$$n" = "$$out" ] || for net in $$(ip -4 route show dev "$$n" scope link | awk '{ print $$1 }'); do
+            ip route add prohibit "$$net" table 100
+            echo "lounge: code sessions can't reach $$net ($$n)"
+          done
+        done
+        ip rule add pref 100 iif lo lookup main   # the engine's own traffic
+        ip rule add pref 101 lookup 100           # sessions': not to those networks
+        exec dockerd-entrypoint.sh "$$@"
+      - lounge-engine
     command: ["--icc=false"]   # added to the engine's own flags (TLS on 2376)
     environment:
       DOCKER_TLS_CERTDIR: /certs

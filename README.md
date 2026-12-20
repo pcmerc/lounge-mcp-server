@@ -253,8 +253,13 @@ The engine has networks of its own. The Lounge reaches it on `code-engine`,
 which has nothing else on it, and sessions go out through `code-net`. So
 sessions, and the step that clones a repository, can't reach MySQL or
 anything else in the stack. The engine also runs with `--icc=false`, so
-sessions on `bridge` can't reach each other's containers. With network
-`bridge` they still reach the internet and your LAN.
+sessions on `bridge` can't reach each other's containers. And before the
+engine starts, a routing rule keeps sessions off `code-engine`, so they
+can't reach the Lounge directly, around Caddy or a port published on
+127.0.0.1 only (its log says `lounge: code sessions can't reach …` for the
+network it closes). With network `bridge` they still reach the internet and
+your LAN, and the Lounge's published ports the way any machine on your
+network does. An engine on a separate VM never had that direct path.
 
 > **Know the trade-off.** Docker-in-Docker has to run `privileged`, and a
 > privileged container is not a security boundary against this machine:

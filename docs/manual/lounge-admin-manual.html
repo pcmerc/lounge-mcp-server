@@ -1037,6 +1037,8 @@ Bots' file changes are saved first, so they can be undone (<strong>Changes</stro
 </li><li>
 <strong>Sessions can't reach each other's containers</strong> on <code>bridge</code>: the Compose engine runs with <code>--icc=false</code>, and <code>setup-docker-tls.sh</code> sets <code>"icc": false</code> on a VM (running it again, as for renewing, adds it to a VM set up before). On another engine of your own (rootless Docker, say), set <code>"icc": false</code> in its <code>daemon.json</code>.
 </li><li>
+<strong>Sessions can't reach the Lounge directly</strong>: the Compose engine won't route them onto its network with the Lounge, so they can't get around Caddy or a port published on 127.0.0.1 only. With <code>bridge</code>, they still reach the Lounge's published ports like any machine on your network. An engine on a separate VM never had that path. If the Lounge and Docker share a machine without Compose, have the Lounge listen on <code>127.0.0.1</code> behind your reverse proxy: sessions can't reach that machine's 127.0.0.1.
+</li><li>
 <strong>Never root.</strong> Keep <code>Runs as</code> numeric and non-zero.
 </li><li>
 <strong>Limit who can start sessions</strong> to groups who need them.

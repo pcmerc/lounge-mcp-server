@@ -59,6 +59,7 @@ People can start a session from a `.zip`, or upload one into a running session (
 - **Isolate the Docker host**: a separate VM, with nothing else valuable on it, and no route to sensitive parts of your network.
 - **Network `none`** unless people really need to install packages. With `bridge`, a session can reach anything the Docker host can, including your LAN.
 - **Sessions can't reach each other's containers** on `bridge`: the Compose engine runs with `--icc=false`, and `setup-docker-tls.sh` sets `"icc": false` on a VM (running it again, as for renewing, adds it to a VM set up before). On another engine of your own (rootless Docker, say), set `"icc": false` in its `daemon.json`.
+- **Sessions can't reach the Lounge directly**: the Compose engine won't route them onto its network with the Lounge, so they can't get around Caddy or a port published on 127.0.0.1 only. With `bridge`, they still reach the Lounge's published ports like any machine on your network. An engine on a separate VM never had that path. If the Lounge and Docker share a machine without Compose, have the Lounge listen on `127.0.0.1` behind your reverse proxy: sessions can't reach that machine's 127.0.0.1.
 - **Never root.** Keep `Runs as` numeric and non-zero.
 - **Limit who can start sessions** to groups who need them.
 - **Git tokens** people paste for private repositories are used once and not saved, but command output can still print secrets: published session pages show it.
