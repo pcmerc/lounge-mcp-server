@@ -45,7 +45,7 @@ Use it whenever people sign in from other devices: passwords and cookies travel 
 ## Built-in protections
 
 - **Prompt-injection fence**: once a bot reads outside content (web pages, connected apps, documents others added, feeds), its other tools are limited for the rest of that reply.
-- **Address checks**: things people control (feeds, link previews, bots opening pages) can't reach private or cloud-metadata addresses.
+- **Address checks**: things people control (feeds, link previews, bots opening pages) can't reach private or cloud-metadata addresses. With an outbound proxy, set the proxy to refuse those addresses too. [[admin-proxy|Outbound proxy]]
 - **Sandboxed previews** for artifacts; use `-preview-addr` for a separate origin.
 - **Confirming it's you** before sensitive admin changes.
 

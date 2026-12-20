@@ -1815,8 +1815,19 @@ A proxy lets you <strong>allow only the services the Lounge needs</strong> (your
 </li><li>
 The proxy password is stored encrypted and never shown again.
 </li><li>
-The Lounge still refuses private and metadata addresses for things people control (feeds, link previews, bots opening pages), whatever the proxy allows.
-</li></ul></section><section id="admin-security"><h2 class="topic">Security</h2><p>How to run the Lounge securely: HTTPS, passkeys, secrets, accounts, least access and limits. Work through the checklist at the end after setting up, and again now and then.</p>
+For feeds, link previews, bots opening pages, sign-in providers and plugin downloads, the Lounge looks the name up and refuses private and cloud-metadata addresses before handing the request to the proxy. <strong>Set the proxy to refuse them too</strong> (below).
+</li></ul>
+<h3>Make the proxy refuse private addresses</h3>
+<p>The proxy looks each name up again itself. A name set up to change its answer between the two lookups (<em>DNS rebinding</em>) can pass the Lounge's check and then send the proxy to an address on its own network: the cloud metadata service, a service on your network, or the Lounge itself. To close that gap, have the proxy refuse connections to:</p>
+<ul><li>
+<code>127.0.0.0/8</code>, <code>::1</code> and <code>0.0.0.0/8</code>: the proxy's own machine (the Lounge's too, if they share one)
+</li><li>
+<code>10.0.0.0/8</code>, <code>172.16.0.0/12</code>, <code>192.168.0.0/16</code>, <code>100.64.0.0/10</code> and <code>fc00::/7</code>: private networks
+</li><li>
+<code>169.254.0.0/16</code> and <code>fe80::/10</code>: link-local, including the cloud metadata address <code>169.254.169.254</code>
+</li></ul>
+<p>The proxy should check the address it really connects to, and refuse a name if any of its addresses is private. In Squid, for example, list the ranges in an <code>acl private_dst dst …</code> line and put <code>http_access deny private_dst</code> before your <code>allow</code> lines (the README has the full example).</p>
+<p>Without a proxy there's no gap: the Lounge checks the address it connects to. Your own services (Ollama, Stable Diffusion, voices…) are reached directly, not through the proxy, so the rule doesn't affect them.</p></section><section id="admin-security"><h2 class="topic">Security</h2><p>How to run the Lounge securely: HTTPS, passkeys, secrets, accounts, least access and limits. Work through the checklist at the end after setting up, and again now and then.</p>
 <h3>HTTPS</h3>
 <p>Use it whenever people sign in from other devices: passwords and cookies travel encrypted, and browsers allow the microphone, passkeys, notifications, encryption and installing as an app.</p>
 <ul><li>
@@ -1870,7 +1881,7 @@ Use the <strong>outbound proxy</strong> to allow only the internet services the 
 <ul><li>
 <strong>Prompt-injection fence</strong>: once a bot reads outside content (web pages, connected apps, documents others added, feeds), its other tools are limited for the rest of that reply.
 </li><li>
-<strong>Address checks</strong>: things people control (feeds, link previews, bots opening pages) can't reach private or cloud-metadata addresses.
+<strong>Address checks</strong>: things people control (feeds, link previews, bots opening pages) can't reach private or cloud-metadata addresses. With an outbound proxy, set the proxy to refuse those addresses too. <a href="#admin-proxy">Outbound proxy</a>
 </li><li>
 <strong>Sandboxed previews</strong> for artifacts; use <code>-preview-addr</code> for a separate origin.
 </li><li>
