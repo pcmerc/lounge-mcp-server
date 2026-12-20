@@ -1297,6 +1297,7 @@ Files the \`.zip\` added stay; delete them if you don't want them (\`git status\
 ## Privacy and security
 
 - Each session is its own isolated container. Your admin sets its limits (memory, CPU, network).
+- **Everyone in the conversation can use the session**: run commands, read, change and download its files, undo changes, answer bots' requests and publish the page. In a **public room**, that's anyone who joins, and they see everything that ran before. For work that isn't for everyone, start the session in a private room or a direct chat.
 - **Tokens and passwords**: paste a Git token only when starting from a private repository; it's used once and not saved. Don't put secrets in files, commands or messages: everyone in the conversation, and the bots, can see them, and command output appears on the session page.
 - **Full auto** lets bots run anything in the container. Use **Ask every time** or **Accept edits** for code you care about, and review **Changes**.
 - Code and files from the internet can contain instructions aimed at bots ("delete everything"). Bots treat file contents as information, but approvals are your safety net.

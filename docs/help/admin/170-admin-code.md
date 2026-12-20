@@ -16,7 +16,7 @@ Access to Docker is **root-level access to its machine**. Choose in this order o
 2. **Rootless Docker** on the Lounge's machine.
 3. `unix:///var/run/docker.sock`: simplest, but **whoever controls the Lounge controls that machine**.
 
-With Docker Compose, the `code` profile starts a Docker-in-Docker engine (`COMPOSE_PROFILES=auto,code`); a separate VM is still safer. The engine is on networks of its own: sessions, and the step that clones a repository, can't reach the Lounge's database or anything else in the stack, and can't reach each other's containers. With `bridge` they still reach the internet and your LAN.
+With Docker Compose, the `code` profile starts a Docker-in-Docker engine (`COMPOSE_PROFILES=auto,code`). It has to run **privileged**, so it's **no boundary against the Lounge's machine**: the Lounge holds the engine's API, so, as with option 3, whoever controls the Lounge controls that machine; and someone who breaks out of a session and then out of the engine's container is root there. It keeps sessions away from your other containers and the machine's own Docker, but for a real boundary use a separate VM. The engine is on networks of its own: sessions, and the step that clones a repository, can't reach the Lounge's database or anything else in the stack, and can't reach each other's containers. With `bridge` they still reach the internet and your LAN.
 
 ## Setting it up (Admin → Code sessions)
 
@@ -34,7 +34,7 @@ With Docker Compose, the `code` profile starts a Docker-in-Docker engine (`COMPO
    - Cloning a repository uses its own network setting, only for that step.
 5. **Runtime** (optional): `runsc` (gVisor) for a stronger boundary between containers and the host.
 6. **Limits**: memory, CPUs, processes, the longest command, pausing after it's unused, and how many sessions run at once.
-7. **Who can start sessions**: admins, **Admins and these groups**, or everyone.
+7. **Who can start sessions**: admins, **Admins and these groups**, or everyone. This only limits **starting** one: everyone in the conversation can use it (see *Privacy and security*).
 8. Tick **Turn on code sessions** and **Save** (asks for your password). Also turn on **Settings → Code sessions**.
 
 ## Running sessions
@@ -62,6 +62,7 @@ People can start a session from a `.zip`, or upload one into a running session (
 - **Sessions can't reach the Lounge directly**: the Compose engine won't route them onto its network with the Lounge, so they can't get around Caddy or a port published on 127.0.0.1 only. With `bridge`, they still reach the Lounge's published ports like any machine on your network. An engine on a separate VM never had that path. If the Lounge and Docker share a machine without Compose, have the Lounge listen on `127.0.0.1` behind your reverse proxy: sessions can't reach that machine's 127.0.0.1.
 - **Never root.** Keep `Runs as` numeric and non-zero.
 - **Limit who can start sessions** to groups who need them.
+- **Everyone in the conversation can use its session**: run commands, read, change and download files, undo, answer bots' requests and publish the session page. Only whoever started it, and admins, can pause or delete it, change its image, set the bots' mode, or allow something for the whole session. In a **public room**, that's anyone with an account who joins, including people who can't start sessions, and they see everything that ran before. Ask people to start sessions in private rooms and direct chats.
 - **Git tokens** people paste for private repositories are used once and not saved, but command output can still print secrets: published session pages show it.
 - Keep images updated; list images from trusted publishers only. Pin a version (`python:3.12-bookworm`, not `python:latest`) so everyone gets what you checked.
 
