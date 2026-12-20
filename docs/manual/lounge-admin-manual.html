@@ -972,7 +972,7 @@ If something sensitive was published, <strong>Take down</strong> first; then fin
 </li><li>
 <code>unix:///var/run/docker.sock</code>: simplest, but <strong>whoever controls the Lounge controls that machine</strong>.
 </li></ol>
-<p>With Docker Compose, the <code>code</code> profile starts a Docker-in-Docker engine (<code>COMPOSE_PROFILES=auto,code</code>); a separate VM is still safer. The engine is on networks of its own: sessions, and the step that clones a repository, can't reach the Lounge's database or anything else in the stack, and can't reach each other's containers. With <code>bridge</code> they still reach the internet and your LAN.</p>
+<p>With Docker Compose, the <code>code</code> profile starts a Docker-in-Docker engine (<code>COMPOSE_PROFILES=auto,code</code>). It has to run <strong>privileged</strong>, so it's <strong>no boundary against the Lounge's machine</strong>: the Lounge holds the engine's API, so, as with option 3, whoever controls the Lounge controls that machine; and someone who breaks out of a session and then out of the engine's container is root there. It keeps sessions away from your other containers and the machine's own Docker, but for a real boundary use a separate VM. The engine is on networks of its own: sessions, and the step that clones a repository, can't reach the Lounge's database or anything else in the stack, and can't reach each other's containers. With <code>bridge</code> they still reach the internet and your LAN.</p>
 <h3>Setting it up (Admin → Code sessions)</h3>
 <ol><li>
 <strong>Docker address</strong>: as above. Press <strong>Check Docker</strong>.
@@ -1005,7 +1005,7 @@ Cloning a repository uses its own network setting, only for that step.
 </li><li>
 <strong>Limits</strong>: memory, CPUs, processes, the longest command, pausing after it's unused, and how many sessions run at once.
 </li><li>
-<strong>Who can start sessions</strong>: admins, <strong>Admins and these groups</strong>, or everyone.
+<strong>Who can start sessions</strong>: admins, <strong>Admins and these groups</strong>, or everyone. This only limits <strong>starting</strong> one: everyone in the conversation can use it (see <em>Privacy and security</em>).
 </li><li>
 Tick <strong>Turn on code sessions</strong> and <strong>Save</strong> (asks for your password). Also turn on <strong>Settings → Code sessions</strong>.
 </li></ol>
@@ -1042,6 +1042,8 @@ Bots' file changes are saved first, so they can be undone (<strong>Changes</stro
 <strong>Never root.</strong> Keep <code>Runs as</code> numeric and non-zero.
 </li><li>
 <strong>Limit who can start sessions</strong> to groups who need them.
+</li><li>
+<strong>Everyone in the conversation can use its session</strong>: run commands, read, change and download files, undo, answer bots' requests and publish the session page. Only whoever started it, and admins, can pause or delete it, change its image, set the bots' mode, or allow something for the whole session. In a <strong>public room</strong>, that's anyone with an account who joins, including people who can't start sessions, and they see everything that ran before. Ask people to start sessions in private rooms and direct chats.
 </li><li>
 <strong>Git tokens</strong> people paste for private repositories are used once and not saved, but command output can still print secrets: published session pages show it.
 </li><li>

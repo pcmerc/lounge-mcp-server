@@ -264,11 +264,16 @@ network does. An engine on a separate VM never had that direct path.
 > **Know the trade-off.** Docker-in-Docker has to run `privileged`, and a
 > privileged container is not a security boundary against this machine:
 > someone who breaks out of a code session and then out of the engine's
-> container is root here. It keeps sessions away from your other containers
-> and your Docker socket, but only turn `code` on if you trust the people
-> allowed to start code sessions (*Admin → Code sessions → Who can start
-> sessions*), and consider gVisor (`runsc`) as the runtime, or
-> [a separate VM](#code-sessions-on-a-separate-vm) for the engine, for anything more.
+> container is root here. And the Lounge holds the engine's API, so whoever
+> takes over the Lounge's process can start a privileged container there
+> and take this machine without breaking out of anything, as with the local
+> Docker socket. It keeps sessions away from your other containers and your
+> Docker socket, but only turn `code` on if you trust the people who can use
+> code sessions: those allowed to start them (*Admin → Code sessions → Who
+> can start sessions*) and everyone in their conversations (see *Who can use
+> a session* under [Lounge Code](#lounge-code-code-sessions)). Consider gVisor
+> (`runsc`) as the runtime, or [a separate VM](#code-sessions-on-a-separate-vm)
+> for the engine, for anything more.
 
 ### Code sessions on a separate VM
 
@@ -1271,7 +1276,8 @@ while it's still happening.
    saved before 0.69.18 had one image: it's the list's one entry, and the
    default.
 4. **Who can start sessions:** admins only (the default), admins and some
-   groups, or everyone. Then tick **Turn on code sessions** and **Save**
+   groups, or everyone. This limits starting one; using one is up to the
+   conversation (below). Then tick **Turn on code sessions** and **Save**
    (it asks for your password again).
 
 | Setting | Default | |
@@ -1284,6 +1290,16 @@ while it's still happening.
 | Longest command | 300 s | A command running longer is killed |
 | Pause after unused | 30 min | The container stops; the workspace stays, and it starts again when used |
 | Sessions running at once | 4 | |
+
+**Who can use a session.** Everyone in the conversation: they can run
+commands, read, upload, change, delete and download files, undo changes,
+resume a paused session, answer bots' requests and publish the session
+page. Only whoever started it, and admins, can pause or delete it, change
+its image, set the bots' mode, or allow something for the whole session. In
+a **public room** that's anyone with an account who joins, including people
+who aren't allowed to start sessions, and they see everything that ran
+before. Ask people to start sessions in private rooms and direct
+conversations.
 
 ### Using it
 
