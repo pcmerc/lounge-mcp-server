@@ -18,6 +18,7 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"net/http"
 	"strings"
 	"sync"
@@ -39,6 +40,10 @@ func init() {
 	methods["adminCreateAgentToken"] = adminMethod((*Gateway).adminCreateAgentToken)
 	methods["adminTestAgentWebhook"] = adminMethod((*Gateway).adminTestAgentWebhook)
 	setLimit("createApiToken", 10, time.Hour)
+	// A token outlasts the session that makes it: someone with a stolen
+	// session cookie mustn't be able to make one without the password.
+	sensitiveMethods["createApiToken"] = true
+	sensitiveMethods["adminCreateAgentToken"] = true
 	setLimit("adminCreateAgentToken", 20, time.Hour)
 	setLimit("adminTestAgentWebhook", 10, time.Minute)
 }
@@ -89,7 +94,35 @@ func (g *Gateway) createAPIToken(ctx context.Context, me *chat.User, raw json.Ra
 	if err != nil {
 		return nil, inputOrInternal(err)
 	}
+	g.log.Printf("web: %s made API token %s (%s)", me.ID, t.ID, strings.Join(t.Scopes, ", "))
+	expires := "It doesn't expire."
+	if !t.ExpiresAt.IsZero() {
+		expires = "It expires on " + t.ExpiresAt.Format("2 January 2006") + "."
+	}
+	g.notifySecurity(*me, "A Lounge API token was made", fmt.Sprintf("An API token, %q, was just made for your Lounge account (%s). It can: %s. %s\n\nIf you didn't make it, revoke it under Your profile → API access, and change your password (that revokes all your tokens).",
+		t.Name, me.ID, strings.Join(t.Scopes, ", "), expires))
 	return map[string]any{"token": t, "secret": secret}, nil
+}
+
+// revokeTokensFor revokes someone's API tokens when their password is set
+// (signing out everywhere does it in chat.EndSessions). It returns how many.
+func (g *Gateway) revokeTokensFor(ctx context.Context, userID, why string) int {
+	n, err := g.chat.RevokeAPITokensOf(ctx, userID)
+	if err != nil {
+		g.log.Printf("web: revoking %s's API tokens (%s): %v", userID, why, err)
+	}
+	if n > 0 {
+		g.log.Printf("web: revoked %d API token(s) of %s: %s", n, userID, why)
+	}
+	return n
+}
+
+// ownTokens: how many API tokens of their own someone has (not an agent's).
+func (g *Gateway) ownTokens(userID string) int {
+	if g.chat.IsAgent(userID) {
+		return 0
+	}
+	return len(g.chat.APITokens(userID))
 }
 
 func (g *Gateway) deleteAPIToken(ctx context.Context, me *chat.User, raw json.RawMessage) (any, *mcp.Error) {

@@ -1799,7 +1799,7 @@ When your admin allows it, some bots can list and read files on a share by thems
 
 ## Making a token
 
-1. Open **Your profile → API access** and press **New token…**.
+1. Open **Your profile → API access** and press **New token…**. If you haven't typed your password in the last 15 minutes, you're asked for it first.
 2. Give it a **name** that says where it's used ("Hermes on my laptop").
 3. Choose what it may do:
    - **read** your conversations,
@@ -1810,9 +1810,13 @@ When your admin allows it, some bots can list and read files on a share by thems
 4. Choose when it **expires**. Shorter is safer; you can always make a new one.
 5. Press the button to create it. The token is **shown once**, with ready-to-paste setup for Hermes, other MCP clients and OpenAI-style apps. Copy it into the program now.
 
+You get an email about each new token (if your address is confirmed), so you'd know if someone else made one.
+
 ## Managing tokens
 
 The list shows each token's name, what it may do, when it expires, and **when and from where it was last used**. **Revoke** stops one at once. Revoke any token you don't recognise or no longer use.
+
+**All your tokens are revoked** when your password changes (by you, with a reset link, or by an admin), when you **sign out all other devices**, and when an admin signs you out. Make new ones afterwards for the programs you still use. An agent's tokens aren't affected: its owner manages them.
 
 ## What a program can do with your token
 
@@ -1828,13 +1832,13 @@ Admins can also add agents as **members of their own**, with their own name. The
 
 - **A token is like your password**: whoever has it can act as you, within what it allows. Keep it in the program's settings or a password manager, never in a chat, a shared document or code you publish.
 - Messages a program posts with your token appear **as you**. Only connect programs you trust.
-- If a token might have leaked, **Revoke** it straight away and make a new one.
+- If a token might have leaked, **Revoke** it straight away and make a new one. If your password or a signed-in device might have been taken too, **change your password**: that revokes every token.
 - Admins can see that tokens exist and when they're used, and can revoke them.
 
 ## Troubleshooting
 
 - **No API access in my profile.** Your admin hasn't turned it on.
-- **The program says "unauthorized".** The token expired, was revoked, or was copied incompletely. Make a new one.
+- **The program says "unauthorized".** The token expired, was revoked (changing your password or signing out everywhere revokes them all), or was copied incompletely. Make a new one.
 - **It can't post.** The token wasn't given **post**, or you can't post in that conversation yourself.`,
   },
   {
@@ -1965,7 +1969,7 @@ It locks itself after **15 minutes** without use, when you press **Lock**, and w
 
 ## Where it's used
 
-- **Only in conversations where you're the only person**: your direct chats with bots and your Code chats. **Never** in rooms, chats with other people, or encrypted chats, so bots never repeat it in front of others.
+- **Only in conversations where you're the only person**: your direct chats with bots and your Code chats. **Never** in rooms or group chats (even ones you're alone in, since others can read them or join later), chats with other people, or encrypted chats, so bots never repeat it in front of others.
 - **Only bots running on this server's network** get it, unless you tick **Also for bots on cloud services**. A bot that could fall back to a cloud model counts as a cloud bot.
 - **Use my memory** off pauses it: bots don't get it or suggest anything, and nothing is deleted.
 
@@ -2198,7 +2202,7 @@ Two-step sign-in asks for a code as well as your password, so **a stolen passwor
 **Where you're signed in** lists every browser and app signed in to your account, with when each was last used. **(this device)** marks the one you're using.
 
 - **Sign out** any you don't recognise.
-- **Sign out all other devices** signs out everything but this one.
+- **Sign out all other devices** signs out everything but this one, and revokes your API tokens. Changing your password does both too.
 - Devices unused for **15 days** are signed out by themselves.
 
 If you see a device you don't recognise, sign it out, **change your password**, and tell an admin.

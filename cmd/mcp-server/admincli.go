@@ -94,7 +94,7 @@ func resetPasswordMain(args []string, stdin io.Reader, stdout, stderr io.Writer)
 		fmt.Fprintln(stderr, "reset-password:", err)
 		return 1
 	}
-	fmt.Fprintf(stdout, "New password set for %s; they're signed out everywhere.\n", res.user)
+	fmt.Fprintf(stdout, "New password set for %s; they're signed out everywhere, and their API tokens are revoked.\n", res.user)
 	if res.generated != "" {
 		fmt.Fprintf(stdout, "\n    %s\n\nIt isn't shown again. Sign in with it, then pick your own under Your profile → Change password.\n", res.generated)
 	}
@@ -136,7 +136,7 @@ func resetPassword(ctx context.Context, svc *chat.Service, id, pw string, offMFA
 	if err := svc.Store().SetUserPassword(ctx, u.ID, hash); err != nil {
 		return resetResult{}, err
 	}
-	_ = svc.EndSessions(ctx, u.ID) // the new password ends them anyway
+	_ = svc.EndSessions(ctx, u.ID) // the new password ends them anyway; this also revokes their API tokens
 	if offMFA {
 		if err := svc.SaveMFA(ctx, u.ID, chat.MFAState{}); err != nil {
 			return res, fmt.Errorf("password set, but turning off two-step sign-in failed: %w", err)

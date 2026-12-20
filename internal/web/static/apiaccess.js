@@ -96,7 +96,7 @@ export function apiFields() {
     });
     const add = h("div", { class: "stack" });
     box.replaceChildren(h("p", { class: "section-label" }, "API access"),
-      h("p", { class: "subtle" }, "Tokens let an agent (like Hermes) or another program use the Lounge as you: read and post, get your @mentions, and ask bots. Each works only for what you allow, until it expires or you revoke it."),
+      h("p", { class: "subtle" }, "Tokens let an agent (like Hermes) or another program use the Lounge as you: read and post, get your @mentions, and ask bots. Each works only for what you allow, until it expires or you revoke it. Changing your password or signing out everywhere revokes them all."),
       ...(r.on ? [] : [h("p", { class: "notice" }, "API access is turned off on this server, so these tokens don't work right now.")]),
       ...(rows.length ? rows : [h("p", { class: "subtle" }, "No tokens.")]),
       r.on ? add : null);

@@ -31,7 +31,7 @@ Use it whenever people sign in from other devices: passwords and cookies travel 
 
 - Require **passkeys or two-step sign-in** for admins, and encourage them for everyone.
 - Use **Require a verified email** if people sign up themselves, or close sign-ups and invite people.
-- **Sign out** under Users ends someone's sessions everywhere; do it when a device is lost or someone leaves.
+- **Sign out** under Users ends someone's sessions everywhere and revokes their API tokens; do it when a device is lost or someone leaves.
 - Repeated wrong passwords pause sign-in for that account and address.
 
 ## Least access

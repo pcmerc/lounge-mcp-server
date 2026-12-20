@@ -62,7 +62,7 @@ Two-step sign-in asks for a code as well as your password, so **a stolen passwor
 **Where you're signed in** lists every browser and app signed in to your account, with when each was last used. **(this device)** marks the one you're using.
 
 - **Sign out** any you don't recognise.
-- **Sign out all other devices** signs out everything but this one.
+- **Sign out all other devices** signs out everything but this one, and revokes your API tokens. Changing your password does both too.
 - Devices unused for **15 days** are signed out by themselves.
 
 If you see a device you don't recognise, sign it out, **change your password**, and tell an admin.

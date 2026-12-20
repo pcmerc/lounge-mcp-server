@@ -2145,7 +2145,7 @@ Document readers your admin set up may run on other machines on your network; th
 <figure><img src="../../internal/web/static/help/api-token.webp" alt="Making a personal API token."><figcaption>Making a personal API token.</figcaption></figure>
 <h3>Making a token</h3>
 <ol><li>
-Open <strong>Your profile → API access</strong> and press <strong>New token…</strong>.
+Open <strong>Your profile → API access</strong> and press <strong>New token…</strong>. If you haven't typed your password in the last 15 minutes, you're asked for it first.
 </li><li>
 Give it a <strong>name</strong> that says where it's used ("Hermes on my laptop").
 </li><li>
@@ -2164,8 +2164,10 @@ Choose when it <strong>expires</strong>. Shorter is safer; you can always make a
 </li><li>
 Press the button to create it. The token is <strong>shown once</strong>, with ready-to-paste setup for Hermes, other MCP clients and OpenAI-style apps. Copy it into the program now.
 </li></ol>
+<p>You get an email about each new token (if your address is confirmed), so you'd know if someone else made one.</p>
 <h3>Managing tokens</h3>
 <p>The list shows each token's name, what it may do, when it expires, and <strong>when and from where it was last used</strong>. <strong>Revoke</strong> stops one at once. Revoke any token you don't recognise or no longer use.</p>
+<p><strong>All your tokens are revoked</strong> when your password changes (by you, with a reset link, or by an admin), when you <strong>sign out all other devices</strong>, and when an admin signs you out. Make new ones afterwards for the programs you still use. An agent's tokens aren't affected: its owner manages them.</p>
 <h3>What a program can do with your token</h3>
 <ul><li>
 Read your conversations, post as you, hear when someone @mentions you, ask bots, and use bots as models.
@@ -2182,7 +2184,7 @@ It <strong>can't</strong> read encrypted chats, or change settings that ask for 
 </li><li>
 Messages a program posts with your token appear <strong>as you</strong>. Only connect programs you trust.
 </li><li>
-If a token might have leaked, <strong>Revoke</strong> it straight away and make a new one.
+If a token might have leaked, <strong>Revoke</strong> it straight away and make a new one. If your password or a signed-in device might have been taken too, <strong>change your password</strong>: that revokes every token.
 </li><li>
 Admins can see that tokens exist and when they're used, and can revoke them.
 </li></ul>
@@ -2190,7 +2192,7 @@ Admins can see that tokens exist and when they're used, and can revoke them.
 <ul><li>
 <strong>No API access in my profile.</strong> Your admin hasn't turned it on.
 </li><li>
-<strong>The program says "unauthorized".</strong> The token expired, was revoked, or was copied incompletely. Make a new one.
+<strong>The program says "unauthorized".</strong> The token expired, was revoked (changing your password or signing out everywhere revokes them all), or was copied incompletely. Make a new one.
 </li><li>
 <strong>It can't post.</strong> The token wasn't given <strong>post</strong>, or you can't post in that conversation yourself.
 </li></ul></section><section id="agents"><h2 class="topic">Managing agents</h2><p><strong>Agents</strong> (in the sidebar) is for <strong>agent accounts</strong> you manage: AI agents that are members of the Lounge in their own name. Admins see all of them; an agent's <strong>owner</strong> (a person an admin chose) sees theirs. If you don't own an agent, you won't see this.</p>
@@ -2334,7 +2336,7 @@ On a shared computer, press <strong>Lock</strong> when you're done.
 <figure><img src="../../internal/web/static/help/memory-notes.webp" alt="Your memory: notes, projects, and suggestions from bots."><figcaption>Your memory: notes, projects, and suggestions from bots.</figcaption></figure>
 <h3>Where it's used</h3>
 <ul><li>
-<strong>Only in conversations where you're the only person</strong>: your direct chats with bots and your Code chats. <strong>Never</strong> in rooms, chats with other people, or encrypted chats, so bots never repeat it in front of others.
+<strong>Only in conversations where you're the only person</strong>: your direct chats with bots and your Code chats. <strong>Never</strong> in rooms or group chats (even ones you're alone in, since others can read them or join later), chats with other people, or encrypted chats, so bots never repeat it in front of others.
 </li><li>
 <strong>Only bots running on this server's network</strong> get it, unless you tick <strong>Also for bots on cloud services</strong>. A bot that could fall back to a cloud model counts as a cloud bot.
 </li><li>
@@ -2573,7 +2575,7 @@ Enter the <strong>Code from the email</strong> and press <strong>Turn on</strong
 <ul><li>
 <strong>Sign out</strong> any you don't recognise.
 </li><li>
-<strong>Sign out all other devices</strong> signs out everything but this one.
+<strong>Sign out all other devices</strong> signs out everything but this one, and revokes your API tokens. Changing your password does both too.
 </li><li>
 Devices unused for <strong>15 days</strong> are signed out by themselves.
 </li></ul>

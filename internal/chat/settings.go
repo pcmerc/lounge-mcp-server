@@ -4,6 +4,7 @@ import (
 	"context"
 	"crypto/rand"
 	"encoding/base64"
+	"errors"
 	"strconv"
 	"sync"
 	"time"
@@ -244,7 +245,8 @@ func (s *Service) EnsureSessionEpoch(ctx context.Context, userID string) (string
 	return e, nil
 }
 
-// EndSessions signs an account out everywhere.
+// EndSessions signs an account out everywhere, and revokes its API tokens
+// (RevokeAPITokensOf): someone who had the session could have made one.
 func (s *Service) EndSessions(ctx context.Context, userID string) error {
 	raw := make([]byte, 9)
 	if _, err := rand.Read(raw); err != nil {
@@ -255,5 +257,6 @@ func (s *Service) EndSessions(ctx context.Context, userID string) error {
 		return err
 	}
 	s.forgetSettings()
-	return s.forgetDevices(ctx, userID)
+	_, err := s.RevokeAPITokensOf(ctx, userID)
+	return errors.Join(s.forgetDevices(ctx, userID), err)
 }

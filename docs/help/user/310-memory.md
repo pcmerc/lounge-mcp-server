@@ -11,7 +11,7 @@ Your **memory** is what bots know about you in **every** private chat with them,
 
 ## Where it's used
 
-- **Only in conversations where you're the only person**: your direct chats with bots and your Code chats. **Never** in rooms, chats with other people, or encrypted chats, so bots never repeat it in front of others.
+- **Only in conversations where you're the only person**: your direct chats with bots and your Code chats. **Never** in rooms or group chats (even ones you're alone in, since others can read them or join later), chats with other people, or encrypted chats, so bots never repeat it in front of others.
 - **Only bots running on this server's network** get it, unless you tick **Also for bots on cloud services**. A bot that could fall back to a cloud model counts as a cloud bot.
 - **Use my memory** off pauses it: bots don't get it or suggest anything, and nothing is deleted.
 

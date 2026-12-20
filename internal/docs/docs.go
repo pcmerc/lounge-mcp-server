@@ -585,6 +585,23 @@ func xlsxText(read func(string) ([]byte, error), files map[string]*zip.File) (Re
 // pdftotext, when installed, reads PDFs better than the built-in reader.
 var pdftotext = func() string { p, _ := exec.LookPath("pdftotext"); return p }()
 
+// pdftotextMax: how much of pdftotext's output is read, in bytes. Text past
+// MaxText is cut anyway (Extract); this stops a small, heavily compressed PDF
+// from filling memory first. Room is left for what tidy takes out (runs of
+// spaces, blank lines) and for characters longer than a byte.
+var pdftotextMax = 4 * MaxText
+
+// trimPartialRune drops a character cut in half at the end.
+func trimPartialRune(b []byte) []byte {
+	for i := 0; i < utf8.UTFMax && len(b) > 0; i++ {
+		if r, size := utf8.DecodeLastRune(b); r != utf8.RuneError || size > 1 {
+			break
+		}
+		b = b[:len(b)-1]
+	}
+	return b
+}
+
 func extractPDF(ctx context.Context, data []byte) (Result, error) {
 	if pdftotext != "" {
 		if r, err := runPdftotext(ctx, data); err == nil && strings.TrimSpace(strings.ReplaceAll(r.Text, PageBreak, "")) != "" {
@@ -612,9 +629,24 @@ func runPdftotext(ctx context.Context, data []byte) (Result, error) {
 	defer cancel()
 	cmd := exec.CommandContext(ctx, pdftotext, "-q", "-enc", "UTF-8", in, "-")
 	cmd.Env = []string{"PATH=/usr/bin:/bin"}
-	out, err := cmd.Output()
+	stdout, err := cmd.StdoutPipe()
 	if err != nil {
 		return Result{}, err
+	}
+	if err := cmd.Start(); err != nil {
+		return Result{}, err
+	}
+	out, readErr := io.ReadAll(io.LimitReader(stdout, int64(pdftotextMax)+1))
+	full := len(out) > pdftotextMax
+	if full { // enough: stop it rather than read (or wait for) the rest
+		cancel()
+		out = trimPartialRune(out[:pdftotextMax])
+	}
+	if err := cmd.Wait(); !full && err != nil {
+		return Result{}, err
+	}
+	if !full && readErr != nil {
+		return Result{}, readErr
 	}
 	// pdftotext ends each page with a page break: drop only the last one, so
 	// pages without text at the end (scans) still count.

@@ -180,8 +180,9 @@ func (g *Gateway) adminSetPassword(ctx context.Context, me *chat.User, raw json.
 	g.limiter.resetPrefix(u.ID + "|")
 	g.userGuard.reset(u.ID) // let them sign in right away
 	g.log.Printf("web: %s set a new password for %s", me.ID, u.ID)
-	g.notifyPasswordChanged(u, "by an admin")
-	return map[string]any{"id": u.ID, "password_set": true}, nil
+	n := g.revokeTokensFor(ctx, u.ID, "new password set by "+me.ID)
+	g.notifyPasswordChanged(u, "by an admin", n)
+	return map[string]any{"id": u.ID, "password_set": true, "tokens_revoked": n}, nil
 }
 
 func (g *Gateway) adminDeleteUser(ctx context.Context, me *chat.User, raw json.RawMessage) (any, *mcp.Error) {
@@ -272,6 +273,7 @@ func (g *Gateway) handleChangePassword(w http.ResponseWriter, r *http.Request, m
 	g.limiter.reset("pw:" + me.ID)
 	g.note(r, me.ID, "password-changed", "", true, "")
 	g.startSession(w, r, me.ID, hash, time.Now())
-	g.notifyPasswordChanged(*me, "from your profile")
-	writeJSON(w, http.StatusOK, map[string]bool{"ok": true})
+	n := g.revokeTokensFor(r.Context(), me.ID, "password changed")
+	g.notifyPasswordChanged(*me, "from your profile", n)
+	writeJSON(w, http.StatusOK, map[string]any{"ok": true, "tokens_revoked": n})
 }

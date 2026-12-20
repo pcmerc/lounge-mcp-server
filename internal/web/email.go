@@ -244,7 +244,7 @@ func (g *Gateway) sendVerification(ctx context.Context, u *chat.User) error {
 }
 
 // notifyPasswordChanged tells someone, at their confirmed address, that their password changed.
-func (g *Gateway) notifyPasswordChanged(u chat.User, how string) {
+func (g *Gateway) notifyPasswordChanged(u chat.User, how string, tokens int) {
 	if u.Email == "" || !u.EmailVerified {
 		return
 	}
@@ -255,9 +255,16 @@ func (g *Gateway) notifyPasswordChanged(u chat.User, how string) {
 		if !ok {
 			return
 		}
+		revoked := ""
+		switch {
+		case tokens == 1:
+			revoked = " Your API token was revoked: make a new one under Your profile → API access if you still need it."
+		case tokens > 1:
+			revoked = fmt.Sprintf(" Your %d API tokens were revoked: make new ones under Your profile → API access if you still need them.", tokens)
+		}
 		_ = g.sendMail(ctx, c, u.Email, u.Label(), "Your Lounge password was changed",
-			fmt.Sprintf("Hi %s,\n\nThe password for your Lounge account (%s) was just changed %s. You've been signed out everywhere else.\n\nIf this wasn't you, use \"Forgot password?\" on the sign-in page at %s, or ask an admin.%s",
-				u.Label(), u.ID, how, c.BaseURL, signature))
+			fmt.Sprintf("Hi %s,\n\nThe password for your Lounge account (%s) was just changed %s. You've been signed out everywhere else.%s\n\nIf this wasn't you, use \"Forgot password?\" on the sign-in page at %s, or ask an admin.%s",
+				u.Label(), u.ID, how, revoked, c.BaseURL, signature))
 	}()
 }
 
@@ -471,7 +478,7 @@ func (g *Gateway) handleReset(w http.ResponseWriter, r *http.Request) {
 	g.limiter.resetPrefix(u.ID + "|")
 	g.userGuard.reset(u.ID)
 	u.PasswordHash = hash
-	g.notifyPasswordChanged(u, "with a reset link")
+	g.notifyPasswordChanged(u, "with a reset link", g.revokeTokensFor(r.Context(), u.ID, "password reset by email"))
 	// With two-step sign-in on, a reset link proves the email, not the
 	// second step: sign in normally with the new password.
 	if st, err := g.chat.MFA(r.Context(), u.ID); err != nil || st.On() {
