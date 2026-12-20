@@ -41,6 +41,7 @@ func init() {
 	}
 	methods["adminAgentSettings"] = adminMethod((*Gateway).adminAgentSettings)
 	setLimit("agentNewToken", 20, time.Hour)
+	sensitiveMethods["agentNewToken"] = true // like createApiToken (apiaccess.go)
 	setLimit("agentTestWebhook", 10, time.Minute)
 	setLimit("agentRotateSecret", 20, time.Hour)
 }

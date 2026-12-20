@@ -53,6 +53,7 @@ func (g *Gateway) handleConfirmPassword(w http.ResponseWriter, r *http.Request, 
 // handleLogoutOthers signs you out on every other device (audit L1).
 func (g *Gateway) handleLogoutOthers(w http.ResponseWriter, r *http.Request, me *chat.User) {
 	g.chat.LockSpending(me.ID)
+	tokens := g.ownTokens(me.ID) // EndSessions revokes them
 	if err := g.chat.EndSessions(r.Context(), me.ID); err != nil {
 		writeJSON(w, http.StatusInternalServerError, map[string]string{"error": "Couldn't sign out the other devices."})
 		return
@@ -60,7 +61,7 @@ func (g *Gateway) handleLogoutOthers(w http.ResponseWriter, r *http.Request, me 
 	g.note(r, me.ID, "sign-out-everywhere", "", true, "")
 	authAt, _ := r.Context().Value(authAtKey{}).(time.Time)
 	g.startSession(w, r, me.ID, me.PasswordHash, authAt) // this device stays signed in
-	writeJSON(w, http.StatusOK, map[string]bool{"ok": true})
+	writeJSON(w, http.StatusOK, map[string]any{"ok": true, "tokens_revoked": tokens})
 }
 
 func init() {
@@ -69,10 +70,11 @@ func init() {
 		if e != nil {
 			return nil, e
 		}
+		tokens := g.ownTokens(u.ID) // EndSessions revokes them
 		if err := g.chat.EndSessions(ctx, u.ID); err != nil {
 			return nil, mcp.NewError(mcp.CodeInternal, "%v", err)
 		}
-		g.log.Printf("web: %s signed %s out everywhere", me.ID, u.ID)
-		return map[string]any{"id": u.ID, "signed_out": true}, nil
+		g.log.Printf("web: %s signed %s out everywhere (%d API tokens revoked)", me.ID, u.ID, tokens)
+		return map[string]any{"id": u.ID, "signed_out": true, "tokens_revoked": tokens}, nil
 	})
 }

@@ -50,7 +50,7 @@ Save. It asks for your password again. The client secret is never shown again; l
 ## Privacy and security
 
 - Every sign-in, and every refusal, is in **Activity**.
-- **Leavers**: someone disabled at your provider can't sign in again, but browsers already signed in stay signed in until you **Sign out** their devices under **Users**. Do both when someone leaves.
+- **Leavers**: someone disabled at your provider can't sign in again, but browsers already signed in stay signed in (and their API tokens keep working) until you **Sign out** their devices under **Users**. Do both when someone leaves.
 - Keep **at least one admin with a password and passkey** so you can get in if the provider fails.
 - Limit **email domains** to your own; never add public domains like gmail.com.
 

@@ -31,11 +31,11 @@ The link works **once**, for **7 days** (**24 hours** if it makes them an admin)
 Press a person's row to see their actions:
 
 - **Make admin** / **Remove admin**. You can't remove your own admin rights; there's always at least one admin.
-- **New password**: sets one, shows it once to pass on, and **signs them out everywhere**.
+- **New password**: sets one, shows it once to pass on, **signs them out everywhere**, and revokes their API tokens.
 - **Email…**: set their address, and either **Mark it confirmed** (only if you know it's theirs) or send them the link to confirm it.
 - **Reset two-step**: turns off two-step sign-in for someone who lost their phone, and signs them out. They set it up again after signing in.
 - **Remove passkeys**: removes all their passkeys (a lost or stolen phone or key) and signs them out everywhere. They sign in with their password and can add new ones.
-- **Sign out**: ends their sessions on every device (for a lost laptop, say).
+- **Sign out**: ends their sessions on every device (for a lost laptop, say), and revokes their API tokens.
 - **Download their data**: a `.zip` of what the Lounge keeps about them (for a data request). It asks for your password.
 - **Delete** (click twice).
 

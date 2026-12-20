@@ -197,6 +197,24 @@ func (s *Service) RevokeAPIToken(ctx context.Context, id, user string) error {
 	return s.recDel(ctx, recToken, id)
 }
 
+// RevokeAPITokensOf deletes all of someone's own tokens, and returns how
+// many there were: a new password and signing out everywhere do this, so a
+// token made with a stolen password or session stops working too. An
+// agent's tokens are left alone: its owner manages them (Agents screen).
+func (s *Service) RevokeAPITokensOf(ctx context.Context, user string) (int, error) {
+	if s.IsAgent(user) {
+		return 0, nil
+	}
+	n := 0
+	for _, t := range s.APITokens(user) {
+		if err := s.recDel(ctx, recToken, t.ID); err != nil {
+			return n, err
+		}
+		n++
+	}
+	return n, nil
+}
+
 // revokeUserTokens: an account is gone.
 func (s *Service) revokeUserTokens(ctx context.Context, user string) {
 	for _, t := range s.APITokens(user) {

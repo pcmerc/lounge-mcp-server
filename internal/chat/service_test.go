@@ -131,8 +131,10 @@ func TestToolLoop(t *testing.T) {
 	model := &scripted{reply: func(req llm.ChatRequest, n int) llm.ChatResponse {
 		switch n {
 		case 0:
-			if len(req.Tools) != 5 || req.Tools[3].Name != "suggest_memory" || req.Tools[4].Name != moreOutputName { // its three, suggest_memory in a private chat (usermemory.go), more_output (tooloutput.go)
-				t.Errorf("expected 3 tools, suggest_memory and more_output offered, got %d", len(req.Tools))
+			// Its three and more_output (tooloutput.go). Not suggest_memory: this
+			// is a group, and memory is never used in groups (usermemory.go).
+			if len(req.Tools) != 4 || req.Tools[3].Name != moreOutputName {
+				t.Errorf("expected 3 tools and more_output offered, got %d", len(req.Tools))
 			}
 			return llm.ChatResponse{ToolCalls: []llm.ToolCall{
 				{Name: "memory_add", Arguments: json.RawMessage(`{"content":"Ann's dog is called Rex"}`)},

@@ -402,12 +402,13 @@ export function changePassword() {
       h("label", {}, "Current password", cur),
       h("label", {}, h("span", {}, "New password ", h("span", { class: "sub" }, "at least 8 characters")), next),
       h("label", {}, "New password again", again),
-      h("p", { class: "subtle" }, "You stay signed in here; you're signed out everywhere else.")),
+      h("p", { class: "subtle" }, "You stay signed in here; you're signed out everywhere else, and your API tokens are revoked.")),
     actions: [action("Change password", async () => {
       if (next.value.length < 8) return dialogError("The new password needs at least 8 characters.");
       if (next.value !== again.value) return dialogError("The new passwords don't match.");
-      await post("/ui/auth/password", { current: cur.value, new: next.value });
-      closeDialog(); toast("Password changed");
+      const r = await post("/ui/auth/password", { current: cur.value, new: next.value });
+      const n = r.tokens_revoked || 0; // a new password revokes your API tokens
+      closeDialog(); toast(n === 0 ? "Password changed" : n === 1 ? "Password changed, and your API token was revoked" : `Password changed, and your ${n} API tokens were revoked`);
     }, "btn btn-primary")],
   });
   cur.focus();
@@ -455,7 +456,11 @@ export async function showUsers(note) {
     }
     acts.push(action("Email…", async () => editUserEmail(u), "btn btn-quiet btn-sm"));
     acts.push(action("Download data", async () => downloadData(u.id), "btn btn-quiet btn-sm"));
-    if (!u.is_me) acts.push(action("Sign out", async () => { await rpc("adminEndSessions", { id: u.id }); toast(`${u.display_name || u.id} is signed out everywhere`); }, "btn btn-quiet btn-sm"));
+    if (!u.is_me) acts.push(action("Sign out", async () => {
+      const r = await rpc("adminEndSessions", { id: u.id }), who = u.display_name || u.id, n = r.tokens_revoked || 0;
+      toast(n === 0 ? `${who} is signed out everywhere` : n === 1 ? `${who} is signed out everywhere, and their API token was revoked`
+        : `${who} is signed out everywhere, and their ${n} API tokens were revoked`);
+    }, "btn btn-quiet btn-sm"));
     acts.push(u.is_me ? action("Change password", async () => changePassword(), "btn btn-quiet btn-sm")
       : action("New password", async () => resetPassword(u), "btn btn-quiet btn-sm"));
     if (u.mfa && !u.is_me) {
@@ -544,7 +549,7 @@ export function resetPassword(u) {
     title: `New password for ${u.display_name || u.id}`,
     body: h("div", { class: "stack" },
       h("label", {}, "New password", pw),
-      h("p", { class: "subtle" }, `@${u.id} is signed out everywhere and signs in with this password next time.`)),
+      h("p", { class: "subtle" }, `@${u.id} is signed out everywhere, their API tokens are revoked, and they sign in with this password next time.`)),
     actions: [action("Set password", async () => {
       if (pw.value.length < 8) return dialogError("Passwords need at least 8 characters.");
       await rpc("adminSetPassword", { id: u.id, password: pw.value });

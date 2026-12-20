@@ -6,6 +6,7 @@ import (
 	"testing"
 
 	"mcpserver/internal/llm"
+	"mcpserver/internal/tools"
 )
 
 func TestUserMemory(t *testing.T) {
@@ -78,6 +79,24 @@ func TestUserMemory(t *testing.T) {
 	room, _ := svc.CreateConversation(ctx, NewConversation{Kind: ConvRoom, Title: "r", CreatedBy: "ann", Users: []Participant{{ID: "ann"}, {ID: "bo"}}, Bots: []string{"kai"}})
 	if svc.userMemoryContext(&room, Bot{Name: "kai", Backend: "fake"}) != "" {
 		t.Fatal("memory in a room with someone else")
+	}
+	// Rooms and groups she's alone in: no memory either. Anyone can read a
+	// public room, and whoever joins later reads what the bot said.
+	for _, nc := range []NewConversation{
+		{Kind: ConvRoom, Visibility: VisPublic, Title: "open", CreatedBy: "ann", Users: []Participant{{ID: "ann"}}, Bots: []string{"kai"}},
+		{Kind: ConvRoom, Visibility: VisPrivate, Title: "mine", CreatedBy: "ann", Users: []Participant{{ID: "ann"}}, Bots: []string{"kai"}},
+		{Kind: ConvGroup, CreatedBy: "ann", Users: []Participant{{ID: "ann"}}, Bots: []string{"kai"}},
+	} {
+		c, err := svc.CreateConversation(ctx, nc)
+		if err != nil {
+			t.Fatalf("CreateConversation(%s %s): %v", nc.Kind, nc.Visibility, err)
+		}
+		if got := svc.userMemoryContext(&c, Bot{Name: "kai", Backend: "fake"}); got != "" {
+			t.Fatalf("memory in a %s %s with only her: %q", c.Visibility, c.Kind, got)
+		}
+		if defs := svc.memoryTools(&c, Bot{Name: "kai", Backend: "fake"}, map[string]tools.Tool{}, []llm.ToolDef{{Name: "word_count"}}); len(defs) != 1 {
+			t.Fatalf("suggest_memory offered in a %s %s", c.Visibility, c.Kind)
+		}
 	}
 	// Paused, or a cloud bot without permission: nothing.
 	if _, err := svc.SaveMemorySettings(ctx, "ann", false, true); err != nil {

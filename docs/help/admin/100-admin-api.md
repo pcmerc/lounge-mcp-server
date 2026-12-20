@@ -9,6 +9,7 @@ Agents (like Hermes) and other programs can use the Lounge through **personal AP
 ## What people can do
 
 - Make tokens under **Your profile → API access**: each acts as them, limited to what they allow (**read**, **post**, **use bots**) and until it expires.
+- Making a token asks for the password if it wasn't typed in the last 15 minutes, and emails the person. Their tokens are **revoked** when their password changes (by them, a reset link, or an admin) and when they or an admin sign them out everywhere. Agents' tokens aren't affected.
 - Agents connect to `/lounge/mcp` (MCP: read, post, @mentions, ask bots) or `/v1` (OpenAI-style: bots as models).
 
 ## Admin → API access

@@ -292,7 +292,10 @@ export function devicesFields() {
     fill(box, h("p", { class: "section-label" }, "Where you're signed in"),
       ...(rows.length ? rows : [h("p", { class: "subtle" }, "Only here.")]),
       others > 1 ? h("div", {}, action("Sign out all other devices", async () => {
-        await post("/ui/auth/logout-others"); draw(await rpc("myDevices")); toast("Signed out everywhere else");
+        const r = await post("/ui/auth/logout-others"); draw(await rpc("myDevices"));
+        const n = r.tokens_revoked || 0; // signing out everywhere revokes your API tokens too
+        toast(n === 0 ? "Signed out everywhere else" : n === 1 ? "Signed out everywhere else, and your API token was revoked"
+          : `Signed out everywhere else, and your ${n} API tokens were revoked`);
       }, "btn btn-quiet btn-sm")) : null);
   };
   rpc("myDevices").then(draw).catch(() => box.remove());

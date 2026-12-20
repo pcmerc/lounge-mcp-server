@@ -253,7 +253,7 @@ Tick <strong>admin</strong> only if needed, and save.
 <ul><li>
 <strong>Make admin</strong> / <strong>Remove admin</strong>. You can't remove your own admin rights; there's always at least one admin.
 </li><li>
-<strong>New password</strong>: sets one, shows it once to pass on, and <strong>signs them out everywhere</strong>.
+<strong>New password</strong>: sets one, shows it once to pass on, <strong>signs them out everywhere</strong>, and revokes their API tokens.
 </li><li>
 <strong>Email…</strong>: set their address, and either <strong>Mark it confirmed</strong> (only if you know it's theirs) or send them the link to confirm it.
 </li><li>
@@ -261,7 +261,7 @@ Tick <strong>admin</strong> only if needed, and save.
 </li><li>
 <strong>Remove passkeys</strong>: removes all their passkeys (a lost or stolen phone or key) and signs them out everywhere. They sign in with their password and can add new ones.
 </li><li>
-<strong>Sign out</strong>: ends their sessions on every device (for a lost laptop, say).
+<strong>Sign out</strong>: ends their sessions on every device (for a lost laptop, say), and revokes their API tokens.
 </li><li>
 <strong>Download their data</strong>: a <code>.zip</code> of what the Lounge keeps about them (for a data request). It asks for your password.
 </li><li>
@@ -516,7 +516,7 @@ When everyone has signed in that way, tick <strong>Require single sign-on</stron
 <ul><li>
 Every sign-in, and every refusal, is in <strong>Activity</strong>.
 </li><li>
-<strong>Leavers</strong>: someone disabled at your provider can't sign in again, but browsers already signed in stay signed in until you <strong>Sign out</strong> their devices under <strong>Users</strong>. Do both when someone leaves.
+<strong>Leavers</strong>: someone disabled at your provider can't sign in again, but browsers already signed in stay signed in (and their API tokens keep working) until you <strong>Sign out</strong> their devices under <strong>Users</strong>. Do both when someone leaves.
 </li><li>
 Keep <strong>at least one admin with a password and passkey</strong> so you can get in if the provider fails.
 </li><li>
@@ -570,7 +570,7 @@ Choose an <strong>Owner</strong>: that person manages it too (pause, tokens, web
 </li><li>
 It starts with <strong>safe limits</strong>: no new rooms, no direct chats with people, 60 messages an hour, 200 bot questions a day, and an alert after a day of silence.
 </li><li>
-<strong>Make a token</strong> and paste the setup shown into the agent (Hermes, OpenClaw, Claude Code, Codex). The screen waits for its first call.
+<strong>Make a token</strong> and paste the setup shown into the agent (Hermes, OpenClaw, Claude Code, Codex). The screen waits for its first call. Making one asks for your password if you haven't typed it in the last 15 minutes.
 </li><li>
 Add it to the rooms it should work in (<strong>Members → Invite</strong>).
 </li></ol>
@@ -602,6 +602,8 @@ An agent never sees encrypted chats and can't change admin settings.
 <h3>What people can do</h3>
 <ul><li>
 Make tokens under <strong>Your profile → API access</strong>: each acts as them, limited to what they allow (<strong>read</strong>, <strong>post</strong>, <strong>use bots</strong>) and until it expires.
+</li><li>
+Making a token asks for the password if it wasn't typed in the last 15 minutes, and emails the person. Their tokens are <strong>revoked</strong> when their password changes (by them, a reset link, or an admin) and when they or an admin sign them out everywhere. Agents' tokens aren't affected.
 </li><li>
 Agents connect to <code>/lounge/mcp</code> (MCP: read, post, @mentions, ask bots) or <code>/v1</code> (OpenAI-style: bots as models).
 </li></ul>
@@ -1846,7 +1848,7 @@ Require <strong>passkeys or two-step sign-in</strong> for admins, and encourage 
 </li><li>
 Use <strong>Require a verified email</strong> if people sign up themselves, or close sign-ups and invite people.
 </li><li>
-<strong>Sign out</strong> under Users ends someone's sessions everywhere; do it when a device is lost or someone leaves.
+<strong>Sign out</strong> under Users ends someone's sessions everywhere and revokes their API tokens; do it when a device is lost or someone leaves.
 </li><li>
 Repeated wrong passwords pause sign-in for that account and address.
 </li></ul>

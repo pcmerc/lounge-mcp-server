@@ -449,10 +449,14 @@ func numbered(t string) bool {
 // ---------------------------------------------------------------- in conversations
 
 // memoryOwner is the person whose memory a bot may use here: the only human
-// in the conversation, when memory is on, not paused, the chat isn't
-// encrypted, and the bot's models are ones they allow.
+// in a direct chat or a Code chat, when memory is on, not paused, the chat
+// isn't encrypted, and the bot's models are ones they allow.
+//
+// Never in rooms or groups, even with one person in them: anyone can read a
+// public room without joining, and whoever joins a room or group later
+// reads what bots said there before.
 func (s *Service) memoryOwner(conv *Conversation, b Bot) (string, UserMemory, bool) {
-	if !s.FeatureOn(FeatureUserMemory) || conv == nil || s.EncryptedConversation(conv.ID) {
+	if !s.FeatureOn(FeatureUserMemory) || conv == nil || !memoryKind(conv.Kind) || s.EncryptedConversation(conv.ID) {
 		return "", UserMemory{}, false
 	}
 	user := ""
@@ -477,6 +481,9 @@ func (s *Service) memoryOwner(conv *Conversation, b Bot) (string, UserMemory, bo
 	}
 	return user, m, true
 }
+
+// memoryKind: the kinds of conversation memory may be used in.
+func memoryKind(kind string) bool { return kind == ConvDirect || kind == ConvConsole }
 
 // botMayUseCloud: its own model or a backup it may fall back to runs on a
 // cloud service.

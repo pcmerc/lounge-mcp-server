@@ -3108,6 +3108,11 @@ laptop"), what it may do, and when it expires (30 days to never).
 - A token acts **as you, with your permissions**, further limited to what you
   ticked. It's shown once and only a hash is kept. The list shows when and
   from where each was last used; **Revoke** stops one at once.
+- A token outlasts the session that makes it, so making one (for yourself
+  or an agent) needs the password typed in the last 15 minutes, and the
+  person is emailed. A new password (changed, reset or set by an admin) and
+  signing out everywhere (yourself, or an admin's **Sign out**) revoke all
+  of that person's tokens. Agents' tokens stay; their owners manage them.
 - What a token never does: anything that asks for your password again
   (saving providers, generators, servers, email, code session settings,
   making accounts), and reading encrypted conversations (the server can't).

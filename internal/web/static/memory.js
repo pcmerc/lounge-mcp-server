@@ -14,9 +14,11 @@ import { openMenu } from "./chat.js";
 
 const projectName = (p) => p || "General";
 
-// memoryChat: whether a conversation gets your memory: you're its only person.
+// memoryChat: whether a conversation gets your memory: a direct chat or Code
+// chat where you're the only person.
 export function memoryChat(c) {
   if (!c || !state.memory?.on) return false;
+  if (c.kind !== "direct" && c.kind !== "console") return false; // never rooms or groups (chat/usermemory.go)
   const people = (c.participants || []).filter((p) => p.kind === "user");
   return people.length === 1 && people[0].id === state.me.id && (c.participants || []).some((p) => p.kind === "bot");
 }

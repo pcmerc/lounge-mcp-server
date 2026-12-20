@@ -12,7 +12,7 @@ title: Agents
 2. Give it a **name** and **handle** (how people @mention it).
 3. Choose an **Owner**: that person manages it too (pause, tokens, webhook, limits, approval, log), but only admins change owners or make agents.
 4. It starts with **safe limits**: no new rooms, no direct chats with people, 60 messages an hour, 200 bot questions a day, and an alert after a day of silence.
-5. **Make a token** and paste the setup shown into the agent (Hermes, OpenClaw, Claude Code, Codex). The screen waits for its first call.
+5. **Make a token** and paste the setup shown into the agent (Hermes, OpenClaw, Claude Code, Codex). The screen waits for its first call. Making one asks for your password if you haven't typed it in the last 15 minutes.
 6. Add it to the rooms it should work in (**Members → Invite**).
 
 ## Managing agents
