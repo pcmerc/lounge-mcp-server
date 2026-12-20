@@ -37,7 +37,7 @@ x-lounge: &lounge
     - ${CODE_ENGINE_CERTS:-docker-client-certs}:/docker-certs:ro
   extra_hosts:
     - "host.docker.internal:host-gateway"   # Ollama and other servers on this machine
-  networks: [lounge, readers]
+  networks: [lounge, readers, code-engine]
   read_only: true
   tmpfs: [/tmp]
   cap_drop: [ALL]
@@ -138,18 +138,26 @@ services:
   # The Lounge reaches it over TLS with client certificates it generates.
   # In the Lounge: Admin → Code sessions → Docker address tcp://docker:2376,
   # TLS folder /docker-certs.
+  #
+  # Its networks keep sessions (and the clone step) away from the rest of
+  # this stack: it isn't on "lounge", so they can't reach MySQL; the Lounge
+  # reaches it on "code-engine", which has nothing else on it; and they go
+  # out to the internet (and your LAN, with network bridge) through
+  # "code-net". --icc=false: sessions on the engine's bridge network can't
+  # reach each other's containers either (someone else's dev server, say).
   docker:
     image: docker:28-dind
     profiles: [code]
     restart: unless-stopped
     privileged: true
+    command: ["--icc=false"]   # added to the engine's own flags (TLS on 2376)
     environment:
       DOCKER_TLS_CERTDIR: /certs
     volumes:
       - docker-ca:/certs                        # its CA and server keys: stay in this container
       - docker-client-certs:/certs/client       # the client certificate: shared, read-only, with the Lounge
       - docker-lib:/var/lib/docker
-    networks: [lounge, code-net]
+    networks: [code-engine, code-net]
 
   # Document readers (optional): read scanned PDFs, pictures of pages and old
   # Office/RTF/Outlook files. Start one with --profile docling or --profile
@@ -194,4 +202,6 @@ networks:
         - subnet: 172.29.0.0/24
   readers:
     internal: true   # document readers: no way out to the internet
+  code-engine:
+    internal: true   # the Lounge and the code-sessions engine only (TLS on 2376)
   code-net: {}   # the sessions' way out to the internet (cloning, packages)

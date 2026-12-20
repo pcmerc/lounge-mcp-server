@@ -249,6 +249,13 @@ shared, read-only, with the Lounge. If the Lounge's log says it can't read
 `/docker-certs/key.pem`, run `docker compose exec docker chmod 0644
 /certs/client/key.pem` once.
 
+The engine has networks of its own. The Lounge reaches it on `code-engine`,
+which has nothing else on it, and sessions go out through `code-net`. So
+sessions, and the step that clones a repository, can't reach MySQL or
+anything else in the stack. The engine also runs with `--icc=false`, so
+sessions on `bridge` can't reach each other's containers. With network
+`bridge` they still reach the internet and your LAN.
+
 > **Know the trade-off.** Docker-in-Docker has to run `privileged`, and a
 > privileged container is not a security boundary against this machine:
 > someone who breaks out of a code session and then out of the engine's
