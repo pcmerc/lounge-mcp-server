@@ -33,7 +33,7 @@ while [ $# -gt 0 ]; do
     --days) days="$2"; shift 2 ;;
     --out) out="$2"; shift 2 ;;
     --certs-only) certs_only=1; shift ;;
-    -h|--help) sed -n '2,26p' "$0"; exit 0 ;;
+    -h|--help) sed -n '2,/^[^#]/{/^#/p}' "$0"; exit 0 ;;   # the comment at the top
     *) echo "unknown option: $1 (see --help)" >&2; exit 2 ;;
   esac
 done
@@ -87,20 +87,33 @@ if [ "$certs_only" = 1 ]; then
 fi
 
 # Docker: listen on the local socket and on the first --ip with TLS, and
-# accept only clients with a certificate from this CA.
+# accept only clients with a certificate from this CA. "icc": false: session
+# containers on the bridge network can't reach each other's (someone else's
+# dev server, say); the Lounge only uses the Docker API. An "icc" already in
+# daemon.json is kept.
 listen="tcp://${ips[0]}:$port"
 conf=/etc/docker/daemon.json
 want=$(cat <<JSON
 {"hosts": ["unix:///var/run/docker.sock", "$listen"], "tls": true, "tlsverify": true,
- "tlscacert": "$tls/ca.pem", "tlscert": "$tls/server-cert.pem", "tlskey": "$tls/server-key.pem"}
+ "tlscacert": "$tls/ca.pem", "tlscert": "$tls/server-cert.pem", "tlskey": "$tls/server-key.pem",
+ "icc": false}
 JSON
 )
 if [ -s "$conf" ] && grep -q "\"$tls/ca.pem\"" "$conf" && grep -q "\"$listen\"" "$conf"; then
-  cp "$conf" "$work/daemon.json" # set up before (renewing): keep it as it is
+  # Set up before (renewing): keep it as it is, adding "icc" if it's missing.
+  if grep -q '"icc"' "$conf"; then
+    cp "$conf" "$work/daemon.json"
+  elif command -v jq >/dev/null; then
+    cp "$conf" "$conf.bak.$(date +%s)"
+    jq '. + {"icc": false}' "$conf" > "$work/daemon.json"
+  else
+    cp "$conf" "$work/daemon.json"
+    echo "note: add \"icc\": false to $conf (or install jq and run this again), so sessions can't reach each other's containers." >&2
+  fi
 elif [ -s "$conf" ]; then
   command -v jq >/dev/null || { echo "$conf already has settings: install jq to merge, or add these yourself:" >&2; echo "$want" >&2; exit 1; }
   cp "$conf" "$conf.bak.$(date +%s)"
-  jq -s '.[0] * .[1]' "$conf" <(echo "$want") > "$work/daemon.json"
+  jq -s '.[0] as $old | $old * .[1] * (if $old | has("icc") then {icc: $old.icc} else {} end)' "$conf" <(echo "$want") > "$work/daemon.json"
 else
   echo "$want" > "$work/daemon.json"
 fi

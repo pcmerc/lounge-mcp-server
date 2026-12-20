@@ -288,7 +288,9 @@ the engine's.
    readable only by root), a certificate for the engine, and a client bundle
    for the Lounge in `./lounge-client-certs` (`ca.pem`, `cert.pem`,
    `key.pem`), sets `/etc/docker/daemon.json` (merging with `jq` if you
-   already have one, after a backup) and restarts Docker.
+   already have one, after a backup) and restarts Docker. It also sets
+   `"icc": false`, so sessions on `bridge` can't reach each other's
+   containers (an `icc` you've set already is kept).
 
 2. **Copy the bundle** to the Lounge host and delete it from the VM:
 
@@ -312,7 +314,8 @@ the engine's.
 
 Renewing (the certificates last 825 days, `--days` to change): run the
 script again on the VM; it keeps the CA and makes a new engine certificate
-and client bundle. Copy the bundle over as before. To shut the Lounge out,
+and client bundle (and adds `"icc": false` if a VM set up by an older
+version doesn't have it). Copy the bundle over as before. To shut the Lounge out,
 delete `/etc/docker/tls` on the VM and run the script again (a new CA).
 
 Make the VM worth the effort: keep it for sessions only, update it, and

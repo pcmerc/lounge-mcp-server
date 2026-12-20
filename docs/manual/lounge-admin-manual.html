@@ -1035,7 +1035,7 @@ Bots' file changes are saved first, so they can be undone (<strong>Changes</stro
 </li><li>
 <strong>Network <code>none</code></strong> unless people really need to install packages. With <code>bridge</code>, a session can reach anything the Docker host can, including your LAN.
 </li><li>
-<strong>On an engine of your own</strong> (a VM, rootless Docker), set <code>"icc": false</code> in its <code>daemon.json</code>, as the Compose engine does, so sessions on <code>bridge</code> can't reach each other's containers.
+<strong>Sessions can't reach each other's containers</strong> on <code>bridge</code>: the Compose engine runs with <code>--icc=false</code>, and <code>setup-docker-tls.sh</code> sets <code>"icc": false</code> on a VM (running it again, as for renewing, adds it to a VM set up before). On another engine of your own (rootless Docker, say), set <code>"icc": false</code> in its <code>daemon.json</code>.
 </li><li>
 <strong>Never root.</strong> Keep <code>Runs as</code> numeric and non-zero.
 </li><li>
