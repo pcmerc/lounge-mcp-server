@@ -16,7 +16,7 @@ Access to Docker is **root-level access to its machine**. Choose in this order o
 2. **Rootless Docker** on the Lounge's machine.
 3. `unix:///var/run/docker.sock`: simplest, but **whoever controls the Lounge controls that machine**.
 
-With Docker Compose, the `code` profile starts a Docker-in-Docker engine (`COMPOSE_PROFILES=auto,code`); a separate VM is still safer.
+With Docker Compose, the `code` profile starts a Docker-in-Docker engine (`COMPOSE_PROFILES=auto,code`); a separate VM is still safer. The engine is on networks of its own: sessions, and the step that clones a repository, can't reach the Lounge's database or anything else in the stack, and can't reach each other's containers. With `bridge` they still reach the internet and your LAN.
 
 ## Setting it up (Admin → Code sessions)
 
@@ -58,6 +58,7 @@ People can start a session from a `.zip`, or upload one into a running session (
 
 - **Isolate the Docker host**: a separate VM, with nothing else valuable on it, and no route to sensitive parts of your network.
 - **Network `none`** unless people really need to install packages. With `bridge`, a session can reach anything the Docker host can, including your LAN.
+- **On an engine of your own** (a VM, rootless Docker), set `"icc": false` in its `daemon.json`, as the Compose engine does, so sessions on `bridge` can't reach each other's containers.
 - **Never root.** Keep `Runs as` numeric and non-zero.
 - **Limit who can start sessions** to groups who need them.
 - **Git tokens** people paste for private repositories are used once and not saved, but command output can still print secrets: published session pages show it.

@@ -972,7 +972,7 @@ If something sensitive was published, <strong>Take down</strong> first; then fin
 </li><li>
 <code>unix:///var/run/docker.sock</code>: simplest, but <strong>whoever controls the Lounge controls that machine</strong>.
 </li></ol>
-<p>With Docker Compose, the <code>code</code> profile starts a Docker-in-Docker engine (<code>COMPOSE_PROFILES=auto,code</code>); a separate VM is still safer.</p>
+<p>With Docker Compose, the <code>code</code> profile starts a Docker-in-Docker engine (<code>COMPOSE_PROFILES=auto,code</code>); a separate VM is still safer. The engine is on networks of its own: sessions, and the step that clones a repository, can't reach the Lounge's database or anything else in the stack, and can't reach each other's containers. With <code>bridge</code> they still reach the internet and your LAN.</p>
 <h3>Setting it up (Admin → Code sessions)</h3>
 <ol><li>
 <strong>Docker address</strong>: as above. Press <strong>Check Docker</strong>.
@@ -1034,6 +1034,8 @@ Bots' file changes are saved first, so they can be undone (<strong>Changes</stro
 <strong>Isolate the Docker host</strong>: a separate VM, with nothing else valuable on it, and no route to sensitive parts of your network.
 </li><li>
 <strong>Network <code>none</code></strong> unless people really need to install packages. With <code>bridge</code>, a session can reach anything the Docker host can, including your LAN.
+</li><li>
+<strong>On an engine of your own</strong> (a VM, rootless Docker), set <code>"icc": false</code> in its <code>daemon.json</code>, as the Compose engine does, so sessions on <code>bridge</code> can't reach each other's containers.
 </li><li>
 <strong>Never root.</strong> Keep <code>Runs as</code> numeric and non-zero.
 </li><li>
