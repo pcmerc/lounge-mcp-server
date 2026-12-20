@@ -58,7 +58,7 @@ People can start a session from a `.zip`, or upload one into a running session (
 
 - **Isolate the Docker host**: a separate VM, with nothing else valuable on it, and no route to sensitive parts of your network.
 - **Network `none`** unless people really need to install packages. With `bridge`, a session can reach anything the Docker host can, including your LAN.
-- **On an engine of your own** (a VM, rootless Docker), set `"icc": false` in its `daemon.json`, as the Compose engine does, so sessions on `bridge` can't reach each other's containers.
+- **Sessions can't reach each other's containers** on `bridge`: the Compose engine runs with `--icc=false`, and `setup-docker-tls.sh` sets `"icc": false` on a VM (running it again, as for renewing, adds it to a VM set up before). On another engine of your own (rootless Docker, say), set `"icc": false` in its `daemon.json`.
 - **Never root.** Keep `Runs as` numeric and non-zero.
 - **Limit who can start sessions** to groups who need them.
 - **Git tokens** people paste for private repositories are used once and not saved, but command output can still print secrets: published session pages show it.
