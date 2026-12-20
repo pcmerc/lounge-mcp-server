@@ -2386,10 +2386,32 @@ working).
   never shown again.
 
 Clients that check where they connect (sign-in providers, plugin downloads,
-web pages bots read) still refuse local and cloud-metadata addresses through
-a proxy: they look up the destination's addresses and check them before
-handing the request over. (The proxy looks the name up again itself; a proxy
-that blocks private addresses closes that gap.)
+feeds, link previews, web pages bots read) still refuse local and
+cloud-metadata addresses through a proxy: they look up the destination's
+addresses and check them before handing the request over.
+
+**Make the proxy refuse private addresses too.** The proxy looks the name up
+again itself, so a name set up to change its answer between the two lookups
+(DNS rebinding) can pass the Lounge's check and then send the proxy to an
+address on its own network: the cloud metadata service, a service on your
+network, or the Lounge itself if they share a machine. Have the proxy refuse
+connections to `0.0.0.0/8`, `127.0.0.0/8`, `::1`, `10.0.0.0/8`,
+`172.16.0.0/12`, `192.168.0.0/16`, `100.64.0.0/10`, `fc00::/7`,
+`169.254.0.0/16` (which includes the metadata address `169.254.169.254`) and
+`fe80::/10`. It should check the address it really connects to, and refuse a
+name if any of its addresses is private. With Squid, put this before your
+`http_access allow` lines:
+
+    # Refuse private, loopback and link-local destinations (cloud metadata too).
+    acl private_dst dst 0.0.0.0/8 127.0.0.0/8 10.0.0.0/8 172.16.0.0/12 192.168.0.0/16
+    acl private_dst dst 100.64.0.0/10 169.254.0.0/16 ::1 fc00::/7 fe80::/10
+    http_access deny private_dst
+
+Squid checks every address a name has and connects to the one it checked, so
+this closes the gap for plain HTTP and for HTTPS (`CONNECT`). Without a
+proxy there's no gap: the Lounge checks the address it connects to. Local
+backends (Ollama, Stable Diffusion, Silero…) are reached directly, so the
+rule doesn't affect them.
 
 ## Data controls: retention, legal holds, exports
 

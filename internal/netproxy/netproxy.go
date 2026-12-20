@@ -16,7 +16,10 @@
 // Clients that check where they connect (sign-in providers, plugin
 // downloads, web pages for bots: see Guard) check the destination's
 // addresses before handing a request to the proxy, since they can no
-// longer see the address the connection really goes to.
+// longer see the address the connection really goes to. The proxy looks
+// the name up again itself, so a name that changes its answer in between
+// (DNS rebinding) could still send the proxy to a private address: the
+// admin docs (Outbound proxy) tell admins to make the proxy refuse those.
 package netproxy
 
 import (
