@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Builds the programs attached to a release: one archive per system, each
-# with the program, the README and the licenses of the code compiled into
-# it, plus SHA256SUMS. Run by the release workflow; also works locally:
+# with the program, the README, its LICENSE (GNU GPLv3 or later) and the
+# licenses of the code compiled into it, plus SHA256SUMS. Run by the
+# release workflow; also works locally:
 #
 #   .github/scripts/build-binaries.sh 0.70.0            # into ./dist
 #   SRC=../checkout-of-v0.69.4 .github/scripts/build-binaries.sh 0.69.4 /tmp/out
@@ -39,12 +40,23 @@ for d in internal/third_party/*/; do
     [ -f "$d$f" ] && cp "$d$f" "$lic/third_party_$n.$f"
   done
 done
-cat > "$lic/README.txt" <<TXT
-Licenses of the code compiled into mcp-server $version:
+# The web app's fonts, emoji data and artifact libraries, built in too.
+# (An old tag being rebuilt may not have them all.)
+for f in internal/web/static/fonts/OFL-*.txt internal/web/static/emoji-LICENSE.txt internal/web/artifactlib/THIRD-PARTY-LICENSES.txt; do
+  [ -f "$f" ] && cp "$f" "$lic/web_$(basename "$f")"
+done
+{
+if [ -f LICENSE ]; then
+  echo "mcp-server $version is under the GNU GPL, version 3 or later: see ../LICENSE."
+fi
+cat <<TXT
+Licenses of the code from others compiled into mcp-server $version:
   go.*                 the Go standard library
   <module>.LICENSE     Go modules it uses (from go.mod)
   third_party_*.*      code copied into internal/third_party (see its README)
+  web_*                the web app's fonts, emoji data and artifact libraries
 TXT
+} > "$lic/README.txt"
 
 # Same bytes for the same commit: archive times are the commit's.
 stamp=$(git -C "$src" log -1 --format=%ct 2>/dev/null || date +%s)
@@ -62,6 +74,7 @@ for t in $targets; do
   CGO_ENABLED=0 GOOS=$goos GOARCH=$goarch go build -trimpath -buildvcs=false \
     -ldflags="-s -w -X main.versionOverride=$version" -o "$stage/$exe" ./cmd/mcp-server
   cp README.md "$stage/"
+  if [ -f LICENSE ]; then cp LICENSE "$stage/"; fi # old tags have none
   cp -R "$lic" "$stage/licenses"
   chmod -R u=rwX,go=rX "$stage" # module-cache copies are read-only
   find "$stage" -exec touch -h -d "@$stamp" {} +

@@ -1,5 +1,6 @@
 # The image needs only the Go sources and what they embed (prompts/,
-# internal/web/static, adminhelp, artifactlib) plus docker/entrypoint.sh.
+# internal/web/static, adminhelp, artifactlib) plus docker/entrypoint.sh
+# and LICENSE.
 
 # Secrets: never in the build context, so never in an image layer.
 .env

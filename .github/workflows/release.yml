@@ -123,6 +123,15 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ github.token }}
 
+      # The license label from the release's own files: GitHub would say
+      # "GPL-3.0" (not whether it's "or later"), and releases before
+      # LICENSE was added have none.
+      - name: License label
+        id: license
+        run: |
+          if [ -f LICENSE ]; then l=GPL-3.0-or-later; else l=; fi
+          echo "label=org.opencontainers.image.licenses=$l" >> "$GITHUB_OUTPUT"
+
       # Tags and the labels that link the package to this repository.
       - id: meta
         uses: docker/metadata-action@v6
@@ -133,6 +142,7 @@ jobs:
             type=semver,pattern={{version}},value=v${{ env.VERSION }}
             type=semver,pattern={{major}}.{{minor}},value=v${{ env.VERSION }}
             type=raw,value=latest,enable=${{ steps.newest.outputs.latest }}
+          labels: ${{ steps.license.outputs.label }}
 
       - uses: docker/build-push-action@v7
         with:

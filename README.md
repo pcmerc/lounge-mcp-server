@@ -18,6 +18,8 @@ The only dependency is the MySQL driver (`go-sql-driver/mysql`), used only when
 a MySQL DSN is configured. The web UI is plain HTML/CSS/JS embedded in the
 binary, with its fonts bundled, so there's no build step and no CDN. Go 1.27+.
 
+It's free software under the [GNU GPL, version 3 or later](#license).
+
 ## Quick start
 
 ```bash
@@ -140,8 +142,8 @@ without `.git`), the Docker build warns, and you can set the version yourself:
 Every release on the [Releases page](https://github.com/pcmerc/lounge-mcp-server/releases) has the program for
 Linux, macOS and Windows, on Intel/AMD (`amd64`) and ARM (`arm64`, e.g. Apple
 Silicon): `lounge-<version>-<system>-<cpu>.tar.gz` (`.zip` for Windows). Each
-holds `mcp-server` (`mcp-server.exe`), this README and `licenses/`. No Go or
-Docker needed.
+holds `mcp-server` (`mcp-server.exe`), this README, `LICENSE` (the GNU GPL,
+version 3 or later) and `licenses/`. No Go or Docker needed.
 
 Check a download against `SHA256SUMS`, or that GitHub built it from this
 repository (with the [GitHub CLI](https://cli.github.com)):
@@ -4729,3 +4731,33 @@ examples/video-backends.json  sample ComfyUI video generators (LTX-Video and Wan
 - Async jobs run on their own timeout context, not the request's.
 - Prompt names are validated to block path traversal.
 - Minimal dependencies: just the MySQL driver (UUIDs come from `crypto/rand`).
+
+## License
+
+Copyright (C) 2026 pcmerc
+
+This program is free software: you can redistribute it and/or modify it
+under the terms of the GNU General Public License as published by the Free
+Software Foundation, either version 3 of the License, or (at your option)
+any later version.
+
+This program is distributed in the hope that it will be useful, but WITHOUT
+ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for
+more details.
+
+You should have received a copy of the GNU General Public License along
+with this program (`LICENSE`). If not, see <https://www.gnu.org/licenses/>.
+
+SPDX: `GPL-3.0-or-later`. Code from others keeps its own license, and each
+is compatible with the GPL:
+
+- `internal/third_party/`: code copied from the Go project, go-smb2,
+  go-nfs-client and go-xdr (BSD and ISC licenses, next to each copy).
+- Go modules: `go-sql-driver/mysql` (MPL-2.0) and `filippo.io/edwards25519`
+  (BSD).
+- In the web app: the fonts (SIL Open Font License, `internal/web/static/fonts/`),
+  the emoji data (`internal/web/static/emoji-LICENSE.txt`) and the libraries
+  artifacts use (`internal/web/artifactlib/THIRD-PARTY-LICENSES.txt`).
+
+Release archives carry all of these in `licenses/`, next to `LICENSE`.
