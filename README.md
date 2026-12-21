@@ -4749,6 +4749,10 @@ more details.
 You should have received a copy of the GNU General Public License along
 with this program (`LICENSE`). If not, see <https://www.gnu.org/licenses/>.
 
+The same license covers every earlier version in this repository: the
+first check-in (0.69.1) and releases v0.69.2 to v0.69.24, which were
+published before `LICENSE` was added.
+
 SPDX: `GPL-3.0-or-later`. Code from others keeps its own license, and each
 is compatible with the GPL:
 
