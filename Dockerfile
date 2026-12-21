@@ -41,6 +41,10 @@ RUN apk add --no-cache ca-certificates tzdata wget poppler-utils \
  && adduser -D -H -u 10001 lounge \
  && mkdir -p /data && chown lounge:lounge /data
 COPY --from=build /out/mcp-server /usr/local/bin/mcp-server
+# GNU GPL, version 3 or later (the source: the image's
+# org.opencontainers.image.source label, or the README).
+COPY LICENSE /usr/share/licenses/lounge/LICENSE
+LABEL org.opencontainers.image.licenses="GPL-3.0-or-later"
 COPY docker/entrypoint.sh /usr/local/bin/lounge-entrypoint
 # Everything it keeps (keys, files, backups, certificates) lives in /data.
 WORKDIR /data
