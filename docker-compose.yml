@@ -147,7 +147,7 @@ services:
   # the engine's bridge network can't reach each other's containers either
   # (someone else's dev server, say).
   docker:
-    image: docker:28-dind
+    image: docker:29-dind
     profiles: [code]
     restart: unless-stopped
     privileged: true
