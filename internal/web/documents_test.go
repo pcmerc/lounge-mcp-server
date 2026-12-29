@@ -28,14 +28,15 @@ func TestShareDocuments(t *testing.T) {
 	}
 	for _, d := range docs {
 		d := d.(map[string]any)
-		url := "/ui/doc/" + id + "/" + d["id"].(string) + "?name=" + d["name"].(string)
-		resp, err := ann.c.Get(ann.ts.URL + url)
+		url := "/ui/doc/" + id + "/" + d["id"].(string)
+		// The name is the one it was shared with, whatever the link says.
+		resp, err := ann.c.Get(ann.ts.URL + url + "?name=run.bat")
 		if err != nil {
 			t.Fatal(err)
 		}
 		resp.Body.Close()
 		cd, csp := resp.Header.Get("Content-Disposition"), resp.Header.Get("Content-Security-Policy")
-		if resp.StatusCode != 200 || !strings.HasPrefix(cd, "attachment") || !strings.Contains(cd, d["name"].(string)) || !strings.Contains(csp, "sandbox") {
+		if resp.StatusCode != 200 || cd != "attachment; filename="+d["name"].(string) || !strings.Contains(csp, "sandbox") || resp.Header.Get("X-Content-Type-Options") != "nosniff" {
 			t.Fatalf("%s: %d %q %q", d["name"], resp.StatusCode, cd, csp)
 		}
 		if status, _ := cy.get(url); status != 404 {
@@ -105,6 +106,9 @@ func TestBotLibrary(t *testing.T) {
 	}
 	if status, body := ann.get("/ui/library/helper/" + d["id"].(string)); status != 200 || !strings.Contains(string(body), "Returns: 30 days") {
 		t.Fatalf("%d %s", status, body)
+	}
+	if status, head, _ := ann.download("/ui/library/helper/" + d["id"].(string) + "?name=run.bat"); status != 200 || !strings.Contains(head, "attachment; filename="+d["name"].(string)) {
+		t.Fatalf("library download name: %d %q", status, head)
 	}
 	ann.must("deleteBot", map[string]any{"name": "helper"})
 	if len(r.svc.Library("helper")) != 0 {

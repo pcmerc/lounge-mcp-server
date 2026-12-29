@@ -59,7 +59,7 @@ export function libraryFields(b, isNew) {
     docs = list_;
     report.hidden = !docs.length;
     list.replaceChildren(...(docs.length ? docs.map((d) => h("div", { class: "lib-row" },
-      h("a", { class: "doc-chip", href: `/ui/library/${encodeURIComponent(b.name)}/${d.id}?name=${encodeURIComponent(d.name)}`, download: d.name },
+      h("a", { class: "doc-chip", href: `/ui/library/${encodeURIComponent(b.name)}/${encodeURIComponent(d.id)}`, download: d.name },
         h("span", { class: "doc-ext" }, docExt(d.name)), h("span", { class: "doc-meta" }, h("span", { class: "doc-name" }, d.name),
           h("span", { class: "subtle" }, sizeText(d.bytes) + (d.pages ? ` · ${d.pages} ${pageWord(d)}s` : "")),
           d.read ? h("span", { class: "subtle doc-read", title: (d.read.notes || []).join("\n") }, ...readNote(d.read)) : null)),
