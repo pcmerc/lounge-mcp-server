@@ -2608,7 +2608,8 @@ they can see: short ones whole, and for long ones the passages that best
 match the latest question. Documents are only read, never run: they're
 parsed with the server's own code, unpacked sizes are capped, and downloads
 are always sent as attachments, so a shared web page can't run in the
-Lounge. If poppler's `pdftotext` is installed it reads PDFs (it copes with
+Lounge, under the name the document was shared with (never one taken from
+the link, so a link can't save `notes.txt` as `run.bat`). If poppler's `pdftotext` is installed it reads PDFs (it copes with
 more of them); otherwise a built-in reader does. Scanned PDFs (pictures of
 pages) need a document reader; password-protected PDFs can't be read. Documents are kept
 with the conversation in `-media-dir` (deleting the conversation deletes

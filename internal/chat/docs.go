@@ -123,6 +123,34 @@ func (s *Service) DocumentFile(scope, id string) (path, kind string, err error) 
 	return path, kind, nil
 }
 
+// ConvDocFile finds a document shared in a conversation for download, and
+// the name it was shared under (from its record; "" if it has none).
+func (s *Service) ConvDocFile(convID, id string) (path, kind, name string, err error) {
+	if path, kind, err = s.DocumentFile(convID, id); err != nil {
+		return "", "", "", err
+	}
+	if v, ok := s.recGet(recConvDoc, convID+"/"+id); ok {
+		var d DocRef
+		if jsonUnmarshal(v, &d) == nil {
+			name = d.Name
+		}
+	}
+	return path, kind, name, nil
+}
+
+// LibraryDocFile finds a document in a bot's library for download, and the
+// name it was added under.
+func (s *Service) LibraryDocFile(bot, id string) (path, kind, name string, err error) {
+	v, ok := s.recGet(recLibrary, bot+"/"+id)
+	if !ok {
+		return "", "", "", ErrNotFound
+	}
+	var d DocRef
+	_ = jsonUnmarshal(v, &d)
+	path, kind, err = s.DocumentFile(libraryScope(bot), id)
+	return path, kind, d.Name, err
+}
+
 // ---------------------------------------------------------------- libraries
 
 func libraryScope(bot string) string { return "library/" + bot }

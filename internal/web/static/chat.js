@@ -909,7 +909,7 @@ export function docChips(m) {
     return b;
   };
   return h("div", { class: "doc-chips" }, m.data.docs.map((d) => h("span", { class: "doc-chip-wrap" }, h("a", {
-    class: "doc-chip", href: `/ui/doc/${m.conversation_id}/${d.id}?name=${encodeURIComponent(d.name)}`, download: d.name,
+    class: "doc-chip", href: `/ui/doc/${encodeURIComponent(m.conversation_id)}/${encodeURIComponent(d.id)}`, download: d.name,
     title: `Download ${d.name}`,
   }, h("span", { class: "doc-ext" }, docExt(d.name)), h("span", { class: "doc-meta" }, h("span", { class: "doc-name" }, d.name),
     h("span", { class: "subtle" }, [sizeText(d.bytes), d.pages ? `${d.pages} ${d.kind === "pptx" ? "slide" : d.kind === "xlsx" ? "sheet" : "page"}${d.pages === 1 ? "" : "s"}` : ""].filter(Boolean).join(" · ")))), mark(d))));

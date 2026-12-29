@@ -24,15 +24,12 @@ func init() {
 }
 
 // serveDoc sends a stored document, always as a download (never shown in
-// the page: a shared web page must not run as the Lounge).
-func (g *Gateway) serveDoc(w http.ResponseWriter, r *http.Request, scope, id string) {
-	path, kind, err := g.chat.DocumentFile(scope, id)
-	if err != nil {
-		http.NotFound(w, r)
-		return
-	}
-	name := cleanFileName(r.URL.Query().Get("name"))
-	if name == "picture" || r.URL.Query().Get("name") == "" {
+// the page: a shared web page must not run as the Lounge), under the name
+// it was added with. The name comes from the server's records, never from
+// the link, so a link can't rename a document into a program (notes.txt
+// saved as run.bat).
+func serveDoc(w http.ResponseWriter, r *http.Request, path, kind, name string) {
+	if name = cleanFileName(name); name == "" || name == "picture" {
 		name = "document." + kind
 	}
 	if kind == "txt" && !strings.Contains(filepath.Ext(name), ".") {
@@ -46,17 +43,23 @@ func (g *Gateway) serveDoc(w http.ResponseWriter, r *http.Request, scope, id str
 	h.Set("Content-Disposition", mime.FormatMediaType("attachment", map[string]string{"filename": name}))
 	h.Set("Cache-Control", "private, max-age=86400")
 	h.Set("Content-Security-Policy", "sandbox; default-src 'none'")
+	h.Set("X-Content-Type-Options", "nosniff")
 	http.ServeFile(w, r, path)
 }
 
-// GET /ui/doc/{conv}/{id}?name=…: a document shared in a conversation.
+// GET /ui/doc/{conv}/{id}: a document shared in a conversation.
 func (g *Gateway) handleDoc(w http.ResponseWriter, r *http.Request, me *chat.User) {
 	convID := r.PathValue("conv")
 	if _, e := g.readable(r.Context(), me, convID); e != nil {
 		http.NotFound(w, r)
 		return
 	}
-	g.serveDoc(w, r, convID, r.PathValue("id"))
+	path, kind, name, err := g.chat.ConvDocFile(convID, r.PathValue("id"))
+	if err != nil {
+		http.NotFound(w, r)
+		return
+	}
+	serveDoc(w, r, path, kind, name)
 }
 
 // GET /ui/library/{bot}/{id}: a document from a bot's library (for the
@@ -67,7 +70,12 @@ func (g *Gateway) handleLibraryDoc(w http.ResponseWriter, r *http.Request, me *c
 		http.NotFound(w, r)
 		return
 	}
-	g.serveDoc(w, r, "library/"+b.Name, r.PathValue("id"))
+	path, kind, name, err := g.chat.LibraryDocFile(b.Name, r.PathValue("id"))
+	if err != nil {
+		http.NotFound(w, r)
+		return
+	}
+	serveDoc(w, r, path, kind, name)
 }
 
 // POST /ui/library/upload: bot, files. Adds documents to a bot's library.

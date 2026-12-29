@@ -1419,7 +1419,7 @@ In encrypted chats the server can't read files, so people's browsers apply the s
 </li></ul>
 <h3>How they're read</h3>
 <ul><li>
-Text is read <strong>once, by the server's own code</strong>. Nothing in a document is run; unpacked sizes are capped; downloads are always sent as attachments (a shared web page can't run in the Lounge).
+Text is read <strong>once, by the server's own code</strong>. Nothing in a document is run; unpacked sizes are capped; downloads are always sent as attachments (a shared web page can't run in the Lounge), under the name the document was shared with, never one from the link.
 </li><li>
 Installing poppler's <code>pdftotext</code> (<code>apt install poppler-utils</code>) improves PDF reading; without it a built-in reader is used.
 </li><li>

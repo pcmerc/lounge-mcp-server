@@ -28,7 +28,7 @@ Anything that isn't a picture or a document (a `.zip`, a video, a data file) is 
 
 ## How they're read
 
-- Text is read **once, by the server's own code**. Nothing in a document is run; unpacked sizes are capped; downloads are always sent as attachments (a shared web page can't run in the Lounge).
+- Text is read **once, by the server's own code**. Nothing in a document is run; unpacked sizes are capped; downloads are always sent as attachments (a shared web page can't run in the Lounge), under the name the document was shared with, never one from the link.
 - Installing poppler's `pdftotext` (`apt install poppler-utils`) improves PDF reading; without it a built-in reader is used.
 - Scanned PDFs and old Office, RTF and `.msg` files need a **document reader**. Password-protected PDFs can't be read. [[admin-docreaders|Document readers]]
 
