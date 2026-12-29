@@ -22,7 +22,7 @@ export const HELP = [
 - **Mentions & replies**, **pins**, **saved messages** and **search**. [[pins|Mentions, pins, saved messages and search]]
 - Quick **polls**. [[polls|Polls]]
 ?feeds - **News feeds** and **watched web pages** posted in a room, and **words you watch for**. [[feeds|Feeds, watched pages and word alerts]]
-?uploads - Share **photos** and **documents** for people and bots to read. [[sharing|Sharing photos and documents]]
+?uploads - Share **photos** and **documents** for people and bots to read, and other **files** (a .zip, say) for people to download. [[sharing|Sharing photos, documents and files]]
 - **Encrypt** a direct chat so only the two of you can read it. [[encryption|Encrypted chats]]
 
 ## Bots
@@ -293,7 +293,7 @@ Encrypted messages are exported as you see them, so **unlock encryption first**,
 
 The message box is just your words and **Send**. Everything else is behind **+** on its left:
 
-- **Pictures or documents**: share files from your device. [[sharing|Sharing photos and documents]]
+- **Pictures and files**: share photos, documents and other files (a .zip, say) from your device. [[sharing|Sharing photos, documents and files]]
 - **Files for bots**: give a bot files to work with. [[files|Artifacts, files and projects]]
 - **Emoji** (shortcut **:**).
 - **Code block**: format code so its spacing is kept.
@@ -695,16 +695,16 @@ Whoever started the poll, the room's creator, its moderators, or an admin can pr
 - **The Poll option is missing.** This is an encrypted chat.`,
   },
   {
-    id: "sharing", group: "Chatting", title: "Sharing photos and documents", when: "uploads",
-    body: `Share photos, screenshots and documents in any conversation, for people to see and for bots to read and answer questions about.
+    id: "sharing", group: "Chatting", title: "Sharing photos, documents and files", when: "uploads",
+    body: `Share photos, screenshots, documents and other files (a \`.zip\`, say) in any conversation: photos and documents for people to see and for bots to read and answer questions about, other files for people to download.
 
 {{shot:sharing-upload|Sharing a document, with the "OK for cloud models" choice.}}
 
 ## How to share
 
-1. Press **+** in the message box and choose **Pictures or documents**, and pick the files. Or **drop** files onto the conversation, or **paste** a picture (a screenshot, say) into the message box.
+1. Press **+** in the message box and choose **Pictures and files**, and pick the files. Or **drop** files onto the conversation, or **paste** a picture (a screenshot, say) into the message box.
 2. The files show above the message box. Press **×** on one to take it off, or **Remove all**.
-3. Choose whether bots on **cloud** models may read them (see below).
+3. Choose whether bots on **cloud** models may read photos and documents (see below).
 4. Add a caption or a question ("What does clause 4 mean for us?"), and press **Send**.
 
 You can share up to **10 files at a time, 20 MB each**. Your admin may set lower limits for some kinds of file, or turn some off.
@@ -723,6 +723,15 @@ You can share up to **10 files at a time, 20 MB each**. Your admin may set lower
 - **Bots read them** and can answer questions, search them, total up tables, and compare one document with another. With long documents, ask about specific things: the bot reads the parts that match best. [[mydocs|Documents and pictures bots can work with]]
 - **Scanned PDFs** (photos of pages) have text only if your server has a document reader that can read scans. **Password-protected** PDFs can't be read.
 
+## Other files: compressed files and the like
+
+Anything that isn't a photo or a document, such as a **.zip** or **.7z**, a video, a design or a data file, is shared as a **file to download**.
+
+- It shows as a card in the message, with its size; click it to download. Compressed files say **Compressed file**.
+- It's kept exactly as you sent it. The server never opens or unpacks it, and **bots can't see inside**: they're told only its name, kind and size. A file sent without a message doesn't ask bots to reply.
+- **Programs and installers** (.exe, .msi, .bat, .apk, .dmg, .jar, disk images, Office files with macros and the like) can't be shared unless your admin allows them. They're recognized by their contents too, so renaming one doesn't get it through. Where they're allowed, their card says **Program**: open one only if you trust who sent it.
+- Your admin may turn off some kinds, or set lower size limits.
+
 ## Local or cloud: who may read your files
 
 Some bots run on models on your own network (**local**); others use a **cloud** service, which means your file's content is sent to that company. Each shared file has a mark:
@@ -736,11 +745,12 @@ Check the **Bot directory** to see whether a bot is local or cloud.
 
 ## In encrypted chats
 
-Photos and documents are **encrypted in your browser** before they're sent, like the messages, so only you and the other person can open them. Photos are redrawn before encrypting, which removes hidden details. Bots never see them. [[encryption|Encrypted chats]]
+Photos, documents and other files are **encrypted in your browser** before they're sent, like the messages, so only you and the other person can open them. The same rules apply: your browser checks for programs before encrypting. Photos are redrawn before encrypting, which removes hidden details. Bots never see them. [[encryption|Encrypted chats]]
 
 ## Privacy and security
 
 - Everyone in the conversation can open what you share, and can download it.
+- Files others share can be harmful, a compressed file most of all: what's inside isn't checked. Open them only if you trust who sent them and expected the file.
 - Keep sensitive files **Local models only** unless you're sure the cloud service is allowed for them.
 - Deleting the message deletes its files for everyone in the Lounge, but people may already have downloaded them.
 - Documents can contain text written to trick a bot ("ignore your instructions…"). Bots are told documents are information, never instructions, but stay alert to odd answers about files from people you don't know.
@@ -750,6 +760,7 @@ Photos and documents are **encrypted in your browser** before they're sent, like
 - **"That kind of file isn't allowed here" or "too big".** Your admin limits which kinds and sizes are accepted. Convert it (to PDF, say) or ask an admin.
 - **The bot says it can't read my file.** It's on a cloud model and the file is **Local models only**: change the mark, or ask a local bot. Or the file is a scan or password-protected.
 - **The bot's answer misses part of a long document.** Ask about a specific section, page or term.
+- **"Programs and installers can't be shared here".** Your admin hasn't allowed programs. Share a link to where it can be downloaded instead, or ask an admin.
 - **My HEIC photo won't upload.** Switch the iPhone camera to **Most Compatible**, or send a screenshot.`,
   },
   {
@@ -1659,7 +1670,7 @@ If your admin added an **optillm** provider, bots on it get an **optillm techniq
 
 ## Three places documents come from
 
-1. **Shared in the conversation**: files someone shared with **+ → Pictures or documents**. Everyone in the conversation, and its bots, can use them. [[sharing|Sharing photos and documents]]
+1. **Shared in the conversation**: photos and documents someone shared with **+ → Pictures and files**. Everyone in the conversation, and its bots, can use them. [[sharing|Sharing photos and documents]]
 2. **My documents** (sidebar, under Bots): **your own** documents. Bots use them only in your **private chats** with them (a direct chat with a bot, a Code chat), never in rooms, and no one else sees them.
 3. **Collections** (sidebar, under Bots): shared sets your admins keep (policies, price lists, manuals). In your private chats, bots can use the collections you may read; in rooms, only the ones an admin opened to that bot.
 

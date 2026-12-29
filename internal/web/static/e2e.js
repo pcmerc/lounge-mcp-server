@@ -4,7 +4,7 @@ import {
   $, fill, h, profileOf, renderHeader, rpc, state, toast
 } from "./app.js";
 import {
-  clearAttachments, renderAttachments
+  clearAttachments, looksLikeProgram, programsOn, renderAttachments
 } from "./media.js";
 import {
   clearReply, onlyEmoji, renderMarkdown
@@ -484,9 +484,10 @@ export async function sendE2E(convId, text, replyTo, thread) {
 
 // ---------------------------------------------------------------- encrypted files
 //
-// Pictures and documents in an encrypted chat are encrypted here with the
-// chat key (the chat id and "file" as associated data) and uploaded as bytes
-// the server can't read. Their names, types and sizes go inside the
+// Pictures, documents and other files in an encrypted chat are encrypted
+// here with the chat key (the chat id and "file" as associated data) and
+// uploaded as bytes the server can't read; the kinds admins allow are
+// checked here (media.js). Their names, types and sizes go inside the
 // encrypted message. Pictures are drawn again first, which leaves out what
 // they carry about where and how they were taken (the server can't strip it
 // from bytes it can't read).
@@ -516,6 +517,13 @@ export async function sendE2EAttachments(text) {
   a.xhr = { abort: () => ctl.abort() }; // the tray's Cancel
   renderAttachments(0);
   try {
+    // The server can't read these files, so programs (by their first
+    // bytes; by name, when they were added) are checked here.
+    if (!programsOn()) {
+      for (const it of a.items) {
+        if (it.other && looksLikeProgram(await it.file.slice(0, 8).arrayBuffer())) throw new Error(`${it.file.name}: programs and installers can't be shared here.`);
+      }
+    }
     const refs = [];
     for (const [i, it] of a.items.entries()) {
       const f = it.file;

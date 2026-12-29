@@ -8,13 +8,23 @@ How the Lounge handles documents and pictures people share in conversations, wha
 
 ## Where they're kept
 
-Documents and pictures people share are kept **with their conversation** in the media folder, **deleted with it**, and included in backups. Bots' reference documents are under `library/`; people's own documents under `library/mine/`; collections under `library/coll/`.
+Documents, pictures and other files people share are kept **with their conversation** in the media folder (other files in `<conversation>/files/`), **deleted with it**, and included in backups. Bots' reference documents are under `library/`; people's own documents under `library/mine/`; collections under `library/coll/`.
 
 ## What's allowed
 
 - **Which kinds** of document may be shared, and **how big**, are set under **Admin → Document types**. [[admin-documents|Document types]]
 - At most **10 files at a time, 20 MB each**, and per-person upload limits.
-- **Settings → Sharing photos** switches sharing pictures and documents on or off.
+- **Settings → Sharing photos** switches sharing pictures, documents and other files on or off.
+
+## Other files
+
+Anything that isn't a picture or a document (a `.zip`, a video, a data file) is shared as a **file to download**.
+
+- **Admin → Document types → Other files**: **Compressed files** and **Any other file** are on; **Programs and installers** (exe, msi, bat, apk, dmg, jar, disk images, Office macro files…) are **off** until you allow them. Programs for Windows, Linux and macOS, Java classes and `#!` scripts are also recognized by their first bytes, so renaming one doesn't get it through. [[admin-documents|Document types]]
+- The server keeps them exactly as they came and **never opens, unpacks or runs them**. What's inside a compressed file isn't checked: allowing compressed files lets people pass on whatever is in them.
+- Bots are told only a file's name, kind and size, and that they can't open it.
+- Downloads are always plain bytes (`application/octet-stream`, `nosniff`, a sandboxing content policy) under the name the file was shared with, never one from the link.
+- In encrypted chats the server can't read files, so people's browsers apply the same rules before encrypting them.
 
 ## How they're read
 

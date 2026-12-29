@@ -143,8 +143,8 @@ func (g *Gateway) queueNotes(ctx context.Context, m chat.Message) {
 			if why == "mention" {
 				body = "Mentioned you"
 			}
-			if u.Notify.Preview {
-				body = clipText(strings.Join(strings.Fields(m.Content), " "), 180)
+			if t := clipText(strings.Join(strings.Fields(m.Content), " "), 180); u.Notify.Preview && t != "" {
+				body = t // a message with only pictures or files keeps "New message"
 			}
 			g.pushNote(ctx, u, c.ID, title, body)
 		}

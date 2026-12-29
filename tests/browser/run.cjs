@@ -805,6 +805,37 @@ test("documents", async ({ ann }, server) => {
   check(head.startsWith("200 attachment"), "the document didn't download as an attachment: " + head);
 });
 
+// Other files (zip and the like) go out as files to download; programs are
+// refused until an admin allows them (chat/sharedfiles.go).
+test("files to download", async ({ ann }, server) => {
+  const room = (await ann.api("createRoom", { title: "Files " + RUN, visibility: "private", bots: ["parrot"] })).result;
+  await openConv(ann, server, room.id);
+  await ann.click("#btn-plus");
+  check((await ann.textContent("#btn-attach")).includes("Pictures and files"), "the menu item: " + await ann.textContent("#btn-attach"));
+  await ann.keyboard.press("Escape");
+  await ann.setInputFiles("#attach-input", { name: "setup.exe", mimeType: "application/octet-stream", buffer: Buffer.from("MZ\x90\x00") });
+  await ann.waitForSelector('#toast:has-text("programs and installers")');
+  const zip = Buffer.concat([Buffer.from("PK\x03\x04"), Buffer.alloc(3000, 7)]);
+  await ann.setInputFiles("#attach-input", { name: "plans.zip", mimeType: "application/zip", buffer: zip });
+  await ann.waitForSelector("#attach-tray:not([hidden]) .attach-doc");
+  check(!(await ann.$("#attach-tray .attach-cloud")), "the cloud tick showed for a file bots never read");
+  await ann.click("#composer .send");
+  await ann.waitForSelector('.doc-chip[href^="/ui/file/"]');
+  check((await ann.textContent('.doc-chip[href^="/ui/file/"]')).includes("Compressed file"), "the file card: " + await ann.textContent('.doc-chip[href^="/ui/file/"]'));
+  const [dl] = await Promise.all([ann.waitForEvent("download"), ann.click('.doc-chip[href^="/ui/file/"]')]);
+  check(dl.suggestedFilename() === "plans.zip" && fs.readFileSync(await dl.path()).equals(zip), "the download: " + dl.suggestedFilename());
+  // Admins see the kinds under "Other files", programs off.
+  await adminClick(ann, "#btn-doctypes");
+  await ann.waitForSelector('#dialog h2:has-text("Document types")');
+  check(!(await ann.isChecked('#dialog label:has-text("Programs and installers") input[type=checkbox]')), "programs are allowed by default");
+  if (process.env.SHOTS) {
+    await ann.locator('#dialog p.section-label:has-text("Other files")').scrollIntoViewIfNeeded();
+    await ann.screenshot({ path: path.join(OUT, "files-doctypes.png") });
+  }
+  await ann.keyboard.press("Escape");
+  if (process.env.SHOTS) await ann.screenshot({ path: path.join(OUT, "files-card.png") });
+});
+
 // "Describe photos with another model": its backend can be any backend, and
 // the model list follows it (media.js visionFields).
 test("vision model on another backend", async ({ ann }, server) => {
@@ -978,6 +1009,12 @@ test("encrypted chat", async ({ ann, bo }, server) => {
   check(doc.suggestedFilename() === "policy.pdf", "the encrypted document downloaded as " + doc.suggestedFilename());
   const head = fs.readFileSync(await doc.path()).subarray(0, 5).toString();
   check(head === "%PDF-", "the document didn't decrypt: " + head);
+  // The server can't read encrypted files, so the page refuses programs, whatever their name.
+  await ann.setInputFiles("#attach-input", { name: "tool.dat", mimeType: "application/octet-stream", buffer: Buffer.from("MZ\x90\x00 a program") });
+  await ann.waitForSelector("#attach-tray:not([hidden]) .attach-doc");
+  await ann.click("#composer .send");
+  await ann.waitForSelector('#toast:has-text("programs and installers")');
+  await ann.click('#attach-tray button:has-text("Remove all")');
   await bo.click("#btn-e2e");
   await bo.waitForSelector("#dialog .safety");
   check((await bo.textContent("#dialog .safety")) === annNumber, "the safety numbers differ");

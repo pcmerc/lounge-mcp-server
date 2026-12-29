@@ -285,8 +285,8 @@ func (s *Service) e2eCheck(conv *Conversation, p *SendParams) error {
 		return nil
 	case !p.E2E.valid():
 		return inputErr("the encrypted message isn't in the expected form")
-	case len(p.Images) > 0 || len(p.Docs) > 0 || len(p.Files) > 0:
-		return inputErr("pictures and documents in encrypted chats are encrypted in the browser first")
+	case len(p.Images) > 0 || len(p.Docs) > 0 || len(p.Files) > 0 || len(p.Shared) > 0:
+		return inputErr("pictures, documents and files in encrypted chats are encrypted in the browser first")
 	case len(p.E2EFiles) > maxSealedFiles:
 		return inputErr("up to %d files per message", maxSealedFiles)
 	}

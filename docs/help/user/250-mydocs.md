@@ -8,7 +8,7 @@ Bots can do real work with documents: **search** them, **read them in full**, **
 
 ## Three places documents come from
 
-1. **Shared in the conversation**: files someone shared with **+ → Pictures or documents**. Everyone in the conversation, and its bots, can use them. [[sharing|Sharing photos and documents]]
+1. **Shared in the conversation**: photos and documents someone shared with **+ → Pictures and files**. Everyone in the conversation, and its bots, can use them. [[sharing|Sharing photos and documents]]
 2. **My documents** (sidebar, under Bots): **your own** documents. Bots use them only in your **private chats** with them (a direct chat with a bot, a Code chat), never in rooms, and no one else sees them.
 3. **Collections** (sidebar, under Bots): shared sets your admins keep (policies, price lists, manuals). In your private chats, bots can use the collections you may read; in rooms, only the ones an admin opened to that bot.
 

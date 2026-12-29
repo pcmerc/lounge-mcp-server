@@ -279,7 +279,8 @@ func (s *Service) archiveMessage(ctx context.Context, m Message, why string) {
 }
 
 // deleteMessageFiles removes a deleted message's files (pictures, videos,
-// documents, voice). deleting.go calls it unless a hold keeps them.
+// documents, shared files, voice). deleting.go calls it unless a hold keeps
+// them.
 func (s *Service) deleteMessageFiles(convID string, g Message) {
 	if s.media == nil {
 		return
@@ -287,6 +288,9 @@ func (s *Service) deleteMessageFiles(convID string, g Message) {
 	s.media.DeleteAudio(convID, g.ID)
 	for _, d := range DocsOf(g) {
 		s.media.DeleteDoc(convID, d.ID)
+	}
+	for _, f := range FilesOf(g) {
+		s.media.DeleteFile(convID, f.ID)
 	}
 	for _, id := range SealedFilesOf(g) {
 		s.media.DeleteSealed(convID, id)

@@ -18,7 +18,7 @@ Everything about writing, formatting, replying, reacting, editing and deleting m
 
 The message box is just your words and **Send**. Everything else is behind **+** on its left:
 
-- **Pictures or documents**: share files from your device. [[sharing|Sharing photos and documents]]
+- **Pictures and files**: share photos, documents and other files (a .zip, say) from your device. [[sharing|Sharing photos, documents and files]]
 - **Files for bots**: give a bot files to work with. [[files|Artifacts, files and projects]]
 - **Emoji** (shortcut **:**).
 - **Code block**: format code so its spacing is kept.

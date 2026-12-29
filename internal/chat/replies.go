@@ -37,6 +37,8 @@ func replyData(m Message) ReplyRef {
 			text = "(a picture)"
 		case len(DocsOf(m)) > 0:
 			text = "(" + DocsOf(m)[0].Name + ")"
+		case len(FilesOf(m)) > 0:
+			text = "(" + FilesOf(m)[0].Name + ")"
 		default:
 			text = "(a message)"
 		}

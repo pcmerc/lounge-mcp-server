@@ -1303,6 +1303,7 @@ li.msg.flash { animation: msg-flash 1.6s ease-out; }
   border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); text-decoration: none;
 }
 .doc-chip:hover { border-color: var(--moss); }
+.doc-chip-program { border-style: dashed; border-color: color-mix(in srgb, var(--brass) 70%, var(--line)); } /* a program to download (chat/sharedfiles.go) */
 .doc-ext {
   flex: none; display: grid; place-items: center; min-width: 38px; height: 38px; padding: 0 4px; border-radius: 7px;
   background: color-mix(in srgb, var(--rosewood, #a44) 14%, transparent); color: var(--rosewood, #a44); font-size: .68rem; font-weight: 800; letter-spacing: .02em;
