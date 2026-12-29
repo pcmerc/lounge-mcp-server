@@ -2614,6 +2614,29 @@ pages) need a document reader; password-protected PDFs can't be read. Documents 
 with the conversation in `-media-dir` (deleting the conversation deletes
 them) and are included in backups.
 
+**Other files.** Anything else (a `.zip` or `.7z`, a video, a design file,
+a data file) is shared as a file to download, with the same limits (10 per
+message, 20 MB each). Such files are kept exactly as they came, in
+`<conversation>/files/` in `-media-dir`; the server never opens, unpacks or
+runs them, and bots are told only the name, kind and size, and that they
+can't open it. A file alone, with no message, doesn't ask bots to reply.
+Downloads are always plain bytes (`application/octet-stream`, `nosniff`, a
+sandboxing content policy) under the name the file was shared with, never
+one taken from the link, so a link can't rename a file into a program.
+Admins choose in *Document types*, under **Other files**:
+
+- **Compressed files** (zip, 7z, rar, tar, gz…): on by default. What's
+  inside isn't checked.
+- **Programs and installers** (exe, msi, bat, apk, dmg, jar, disk images,
+  Office macro files and the like): **off** by default. Programs for
+  Windows, Linux and macOS, Java classes and `#!` scripts are also
+  recognized by their first bytes, whatever they're called. Plain-text
+  scripts (`.sh`, `.ps1`, `.py`) are text documents.
+- **Any other file**: on by default.
+
+In encrypted chats the server can't read files, so the page applies the
+same rules before encrypting them (programs by name and by first bytes).
+
 **A bot's reference library.** In a bot's editor, **Reference documents**
 takes up to 100 documents: manuals, policies, price lists, notes. On each turn
 the bot gets the passages that best match the question (ranked by the words
@@ -2787,7 +2810,9 @@ pages; e-books; plain text, notes, data and code; old Office, RTF and
 Outlook files and pictures of pages (these two need a document reader). Each
 can be turned off, with its own size limit (up to 20 MB). The list applies
 everywhere documents come in: chats, bots' libraries, My documents,
-collections, the document lab and network share imports.
+collections, the document lab and network share imports. Its **Other files**
+(compressed files, programs and installers, any other file) apply only to
+files shared in conversations for download (see *Other files* above).
 
 **Local by default.** Every document is for models on your own network only,
 unless the person who added it ticks **OK for cloud models** (when sharing it
@@ -3864,7 +3889,7 @@ portrait shape; "landscape", "scenery" or "panorama" pick landscape.
 Each picture takes the generator's usual time, plus a few seconds for the
 prompt call; the conversation shows "Danae is creating a picture…" meanwhile.
 
-**Sharing your own pictures.** Choose **+ → Pictures or documents** in the message box (or
+**Sharing your own pictures.** Choose **+ → Pictures and files** in the message box (or
 drop pictures onto the conversation, or paste a screenshot), check the
 previews, add a caption if you like, and send. Up to 10 pictures per message,
 20 MB each, as JPG, PNG, GIF (animation kept) or WebP; scanner pictures

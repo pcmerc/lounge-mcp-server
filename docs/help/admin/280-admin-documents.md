@@ -18,6 +18,8 @@ Which kinds of document may come in **anywhere** (chats, bots' libraries, My doc
 - **Pictures**: JPG, PNG, GIF and WebP; TIFF and BMP (converted); **HEIC** (iPhone) only when the server has a converter (`heif-convert` or ImageMagick; Docker: build with `--build-arg LOUNGE_HEIC=1`) **and** you turn it on here. It's off by default: HEIC decoders are large C programs reading untrusted files.
 - Documents are only read, never run.
 
+**Other files**, at the end of the list, are for files shared in conversations for people to download, not for bots to read: **Compressed files** (on), **Programs and installers** (off: a program runs with the rights of whoever opens it; allow it only if people need to pass them around here) and **Any other file** (on). They don't apply to bots' libraries, My documents or collections. [[admin-docs|Shared documents, pictures and link previews]]
+
 ## Collections (Admin → Collections)
 
 Shared sets of documents (policies, price lists, manuals) for bots to search, read, total up and compare.

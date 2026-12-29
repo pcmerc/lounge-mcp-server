@@ -87,8 +87,8 @@ func TestSharePictures(t *testing.T) {
 	if code, _ := cy.share(id, "hi", map[string][]byte{"x.png": testPNG(t, 5, 5)}); code != 404 {
 		t.Fatalf("outsider shared into a private room: %d", code)
 	}
-	code, out = bo.share(id, "", map[string][]byte{"ok.png": testPNG(t, 5, 5), "notes.bin": []byte("\x00\x01binary, not a picture")})
-	if code != 400 || !strings.Contains(out["error"].(string), "notes.bin") {
+	code, out = bo.share(id, "", map[string][]byte{"ok.png": testPNG(t, 5, 5), "broken.png": []byte("\x00\x01binary, not a picture")})
+	if code != 400 || !strings.Contains(out["error"].(string), "broken.png") {
 		t.Fatalf("bad file: %d %v", code, out)
 	}
 	if code, out := bo.share(id, "", map[string][]byte{"IMG_1234.HEIC": []byte("\x00\x00\x00\x18ftypheic\x00\x00\x00\x00")}); code != 400 || !strings.Contains(out["error"].(string), "HEIC") {

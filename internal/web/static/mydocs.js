@@ -44,7 +44,7 @@ function docRows(list, { href, canEdit, marks, onCloud, onDelete }) {
 }
 
 function acceptList(types) {
-  return (types || []).filter((t) => t.on).flatMap((t) => (t.exts || []).map((e) => "." + e)).join(",");
+  return (types || []).filter((t) => t.on && !t.file).flatMap((t) => (t.exts || []).map((e) => "." + e)).join(",");
 }
 
 // ---------------------------------------------------------------- my documents
@@ -241,7 +241,10 @@ export async function showDocTypesAdmin() {
     title: "Document types",
     body: [
       h("p", { class: "subtle" }, "The kinds of document people may share in chats and add to bots' libraries, their own documents, collections and the document lab, and how big each may be. Documents are only read, never run."),
-      ...rows.map((x) => x.el),
+      ...rows.filter((x) => !x.t.file).map((x) => x.el),
+      h("p", { class: "section-label" }, "Other files"),
+      h("p", { class: "subtle" }, "Files people share in conversations that aren't pictures or documents, for others to download. The server keeps them as they came and never opens or runs them; bots are told they're there but can't see inside."),
+      ...rows.filter((x) => x.t.file).map((x) => x.el),
       h("p", { class: "subtle" }, "Whether documents may go to cloud models is in Settings (Documents may be marked for cloud models)."),
     ],
     actions: [h("span", { class: "spacer" }), save],

@@ -226,7 +226,10 @@ func transcript(c Conversation, name string, msgs []Message) string {
 			fmt.Fprintf(&sb, "\n[picture: files/%s]\n", r.ID)
 		}
 		for _, d := range DocsOf(m) {
-			fmt.Fprintf(&sb, "\n[document: files/%s]\n", d.Name)
+			fmt.Fprintf(&sb, "\n[document: files/%s]\n", exportName(d.ID, d.Name))
+		}
+		for _, f := range FilesOf(m) {
+			fmt.Fprintf(&sb, "\n[file: files/%s]\n", exportName(f.ID, f.Name))
 		}
 		for _, r := range ReactionsOf(m) {
 			fmt.Fprintf(&sb, "\n%s %d", r.Emoji, len(r.Users))
@@ -266,7 +269,15 @@ func (s *Service) exportFiles(zw *zip.Writer, dir, convID string, msgs []Message
 		for _, d := range DocsOf(m) {
 			if src, _, err := s.media.DocPath(convID, d.ID); err == nil && !seen[d.ID] {
 				seen[d.ID] = true
-				if err := copyFile(src, d.ID[:8]+"-"+safeName(d.Name)); err != nil {
+				if err := copyFile(src, exportName(d.ID, d.Name)); err != nil {
+					return err
+				}
+			}
+		}
+		for _, f := range FilesOf(m) {
+			if src, _, err := s.media.FilePath(convID, f.ID); err == nil && !seen[f.ID] {
+				seen[f.ID] = true
+				if err := copyFile(src, exportName(f.ID, f.Name)); err != nil {
 					return err
 				}
 			}
@@ -274,6 +285,9 @@ func (s *Service) exportFiles(zw *zip.Writer, dir, convID string, msgs []Message
 	}
 	return nil
 }
+
+// exportName is a document's or file's name in an export's files/ folder.
+func exportName(id, name string) string { return id[:min(8, len(id))] + "-" + safeName(name) }
 
 var unsafeNameRe = regexp.MustCompile(`[^A-Za-z0-9._ -]+`)
 

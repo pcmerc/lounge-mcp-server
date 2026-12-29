@@ -3,8 +3,10 @@ package web
 import (
 	"errors"
 	"io"
+	"mime"
 	"net/http"
 	"path/filepath"
+	"slices"
 	"strings"
 	"unicode"
 
@@ -13,12 +15,13 @@ import (
 	"mcpserver/internal/media"
 )
 
-// Pictures and documents people share in a conversation: POST /ui/upload
-// as multipart/form-data with conversation_id, an optional content (the
-// caption, which can @mention bots like any message), an optional reply_to
-// and up to maxFilesPerMessage "files". Pictures are checked and stripped of
-// hidden metadata; documents (PDF, Word…) have their text read for bots.
-// All go out as one message.
+// Pictures, documents and other files people share in a conversation: POST
+// /ui/upload as multipart/form-data with conversation_id, an optional
+// content (the caption, which can @mention bots like any message), an
+// optional reply_to and up to maxFilesPerMessage "files". Pictures are
+// checked and stripped of hidden metadata; documents (PDF, Word…) have their
+// text read for bots; other files (zip and the like) are kept as they came,
+// for people to download (chat/sharedfiles.go). All go out as one message.
 
 const maxFilesPerMessage = 10
 
@@ -67,12 +70,16 @@ func (g *Gateway) handleUpload(w http.ResponseWriter, r *http.Request, me *chat.
 
 	var refs []chat.ImageRef
 	var docRefs []chat.DocRef
+	var shared []chat.SharedFile
 	undo := func() {
 		for _, ref := range refs {
 			g.media.DeletePicture(c.ID, ref.ID)
 		}
 		for _, d := range docRefs {
 			g.chat.DeleteDocument(c.ID, d.ID)
+		}
+		for _, f := range shared {
+			g.chat.DeleteSharedFile(c.ID, f.ID)
 		}
 	}
 	var total int64
@@ -85,7 +92,7 @@ func (g *Gateway) handleUpload(w http.ResponseWriter, r *http.Request, me *chat.
 		return
 	}
 	defer func() {
-		if len(refs) > 0 || len(docRefs) > 0 {
+		if len(refs) > 0 || len(docRefs) > 0 || len(shared) > 0 {
 			record()
 		}
 	}()
@@ -137,6 +144,23 @@ func (g *Gateway) handleUpload(w http.ResponseWriter, r *http.Request, me *chat.
 			docRefs = append(docRefs, d)
 			continue
 		}
+		if !looksLikePicture(name, data) { // anything else: a file, for download (chat/sharedfiles.go)
+			f, err := g.chat.SaveSharedFile(c.ID, name, data)
+			if err != nil {
+				undo()
+				var ie *chat.InputError
+				if errors.As(err, &ie) {
+					fail(http.StatusBadRequest, capitalize(ie.Msg)+".")
+				} else {
+					g.log.Printf("web: saving a file in %s: %v", c.ID, err)
+					fail(http.StatusInternalServerError, "Couldn't save "+name+".")
+				}
+				return
+			}
+			g.chatUploads.fail(me.ID) // counts uploads, not failures
+			shared = append(shared, f)
+			continue
+		}
 		if err := g.chat.CheckPicture(name, data); err != nil { // the kinds admins allow (chat/pictures.go)
 			undo()
 			var ie *chat.InputError
@@ -173,7 +197,7 @@ func (g *Gateway) handleUpload(w http.ResponseWriter, r *http.Request, me *chat.
 
 	res, err := g.chat.Send(r.Context(), chat.SendParams{
 		ConversationID: c.ID, User: chat.Participant{ID: me.ID, Name: me.Label()},
-		Content: r.FormValue("content"), Async: true, Images: refs, Docs: docRefs, ReplyTo: r.FormValue("reply_to"), Thread: r.FormValue("thread"),
+		Content: r.FormValue("content"), Async: true, Images: refs, Docs: docRefs, Shared: shared, ReplyTo: r.FormValue("reply_to"), Thread: r.FormValue("thread"),
 	})
 	if err != nil && res.Message.ID == "" {
 		undo()
@@ -188,6 +212,49 @@ func (g *Gateway) handleUpload(w http.ResponseWriter, r *http.Request, me *chat.
 	}
 	g.unarchiveForMe(r.Context(), me, c.ID)
 	writeJSON(w, http.StatusOK, map[string]any{"message": res.Message, "note": res.Note})
+}
+
+// pictureExts: names that say "picture". Such a file is checked as one
+// (and refused if it isn't), never kept as a file to download.
+var pictureExts = []string{"jpg", "jpeg", "png", "gif", "webp", "tif", "tiff", "bmp", "heic", "heif", "avif"}
+
+// looksLikePicture: a picture by its contents or its name.
+func looksLikePicture(name string, data []byte) bool {
+	ext := strings.ToLower(strings.TrimPrefix(filepath.Ext(name), "."))
+	return chat.IsPicture(data) || slices.Contains(pictureExts, ext)
+}
+
+// fileKinds: the kinds of file people may share, for the page, which checks
+// them itself in encrypted chats (the server can't read those files).
+func fileKinds(list []chat.IngestType) []map[string]any {
+	out := make([]map[string]any, 0, len(list))
+	for _, t := range list {
+		out = append(out, map[string]any{"key": t.Key, "label": t.Label, "on": t.On, "exts": t.Exts, "max_mb": t.MaxMB})
+	}
+	return out
+}
+
+// GET /ui/file/{conv}/{id}: a file shared in a conversation, always as a
+// download of plain bytes under the name it was shared with (never one from
+// the link), so a browser never shows or runs it here.
+func (g *Gateway) handleSharedFile(w http.ResponseWriter, r *http.Request, me *chat.User) {
+	convID := r.PathValue("conv")
+	if _, e := g.readable(r.Context(), me, convID); e != nil {
+		http.NotFound(w, r)
+		return
+	}
+	path, name, err := g.chat.SharedFilePath(convID, r.PathValue("id"))
+	if err != nil {
+		http.NotFound(w, r)
+		return
+	}
+	h := w.Header()
+	h.Set("Content-Type", "application/octet-stream")
+	h.Set("Content-Disposition", mime.FormatMediaType("attachment", map[string]string{"filename": name}))
+	h.Set("X-Content-Type-Options", "nosniff")
+	h.Set("Cache-Control", "private, max-age=86400")
+	h.Set("Content-Security-Policy", "sandbox; default-src 'none'")
+	http.ServeFile(w, r, path)
 }
 
 // cleanFileName keeps a short, printable base name for display.

@@ -63,7 +63,7 @@ var Features = []Feature{
 	{FeatureMFA, "Two-step sign-in", "People can add a code from an authenticator app or email to their sign-in (Your profile → Two-step sign-in). Off: nobody new can set it up; anyone who has it keeps it.", "Accounts", true},
 	{FeaturePictures, "Pictures", "People's /image, and bots making pictures (needs an image generator).", "Media", true},
 	{FeaturePictureMarkers, "Show picture markers (troubleshooting)", "Keep bots' [image: …] lines in their replies, so you can see what they asked to draw and with which settings. Off: the lines are removed and only the pictures show.", "Media", false},
-	{FeatureUploads, "Sharing photos", "People attaching their own pictures and documents (PDF, Word, Excel…) to messages.", "Media", true},
+	{FeatureUploads, "Sharing photos", "People attaching their own pictures, documents (PDF, Word, Excel…) and other files (zip and the like: which kinds is in Document types) to messages.", "Media", true},
 	{FeatureLinkPreviews, "Link previews", "A card with the title, description and picture of the first link in a message. The server fetches the page (public addresses only) and keeps the picture, so people's browsers never contact the linked site. Not in encrypted chats.", "Media", true},
 	{FeatureVideos, "Videos", "People's /video and Animate, and bots making clips (needs a video generator).", "Media", true},
 	{FeatureVoice, "Reading aloud", "Listen buttons and reading replies aloud (needs a voice server).", "Speech", true},

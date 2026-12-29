@@ -153,7 +153,7 @@ export function renderMessage(m, prev, opts = {}) {
     : h("div", { class: "msg-body" }, m.data?.reply_to ? replyQuote(m.data.reply_to) : null,
       m.data?.e2e ? e2eText(m) : m.data?.poll ? pollCard(m) : m.content ? h("div", { class: "msg-text" }, withLinkStatus(m.data?.links, () => renderMarkdown(m.author_kind === "bot" ? withoutThinking(m.content) : m.content))) : null, pics,
       m.data?.preview ? previewCard(m) : null,
-      m.data?.docs?.length ? docChips(m) : null, m.data?.web ? webSources(m.data.web) : null, m.data?.skill?.name ? skillLine(m.data.skills?.length ? m.data.skills : [m.data.skill]) : null,
+      m.data?.docs?.length ? docChips(m) : null, m.data?.files?.length ? fileChips(m) : null, m.data?.web ? webSources(m.data.web) : null, m.data?.skill?.name ? skillLine(m.data.skills?.length ? m.data.skills : [m.data.skill]) : null,
       m.data?.source_check ? sourceCheckLine(m.data.source_check) : null, m.data?.check ? factCheckCard(m) : null,
       m.data?.code ? codeChip(m) : null,
       m.data?.project ? projectCard(m) : null);
@@ -845,6 +845,7 @@ export function excerptOf(m) {
   if (t) return t.length > 160 ? t.slice(0, 160) + "…" : t;
   if (m.data?.images?.length) return "(a picture)";
   if (m.data?.docs?.length) return "(" + m.data.docs[0].name + ")";
+  if (m.data?.files?.length) return "(" + m.data.files[0].name + ")";
   return "(a message)";
 }
 
@@ -912,6 +913,16 @@ export function docChips(m) {
     title: `Download ${d.name}`,
   }, h("span", { class: "doc-ext" }, docExt(d.name)), h("span", { class: "doc-meta" }, h("span", { class: "doc-name" }, d.name),
     h("span", { class: "subtle" }, [sizeText(d.bytes), d.pages ? `${d.pages} ${d.kind === "pptx" ? "slide" : d.kind === "xlsx" ? "sheet" : "page"}${d.pages === 1 ? "" : "s"}` : ""].filter(Boolean).join(" · ")))), mark(d))));
+}
+
+// fileChips: files shared for download (chat/sharedfiles.go). The server
+// sends them as plain bytes under the name they were shared with.
+function fileChips(m) {
+  return h("div", { class: "doc-chips" }, m.data.files.map((f) => h("span", { class: "doc-chip-wrap" }, h("a", {
+    class: "doc-chip" + (f.kind === "programs" ? " doc-chip-program" : ""), href: `/ui/file/${encodeURIComponent(m.conversation_id)}/${encodeURIComponent(f.id)}`, download: f.name,
+    title: f.kind === "programs" ? `Download ${f.name}. It's a program: open it only if you trust who sent it.` : `Download ${f.name}`,
+  }, h("span", { class: "doc-ext" }, f.name.includes(".") ? docExt(f.name) : "FILE"), h("span", { class: "doc-meta" }, h("span", { class: "doc-name" }, f.name),
+    h("span", { class: "subtle" }, [sizeText(f.bytes), f.kind === "archives" ? "Compressed file" : f.kind === "programs" ? "Program" : ""].filter(Boolean).join(" · ")))))));
 }
 
 // A bot's library (library.js).

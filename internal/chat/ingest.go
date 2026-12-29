@@ -38,6 +38,7 @@ type IngestType struct {
 	Exts         []string `json:"exts"`
 	Reader       bool     `json:"reader,omitempty"`  // needs a document reader (Admin → Document readers)
 	Picture      bool     `json:"picture,omitempty"` // a kind of picture (pictures.go), by its contents
+	File         bool     `json:"file,omitempty"`    // shared in conversations for download only (sharedfiles.go)
 	Note         string   `json:"note,omitempty"`    // shown to admins
 	offByDefault bool
 	On           bool `json:"on"`
@@ -59,13 +60,20 @@ var ingestKinds = []IngestType{
 	{Key: "photos", Label: "Pictures: JPG, PNG, GIF, WebP", Exts: []string{"jpg", "jpeg", "png", "gif", "webp"}, Picture: true},
 	{Key: "scanner", Label: "Scanner pictures: TIFF, BMP (kept as PNG)", Exts: []string{"tif", "tiff", "bmp"}, Picture: true},
 	{Key: "heic", Label: "iPhone photos: HEIC (converted to JPEG)", Exts: []string{"heic", "heif"}, Picture: true, offByDefault: true},
+	// Files people share in conversations, for download only (sharedfiles.go).
+	{Key: "archives", Label: "Compressed files", Exts: archiveExts, File: true,
+		Note: "For people to download. The server doesn't open them, and bots can't see inside."},
+	{Key: "programs", Label: "Programs and installers", Exts: programExts, File: true, offByDefault: true,
+		Note: "For people to download, and also recognized by their contents (Windows, Linux and macOS programs). A program runs with the rights of whoever opens it: allow these only if people need to share them here. Plain-text scripts (.sh, .ps1, .py) are text documents."},
+	{Key: "other", Label: "Any other file", File: true,
+		Note: "Anything that isn't a picture, a document or one of the kinds above, such as videos, audio, designs or data files. For people to download; bots can't open them."},
 }
 
 // ingestKind: which kind a file is ("" when none).
 func ingestKind(name string, data []byte) string {
 	ext := strings.ToLower(strings.TrimPrefix(filepath.Ext(name), "."))
 	for _, k := range ingestKinds {
-		if k.Picture {
+		if k.Picture || k.File {
 			continue
 		}
 		for _, e := range k.Exts {

@@ -386,6 +386,10 @@ type SendParams struct {
 	// Docs are documents the person attached (already stored; see docs.go).
 	// Trusted callers only.
 	Docs []DocRef `json:"-"`
+	// Shared are other files the person attached, for download (already
+	// stored; see sharedfiles.go). Trusted callers only. With nothing else,
+	// they don't ask bots to reply: bots can't open them.
+	Shared []SharedFile `json:"-"`
 	// E2E is an end-to-end encrypted message (e2e.go). Trusted callers only.
 	E2E *E2EPayload `json:"-"`
 	// E2EFiles are its encrypted files, already uploaded (SaveSealedFile).
@@ -409,11 +413,11 @@ func (s *Service) Send(ctx context.Context, p SendParams) (SendResult, error) {
 		p.Content = E2EPlaceholder
 	}
 	content := strings.TrimSpace(p.Content)
-	if len(p.Files) > 0 && content == "" {
+	if content == "" && (len(p.Files) > 0 || (len(p.Shared) > 0 && len(p.Images) == 0 && len(p.Docs) == 0)) {
 		no := false
 		p.Reply = &no
 	}
-	if content == "" && len(p.Images) == 0 && len(p.Files) == 0 && len(p.Docs) == 0 {
+	if content == "" && len(p.Images) == 0 && len(p.Files) == 0 && len(p.Docs) == 0 && len(p.Shared) == 0 {
 		return SendResult{}, inputErr("content is required")
 	}
 	if len(content) > maxContentLen {
@@ -487,6 +491,12 @@ func (s *Service) Send(ctx context.Context, p SendParams) (SendResult, error) {
 			userMsg.Data = map[string]any{}
 		}
 		userMsg.Data["docs"] = p.Docs
+	}
+	if len(p.Shared) > 0 {
+		if userMsg.Data == nil {
+			userMsg.Data = map[string]any{}
+		}
+		userMsg.Data["files"] = p.Shared
 	}
 	if p.E2E != nil {
 		if userMsg.Data == nil {
@@ -1287,6 +1297,9 @@ func (s *Service) buildContext(ctx context.Context, conv *Conversation, b Bot, h
 		}
 		content := contextTextWith(m, photoDesc)
 		if n := docNote(m); n != "" {
+			content = strings.TrimSpace(content + "\n" + n)
+		}
+		if n := fileNote(m); n != "" {
 			content = strings.TrimSpace(content + "\n" + n)
 		}
 		if n := s.pollNote(ctx, m); n != "" {

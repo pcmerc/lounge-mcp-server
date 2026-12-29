@@ -301,6 +301,7 @@ func (g *Gateway) Handler() http.Handler {
 	mux.HandleFunc("POST /ui/upload", g.withUser(g.feature(chat.FeatureUploads, "Sharing photos", g.handleUpload)))
 	mux.HandleFunc("GET /ui/export/{token}", g.withUser(g.handleExport))
 	mux.HandleFunc("GET /ui/doc/{conv}/{id}", g.withUser(g.handleDoc))
+	mux.HandleFunc("GET /ui/file/{conv}/{id}", g.withUser(g.handleSharedFile))
 	mux.HandleFunc("POST /ui/e2e-file", g.withUser(g.handleSealedUpload))
 	mux.HandleFunc("POST /ui/skill-import", g.withUser(g.handleSkillImport))
 	mux.HandleFunc("GET /ui/skill-export/{id}", g.withUser(g.handleSkillExport))

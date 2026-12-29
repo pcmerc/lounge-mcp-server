@@ -495,9 +495,9 @@ func (g *Gateway) bootstrap(ctx context.Context, me *chat.User, _ json.RawMessag
 		"docreaders":     g.chat.DocReadersOn(), // scans and pictures can be documents (docreaders.go)
 		"doclab":         g.chat.FeatureOn(chat.FeatureDocLab) && g.chat.DocumentsOn(),
 		"spending":       g.chat.FeatureOn(chat.FeatureSpending),
-		"shares":         g.chat.SharesFor(me),                                                                                                                       // network shares this person may import from (netshares.go)
-		"documents":      map[string]any{"marks": g.chat.FeatureOn(chat.FeatureDocCloud), "collections": len(g.chat.CollectionsFor(me)), "heic": g.chat.HEICReady()}, // My documents and collections (mydocs.go)
-		"agents_managed": len(g.chat.AgentsFor(*me)) + map[bool]int{true: 1}[me.IsAdmin && g.apiOn()],                                                                // the Agents screen (agents.go)
+		"shares":         g.chat.SharesFor(me),                                                                                                                                                               // network shares this person may import from (netshares.go)
+		"documents":      map[string]any{"marks": g.chat.FeatureOn(chat.FeatureDocCloud), "collections": len(g.chat.CollectionsFor(me)), "heic": g.chat.HEICReady(), "files": fileKinds(g.chat.FileKinds())}, // My documents and collections (mydocs.go); kinds of file to share (uploads.go)
+		"agents_managed": len(g.chat.AgentsFor(*me)) + map[bool]int{true: 1}[me.IsAdmin && g.apiOn()],                                                                                                        // the Agents screen (agents.go)
 		"translation":    map[string]any{"on": g.chat.TranslateOn(), "cloud": g.chat.TranslatorCloud(), "languages": chat.Languages},
 		"console":        g.consoleInfo(me),
 		"default_tools":  g.chat.DefaultTools(),

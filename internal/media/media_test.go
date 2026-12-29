@@ -384,3 +384,36 @@ func TestAvatars(t *testing.T) {
 		t.Fatal(err)
 	}
 }
+
+func TestSharedFiles(t *testing.T) {
+	s, conv := newStore(t), ids.New()
+	if _, err := s.SaveFile(conv, "a.zip", nil); err == nil {
+		t.Fatal("kept an empty file")
+	}
+	for _, bad := range []string{"", "../x.zip", `a\b.zip`, "a\x00.zip"} {
+		if _, err := s.SaveFile(conv, bad, []byte("x")); err == nil {
+			t.Fatalf("kept a file named %q", bad)
+		}
+	}
+	id, err := s.SaveFile(conv, "plans.zip", []byte("PK\x03\x04"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	p, name, err := s.FilePath(conv, id)
+	if err != nil || name != "plans.zip" || !strings.Contains(p, filepath.Join(conv, "files")) {
+		t.Fatalf("file path: %s %q %v", p, name, err)
+	}
+	if _, _, err := s.FilePath(conv, "../"+id); err != ErrNotFound {
+		t.Fatal("found a file by a bad id")
+	}
+	if _, _, err := s.FilePath(ids.New(), id); err != ErrNotFound {
+		t.Fatal("found a file in another conversation")
+	}
+	s.DeleteFile(conv, id)
+	if _, _, err := s.FilePath(conv, id); err != ErrNotFound {
+		t.Fatal("deleted file still there")
+	}
+	if left, _ := filepath.Glob(filepath.Join(s.Dir(), conv, "files", "*")); len(left) != 0 {
+		t.Fatalf("left behind: %v", left)
+	}
+}

@@ -254,7 +254,7 @@ func agentMessage(m chat.Message) map[string]any {
 		}
 	}
 	var att []string
-	for _, k := range []string{"images", "docs"} {
+	for _, k := range []string{"images", "docs", "files"} {
 		if list, ok := m.Data[k].([]any); ok {
 			for _, it := range list {
 				if mm, ok := it.(map[string]any); ok {

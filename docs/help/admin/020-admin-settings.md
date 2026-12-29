@@ -31,7 +31,7 @@ Defaults are shown in brackets.
 
 - **Pictures** (on): `/image`, and bots making pictures (needs an image generator).
 - **Videos** (on): `/video` and Animate (needs a video generator).
-- **Sharing photos** (on): people attaching their own pictures and documents.
+- **Sharing photos** (on): people attaching their own pictures, documents and other files (zip and the like; which kinds is in Document types).
 - **Link previews** (on): a card for the first link in a message. The server fetches the page (public addresses only) and keeps the picture, so people's browsers never contact the linked site.
 - **Show picture markers (troubleshooting)** (off): keeps bots' `[image: …]` lines in replies.
 - **Document lab** (on): people can compare ways of reading documents.

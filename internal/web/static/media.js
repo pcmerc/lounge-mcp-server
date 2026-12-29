@@ -1249,9 +1249,35 @@ export function editVoiceServer(v) {
 export const ATTACH_MAX = 10, ATTACH_BYTES = 20 * 1024 * 1024;
 export const ATTACH_TYPES = ["image/jpeg", "image/png", "image/gif", "image/webp"];
 export const DOC_EXTS = ["pdf", "docx", "xlsx", "pptx", "odt", "txt", "md", "markdown", "csv", "tsv", "json", "html", "htm", "xml", "log", "yaml", "yml",
+  "text", "ini", "toml", "conf", "cfg", "sql", "py", "js", "ts", "go", "java", "c", "h", "cpp", "cs", "rb", "php", "sh", "ps1", "css", "rs", "kt", "swift", "srt", "vtt", // read as text (docs/docs.go)
   "epub", "eml", "msg", "doc", "xls", "ppt", "rtf"]; // the last five need a document reader (Admin → Document readers)
 // READER_EXTS: pictures of pages, read as documents in a bot's library when there's a document reader.
 export const READER_EXTS = ["png", "jpg", "jpeg", "tif", "tiff", "webp", "heic", "heif"];
+
+// Names that say "picture": checked as one by the server, never shared as a
+// file to download (web/uploads.go).
+const PIC_EXTS = ["jpg", "jpeg", "png", "gif", "webp", "tif", "tiff", "bmp", "heic", "heif", "avif"];
+
+// fileKindOf: the kind of a file that isn't a picture or a document, shared
+// for people to download (chat/sharedfiles.go): programs, compressed files
+// or other, as admins allow them in Document types.
+export function fileKindOf(name) {
+  const ext = name.includes(".") ? name.split(".").pop().toLowerCase() : "";
+  const kinds = state.documents?.files || [];
+  const by = (key) => kinds.find((k) => k.key === key && (k.exts || []).includes(ext));
+  return by("programs") || by("archives") || kinds.find((k) => k.key === "other") || null;
+}
+
+const anyFileKind = () => (state.documents?.files || []).some((k) => k.on);
+export const programsOn = () => !!(state.documents?.files || []).find((k) => k.key === "programs")?.on;
+
+// PROGRAM_MAGIC: the first bytes of programs (chat/sharedfiles.go), checked
+// here for files in encrypted chats, which the server can't read.
+const PROGRAM_MAGIC = ["4d5a", "7f454c46", "feedface", "feedfacf", "cefaedfe", "cffaedfe", "cafebabe", "6465780a", "4c00000001140200", "2321"];
+export function looksLikeProgram(bytes) {
+  const hex = [...new Uint8Array(bytes.slice(0, 8))].map((b) => b.toString(16).padStart(2, "0")).join("");
+  return PROGRAM_MAGIC.some((m) => hex.startsWith(m));
+}
 
 export function attachReady() { return featureOn("uploads") && state.images.enabled && !!state.current && isMember(state.current); }
 
@@ -1264,11 +1290,20 @@ export function addAttachments(files) {
     const isDoc = DOC_EXTS.includes(ext);
     const converted = ["tif", "tiff", "bmp"].includes(ext) || (state.documents?.heic && ["heic", "heif"].includes(ext)); // the server converts these (media/convert.go)
     const typeOK = isDoc || converted || ATTACH_TYPES.includes(f.type) || (!f.type && ["jpg", "jpeg", "png", "gif", "webp"].includes(ext));
-    if (!typeOK) { problems.push(/hei[cf]/i.test(f.type + ext) ? `${f.name}: iPhone HEIC photos need to be JPG. On iPhone, set Camera > Formats to "Most Compatible", or share the photo as JPG.` : `${f.name} isn't a picture (JPG, PNG, GIF, WebP) or a document (PDF, Word, Excel, PowerPoint, OpenDocument, web page or text).`); continue; }
+    // Anything else is a file to download (chat/sharedfiles.go), of a kind admins allow.
+    const kind = typeOK || PIC_EXTS.includes(ext) ? null : fileKindOf(f.name);
+    if (!typeOK && !kind?.on) {
+      problems.push(/hei[cf]/i.test(f.type + ext) ? `${f.name}: iPhone HEIC photos need to be JPG. On iPhone, set Camera > Formats to "Most Compatible", or share the photo as JPG.`
+        : kind?.key === "programs" ? `${f.name}: programs and installers can't be shared here.`
+        : kind?.key === "archives" ? `${f.name}: compressed files can't be shared here.`
+        : `${f.name} isn't a picture (JPG, PNG, GIF, WebP) or a document (PDF, Word, Excel, PowerPoint, OpenDocument, web page or text).`);
+      continue;
+    }
     if (f.size > ATTACH_BYTES) { problems.push(`${f.name} is over 20 MB.`); continue; }
+    if (kind && f.size > kind.max_mb * 1024 * 1024) { problems.push(`${f.name} is over ${kind.max_mb} MB, the most for this kind of file here.`); continue; }
     if (a.items.length >= ATTACH_MAX) { problems.push(`You can share up to ${ATTACH_MAX} files at a time.`); break; }
     if (a.items.some((x) => x.file.name === f.name && x.file.size === f.size && x.file.lastModified === f.lastModified)) continue;
-    a.items.push({ file: f, url: isDoc || converted ? "" : URL.createObjectURL(f), doc: isDoc, noPreview: converted });
+    a.items.push({ file: f, url: isDoc || converted || kind ? "" : URL.createObjectURL(f), doc: isDoc, noPreview: converted || !!kind, other: kind?.key || "" });
   }
   if (problems.length) toast(problems[0] + (problems.length > 1 ? ` (and ${problems.length - 1} more)` : ""), true);
   renderAttachments();
@@ -1290,7 +1325,7 @@ export function renderAttachments(progress) {
   if (!a.items.length) { tray.replaceChildren(); return; }
   const busy = !!a.xhr;
   tray.replaceChildren(
-    h("div", { class: "attach-list" }, a.items.map((it, i) => h("div", { class: "attach-item" + (it.doc ? " attach-doc" : ""), title: it.file.name },
+    h("div", { class: "attach-list" }, a.items.map((it, i) => h("div", { class: "attach-item" + (it.doc || it.other ? " attach-doc" : ""), title: it.file.name },
       it.doc || it.noPreview ? h("span", { class: "doc-thumb" }, h("span", { class: "doc-ext" }, docExt(it.file.name)), h("span", { class: "doc-name" }, it.file.name))
         : h("img", { src: it.url, alt: it.file.name }),
       busy ? null : h("button", { type: "button", class: "attach-remove", "aria-label": `Remove ${it.file.name}`,
@@ -1300,8 +1335,8 @@ export function renderAttachments(progress) {
         ? [h("span", {}, progress == null ? "Sending…" : progress >= 1 ? "Finishing…" : `Sending… ${Math.round(progress * 100)}%`),
           h("span", { class: "attach-bar" }, h("span", { style: `width:${Math.round((progress || 0) * 100)}%` })),
           h("button", { type: "button", class: "btn btn-quiet", onclick: () => { a.xhr?.abort(); } }, "Cancel")]
-        : [h("span", {}, `${a.items.length} ${a.items.every((x) => x.doc) ? "document" : a.items.some((x) => x.doc) ? "file" : "picture"}${a.items.length === 1 ? "" : "s"} ready. ${a.items.some((x) => x.doc) ? `Ask about ${a.items.length === 1 ? "it" : "them"} if you like` : "Add a caption if you like"}, then send.`),
-          state.documents?.marks ? cloudTick(a) : null,
+        : [h("span", {}, `${a.items.length} ${a.items.every((x) => x.doc) ? "document" : a.items.some((x) => x.doc || x.other) ? "file" : "picture"}${a.items.length === 1 ? "" : "s"} ready. ${a.items.some((x) => x.doc) ? `Ask about ${a.items.length === 1 ? "it" : "them"} if you like` : "Add a caption if you like"}, then send.`),
+          state.documents?.marks && a.items.some((x) => !x.other) ? cloudTick(a) : null, // files to download never go to bots
           h("button", { type: "button", class: "btn btn-quiet", onclick: clearAttachments }, "Remove all")]));
   $("#composer .send").disabled = busy;
 }
@@ -1354,8 +1389,9 @@ export function sendPictures(caption) {
 }
 
 export function wireAttachments() {
-  const picker = $("#attach-input");
-  $("#btn-attach").addEventListener("click", () => picker.click());
+  const picker = $("#attach-input"), onlyPicsAndDocs = picker.accept;
+  // Any file, when some kind of file to download is allowed.
+  $("#btn-attach").addEventListener("click", () => { picker.accept = anyFileKind() ? "" : onlyPicsAndDocs; picker.click(); });
   $("#btn-files").addEventListener("click", addFiles);
   picker.addEventListener("change", () => { addAttachments([...picker.files]); picker.value = ""; });
   // Paste a picture (e.g. a screenshot) into the message box.

@@ -4,7 +4,7 @@
 import { $, h } from "./app.js";
 
 const NAMES = {
-  "btn-attach": ["Pictures or documents", ""],
+  "btn-attach": ["Pictures and files", ""],
   "btn-files": ["Files for bots", ""],
   "btn-emoji": ["Emoji", ":"],
   "btn-code-fmt": ["Code block", "/code"],

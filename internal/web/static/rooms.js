@@ -151,6 +151,7 @@ function attachmentNotes(m) {
   const notes = [];
   for (const im of m.data?.images || []) notes.push(`[${im.media === "video" ? "video" : "picture"}${im.prompt ? ": " + im.prompt : ""}]`);
   for (const d of m.data?.docs || []) notes.push(`[document: ${d.name}]`);
+  for (const f of m.data?.files || []) notes.push(`[file: ${f.name}]`);
   if (m.data?.poll) notes.push(`[poll: ${m.data.poll.question}]`);
   return notes.join("\n");
 }
