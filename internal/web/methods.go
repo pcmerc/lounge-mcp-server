@@ -549,8 +549,8 @@ func (g *Gateway) generateImage(ctx context.Context, me *chat.User, raw json.Raw
 	})
 }
 
-// imageOptions lists a generator's samplers and schedulers, for the
-// "More options" of Create a picture.
+// imageOptions lists a generator's samplers, schedulers, LoRAs and
+// embeddings (names only), for the "More options" of Create a picture.
 func (g *Gateway) imageOptions(ctx context.Context, _ *chat.User, raw json.RawMessage) (any, *mcp.Error) {
 	var p struct {
 		Backend string `json:"backend"`
@@ -560,9 +560,10 @@ func (g *Gateway) imageOptions(ctx context.Context, _ *chat.User, raw json.RawMe
 	}
 	inv, err := g.chat.ImageOptions(ctx, p.Backend)
 	if err != nil {
-		return map[string]any{"samplers": []string{}, "schedulers": []string{}, "error": sentence(err.Error())}, nil
+		return map[string]any{"samplers": []string{}, "schedulers": []string{}, "loras": []string{}, "embeddings": []string{}, "error": sentence(err.Error())}, nil
 	}
-	return map[string]any{"samplers": nonNil(inv.Samplers), "schedulers": nonNil(inv.Schedulers)}, nil
+	return map[string]any{"samplers": nonNil(inv.Samplers), "schedulers": nonNil(inv.Schedulers),
+		"loras": nonNil(inv.Loras), "embeddings": nonNil(inv.Embeddings)}, nil
 }
 
 func nonNil(s []string) []string {

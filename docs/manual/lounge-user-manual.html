@@ -1219,6 +1219,15 @@ Press <strong>Create picture</strong>. It appears in the conversation when it's 
 <strong>Sampler</strong> and <strong>Scheduler</strong>: the method used to build the picture. Different ones give slightly different looks; leave them on <strong>Generator default</strong> unless you're experimenting.
 </li><li>
 <strong>Hires fix</strong>: <strong>On: render small, then upscale with detail</strong>: sharper large pictures, slower.
+</li><li>
+<strong>LoRA</strong> and <strong>Embedding</strong> (when the generator has some): add-ons for a style or a subject. Start typing a name and pick one from the list.
+<ul><li>
+For a LoRA, set its <strong>strength</strong> (1 = as trained, lower = subtler) and press <strong>Add</strong>: it's added to your description as <code>&lt;lora:name:strength&gt;</code>. Adding the same LoRA again changes its strength.
+</li><li>
+An embedding is a trained word: <strong>Add</strong> puts it in your description; <strong>Add to Leave out</strong> puts a negative one (such as <code>easynegative</code>) in <strong>Leave out</strong>.
+</li><li>
+You can also type these into the description yourself.
+</li></ul>
 </li></ul>
 <h3>Asking a bot</h3>
 <p>Bots with pictures turned on send one when you ask ("send me a picture of…", "what do you look like?"), and some add pictures by themselves at good moments. Bots know each picture's seed too, so you can say "another one like that, but at night" or "same seed, now in winter".</p>
@@ -1252,6 +1261,10 @@ Your admin may block certain subjects, and may limit how many pictures each pers
 <strong>It's taking a long time.</strong> The generator may be busy with others' pictures; it's queued and will come.
 </li><li>
 <strong>The picture ignores part of my description.</strong> Put the most important thing first, add it to <strong>Leave out</strong> if it's something unwanted, or raise <strong>Guidance</strong> a little.
+</li><li>
+<strong>A LoRA does nothing, or spoils the picture.</strong> It has to be made for the generator's model (SD 1.5, SDXL and so on). Try a lower strength, or ask your admin which LoRAs suit the model.
+</li><li>
+<strong>No LoRA or Embedding in More options.</strong> The generator has none, or doesn't list them; your admin can press <strong>↻ Refresh</strong> in the generator's settings after adding new ones.
 </li><li>
 <strong>Hands, text or faces look wrong.</strong> Common for image models. Try another seed, add <code>extra fingers, text</code> to <strong>Leave out</strong>, or turn on <strong>Hires fix</strong>.
 </li></ul></section><section id="videos"><h2 class="topic">Videos</h2><p>Make short video clips from a description, or bring a picture to life.</p>

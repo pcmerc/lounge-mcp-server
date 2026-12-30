@@ -3789,14 +3789,19 @@ the server):
 
 **New checkpoints.** Copied a model into `models/Stable-diffusion/`? Click
 **↻ Refresh** next to the dropdown: the server rescans its folder
-(`/sdapi/v1/refresh-checkpoints`) and the new file appears, no restart needed.
+(`/sdapi/v1/refresh-checkpoints`, and the LoRA and embedding folders too) and
+the new file appears, no restart needed.
 Servers without that endpoint are just listed again, and the editor says to
 restart them. A saved model that has disappeared from the server stays
 selected, marked "not on the server now", so opening and saving a generator
 never changes it behind your back. Pictures from a generator whose model is
 gone fail with the server's own error until you pick another.
 
-Only admins can list a server's models. When you change a generator's
+Only admins can list a server's models. Everyone who can make pictures sees
+the names of its LoRAs and embeddings (in **More options**), but never their
+file paths or training details; names that couldn't be typed into a prompt
+as they are (with `<`, `>`, `:` and the like) are left out, and a list stops
+at 2000. When you change a generator's
 address, retype its password: the saved one is only ever sent to the address
 it was saved for.
 
@@ -3810,7 +3815,15 @@ Or list generators in a file and start with `-image-backends examples/image-back
   random; **Last picture's** fills in the newest picture's), **variation**
   (with a seed: 0.1 = nearly the same picture, 0.6 = quite different),
   **steps**, **guidance**, **sampler**, **scheduler** and **hires fix**;
-  empty fields use the generator's defaults. Click a picture to see it large
+  empty fields use the generator's defaults. When the generator has LoRAs or
+  embeddings, **LoRA** and **Embedding** list them by name (from
+  `/sdapi/v1/loras` and `/sdapi/v1/embeddings`): pick one and it's typed into
+  the description the way the server reads it, `<lora:name:strength>` (adding
+  the same LoRA again changes its strength) or the embedding's name, or with
+  **Add to Leave out**, into what to leave out (for negative embeddings such
+  as `easynegative`). Only listed names can be added; anyone can still type
+  these into the description by hand, since prompts go to the server as
+  typed. Click a picture to see it large
   with everything it was made with (prompt, seed, steps, guidance, sampler,
   variation, model), to download it, or for **Same seed** (a new picture
   with its seed and settings, to keep the look) or **Variation** (a close

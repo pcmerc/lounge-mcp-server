@@ -26,6 +26,10 @@ Open **More options** for finer control. Empty fields use the generator's defaul
 - **Guidance (CFG)**: how strictly it follows your description. Higher sticks closer to your words but can look harsh; lower is looser and more natural.
 - **Sampler** and **Scheduler**: the method used to build the picture. Different ones give slightly different looks; leave them on **Generator default** unless you're experimenting.
 - **Hires fix**: **On: render small, then upscale with detail**: sharper large pictures, slower.
+- **LoRA** and **Embedding** (when the generator has some): add-ons for a style or a subject. Start typing a name and pick one from the list.
+  - For a LoRA, set its **strength** (1 = as trained, lower = subtler) and press **Add**: it's added to your description as `<lora:name:strength>`. Adding the same LoRA again changes its strength.
+  - An embedding is a trained word: **Add** puts it in your description; **Add to Leave out** puts a negative one (such as `easynegative`) in **Leave out**.
+  - You can also type these into the description yourself.
 
 ## Asking a bot
 
@@ -55,4 +59,6 @@ To share your own photos instead, see [[sharing|Sharing photos and documents]].
 - **"No pictures here yet" or no Create a picture option.** Pictures are off on your server, or no generator is set up.
 - **It's taking a long time.** The generator may be busy with others' pictures; it's queued and will come.
 - **The picture ignores part of my description.** Put the most important thing first, add it to **Leave out** if it's something unwanted, or raise **Guidance** a little.
+- **A LoRA does nothing, or spoils the picture.** It has to be made for the generator's model (SD 1.5, SDXL and so on). Try a lower strength, or ask your admin which LoRAs suit the model.
+- **No LoRA or Embedding in More options.** The generator has none, or doesn't list them; your admin can press **↻ Refresh** in the generator's settings after adding new ones.
 - **Hands, text or faces look wrong.** Common for image models. Try another seed, add `extra fingers, text` to **Leave out**, or turn on **Hires fix**.

@@ -836,6 +836,84 @@ test("files to download", async ({ ann }, server) => {
   if (process.env.SHOTS) await ann.screenshot({ path: path.join(OUT, "files-card.png") });
 });
 
+// Create a picture → More options: the generator's LoRAs and embeddings,
+// typed into the description or Leave out the way it reads them (media.js).
+test("pictures: LoRA and embedding picker", async ({ ann }, server) => {
+  const asked = [];
+  const PNG = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==";
+  const fake = await new Promise((ok) => {
+    const srv = http.createServer((req, res) => {
+      let body = "";
+      req.on("data", (c) => (body += c));
+      req.on("end", () => {
+        const answers = {
+          "/sdapi/v1/sd-models": [{ title: "fake.safetensors", model_name: "fake" }],
+          "/sdapi/v1/options": { sd_model_checkpoint: "fake.safetensors" },
+          "/sdapi/v1/samplers": [{ name: "Euler a" }],
+          "/sdapi/v1/loras": [{ name: "add_detail", alias: "detail", path: "/models/Lora/add_detail.safetensors", metadata: {} },
+            { name: "Film Grain v2", alias: "Film Grain v2", path: "/models/Lora/Film Grain v2.safetensors", metadata: {} }],
+          "/sdapi/v1/embeddings": { loaded: { easynegative: { shape: 768 }, goodhands: { shape: 768 } }, skipped: {} },
+        };
+        let out = answers[req.url];
+        if (req.url === "/sdapi/v1/txt2img") {
+          const b = JSON.parse(body);
+          asked.push(b);
+          out = { images: [PNG], info: JSON.stringify({ seed: 5, steps: b.steps, cfg_scale: b.cfg_scale, sampler_name: "Euler a", sd_model_name: "fake" }) };
+        }
+        res.writeHead(out ? 200 : 404, { "Content-Type": "application/json" });
+        res.end(JSON.stringify(out || {}));
+      });
+    });
+    srv.listen(0, "127.0.0.1", () => ok(srv));
+  });
+  const must = async (m, p) => { const r = await ann.api(m, p); check(!r.error, m + ": " + JSON.stringify(r.error)); return r.result; };
+  const name = "lorapics" + RUN;
+  await must("saveImageBackend", { name, url: `http://127.0.0.1:${fake.address().port}` });
+  try {
+    const room = await must("createRoom", { title: "Pictures " + RUN, visibility: "private" });
+    await ann.goto(server.url); await ann.waitForSelector("#app:not([hidden])");
+    await openConv(ann, server, room.id);
+    await send(ann, "/image");
+    await ann.waitForSelector("#dialog #pic-prompt");
+    await ann.fill("#pic-prompt", "a lighthouse at dusk");
+    await ann.click("#dialog details.more summary");
+    await ann.waitForSelector("#pic-lora:visible");
+    const listed = await ann.evaluate(() => ["#pic-loras", "#pic-embeddings"].map((l) => [...document.querySelectorAll(l + " option")].map((o) => o.value).join("|")));
+    check(listed[0] === "add_detail|Film Grain v2" && listed[1] === "easynegative|goodhands", "the lists: " + JSON.stringify(listed));
+    const loraAdd = '#dialog .field:has(#pic-lora) button:has-text("Add")';
+    // Only names the generator has.
+    await ann.fill("#pic-lora", "made_up");
+    await ann.click(loraAdd);
+    check((await ann.textContent("#dialog-error")).includes("Pick a LoRA from the list"), "a made-up LoRA was added");
+    await ann.fill("#pic-lora", "Film Grain v2");
+    await ann.fill('#dialog input[aria-label="LoRA strength"]', "0.6");
+    await ann.click(loraAdd);
+    check(await ann.inputValue("#pic-prompt") === "a lighthouse at dusk, <lora:Film Grain v2:0.6>", "added: " + await ann.inputValue("#pic-prompt"));
+    check(await ann.inputValue("#pic-lora") === "" && !(await ann.textContent("#dialog-error")), "the picker wasn't cleared");
+    // The same one again changes its strength instead of adding it twice.
+    await ann.fill("#pic-lora", "Film Grain v2");
+    await ann.fill('#dialog input[aria-label="LoRA strength"]', "0.8");
+    await ann.click(loraAdd);
+    check(await ann.inputValue("#pic-prompt") === "a lighthouse at dusk, <lora:Film Grain v2:0.8>", "changed: " + await ann.inputValue("#pic-prompt"));
+    // A negative embedding goes in Leave out, once.
+    for (let i = 0; i < 2; i++) {
+      await ann.fill("#pic-embedding", "easynegative");
+      await ann.click('#dialog .field:has(#pic-embedding) button:has-text("Add to Leave out")');
+    }
+    check(await ann.inputValue("#pic-negative") === "easynegative", "leave out: " + await ann.inputValue("#pic-negative"));
+    if (process.env.SHOTS) await ann.locator("#dialog").screenshot({ path: path.join(OUT, "lora-picker.png") });
+    await ann.click('#dialog button:has-text("Create picture")');
+    await ann.waitForFunction(() => !document.querySelector("#dialog[open] #pic-prompt"));
+    for (let i = 0; i < 100 && !asked.length; i++) await ann.waitForTimeout(100);
+    check(asked.length === 1 && asked[0].prompt === "a lighthouse at dusk, <lora:Film Grain v2:0.8>" && asked[0].negative_prompt === "easynegative",
+      "sent to the generator: " + JSON.stringify(asked.map((b) => [b.prompt, b.negative_prompt])));
+    await ann.waitForSelector("li.msg img");
+  } finally {
+    await must("deleteImageBackend", { name });
+    fake.close();
+  }
+});
+
 // "Describe photos with another model": its backend can be any backend, and
 // the model list follows it (media.js visionFields).
 test("vision model on another backend", async ({ ann }, server) => {

@@ -721,3 +721,14 @@ s	Files people share in conversations that aren't pictures or documents, for oth
 s	Compressed files	Archivos comprimidos	Fichiers compressés	Komprimierte Dateien	Arquivos compactados
 s	Programs and installers	Programas e instaladores	Programmes et installateurs	Programme und Installationsprogramme	Programas e instaladores
 s	Any other file	Cualquier otro archivo	Tout autre fichier	Jede andere Datei	Qualquer outro arquivo
+s	Add to Leave out	Añadir a Omitir	Ajouter à Exclure	Zu Auslassen hinzufügen	Adicionar a Deixar de fora
+s	Start typing a name	Empieza a escribir un nombre	Commencez à taper un nom	Fang an, einen Namen zu tippen	Comece a digitar um nome
+s	Embedding	Embedding	Embedding	Embedding	Embedding
+s	LoRA strength	Intensidad del LoRA	Intensité du LoRA	LoRA-Stärke	Intensidade do LoRA
+s	a style or subject add-on, added to your description	un complemento de estilo o tema, que se añade a tu descripción	un module de style ou de sujet, ajouté à votre description	ein Zusatz für Stil oder Motiv, wird deiner Beschreibung hinzugefügt	um complemento de estilo ou tema, adicionado à sua descrição
+s	a trained word; put negative ones in Leave out	una palabra entrenada; pon las negativas en Omitir	un mot entraîné ; mettez les négatifs dans Exclure	ein trainiertes Wort; negative gehören in Auslassen	uma palavra treinada; coloque as negativas em Deixar de fora
+s	Strength: 1 = as trained, lower = subtler	Intensidad: 1 = como se entrenó, menos = más sutil	Intensité : 1 = comme entraîné, moins = plus subtil	Stärke: 1 = wie trainiert, weniger = dezenter	Intensidade: 1 = como foi treinado, menos = mais sutil
+s	Pick a LoRA from the list.	Elige un LoRA de la lista.	Choisissez un LoRA dans la liste.	Wähle ein LoRA aus der Liste.	Escolha um LoRA da lista.
+s	Pick an embedding from the list.	Elige un embedding de la lista.	Choisissez un embedding dans la liste.	Wähle ein Embedding aus der Liste.	Escolha um embedding da lista.
+s	LoRA strength must be between -4 and 4.	La intensidad del LoRA debe estar entre -4 y 4.	L'intensité du LoRA doit être comprise entre -4 et 4.	Die LoRA-Stärke muss zwischen -4 und 4 liegen.	A intensidade do LoRA deve estar entre -4 e 4.
+s	There's no room for that: the limit is 1000 characters.	No cabe: el límite es de 1000 caracteres.	Pas assez de place : la limite est de 1000 caractères.	Dafür ist kein Platz: Die Grenze liegt bei 1000 Zeichen.	Não cabe: o limite é de 1000 caracteres.

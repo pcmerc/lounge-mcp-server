@@ -24,6 +24,12 @@ title: Image generators
 
 Empty means the server's own setting. People and bots can change seed, steps, guidance, sampler, scheduler, variation and hires fix per picture.
 
+## LoRAs and embeddings
+
+- People see the generator's **LoRAs** and **embeddings** by name in **More options**, and can add them to a picture's description or **Leave out**.
+- To use one for every picture, put it in **Words added to every prompt**, for example `<lora:add_detail:0.6>`.
+- Copied new files onto the server? **↻ Refresh** rescans for LoRAs and embeddings as well as models.
+
 ## Using them
 
 - Bots pick a generator in their **Pictures & video** settings.
@@ -35,6 +41,7 @@ Empty means the server's own setting. People and bots can change seed, steps, gu
 
 - Generators usually have **no login** by default. Keep them on a private network, or start them with `--api-auth` and enter the login here.
 - Prompts go to the generator; keep it on your network if prompts may be sensitive.
+- Everyone who can make pictures sees the **names** of the generator's LoRAs and embeddings (never their file paths). Rename or remove any you don't want listed.
 - Use **Always leave out** and your generator's own safety settings to keep pictures appropriate for your organization.
 - Generated pictures are stored in the media folder and deleted with their messages.
 

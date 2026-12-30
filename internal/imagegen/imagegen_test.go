@@ -2,6 +2,8 @@ package imagegen
 
 import (
 	"context"
+	"encoding/json"
+	"fmt"
 	"strings"
 	"testing"
 
@@ -110,6 +112,54 @@ func TestInventoryRescan(t *testing.T) {
 	inv, err = New(cfg).Inventory(context.Background(), true)
 	if err != nil || !inv.Rescanned || len(inv.Checkpoints) != 3 || inv.Checkpoints[1] != "juggernautXL_v9.safetensors" {
 		t.Fatalf("after rescan (sorted, new file listed): %+v %v", inv, err)
+	}
+}
+
+func TestInventoryLorasAndEmbeddings(t *testing.T) {
+	srv := FakeA1111(t, "", "")
+	srv.NewLora = "watercolor"
+	cfg := Config{Name: "s", URL: srv.URL}
+	if err := cfg.Validate(); err != nil {
+		t.Fatalf("cfg.Validate: %v", err)
+	}
+	inv, err := New(cfg).Inventory(context.Background(), false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	// Names only, each once, sorted; one that can't be typed in a prompt
+	// (bad:name, or an embedding in brackets) is left out, and so are
+	// embeddings that don't fit the loaded model.
+	if got := strings.Join(inv.Loras, ","); got != "add_detail,Film Grain v2" {
+		t.Errorf("loras: %q", got)
+	}
+	if got := strings.Join(inv.Embeddings, ","); got != "easynegative,goodhands" {
+		t.Errorf("embeddings: %q", got)
+	}
+	if inv, _ = New(cfg).Inventory(context.Background(), true); strings.Join(inv.Loras, ",") != "add_detail,Film Grain v2,watercolor" {
+		t.Errorf("after a rescan: %q", inv.Loras)
+	}
+	// File paths and training metadata never come along.
+	b, _ := json.Marshal(inv)
+	if strings.Contains(string(b), "/models/") || strings.Contains(string(b), "ss_tag") {
+		t.Errorf("leaked: %s", b)
+	}
+}
+
+func TestPromptNames(t *testing.T) {
+	long := strings.Repeat("x", 201)
+	got := promptNames([]string{"b", "A", "b", "", long, "a<b", "a>b", "a|b", "a{b", "a\\b", "line\nbreak", " padded", "bad\xff", "x (v2)"}, false)
+	if strings.Join(got, ",") != "A,b,x (v2)" {
+		t.Errorf("loras: %q", got)
+	}
+	if got := promptNames([]string{"x (v2)", "[y]", "ok"}, true); strings.Join(got, ",") != "ok" {
+		t.Errorf("embeddings: %q", got)
+	}
+	many := make([]string, maxNames+5)
+	for i := range many {
+		many[i] = fmt.Sprintf("n%05d", i)
+	}
+	if got := promptNames(many, false); len(got) != maxNames {
+		t.Errorf("capped at %d: %d", maxNames, len(got))
 	}
 }
 
