@@ -7,6 +7,7 @@ import (
 	"testing"
 	"time"
 
+	"mcpserver/internal/imagegen/sdfake"
 	"mcpserver/internal/llm"
 	"mcpserver/internal/videogen"
 	"mcpserver/internal/videogen/comfyfake"
@@ -14,12 +15,19 @@ import (
 
 func videoService(t *testing.T, model llm.Model, preset string) (*Service, context.Context, *comfyfake.Server) {
 	t.Helper()
-	svc, ctx, _ := imageService(t, model)
+	svc, ctx, cf, _ := videoServiceSD(t, model, preset)
+	return svc, ctx, cf
+}
+
+// videoServiceSD also returns the picture generator ("studio"), for stills.
+func videoServiceSD(t *testing.T, model llm.Model, preset string) (*Service, context.Context, *comfyfake.Server, *sdfake.Server) {
+	t.Helper()
+	svc, ctx, sd := imageService(t, model)
 	cf := comfyfake.New(t)
 	if _, err := svc.SaveVideoBackend(ctx, videogen.Config{Name: "gpu", URL: cf.URL, Preset: preset, APIKey: ""}); err != nil {
 		t.Fatal(err)
 	}
-	return svc, ctx, cf
+	return svc, ctx, cf, sd
 }
 
 func TestAskedForVideo(t *testing.T) {
@@ -158,9 +166,9 @@ func TestBotVideos(t *testing.T) {
 		}
 		return llm.ChatResponse{Content: "Sure, give me a minute."}
 	}}
-	svc, ctx, cf := videoService(t, model, videogen.PresetWan22)
+	svc, ctx, cf, sd := videoServiceSD(t, model, videogen.PresetWan22)
 	if _, err := svc.SaveBot(ctx, Bot{Name: "danae", Backend: "fake", VideoBackend: "gpu", VideoMode: VideoInline,
-		VideoStyle: "cinematic", Appearance: "red hair", ImageBackend: "studio", VideoStill: true}); err != nil {
+		VideoStyle: "cinematic", Appearance: "red hair", ImageBackend: "studio", VideoStill: true, ImageNegative: "text"}); err != nil {
 		t.Fatal(err)
 	}
 	if _, err := svc.SaveBot(ctx, Bot{Name: "x", Backend: "fake", VideoBackend: "missing"}); err == nil {
@@ -195,6 +203,10 @@ func TestBotVideos(t *testing.T) {
 	}
 	if !strings.HasSuffix(positive, ", cinematic") {
 		t.Errorf("video style not applied: %q", positive)
+	}
+	// The still painted first leaves out what the bot's pictures do.
+	if r := sd.Requests(); len(r) == 0 || r[0]["negative_prompt"] != "text, blurry" {
+		t.Errorf("the still's negative prompt: %v", r)
 	}
 
 	// The bot's own marker: stripped from the reply, clip follows.

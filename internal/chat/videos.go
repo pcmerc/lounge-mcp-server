@@ -585,7 +585,7 @@ func (s *Service) botVideo(ctx context.Context, conv *Conversation, b Bot, cm ll
 			}
 			ctx, cancel := context.WithTimeout(ctx, time.Duration(ic.TimeoutSec)*time.Second)
 			defer cancel()
-			return s.render(ctx, conv.ID, ic, imagegen.Request{Prompt: b.styled(prompt), Shape: shape})
+			return s.render(ctx, conv.ID, ic, imagegen.Request{Prompt: b.styled(prompt), NegativePrompt: b.leftOut(""), Shape: shape})
 		}
 	} else if !cfg.CanImagine() {
 		s.notice(conv.ID, b.Label()+" wanted to share a video, but "+cfg.Name+" only animates pictures (turn on \"Paint a still first\" for the bot)", "video_error")

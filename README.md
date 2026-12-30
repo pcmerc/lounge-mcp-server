@@ -3843,14 +3843,19 @@ Or list generators in a file and start with `-image-backends examples/image-back
     that supports tool calling.
 
   A **picture style** (e.g. `soft watercolor`) is added to every picture the
-  bot makes, so its pictures look consistent. Under it, **LoRA** and
-  **Embedding** list the bot's generator's LoRAs and embeddings, as in
-  **More options**: pick one and it's added to the style
-  (`<lora:name:strength>`, or the embedding's name), so every picture the bot
-  makes uses it. The model never sees the style, so it can't drop the tag.
-  Bots have no leave-out field, so negative embeddings belong in the
-  generator's **Always leave out**. The lists are fetched only once the
-  style is on screen, not every time the bot editor opens.
+  bot makes, so its pictures look consistent, and **Leave out**
+  (`"image_negative"`, e.g. `text, watermark`) is kept out of every one: it
+  joins the negative prompt the model asked for, if any, and the generator's
+  **Always leave out**. Both apply however the picture was asked for
+  (automatic, `[image: …]`, the `generate_image` tool) and to the still a
+  bot paints before a video. Each is at most 500 characters. Under them,
+  **LoRA** and **Embedding** list the bot's generator's LoRAs and embeddings,
+  as in **More options**: pick one and it's added to the style
+  (`<lora:name:strength>`, or the embedding's name), or with **Add to Leave
+  out**, to Leave out (for negative embeddings such as `easynegative`). The
+  model never sees either field, so it can't drop or change them. The lists
+  are fetched only once the style is on screen, not every time the bot
+  editor opens.
 
   **Seeds.** Every picture keeps the settings it was made with, and bots see
   pictures in the conversation as `(picture: description, seed 1234)`, so
@@ -3903,7 +3908,8 @@ portrait shape; "landscape", "scenery" or "panorama" pick landscape.
   "name": "danae", "backend": "ollama", "model": "mlewd",
   "image_backend": "studio", "image_auto": "moments", "image_every": 5,
   "appearance": "long dark hair, green eyes, white linen sundress",
-  "image_style": "photo, soft natural light"
+  "image_style": "photo, soft natural light",
+  "image_negative": "text, watermark"
 }
 ```
 

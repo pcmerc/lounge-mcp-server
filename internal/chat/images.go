@@ -362,6 +362,18 @@ func (b *Bot) styled(prompt string) string {
 	return prompt
 }
 
+// leftOut adds the bot's Leave out to a picture's own negative prompt (the
+// generator's Always leave out is added after both).
+func (b *Bot) leftOut(negative string) string {
+	var parts []string
+	for _, p := range []string{negative, b.ImageNegative} {
+		if p = strings.TrimSpace(p); p != "" {
+			parts = append(parts, p)
+		}
+	}
+	return strings.Join(parts, ", ")
+}
+
 // botImages handles [image: ...] markers in an inline-mode bot's reply: it
 // strips them from the text and generates the pictures.
 func (s *Service) botImages(ctx context.Context, conv *Conversation, b Bot, text string) (string, []ImageRef) {
@@ -423,6 +435,7 @@ func (s *Service) stripPictureMarkers(text string) string {
 }
 
 func (s *Service) botRender(ctx context.Context, convID string, b Bot, cfg imagegen.Config, req imagegen.Request) (ImageRef, error) {
+	req.NegativePrompt = b.leftOut(req.NegativePrompt) // every bot picture, however it was asked for
 	key := "bot:" + b.Name + ":" + convID
 	if !s.busy.claim(key) {
 		return ImageRef{}, errors.New("already creating a picture here")

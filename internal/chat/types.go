@@ -245,10 +245,12 @@ type Bot struct {
 	RecallScope   string `json:"recall_scope,omitempty"`
 	MaxToolRounds int    `json:"max_tool_rounds,omitempty"` // default 5
 	// Pictures: which generator the bot uses, how it asks for pictures
-	// ("tool" or "inline", see images.go), and a style added to its prompts.
-	ImageBackend string `json:"image_backend,omitempty"`
-	ImageMode    string `json:"image_mode,omitempty"`
-	ImageStyle   string `json:"image_style,omitempty"`
+	// ("tool" or "inline", see images.go), a style added to its prompts,
+	// and what to leave out of every picture (its negative prompt).
+	ImageBackend  string `json:"image_backend,omitempty"`
+	ImageMode     string `json:"image_mode,omitempty"`
+	ImageStyle    string `json:"image_style,omitempty"`
+	ImageNegative string `json:"image_negative,omitempty"`
 	// Automatic pictures, decided by the server: "requests" (when someone
 	// asks to see something) or "moments" (also at good moments, at most
 	// every ImageEvery replies). Appearance keeps the bot looking the same.
@@ -393,6 +395,9 @@ func (b *Bot) validateShape() error {
 	}
 	if len(b.ImageStyle) > 500 {
 		return inputErr("bot %s: image style must be at most 500 characters", b.Name)
+	}
+	if len(b.ImageNegative) > 500 {
+		return inputErr("bot %s: what to leave out of pictures must be at most 500 characters", b.Name)
 	}
 	switch b.ImageAuto {
 	case "", AutoOff, AutoRequests, AutoMoments:
