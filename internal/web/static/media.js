@@ -62,6 +62,68 @@ export function lastPictureSeed() {
   return 0;
 }
 
+// networkPicker: a generator's LoRAs and embeddings, to type into a prompt
+// field the way the generator reads them: <lora:name:strength> (the same
+// LoRA again changes its strength) or the embedding's name; with leaveOut,
+// a negative embedding can go there instead. Only names the generator
+// listed can be added, and the rows show only when it lists some.
+// fill sets the lists; load asks the server for a generator's.
+export function networkPicker({ id, target, leaveOut, loraHint, embHint }) {
+  let loraNames = [], embNames = [], asked = 0;
+  const loraList = h("datalist", { id: `${id}-loras` }), embList = h("datalist", { id: `${id}-embeddings` });
+  const lora = h("input", { id: `${id}-lora`, list: `${id}-loras`, autocomplete: "off", maxlength: "200", placeholder: "Start typing a name" });
+  const loraWeight = h("input", { type: "number", class: "lora-weight", min: "-4", max: "4", step: "0.05", value: "1", "aria-label": "LoRA strength", title: "Strength: 1 = as trained, lower = subtler" });
+  const emb = h("input", { id: `${id}-embedding`, list: `${id}-embeddings`, autocomplete: "off", maxlength: "200", placeholder: "Start typing a name" });
+  // putIn adds a comma-separated item to a field, or swaps it for the one
+  // that matches `same` (the same LoRA at another strength).
+  const putIn = (field, item, same) => {
+    const v = field.value, limit = Number(field.getAttribute("maxlength")) || 1000;
+    const next = same && same.test(v) ? v.replace(same, item) : v.trim() ? v.replace(/[\s,]*$/, "") + ", " + item : item;
+    if (next.length > limit) { dialogError(`There's no room for that: the limit is ${limit} characters.`); return false; }
+    field.value = next;
+    dialogError("");
+    return true;
+  };
+  const reEscape = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const addLora = () => {
+    const name = lora.value.trim(), w = Number(loraWeight.value);
+    if (!loraNames.includes(name)) return dialogError("Pick a LoRA from the list.");
+    if (loraWeight.value === "" || !Number.isFinite(w) || w < -4 || w > 4) return dialogError("LoRA strength must be between -4 and 4.");
+    if (putIn(target, `<lora:${name}:${Math.round(w * 100) / 100}>`, new RegExp(`<lora:${reEscape(name)}(?::[^>]*)?>`))) { lora.value = ""; lora.focus(); }
+  };
+  const addEmbedding = (field) => {
+    const name = emb.value.trim();
+    if (!embNames.includes(name)) return dialogError("Pick an embedding from the list.");
+    if (field.value.split(",").map((x) => x.trim()).includes(name) || putIn(field, name)) { emb.value = ""; emb.focus(); }
+  };
+  const loraRow = h("div", { class: "field", hidden: true },
+    h("label", { class: "field-title", for: `${id}-lora` }, h("span", {}, "LoRA ", h("span", { class: "sub" }, loraHint))),
+    h("div", { class: "row seed-row" }, lora, loraWeight,
+      h("button", { type: "button", class: "btn btn-quiet btn-sm", onclick: addLora }, "Add")), loraList);
+  const embRow = h("div", { class: "field", hidden: true },
+    h("label", { class: "field-title", for: `${id}-embedding` }, h("span", {}, "Embedding ", h("span", { class: "sub" }, embHint))),
+    h("div", { class: "row seed-row" }, emb,
+      h("button", { type: "button", class: "btn btn-quiet btn-sm", onclick: () => addEmbedding(target) }, "Add"),
+      leaveOut ? h("button", { type: "button", class: "btn btn-quiet btn-sm", onclick: () => addEmbedding(leaveOut) }, "Add to Leave out") : null), embList);
+  const fill = (loras, embs) => {
+    loraNames = loras; embNames = embs;
+    loraList.replaceChildren(...loras.map((n) => h("option", { value: n })));
+    embList.replaceChildren(...embs.map((n) => h("option", { value: n })));
+    loraRow.hidden = !loras.length; embRow.hidden = !embs.length;
+  };
+  const reset = () => { asked++; fill([], []); };
+  const load = async (backend) => {
+    reset();
+    const mine = asked;
+    if (!backend) return;
+    try {
+      const r = await rpc("imageOptions", { backend });
+      if (mine === asked) fill(r.loras || [], r.embeddings || []);
+    } catch { /* none to offer */ }
+  };
+  return { rows: [loraRow, embRow], fill, load, reset };
+}
+
 export function createPicture(prefill = {}) {
   if (!state.current) return;
   const o = prefill.settings || {};
@@ -84,54 +146,11 @@ export function createPicture(prefill = {}) {
   const scheduler = h("select", { "aria-label": "Scheduler" });
   const hires = h("select", {}, [["", "Generator default"], ["on", "On: render small, then upscale with detail"], ["off", "Off"]].map(([v, l]) =>
     h("option", { value: v, selected: v === (o.hires_fix === true ? "on" : o.hires_fix === false ? "off" : "") }, l)));
-  // LoRAs and embeddings the generator has: pick one and it's typed into
-  // the description (or Leave out) the way the generator reads it,
-  // <lora:name:strength> or the embedding's name. Only names it listed.
-  let loraNames = [], embNames = [];
-  const loraList = h("datalist", { id: "pic-loras" }), embList = h("datalist", { id: "pic-embeddings" });
-  const lora = h("input", { id: "pic-lora", list: "pic-loras", autocomplete: "off", maxlength: "200", placeholder: "Start typing a name" });
-  const loraWeight = h("input", { type: "number", class: "lora-weight", min: "-4", max: "4", step: "0.05", value: "1", "aria-label": "LoRA strength", title: "Strength: 1 = as trained, lower = subtler" });
-  const emb = h("input", { id: "pic-embedding", list: "pic-embeddings", autocomplete: "off", maxlength: "200", placeholder: "Start typing a name" });
-  const loraRow = h("div", { class: "field", hidden: true },
-    h("label", { class: "field-title", for: "pic-lora" }, h("span", {}, "LoRA ", h("span", { class: "sub" }, "a style or subject add-on, added to your description"))),
-    h("div", { class: "row seed-row" }, lora, loraWeight,
-      h("button", { type: "button", class: "btn btn-quiet btn-sm", onclick: () => addLora() }, "Add")), loraList);
-  const embRow = h("div", { class: "field", hidden: true },
-    h("label", { class: "field-title", for: "pic-embedding" }, h("span", {}, "Embedding ", h("span", { class: "sub" }, "a trained word; put negative ones in Leave out"))),
-    h("div", { class: "row seed-row" }, emb,
-      h("button", { type: "button", class: "btn btn-quiet btn-sm", onclick: () => addEmbedding(prompt) }, "Add"),
-      h("button", { type: "button", class: "btn btn-quiet btn-sm", onclick: () => addEmbedding(negative) }, "Add to Leave out")), embList);
-  // putIn adds a comma-separated item to a field, or swaps it for the one
-  // that matches `same` (the same LoRA at another strength).
-  const putIn = (field, item, same) => {
-    const v = field.value;
-    const next = same && same.test(v) ? v.replace(same, item) : v.trim() ? v.replace(/[\s,]*$/, "") + ", " + item : item;
-    if (next.length > 1000) { dialogError("There's no room for that: the limit is 1000 characters."); return false; }
-    field.value = next;
-    dialogError("");
-    return true;
-  };
-  const reEscape = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const addLora = () => {
-    const name = lora.value.trim(), w = Number(loraWeight.value);
-    if (!loraNames.includes(name)) return dialogError("Pick a LoRA from the list.");
-    if (loraWeight.value === "" || !Number.isFinite(w) || w < -4 || w > 4) return dialogError("LoRA strength must be between -4 and 4.");
-    if (putIn(prompt, `<lora:${name}:${Math.round(w * 100) / 100}>`, new RegExp(`<lora:${reEscape(name)}(?::[^>]*)?>`))) { lora.value = ""; lora.focus(); }
-  };
-  const addEmbedding = (field) => {
-    const name = emb.value.trim();
-    if (!embNames.includes(name)) return dialogError("Pick an embedding from the list.");
-    if (field.value.split(",").map((x) => x.trim()).includes(name) || putIn(field, name)) { emb.value = ""; emb.focus(); }
-  };
-  const fillNetworks = (loras, embs) => {
-    loraNames = loras; embNames = embs;
-    loraList.replaceChildren(...loras.map((n) => h("option", { value: n })));
-    embList.replaceChildren(...embs.map((n) => h("option", { value: n })));
-    loraRow.hidden = !loras.length; embRow.hidden = !embs.length;
-  };
+  const nets = networkPicker({ id: "pic", target: prompt, leaveOut: negative,
+    loraHint: "a style or subject add-on, added to your description", embHint: "a trained word; put negative ones in Leave out" });
   const fillChoices = async () => {
     const g = genInfo();
-    fillNetworks([], []);
+    nets.reset();
     steps.placeholder = String(g.steps || 25);
     cfg.placeholder = String(g.cfg_scale || 7);
     const set = (sel, list, cur, def) => {
@@ -147,7 +166,7 @@ export function createPicture(prefill = {}) {
       set(sampler, r.samplers || [], sampler.value || o.sampler, g.sampler);
       set(scheduler, r.schedulers || [], scheduler.value || o.scheduler, g.scheduler);
       scheduler.closest("label").hidden = !(r.schedulers || []).length && !o.scheduler;
-      if (genInfo() === g) fillNetworks(r.loras || [], r.embeddings || []);
+      if (genInfo() === g) nets.fill(r.loras || [], r.embeddings || []);
     } catch { /* keep the defaults */ }
   };
   const syncVary = () => {
@@ -171,7 +190,7 @@ export function createPicture(prefill = {}) {
         h("div", { class: "stack", style: "margin-top:12px" },
           h("label", {}, h("span", {}, "Leave out ", h("span", { class: "sub" }, "things you don't want in the picture")), negative),
           gen ? h("label", {}, "Generator", gen) : null,
-          loraRow, embRow,
+          ...nets.rows,
           h("div", { class: "field" }, h("label", { class: "field-title", for: "pic-seed" }, h("span", {}, "Seed ", h("span", { class: "sub" }, "same seed + settings = same picture; reuse one to keep a look"))),
             h("div", { class: "row seed-row" }, seed, useLast, random)),
           varyRow,
@@ -333,6 +352,18 @@ export function pictureFields(b) {
     h("span", {}, label, " ", h("span", { class: "subtle" }, sub)));
   const appearance = h("textarea", { rows: "2", maxlength: "1000", placeholder: "Long dark hair, green eyes, freckles, usually in a linen sundress" }, b.appearance || "");
   const style = h("input", { value: b.image_style || "", maxlength: "500", placeholder: "soft watercolor, pastel colours" });
+  // The generator's LoRAs and embeddings, for the style; asked for once
+  // the style is on screen (not every time the bot editor opens).
+  const nets = networkPicker({ id: "bot-pic", target: style,
+    loraHint: "a style or subject add-on, added to the picture style", embHint: "a trained word, added to the picture style; not for negative ones" });
+  let styleShown = false;
+  const loadNets = () => (styleShown ? nets.load(gen.value) : nets.reset());
+  new IntersectionObserver((seen, watcher) => {
+    if (!seen.some((e) => e.isIntersecting)) return;
+    watcher.disconnect();
+    styleShown = true;
+    loadNets();
+  }).observe(style);
   const most = h("input", { type: "number", min: "1", max: "8", value: b.image_max || 4 });
   const mostRow = h("label", { class: "most-row" }, h("span", {}, "Most pictures per reply ", h("span", { class: "sub" }, "when asked for several; each takes the generator's usual time")), most);
 
@@ -341,6 +372,7 @@ export function pictureFields(b) {
     h("p", { class: "subtle", id: "auto-help" }),
     h("label", {}, h("span", {}, "Appearance ", h("span", { class: "sub" }, "keeps the bot looking the same in its pictures")), appearance),
     h("label", {}, h("span", {}, "Picture style ", h("span", { class: "sub" }, "added to every picture it makes")), style),
+    ...nets.rows,
     h("div", { class: "fieldset" }, h("span", { class: "field-label" }, "The model can also add pictures itself"),
       mode("off", "No", ""),
       mode("inline", "In its replies", "writes [image: …] where a picture should go"),
@@ -358,6 +390,7 @@ export function pictureFields(b) {
     }[auto.value];
   };
   gen.addEventListener("change", sync);
+  gen.addEventListener("change", loadNets);
   auto.addEventListener("change", sync);
   details.addEventListener("change", (e) => { if (e.target.name === "image_mode") sync(); });
   sync();
