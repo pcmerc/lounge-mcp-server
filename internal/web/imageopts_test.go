@@ -1,6 +1,9 @@
 package web
 
 import (
+	"encoding/json"
+	"fmt"
+	"strings"
 	"testing"
 	"time"
 
@@ -22,8 +25,16 @@ func TestImageDefaultsAndOptions(t *testing.T) {
 	if pub["scheduler"] != "Karras" || pub["url"] != nil || pub["vae"] != nil {
 		t.Fatalf("people's view: %v", pub)
 	}
-	if opts := bo.must("imageOptions", map[string]any{"backend": "studio"}); len(opts["schedulers"].([]any)) != 2 || len(opts["samplers"].([]any)) != 2 {
+	opts := bo.must("imageOptions", map[string]any{"backend": "studio"})
+	if len(opts["schedulers"].([]any)) != 2 || len(opts["samplers"].([]any)) != 2 {
 		t.Fatalf("options: %v", opts)
+	}
+	// LoRAs and embeddings by name, for the picker; never their file paths.
+	if fmt.Sprint(opts["loras"]) != "[add_detail Film Grain v2]" || fmt.Sprint(opts["embeddings"]) != "[easynegative goodhands]" {
+		t.Fatalf("loras and embeddings: %v", opts)
+	}
+	if b, _ := json.Marshal(opts); strings.Contains(string(b), "/models/") {
+		t.Fatalf("file paths shown: %s", b)
 	}
 	probe := ann.must("probeImageBackend", map[string]any{"name": "studio", "url": sd.URL})
 	if probe["upscalers"] == nil || probe["vaes"] == nil || probe["schedulers"] == nil {

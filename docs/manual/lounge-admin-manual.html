@@ -1235,6 +1235,14 @@ Set the <strong>defaults</strong> (below), and save (asks for your password).
 <strong>More defaults</strong>: scheduler, clip skip, VAE, hires fix, face restoration, tiling, and an SDXL refiner.
 </li></ul>
 <p>Empty means the server's own setting. People and bots can change seed, steps, guidance, sampler, scheduler, variation and hires fix per picture.</p>
+<h3>LoRAs and embeddings</h3>
+<ul><li>
+People see the generator's <strong>LoRAs</strong> and <strong>embeddings</strong> by name in <strong>More options</strong>, and can add them to a picture's description or <strong>Leave out</strong>.
+</li><li>
+To use one for every picture, put it in <strong>Words added to every prompt</strong>, for example <code>&lt;lora:add_detail:0.6&gt;</code>.
+</li><li>
+Copied new files onto the server? <strong>↻ Refresh</strong> rescans for LoRAs and embeddings as well as models.
+</li></ul>
 <h3>Using them</h3>
 <ul><li>
 Bots pick a generator in their <strong>Pictures &amp; video</strong> settings.
@@ -1250,6 +1258,8 @@ Retype a generator's password when you change its address (a saved password is n
 Generators usually have <strong>no login</strong> by default. Keep them on a private network, or start them with <code>--api-auth</code> and enter the login here.
 </li><li>
 Prompts go to the generator; keep it on your network if prompts may be sensitive.
+</li><li>
+Everyone who can make pictures sees the <strong>names</strong> of the generator's LoRAs and embeddings (never their file paths). Rename or remove any you don't want listed.
 </li><li>
 Use <strong>Always leave out</strong> and your generator's own safety settings to keep pictures appropriate for your organization.
 </li><li>

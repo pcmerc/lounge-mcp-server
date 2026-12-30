@@ -27,6 +27,9 @@ type Server struct {
 	// NewModel appears in the model list after a refresh-checkpoints call.
 	NewModel  string
 	refreshed bool
+	// NewLora appears in the LoRA list after a refresh-loras call.
+	NewLora        string
+	lorasRefreshed bool
 }
 
 func New(t *testing.T) *Server {
@@ -121,6 +124,32 @@ func (s *Server) handle(w http.ResponseWriter, r *http.Request) {
 		_, _ = w.Write([]byte(`[{"name":"Latent"}]`))
 	case "/sdapi/v1/upscalers":
 		_, _ = w.Write([]byte(`[{"name":"None"},{"name":"R-ESRGAN 4x+"}]`))
+	case "/sdapi/v1/loras":
+		// As A1111 sends them: name, alias, file path and training metadata.
+		list := []map[string]any{
+			{"name": "add_detail", "alias": "detail-tweaker", "path": "/models/Lora/add_detail.safetensors", "metadata": map[string]any{"ss_tag_frequency": map[string]any{"x": 1}}},
+			{"name": "Film Grain v2", "alias": "Film Grain v2", "path": "/models/Lora/styles/Film Grain v2.safetensors", "metadata": map[string]any{}},
+			{"name": "bad:name", "alias": "bad", "path": "/models/Lora/bad.safetensors", "metadata": map[string]any{}},
+			{"name": "add_detail", "alias": "dup", "path": "/models/Lora/sub/add_detail.safetensors", "metadata": map[string]any{}},
+		}
+		s.mu.Lock()
+		if s.lorasRefreshed && s.NewLora != "" {
+			list = append(list, map[string]any{"name": s.NewLora, "alias": s.NewLora, "path": "/models/Lora/" + s.NewLora + ".safetensors"})
+		}
+		s.mu.Unlock()
+		_ = json.NewEncoder(w).Encode(list)
+	case "/sdapi/v1/refresh-loras":
+		if r.Method != http.MethodPost {
+			w.WriteHeader(http.StatusMethodNotAllowed)
+			return
+		}
+		s.mu.Lock()
+		s.lorasRefreshed = true
+		s.mu.Unlock()
+		_, _ = w.Write([]byte("null"))
+	case "/sdapi/v1/embeddings":
+		_, _ = w.Write([]byte(`{"loaded":{"easynegative":{"step":null,"shape":768,"vectors":8},"goodhands":{"step":null,"shape":768,"vectors":2},"(weighted)":{"shape":768}},` +
+			`"skipped":{"sdxl_only":{"shape":1280}}}`))
 	case "/sdapi/v1/sd-vae":
 		_, _ = w.Write([]byte(`[{"model_name":"sdxl_vae.safetensors"}]`))
 	default:

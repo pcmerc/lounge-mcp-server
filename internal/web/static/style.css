@@ -1094,6 +1094,7 @@ dialog.confirm-pw::backdrop { background: rgba(10, 20, 18, .45); }
   .help .help-page { grid-column: 1; grid-row: auto; }
 }
 .seed-row { display: flex; gap: 6px; align-items: center; } .seed-row input { flex: 1; min-width: 0; }
+.seed-row input.lora-weight { flex: 0 0 5.5em; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* ---------------------------------------------------------------- artifact panel */

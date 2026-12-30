@@ -65,8 +65,8 @@ export function lastPictureSeed() {
 export function createPicture(prefill = {}) {
   if (!state.current) return;
   const o = prefill.settings || {};
-  const prompt = h("textarea", { rows: "3", maxlength: "1000", placeholder: "A lighthouse on a cliff at night, stormy sea, warm light in the window" }, prefill.prompt || "");
-  const negative = h("input", { maxlength: "1000", value: prefill.negative || "", placeholder: "text, watermark, extra fingers" });
+  const prompt = h("textarea", { id: "pic-prompt", rows: "3", maxlength: "1000", placeholder: "A lighthouse on a cliff at night, stormy sea, warm light in the window" }, prefill.prompt || "");
+  const negative = h("input", { id: "pic-negative", maxlength: "1000", value: prefill.negative || "", placeholder: "text, watermark, extra fingers" });
   const gens = state.images.generators;
   const gen = gens.length > 1 ? h("select", {}, az(gens, (g) => g.name).map((g) => h("option", { value: g.name, selected: g.name === prefill.backend }, g.name))) : null;
   const genInfo = () => gens.find((g) => g.name === (gen?.value || prefill.backend)) || gens[0] || {};
@@ -84,8 +84,54 @@ export function createPicture(prefill = {}) {
   const scheduler = h("select", { "aria-label": "Scheduler" });
   const hires = h("select", {}, [["", "Generator default"], ["on", "On: render small, then upscale with detail"], ["off", "Off"]].map(([v, l]) =>
     h("option", { value: v, selected: v === (o.hires_fix === true ? "on" : o.hires_fix === false ? "off" : "") }, l)));
+  // LoRAs and embeddings the generator has: pick one and it's typed into
+  // the description (or Leave out) the way the generator reads it,
+  // <lora:name:strength> or the embedding's name. Only names it listed.
+  let loraNames = [], embNames = [];
+  const loraList = h("datalist", { id: "pic-loras" }), embList = h("datalist", { id: "pic-embeddings" });
+  const lora = h("input", { id: "pic-lora", list: "pic-loras", autocomplete: "off", maxlength: "200", placeholder: "Start typing a name" });
+  const loraWeight = h("input", { type: "number", class: "lora-weight", min: "-4", max: "4", step: "0.05", value: "1", "aria-label": "LoRA strength", title: "Strength: 1 = as trained, lower = subtler" });
+  const emb = h("input", { id: "pic-embedding", list: "pic-embeddings", autocomplete: "off", maxlength: "200", placeholder: "Start typing a name" });
+  const loraRow = h("div", { class: "field", hidden: true },
+    h("label", { class: "field-title", for: "pic-lora" }, h("span", {}, "LoRA ", h("span", { class: "sub" }, "a style or subject add-on, added to your description"))),
+    h("div", { class: "row seed-row" }, lora, loraWeight,
+      h("button", { type: "button", class: "btn btn-quiet btn-sm", onclick: () => addLora() }, "Add")), loraList);
+  const embRow = h("div", { class: "field", hidden: true },
+    h("label", { class: "field-title", for: "pic-embedding" }, h("span", {}, "Embedding ", h("span", { class: "sub" }, "a trained word; put negative ones in Leave out"))),
+    h("div", { class: "row seed-row" }, emb,
+      h("button", { type: "button", class: "btn btn-quiet btn-sm", onclick: () => addEmbedding(prompt) }, "Add"),
+      h("button", { type: "button", class: "btn btn-quiet btn-sm", onclick: () => addEmbedding(negative) }, "Add to Leave out")), embList);
+  // putIn adds a comma-separated item to a field, or swaps it for the one
+  // that matches `same` (the same LoRA at another strength).
+  const putIn = (field, item, same) => {
+    const v = field.value;
+    const next = same && same.test(v) ? v.replace(same, item) : v.trim() ? v.replace(/[\s,]*$/, "") + ", " + item : item;
+    if (next.length > 1000) { dialogError("There's no room for that: the limit is 1000 characters."); return false; }
+    field.value = next;
+    dialogError("");
+    return true;
+  };
+  const reEscape = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const addLora = () => {
+    const name = lora.value.trim(), w = Number(loraWeight.value);
+    if (!loraNames.includes(name)) return dialogError("Pick a LoRA from the list.");
+    if (loraWeight.value === "" || !Number.isFinite(w) || w < -4 || w > 4) return dialogError("LoRA strength must be between -4 and 4.");
+    if (putIn(prompt, `<lora:${name}:${Math.round(w * 100) / 100}>`, new RegExp(`<lora:${reEscape(name)}(?::[^>]*)?>`))) { lora.value = ""; lora.focus(); }
+  };
+  const addEmbedding = (field) => {
+    const name = emb.value.trim();
+    if (!embNames.includes(name)) return dialogError("Pick an embedding from the list.");
+    if (field.value.split(",").map((x) => x.trim()).includes(name) || putIn(field, name)) { emb.value = ""; emb.focus(); }
+  };
+  const fillNetworks = (loras, embs) => {
+    loraNames = loras; embNames = embs;
+    loraList.replaceChildren(...loras.map((n) => h("option", { value: n })));
+    embList.replaceChildren(...embs.map((n) => h("option", { value: n })));
+    loraRow.hidden = !loras.length; embRow.hidden = !embs.length;
+  };
   const fillChoices = async () => {
     const g = genInfo();
+    fillNetworks([], []);
     steps.placeholder = String(g.steps || 25);
     cfg.placeholder = String(g.cfg_scale || 7);
     const set = (sel, list, cur, def) => {
@@ -101,6 +147,7 @@ export function createPicture(prefill = {}) {
       set(sampler, r.samplers || [], sampler.value || o.sampler, g.sampler);
       set(scheduler, r.schedulers || [], scheduler.value || o.scheduler, g.scheduler);
       scheduler.closest("label").hidden = !(r.schedulers || []).length && !o.scheduler;
+      if (genInfo() === g) fillNetworks(r.loras || [], r.embeddings || []);
     } catch { /* keep the defaults */ }
   };
   const syncVary = () => {
@@ -124,6 +171,7 @@ export function createPicture(prefill = {}) {
         h("div", { class: "stack", style: "margin-top:12px" },
           h("label", {}, h("span", {}, "Leave out ", h("span", { class: "sub" }, "things you don't want in the picture")), negative),
           gen ? h("label", {}, "Generator", gen) : null,
+          loraRow, embRow,
           h("div", { class: "field" }, h("label", { class: "field-title", for: "pic-seed" }, h("span", {}, "Seed ", h("span", { class: "sub" }, "same seed + settings = same picture; reuse one to keep a look"))),
             h("div", { class: "row seed-row" }, seed, useLast, random)),
           varyRow,
@@ -558,7 +606,7 @@ export function createVideo(prefill = {}) {
   const prompt = h("textarea", { rows: "3", maxlength: "1000",
     placeholder: from ? "She turns toward the camera and smiles, hair moving in the breeze, slow push-in" : "Waves crash against a lighthouse at dusk, spray in the wind, the camera slowly circles" },
     prefill.prompt || "");
-  const negative = h("input", { maxlength: "1000", value: prefill.negative || "", placeholder: "blurry, distorted, text" });
+  const negative = h("input", { id: "pic-negative", maxlength: "1000", value: prefill.negative || "", placeholder: "blurry, distorted, text" });
   const gen = gens.length > 1 ? h("select", {}, az(gens, (g) => g.name).map((g) => h("option", { value: g.name, selected: g.name === prefill.backend }, `${g.name}: ${g.label}`))) : null;
   const chosen = () => gens.find((g) => g.name === (gen?.value || gens[0].name)) || gens[0];
   const secs = h("select", { "aria-label": "Length" });

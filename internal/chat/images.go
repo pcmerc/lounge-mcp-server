@@ -736,7 +736,8 @@ type invCache struct {
 
 var imageInventories sync.Map // generator name -> invCache
 
-// ImageOptions lists a generator's samplers and schedulers (kept a minute).
+// ImageOptions lists a generator's samplers, schedulers, LoRAs and
+// embeddings (kept a minute).
 func (s *Service) ImageOptions(ctx context.Context, name string) (imagegen.Inventory, error) {
 	cfg, err := s.backendFor(ctx, name)
 	if err != nil {

@@ -22,6 +22,8 @@ import (
 	"sort"
 	"strings"
 	"time"
+	"unicode"
+	"unicode/utf8"
 )
 
 const (
@@ -433,7 +435,12 @@ type Inventory struct {
 	Schedulers  []string `json:"schedulers,omitempty"` // A1111 1.9+, Forge
 	Upscalers   []string `json:"upscalers,omitempty"`  // for hires fix, incl. latent ones
 	VAEs        []string `json:"vaes,omitempty"`
-	Loaded      string   `json:"loaded,omitempty"`
+	// LoRAs and embeddings (textual inversions), by the names people type
+	// in prompts: <lora:name:1> and the embedding's name. Names only: the
+	// server also reports file paths and training metadata, which stay out.
+	Loras      []string `json:"loras,omitempty"`
+	Embeddings []string `json:"embeddings,omitempty"` // those that work with the loaded model
+	Loaded     string   `json:"loaded,omitempty"`
 	// Rescanned is true when the server looked through its models folder
 	// again first (so files copied in since it started are listed).
 	Rescanned bool `json:"rescanned"`
@@ -446,8 +453,9 @@ func (c *Client) Models(ctx context.Context) (checkpoints, samplers []string, er
 }
 
 // Inventory lists what the server offers. With rescan, it first asks the
-// server to look for new checkpoint files (/sdapi/v1/refresh-checkpoints);
-// servers without that endpoint are listed as they are.
+// server to look for new checkpoint, LoRA and embedding files
+// (/sdapi/v1/refresh-checkpoints and the like); servers without those
+// endpoints are listed as they are.
 func (c *Client) Inventory(ctx context.Context, rescan bool) (Inventory, error) {
 	var inv Inventory
 	if rescan {
@@ -456,6 +464,11 @@ func (c *Client) Inventory(ctx context.Context, rescan bool) (Inventory, error) 
 			inv.Rescanned = true
 		} else if ctx.Err() != nil {
 			return inv, ctx.Err()
+		}
+		for _, p := range []string{"/sdapi/v1/refresh-loras", "/sdapi/v1/refresh-embeddings"} {
+			if err := c.do(ctx, http.MethodPost, p, nil, &ignored); err != nil && ctx.Err() != nil {
+				return inv, ctx.Err()
+			}
 		}
 	}
 	var models []struct {
@@ -515,6 +528,26 @@ func (c *Client) Inventory(ctx context.Context, rescan bool) (Inventory, error) 
 			inv.VAEs = append(inv.VAEs, x.Name)
 		}
 	}
+	var loras []struct {
+		Name string `json:"name"`
+	}
+	if err := c.do(ctx, http.MethodGet, "/sdapi/v1/loras", nil, &loras); err == nil {
+		names := make([]string, 0, len(loras))
+		for _, x := range loras {
+			names = append(names, x.Name)
+		}
+		inv.Loras = promptNames(names, false)
+	}
+	var emb struct {
+		Loaded map[string]json.RawMessage `json:"loaded"`
+	}
+	if err := c.do(ctx, http.MethodGet, "/sdapi/v1/embeddings", nil, &emb); err == nil {
+		names := make([]string, 0, len(emb.Loaded))
+		for n := range emb.Loaded {
+			names = append(names, n)
+		}
+		inv.Embeddings = promptNames(names, true)
+	}
 	var opts struct {
 		Checkpoint string `json:"sd_model_checkpoint"`
 	}
@@ -522,6 +555,35 @@ func (c *Client) Inventory(ctx context.Context, rescan bool) (Inventory, error) 
 		inv.Loaded = opts.Checkpoint
 	}
 	return inv, nil
+}
+
+// maxNames caps a LoRA or embedding list (servers can hold thousands).
+const maxNames = 2000
+
+// promptNames keeps the names that can be typed into a prompt as they are
+// (one short line, none of the characters prompts use for syntax), each
+// once, sorted. An embedding is typed bare, so brackets would weight it
+// instead; a LoRA sits inside <lora:…>, where they're fine.
+func promptNames(names []string, bare bool) []string {
+	bad := "<>:|{}\\"
+	if bare {
+		bad += "()[]"
+	}
+	seen := map[string]bool{}
+	var out []string
+	for _, n := range names {
+		if n == "" || len(n) > 200 || !utf8.ValidString(n) || strings.ContainsAny(n, bad) ||
+			strings.IndexFunc(n, unicode.IsControl) >= 0 || strings.TrimSpace(n) != n || seen[n] {
+			continue
+		}
+		seen[n] = true
+		out = append(out, n)
+	}
+	sort.Slice(out, func(i, j int) bool { return strings.ToLower(out[i]) < strings.ToLower(out[j]) })
+	if len(out) > maxNames {
+		out = out[:maxNames]
+	}
+	return out
 }
 
 func (c *Client) do(ctx context.Context, method, path string, in, out any) error {
