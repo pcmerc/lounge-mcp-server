@@ -26,7 +26,7 @@ Empty means the server's own setting. People and bots can change seed, steps, gu
 
 ## LoRAs and embeddings
 
-- People see the generator's **LoRAs** and **embeddings** by name in **More options**, and can add them to a picture's description or **Leave out**.
+- People see the generator's **LoRAs** and **embeddings** by name in **More options**, and can add them to a picture's description or **Leave out**. Bot editors can add them to a bot's **Picture style**.
 - To use one for every picture, put it in **Words added to every prompt**, for example `<lora:add_detail:0.6>`.
 - Copied new files onto the server? **↻ Refresh** rescans for LoRAs and embeddings as well as models.
 

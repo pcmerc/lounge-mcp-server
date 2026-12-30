@@ -72,6 +72,8 @@ Tick the skills it should know. Filter the list to find them; up to 200 by defau
 ## Pictures & video
 
 - **Pictures**: which generator, **when** to send pictures (only when asked, or also when it decides to), its **appearance** (so it looks the same every time it pictures itself) and a **picture style**.
+  - When the generator has **LoRAs** or **embeddings**, pick one under **Picture style** and press **Add**: it's added to the style, so every picture the bot makes uses it. For a LoRA, set its strength first (1 = as trained, lower = subtler). [[pictures|Creating pictures]]
+  - Negative embeddings (such as `easynegative`) don't work in a style; ask your admin to put them in the generator's **Always leave out**.
 - **Videos**: which generator and when.
 - **Seeing photos**: whether it looks at photos people share:
   - **Doesn't look at photos**: it's told someone shared a photo, and reads a description if another bot already made one.
