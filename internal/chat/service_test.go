@@ -675,7 +675,12 @@ func TestInlineBotImages(t *testing.T) {
 		return llm.ChatResponse{Content: "Here's the beach at dusk!\n\n[image: a quiet beach at dusk, pink sky]\n\nWant another?"}
 	}}
 	svc, ctx, sd := imageService(t, model)
-	if _, err := svc.SaveBot(ctx, Bot{Name: "danae", Backend: "fake", ImageBackend: "studio", ImageMode: ImageInline, ImageStyle: "watercolor"}); err != nil {
+	if _, err := svc.SaveBot(ctx, Bot{Name: "danae", Backend: "fake", ImageBackend: "studio", ImageMode: ImageInline, ImageStyle: "watercolor",
+		ImageNegative: strings.Repeat("x", 501)}); err == nil {
+		t.Fatal("accepted a 501-character leave out")
+	}
+	if _, err := svc.SaveBot(ctx, Bot{Name: "danae", Backend: "fake", ImageBackend: "studio", ImageMode: ImageInline, ImageStyle: "watercolor",
+		ImageNegative: " text, watermark "}); err != nil {
 		t.Fatal(err)
 	}
 	conv, _ := svc.OpenDirect(ctx, Participant{Kind: KindUser, ID: "ann"}, Participant{Kind: KindBot, ID: "danae"})
@@ -693,6 +698,14 @@ func TestInlineBotImages(t *testing.T) {
 	}
 	if got := sd.Requests()[0]["prompt"]; got != "a quiet beach at dusk, pink sky, watercolor" {
 		t.Errorf("style not applied: %v", got)
+	}
+	// The bot's Leave out, then the generator's Always leave out; the
+	// picture keeps what was left out.
+	if got := sd.Requests()[0]["negative_prompt"]; got != "text, watermark, blurry" {
+		t.Errorf("leave out not applied: %v", got)
+	}
+	if refs[0].Negative != "text, watermark" {
+		t.Errorf("the picture's leave out: %q", refs[0].Negative)
 	}
 	// Next turn, the bot sees its own picture as a marker (keeps the habit).
 	if _, err := svc.Send(ctx, SendParams{ConversationID: conv.ID, User: Participant{ID: "ann"}, Content: "nice"}); err != nil {
@@ -717,12 +730,12 @@ func TestToolBotImages(t *testing.T) {
 			if !offered {
 				t.Error("generate_image not offered")
 			}
-			return llm.ChatResponse{ToolCalls: []llm.ToolCall{{Name: "generate_image", Arguments: json.RawMessage(`{"prompt":"a red bicycle","shape":"landscape"}`)}}}
+			return llm.ChatResponse{ToolCalls: []llm.ToolCall{{Name: "generate_image", Arguments: json.RawMessage(`{"prompt":"a red bicycle","shape":"landscape","negative_prompt":"people"}`)}}}
 		}
 		return llm.ChatResponse{Content: "There you go."}
 	}}
 	svc, ctx, sd := imageService(t, model)
-	if _, err := svc.SaveBot(ctx, Bot{Name: "artist", Backend: "fake", ImageBackend: "studio", ImageMode: ImageTool}); err != nil {
+	if _, err := svc.SaveBot(ctx, Bot{Name: "artist", Backend: "fake", ImageBackend: "studio", ImageMode: ImageTool, ImageNegative: "text"}); err != nil {
 		t.Fatalf("svc.SaveBot: %v", err)
 	}
 	conv, _ := svc.OpenDirect(ctx, Participant{Kind: KindUser, ID: "ann"}, Participant{Kind: KindBot, ID: "artist"})
@@ -742,6 +755,9 @@ func TestToolBotImages(t *testing.T) {
 	}
 	if r := sd.Requests()[0]; r["width"] != 960.0 || r["height"] != 640.0 { // landscape from the 768 base
 		t.Errorf("landscape size: %v", sd.Requests()[0])
+	}
+	if got := sd.Requests()[0]["negative_prompt"]; got != "people, text, blurry" { // the model's, the bot's, the generator's
+		t.Errorf("leave out: %v", got)
 	}
 	// Deleting the conversation removes its pictures.
 	ref := ImagesOf(msgs[1])[0]
@@ -928,7 +944,7 @@ func TestAutoPictureOnRequest(t *testing.T) {
 	})
 	svc, ctx, sd := imageService(t, model)
 	if _, err := svc.SaveBot(ctx, Bot{Name: "danae", Backend: "fake", ImageBackend: "studio", ImageAuto: AutoRequests,
-		ImageStyle: "photo", Appearance: "long dark hair, green eyes"}); err != nil {
+		ImageStyle: "photo", ImageNegative: "sunglasses", Appearance: "long dark hair, green eyes"}); err != nil {
 		t.Fatal(err)
 	}
 	conv, _ := svc.OpenDirect(ctx, Participant{Kind: KindUser, ID: "ann"}, Participant{Kind: KindBot, ID: "danae"})
@@ -965,6 +981,9 @@ func TestAutoPictureOnRequest(t *testing.T) {
 	r := sd.Requests()[0]
 	if !strings.HasSuffix(r["prompt"].(string), ", photo") || r["width"].(float64) >= r["height"].(float64) {
 		t.Errorf("selfie should be styled and portrait: %v", r)
+	}
+	if r["negative_prompt"] != "sunglasses, blurry" {
+		t.Errorf("automatic pictures leave out what the bot's do: %v", r["negative_prompt"])
 	}
 }
 

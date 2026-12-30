@@ -909,8 +909,8 @@ test("pictures: LoRA and embedding picker", async ({ ann }, server) => {
       "sent to the generator: " + JSON.stringify(asked.map((b) => [b.prompt, b.negative_prompt])));
     await ann.waitForSelector("li.msg img");
 
-    // A bot's picture style has the same picker, for its generator (no
-    // Leave out: bots have none), and its pictures carry the LoRA.
+    // A bot's picture style and Leave out have the same picker, for its
+    // generator, and its pictures carry both.
     const bot = "painter" + RUN;
     await must("saveBot", { is_new: true, bot: { name: bot, backend: "echo", image_backend: name, image_mode: "inline", image_auto: "off" } });
     await ann.goto(server.url); await ann.reload(); await ann.waitForSelector("#app:not([hidden])");
@@ -919,7 +919,6 @@ test("pictures: LoRA and embedding picker", async ({ ann }, server) => {
     await ann.click('#dialog button:has-text("Edit bot")');
     await ann.click('#dialog .sect-tab:has-text("Pictures & video")');
     await ann.waitForSelector("#bot-pic-lora:visible");
-    check(!(await ann.$('#dialog .field:has(#bot-pic-embedding) button:has-text("Add to Leave out")')), "Leave out offered for a bot");
     const style = '#dialog input[placeholder="soft watercolor, pastel colours"]';
     await ann.fill(style, "oil painting");
     await ann.fill("#bot-pic-lora", "add_detail");
@@ -928,16 +927,22 @@ test("pictures: LoRA and embedding picker", async ({ ann }, server) => {
     await ann.fill("#bot-pic-embedding", "goodhands");
     await ann.click('#dialog .field:has(#bot-pic-embedding) button:has-text("Add")');
     check(await ann.inputValue(style) === "oil painting, <lora:add_detail:0.5>, goodhands", "the style: " + await ann.inputValue(style));
+    await ann.fill("#bot-pic-negative", "text");
+    await ann.fill("#bot-pic-embedding", "easynegative");
+    await ann.click('#dialog .field:has(#bot-pic-embedding) button:has-text("Add to Leave out")');
+    check(await ann.inputValue("#bot-pic-negative") === "text, easynegative", "the bot's leave out: " + await ann.inputValue("#bot-pic-negative"));
     if (process.env.SHOTS) await ann.locator("#dialog").screenshot({ path: path.join(OUT, "lora-picker-bot.png") });
     await ann.click('#dialog button:has-text("Save bot")');
     await ann.waitForFunction(() => !document.querySelector("#dialog").open || !document.querySelector("#bot-pic-lora"), null, { timeout: 5000 }).catch(() => {});
     const saved = ((await ann.api("listBots")).result.bots || []).find((x) => x.name === bot);
-    check(saved?.image_style === "oil painting, <lora:add_detail:0.5>, goodhands", "saved: " + JSON.stringify(saved?.image_style));
+    check(saved?.image_style === "oil painting, <lora:add_detail:0.5>, goodhands" && saved?.image_negative === "text, easynegative",
+      "saved: " + JSON.stringify([saved?.image_style, saved?.image_negative]));
     await ann.evaluate(() => document.querySelector("#dialog").open && document.querySelector("#dialog").close());
     const botRoom = await must("createRoom", { title: "Painter " + RUN, visibility: "private", bots: [bot] });
     await must("send", { conversation_id: botRoom.id, content: `@${bot} draw [image: a red fox]` });
     for (let i = 0; i < 100 && asked.length < 2; i++) await ann.waitForTimeout(100);
-    check(asked[1]?.prompt === "a red fox, oil painting, <lora:add_detail:0.5>, goodhands", "the bot's prompt: " + JSON.stringify(asked.slice(1).map((b) => b.prompt)));
+    check(asked[1]?.prompt === "a red fox, oil painting, <lora:add_detail:0.5>, goodhands" && asked[1]?.negative_prompt === "text, easynegative",
+      "the bot's prompt: " + JSON.stringify(asked.slice(1).map((b) => [b.prompt, b.negative_prompt])));
     await ann.api("deleteBot", { name: bot });
   } finally {
     await must("deleteImageBackend", { name });

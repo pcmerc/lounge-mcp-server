@@ -334,7 +334,7 @@ export function visionFields(b, backendSel = null) {
 
 // pictureFields is the bot editor's "Pictures" section.
 export function pictureFields(b) {
-  const keep = () => ({ image_backend: b.image_backend, image_mode: b.image_mode, image_style: b.image_style,
+  const keep = () => ({ image_backend: b.image_backend, image_mode: b.image_mode, image_style: b.image_style, image_negative: b.image_negative,
     image_auto: b.image_auto, image_every: b.image_every, image_max: b.image_max, appearance: b.appearance });
   if (!state.images.enabled || !state.images.generators.length) return { el: null, read: keep, setAppearance: (v) => { b.appearance = v; } };
 
@@ -352,10 +352,11 @@ export function pictureFields(b) {
     h("span", {}, label, " ", h("span", { class: "subtle" }, sub)));
   const appearance = h("textarea", { rows: "2", maxlength: "1000", placeholder: "Long dark hair, green eyes, freckles, usually in a linen sundress" }, b.appearance || "");
   const style = h("input", { value: b.image_style || "", maxlength: "500", placeholder: "soft watercolor, pastel colours" });
+  const leave = h("input", { id: "bot-pic-negative", value: b.image_negative || "", maxlength: "500", placeholder: "text, watermark, extra fingers" });
   // The generator's LoRAs and embeddings, for the style; asked for once
   // the style is on screen (not every time the bot editor opens).
-  const nets = networkPicker({ id: "bot-pic", target: style,
-    loraHint: "a style or subject add-on, added to the picture style", embHint: "a trained word, added to the picture style; not for negative ones" });
+  const nets = networkPicker({ id: "bot-pic", target: style, leaveOut: leave,
+    loraHint: "a style or subject add-on, added to the picture style", embHint: "a trained word; put negative ones in Leave out" });
   let styleShown = false;
   const loadNets = () => (styleShown ? nets.load(gen.value) : nets.reset());
   new IntersectionObserver((seen, watcher) => {
@@ -372,6 +373,7 @@ export function pictureFields(b) {
     h("p", { class: "subtle", id: "auto-help" }),
     h("label", {}, h("span", {}, "Appearance ", h("span", { class: "sub" }, "keeps the bot looking the same in its pictures")), appearance),
     h("label", {}, h("span", {}, "Picture style ", h("span", { class: "sub" }, "added to every picture it makes")), style),
+    h("label", {}, h("span", {}, "Leave out ", h("span", { class: "sub" }, "kept out of every picture it makes")), leave),
     ...nets.rows,
     h("div", { class: "fieldset" }, h("span", { class: "field-label" }, "The model can also add pictures itself"),
       mode("off", "No", ""),
@@ -403,6 +405,7 @@ export function pictureFields(b) {
       image_max: Math.min(8, Math.max(1, Number(most.value) || 4)),
       image_mode: gen.value ? ($("#dialog input[name=image_mode]:checked")?.value || "off") : "",
       image_style: style.value.trim(),
+      image_negative: leave.value.trim(),
       appearance: appearance.value.trim(),
     }),
     setAppearance: (v) => { appearance.value = v; },
